@@ -1,1 +1,1 @@
-# mynursing.github.io
+# mynursings.github.io
