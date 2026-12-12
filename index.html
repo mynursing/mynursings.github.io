@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nursing Pathshala</title>
+<meta name="claude:search" content="A multi-page bilingual English and Hindi nursing study website with a home page, subject pages, searchable high-yield notes, MCQ practice with instant rationales, a timed mini mock test with negative marking, an 8-week study plan and an about page. Deep teal and coral design with a clipboard-style question of the day and an English, Hindi or both language switch. Similar to an exam-prep or e-learning site for nursing officer and staff nurse exams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d20);--ink:light-dark(#0f2a2e,#e6f2f2);--mut:light-dark(#4b6467,#9db9bb);--tl:#0c4f58;--tl2:light-dark(#0c4f58,#0a3a41);--tx:light-dark(#0c4f58,#86d6da);--ce:light-dark(#e4f2f1,#11302f);--card:light-dark(#fff,#13292c);--ln:light-dark(#cde2e1,#24464a);--co:light-dark(#cc3339,#ff7a7a);--ok:light-dark(#0f7a5a,#4fd1a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Mukta,sans-serif;line-height:1.08;margin:0}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+html[data-lang=en] .hi,html[data-lang=hi] .en{display:none}
+html[data-lang=both] .t>.hi{display:block;font-size:.88em;opacity:.8;margin-top:.12em}
+html[data-lang=both] .u .hi{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:17px}
+.b1{background:#cc3339;color:#fff}.b2{background:#fff;color:#0c4f58}.b3{background:var(--ce);color:var(--ink)}.b3:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);font-weight:600;font-size:15px}.chip[aria-pressed=true]{background:var(--tl);border-color:var(--tl);color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--tx);background:var(--ce);border-radius:999px;padding:3px 11px}.mut{color:var(--mut)}
+.ph{background:var(--tl2);color:#fff}.ph h1{font-size:clamp(34px,5vw,50px)}.ph p{opacity:.92;max-width:42em;margin:12px 0 0}.ph a:not(.btn){color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;z-index:5;background:var(--tl2);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid #ffffff1f}
+@media(min-width:1000px){header{position:sticky;top:0}}
+.hd{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.brand{display:flex;gap:10px;align-items:center;font:700 22px/1 'Baloo 2',sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:2px;overflow-x:auto;order:3;width:100%;margin-inline:-8px}
+@media(min-width:1000px){nav{order:0;width:auto;margin:0}}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 11px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px}
+nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:#0c4f58}
+.lang{display:flex;background:#ffffff1f;border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-height:42px;padding:0 13px;border-radius:999px;font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:#0c4f58}
+</style>
+<header>
+  <div class="hd">
+    <a class="brand" href="#home" aria-label="Nursing Pathshala home">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z" fill="#cc3339"/></svg>
+      <span class="u"><span class="en">Nursing Pathshala</span><span class="hi" lang="hi">नर्सिंग पाठशाला</span></span>
+    </a>
+    <nav class="u" id="nav" aria-label="Pages">
+      <a href="#home" data-p="home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
+      <a href="#subjects" data-p="subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a>
+      <a href="#notes" data-p="notes"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></a>
+      <a href="#practice" data-p="practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
+      <a href="#mock" data-p="mock"><span class="en">Mock test</span><span class="hi" lang="hi">मॉक टेस्ट</span></a>
+      <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
+      <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="hi" aria-pressed="false" lang="hi">हिं</button>
+      <button data-l="both" aria-pressed="true">EN+हिं</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div data-page="home">
+<style>
+.hero{background:var(--tl2);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(70px,8vw,110px)}
+.hg{display:grid;gap:clamp(32px,4vw,60px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:860px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.by{font-weight:600;opacity:.85;margin:0 0 12px;font-size:16px}
+.hero h1{font-size:clamp(40px,5.6vw,52px)}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:32em;opacity:.95;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:30px}.stats b{display:block;font:800 38px/1 'Baloo 2',sans-serif}.stats span{opacity:.85;font-size:15px}
+.pic{position:relative;padding:26px 0 10px clamp(46px,9%,74px)}
+.pic::before{content:'';position:absolute;inset:0 -8% -6% 14%;border-radius:50%;background:#ffffff12}
+.steth{position:absolute;left:0;top:4%;height:94%;z-index:0}
+.board{position:relative;z-index:1;background:linear-gradient(160deg,#bb7a45,#8d5229);border-radius:22px;padding:36px 14px 14px;box-shadow:16px 20px 0 #00000030}
+.board::after{content:'';position:absolute;inset:3px;border-radius:20px;border-top:2px solid #ffffff40;pointer-events:none}
+.clip{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:120px}
+.paper{color-scheme:light;background:#fffdf8;color:#14292c;border-radius:12px;padding:clamp(16px,2.4vw,24px)}
+.qdh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qdh strong{font:700 18px 'Baloo 2',sans-serif;color:#0c4f58}
+.qq{font-size:clamp(18px,1.9vw,21px);font-weight:600;line-height:1.4;margin:6px 0 4px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;min-height:50px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);color:var(--ink);margin-top:8px;line-height:1.4;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--tx)}.opt:disabled{cursor:default}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ce);font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--tx);background:var(--ce)}.opt.sel .k{background:var(--tx);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:light-dark(#e2f4ec,#0f362b)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--co);background:light-dark(#fdeceb,#3a1a1c)}.opt.no .k{background:var(--co);color:#fff}
+.fb{margin-top:12px;padding:12px 15px;border-radius:14px;background:var(--ce);font-size:16px}.fb p{margin:4px 0 0}
+.ecg{position:absolute;left:0;bottom:18px;width:100%;height:60px}
+.st{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:28px}
+.stc{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:20px;background:var(--ce);color:var(--ink);text-decoration:none;transition:transform .15s}
+.stc:hover{transform:translateY(-3px)}.stc svg{width:44px;height:44px}.stc p{margin:0;color:var(--mut);font-size:15px}
+.stc .go{margin-top:auto;font-weight:700;color:var(--co);font-size:15px}
+</style>
+<section class="hero band">
+  <div class="wrap hg">
+    <div>
+      <p class="by">Harendra Goud, RN &amp; RM</p>
+      <h1 class="t"><span class="en">Nursing Pathshala</span><span class="hi" lang="hi">नर्सिंग पाठशाला</span></h1>
+      <p class="lead t"><span class="en">High-yield notes and MCQ practice for nursing students preparing for NORCET and other nursing officer and staff nurse exams.</span><span class="hi" lang="hi">NORCET और अन्य नर्सिंग ऑफ़िसर व स्टाफ़ नर्स परीक्षाओं की तैयारी कर रहे नर्सिंग छात्रों के लिए महत्वपूर्ण नोट्स और MCQ अभ्यास।</span></p>
+      <div class="cta u">
+        <a class="btn b1" href="#practice"><span class="en">Start practice</span><span class="hi" lang="hi">अभ्यास शुरू करें</span></a>
+        <a class="btn b2" href="#study-plan"><span class="en">See study plan</span><span class="hi" lang="hi">अध्ययन योजना देखें</span></a>
+      </div>
+      <div class="stats u">
+        <div><b id="stN"></b><span><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></span></div>
+        <div><b id="stQ"></b><span><span class="en">Practice questions</span><span class="hi" lang="hi">अभ्यास प्रश्न</span></span></div>
+        <div><b id="stS"></b><span><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></span></div>
+      </div>
+    </div>
+    <div class="pic">
+      <svg class="steth" viewBox="0 0 120 400" aria-hidden="true">
+        <g fill="none" stroke-linecap="round">
+          <path d="M28 18C24 64 36 92 54 104M82 18C86 64 72 92 54 104" stroke="#22353a" stroke-width="6"/>
+          <path d="M54 104C44 160 18 210 22 270C26 320 40 350 58 362" stroke="#16272b" stroke-width="9"/>
+          <path d="M50 120C40 170 20 214 23 268" stroke="#ffffff38" stroke-width="2.5"/>
+        </g>
+        <circle cx="28" cy="15" r="7" fill="#56676b"/><circle cx="82" cy="15" r="7" fill="#56676b"/>
+        <circle cx="70" cy="370" r="25" fill="#b6c3c6"/><circle cx="70" cy="370" r="25" fill="none" stroke="#86979a" stroke-width="5"/><circle cx="66" cy="366" r="13" fill="#eef3f4"/>
+      </svg>
+      <div class="board">
+        <svg class="clip" viewBox="0 0 120 44" aria-hidden="true"><rect x="40" y="2" width="40" height="22" rx="11" fill="none" stroke="#7d8b8f" stroke-width="6"/><rect x="8" y="14" width="104" height="28" rx="8" fill="#95a3a7"/><rect x="8" y="14" width="104" height="9" rx="4.5" fill="#cfd8db"/></svg>
+        <div class="paper">
+          <div class="qdh"><strong class="u"><span class="en">Question of the day</span><span class="hi" lang="hi">आज का प्रश्न</span></strong><span class="tag u" id="qdTag"></span></div>
+          <p class="qq t" id="qdQ"></p>
+          <div id="qdO"></div>
+          <div id="qdFb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34H470l10-5 10 5h22l8 16 14-48 12 42 8-10h34l14-7 14 7H1200" fill="none" stroke="#ff8a7a" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="t"><span class="en">Start here</span><span class="hi" lang="hi">यहाँ से शुरू करें</span></h2>
+    <div class="st">
+      <a class="stc" href="#notes">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#0c4f58"/><rect x="13" y="12" width="18" height="3" rx="1.5" fill="#fff"/><rect x="13" y="19" width="18" height="3" rx="1.5" fill="#fff"/><rect x="13" y="26" width="11" height="3" rx="1.5" fill="#ff8a7a"/></svg>
+        <h3 class="t"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></h3>
+        <p class="t"><span class="en">Normal values, formulas and key points, ready to revise.</span><span class="hi" lang="hi">सामान्य मान, फ़ॉर्मूले और मुख्य बिंदु — दोहराने के लिए तैयार।</span></p>
+        <span class="go u"><span class="en">Read notes →</span><span class="hi" lang="hi">नोट्स पढ़ें →</span></span>
+      </a>
+      <a class="stc" href="#practice">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#0c4f58"/><path d="M14 22l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="t"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></h3>
+        <p class="t"><span class="en">Answer MCQs and see the rationale straight away.</span><span class="hi" lang="hi">MCQ हल करें और तुरंत कारण देखें।</span></p>
+        <span class="go u"><span class="en">Start practice →</span><span class="hi" lang="hi">अभ्यास शुरू करें →</span></span>
+      </a>
+      <a class="stc" href="#mock">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="18" y="2" width="8" height="5" rx="2" fill="#0c4f58"/><circle cx="22" cy="25" r="16" fill="#0c4f58"/><circle cx="22" cy="25" r="11" fill="#fff"/><path d="M22 25V17" stroke="#cc3339" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <h3 class="t"><span class="en">Mock test</span><span class="hi" lang="hi">मॉक टेस्ट</span></h3>
+        <p class="t"><span class="en">A timed test with optional negative marking.</span><span class="hi" lang="hi">वैकल्पिक नेगेटिव मार्किंग के साथ समयबद्ध टेस्ट।</span></p>
+        <span class="go u"><span class="en">Take a test →</span><span class="hi" lang="hi">टेस्ट दें →</span></span>
+      </a>
+      <a class="stc" href="#study-plan">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="32" rx="5" fill="#0c4f58"/><rect x="4" y="8" width="36" height="9" rx="5" fill="#cc3339"/><rect x="11" y="4" width="4" height="9" rx="2" fill="#0c4f58"/><rect x="29" y="4" width="4" height="9" rx="2" fill="#0c4f58"/><g fill="#fff"><rect x="10" y="22" width="6" height="5" rx="1"/><rect x="19" y="22" width="6" height="5" rx="1"/><rect x="28" y="22" width="6" height="5" rx="1"/><rect x="10" y="30" width="6" height="5" rx="1"/><rect x="19" y="30" width="6" height="5" rx="1"/></g></svg>
+        <h3 class="t"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></h3>
+        <p class="t"><span class="en">An 8-week plan to cover every subject, then mocks.</span><span class="hi" lang="hi">हर विषय पूरा करने और फिर मॉक के लिए 8 सप्ताह की योजना।</span></p>
+        <span class="go u"><span class="en">See the plan →</span><span class="hi" lang="hi">योजना देखें →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="band" style="background:var(--ce)">
+  <div class="wrap">
+    <h2 class="t"><span class="en">Browse by subject</span><span class="hi" lang="hi">विषय के अनुसार देखें</span></h2>
+    <div class="sg" id="sgHome"></div>
+  </div>
+</section>
+</div>
+
+<!-- ============ SUBJECTS ============ -->
+<div data-page="subjects" hidden>
+<style>
+.sg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));margin-top:28px}
+.sc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.sc:hover{transform:translateY(-3px);border-color:var(--tx)}
+.ab{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font:800 16px 'Baloo 2',sans-serif;color:#fff;background:var(--tl);flex:none}
+.tp{color:var(--mut);font-size:15px;margin:0}.cnt{margin-top:auto;font-weight:700;color:var(--co);font-size:15px}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></h1>
+    <p class="t"><span class="en">Each subject has its own page with notes and a set of practice questions.</span><span class="hi" lang="hi">हर विषय का अपना पेज है, जिसमें नोट्स और अभ्यास प्रश्नों का सेट है।</span></p>
+  </div>
+</section>
+<section class="band"><div class="wrap"><div class="sg" id="sg" style="margin-top:0"></div></div></section>
+</div>
+
+<!-- ============ ONE SUBJECT ============ -->
+<div data-page="subject" hidden>
+<style>
+.crumb{font-size:15px;opacity:.88;margin:0 0 14px}
+.shd{display:flex;gap:18px;align-items:center}
+.shd .ab{width:68px;height:68px;font-size:20px;background:#fff;color:#0c4f58}
+.sbt{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.snav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:34px}
+.snav a{color:var(--tx);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="ph band"><div class="wrap" id="subH"></div></section>
+<section class="band"><div class="wrap"><div class="ng" id="subN" style="margin-top:0"></div><div class="snav u" id="subNav"></div></div></section>
+</div>
+
+<!-- ============ NOTES ============ -->
+<div data-page="notes" hidden>
+<style>
+.srch{min-height:50px;font:16px Mukta,sans-serif;padding:0 18px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);width:min(100%,360px)}
+.ntop{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.ng{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));margin-top:20px;align-items:start}
+.nc{background:var(--card);border-radius:20px;padding:22px;border:1.5px solid var(--ln)}
+.nc h3{font-size:22px;margin:12px 0 10px}.nc ul{margin:0;padding-left:20px}.nc li{margin:7px 0;line-height:1.45}
+.empty{padding:30px 0;color:var(--mut)}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">High-yield notes</span><span class="hi" lang="hi">महत्वपूर्ण नोट्स</span></h1>
+    <p class="t"><span class="en">Short, exam-focused points to revise before every test.</span><span class="hi" lang="hi">हर टेस्ट से पहले दोहराने के लिए छोटे, परीक्षा-केंद्रित बिंदु।</span></p>
+  </div>
+</section>
+<section class="band" style="background:var(--ce)">
+  <div class="wrap">
+    <div class="ntop"><input class="srch" id="srch" type="search" aria-label="Search notes" placeholder="Search notes"></div>
+    <div class="chips" id="nch" style="margin-top:16px"></div>
+    <div class="ng" id="ng"></div>
+  </div>
+</section>
+</div>
+
+<!-- ============ PRACTICE ============ -->
+<div data-page="practice" hidden>
+<style>
+.pg,.mg{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.pg,.mg{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.ps{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px}.ps b{display:block;font:800 46px/1 'Baloo 2',sans-serif}.ps span{color:var(--mut);font-size:15px}
+#psC{color:var(--ok)}#psW{color:var(--co)}
+.qc,.mc{background:var(--card);color:var(--ink);border:1.5px solid var(--ln);border-radius:24px;padding:clamp(18px,3vw,30px)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;color:var(--mut);font-size:15px}
+.bar{height:8px;background:var(--ce);border-radius:9px;margin:12px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--co);border-radius:9px;transition:width .3s}
+.nx{margin-top:16px}
+.end{text-align:center;padding:20px 0}.end p{margin:6px 0}
+.big{display:block;font:800 clamp(46px,7vw,66px)/1 'Baloo 2',sans-serif;color:var(--co);margin:12px 0}.big small{font-size:.42em;color:var(--mut)}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></h1>
+    <p class="t"><span class="en">Pick a subject, answer, and read the rationale straight away.</span><span class="hi" lang="hi">विषय चुनें, उत्तर दें और तुरंत उसका कारण (रेशनल) पढ़ें।</span></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap pg">
+    <div>
+      <p class="u" style="font-weight:700;margin:0 0 10px"><span class="en">Subject</span><span class="hi" lang="hi">विषय</span></p>
+      <div class="chips" id="pch"></div>
+      <div class="ps u">
+        <div><b id="psC">0</b><span><span class="en">Correct</span><span class="hi" lang="hi">सही</span></span></div>
+        <div><b id="psW">0</b><span><span class="en">Wrong</span><span class="hi" lang="hi">गलत</span></span></div>
+        <div><b id="psA">–</b><span><span class="en">Accuracy</span><span class="hi" lang="hi">सटीकता</span></span></div>
+      </div>
+    </div>
+    <div class="qc" id="qc" aria-live="polite"></div>
+  </div>
+</section>
+</div>
+
+<!-- ============ MOCK ============ -->
+<div data-page="mock" hidden>
+<style>
+.rules{list-style:none;padding:0;margin:0}.rules li{padding:13px 0;border-bottom:1px solid var(--ln)}.rules li:first-child{padding-top:0}
+.mc h3{font-size:24px;margin-bottom:6px}
+.lbl{font-weight:700;margin:16px 0 8px}
+.tg{display:flex;gap:12px;align-items:center;min-height:50px;margin:10px 0 18px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:#cc3339;flex:none}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tm{font:800 36px/1 'Baloo 2',sans-serif;color:var(--tx);font-variant-numeric:tabular-nums}.tm.low{color:var(--co)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.pb{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);font-weight:700}
+.pb.a{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pb.c{outline:3px solid var(--co);outline-offset:1px}
+.mnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mnav #mSub{margin-left:auto}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:9px 0}
+.track{height:12px;background:var(--ce);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;border-radius:9px}
+.track .ok{background:var(--ok)}.track .no{background:var(--co)}.track .sk{background:var(--mut)}
+.rev{margin:18px 0}.rev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ri{border-top:1px solid var(--ln);padding:14px 0}.ri p{margin:4px 0}.okt{color:var(--ok)}.not{color:var(--co)}b.skt{color:var(--mut)}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">Mini mock test</span><span class="hi" lang="hi">मिनी मॉक टेस्ट</span></h1>
+    <p class="t"><span class="en">Exam-style practice: mixed questions from every subject, a running timer, and answers revealed only after you submit.</span><span class="hi" lang="hi">परीक्षा जैसा अभ्यास: सभी विषयों से मिले-जुले प्रश्न, चलता टाइमर, और उत्तर जमा करने के बाद ही दिखते हैं।</span></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap mg">
+    <ul class="rules">
+      <li class="t"><span class="en">1 minute per question</span><span class="hi" lang="hi">हर प्रश्न के लिए 1 मिनट</span></li>
+      <li class="t"><span class="en">Tap a chosen option again to clear it</span><span class="hi" lang="hi">चुना हुआ उत्तर हटाने के लिए उसी विकल्प पर फिर टैप करें</span></li>
+      <li class="t"><span class="en">The timer keeps running if you open another page</span><span class="hi" lang="hi">दूसरा पेज खोलने पर भी टाइमर चलता रहता है</span></li>
+      <li class="t"><span class="en">Turn on negative marking to practise like the real exam</span><span class="hi" lang="hi">असली परीक्षा जैसा अभ्यास करने के लिए नेगेटिव मार्किंग चालू करें</span></li>
+    </ul>
+    <div class="mc" id="mc"></div>
+  </div>
+</section>
+</div>
+
+<!-- ============ STUDY PLAN ============ -->
+<div data-page="study-plan" hidden>
+<style>
+.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mut);text-align:center;margin-top:26px}
+.gr{padding:14px 0;border-bottom:1px solid var(--ln)}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.gl b{font:700 19px 'Baloo 2',sans-serif}.gl a{color:var(--tx);font-weight:600;font-size:15px}
+.gt{position:relative;height:16px;border-radius:8px;margin-top:8px;background:repeating-linear-gradient(90deg,var(--ce) 0 calc(12.5% - 3px),transparent calc(12.5% - 3px) 12.5%)}
+.gt i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--tl)}.gt i.last{background:#cc3339}
+.two{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);margin-top:10px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lst{list-style:none;padding:0;margin:14px 0 0}.lst li{padding:12px 0;border-bottom:1px solid var(--ln)}
+.lst b{color:var(--co)}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">8-week study plan</span><span class="hi" lang="hi">8 सप्ताह की अध्ययन योजना</span></h1>
+    <p class="t"><span class="en">Cover every subject once, then switch to timed mocks. Stretch or shorten the weeks to fit your exam date.</span><span class="hi" lang="hi">हर विषय को एक बार पूरा करें, फिर समयबद्ध मॉक पर जाएँ। अपनी परीक्षा तिथि के अनुसार सप्ताह बढ़ाएँ या घटाएँ।</span></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="t"><span class="en">Week by week</span><span class="hi" lang="hi">सप्ताह-दर-सप्ताह</span></h2>
+    <div class="wk u" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div id="plan"></div>
+  </div>
+</section>
+<section class="band" style="background:var(--ce)">
+  <div class="wrap two">
+    <div>
+      <h2 class="t"><span class="en">Every day</span><span class="hi" lang="hi">हर दिन</span></h2>
+      <ul class="lst">
+        <li class="t"><span class="en"><b>1 hour</b> — read the notes for the day’s topic</span><span class="hi" lang="hi"><b>1 घंटा</b> — दिन के विषय के नोट्स पढ़ें</span></li>
+        <li class="t"><span class="en"><b>50 MCQs</b> — answer them with a timer running</span><span class="hi" lang="hi"><b>50 MCQ</b> — टाइमर चलाकर हल करें</span></li>
+        <li class="t"><span class="en"><b>20 minutes</b> — review every wrong answer and write down why</span><span class="hi" lang="hi"><b>20 मिनट</b> — हर गलत उत्तर की समीक्षा करें और कारण लिखें</span></li>
+        <li class="t"><span class="en"><b>Sunday</b> — one mini mock, then revise formulas and normal values</span><span class="hi" lang="hi"><b>रविवार</b> — एक मिनी मॉक, फिर फ़ॉर्मूले और सामान्य मान दोहराएँ</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="t"><span class="en">Exam tips</span><span class="hi" lang="hi">परीक्षा टिप्स</span></h2>
+      <ul class="lst">
+        <li class="t"><span class="en">Keep a one-page sheet of normal values and formulas, and read it daily</span><span class="hi" lang="hi">सामान्य मानों और फ़ॉर्मूलों की एक पेज की शीट रखें और रोज़ पढ़ें</span></li>
+        <li class="t"><span class="en">Practise case-based and image-based questions, not only one-liners</span><span class="hi" lang="hi">सिर्फ़ एक-लाइन प्रश्न नहीं, केस-आधारित और इमेज-आधारित प्रश्नों का भी अभ्यास करें</span></li>
+        <li class="t"><span class="en">With negative marking, skip a question unless you can rule out at least two options</span><span class="hi" lang="hi">नेगेटिव मार्किंग हो तो जब तक कम से कम दो विकल्प हटा न सकें, प्रश्न छोड़ दें</span></li>
+        <li class="t"><span class="en">Check the official notice for the latest syllabus, pattern and dates: <a href="https://www.aiimsexams.ac.in/" style="color:var(--tx)">aiimsexams.ac.in</a></span><span class="hi" lang="hi">नवीनतम सिलेबस, पैटर्न और तारीखों के लिए आधिकारिक सूचना देखें: <a href="https://www.aiimsexams.ac.in/" style="color:var(--tx)">aiimsexams.ac.in</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div data-page="about" hidden>
+<style>
+.ag{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:860px){.ag{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr)}}
+.av{width:clamp(120px,15vw,170px);aspect-ratio:1;border-radius:50%;background:var(--tl);color:#fff;display:grid;place-items:center;font:800 clamp(42px,5vw,58px) 'Baloo 2',sans-serif;box-shadow:10px 12px 0 var(--ce)}
+.ag h2{margin-bottom:12px}.ag p{margin:0}
+.cr{list-style:none;padding:0;margin:0}.cr li{padding:13px 0;border-bottom:1px solid var(--ln)}.cr li:first-child{padding-top:0}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">About the educator</span><span class="hi" lang="hi">शिक्षक के बारे में</span></h1>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap ag">
+    <div class="av" aria-hidden="true">HG</div>
+    <div>
+      <h2 class="t"><span class="en">Harendra Goud, RN &amp; RM</span><span class="hi" lang="hi">हरेन्द्र गौड़, RN &amp; RM</span></h2>
+      <p class="t"><span class="en">I am a registered nurse and midwife working as a staff nurse, with hands-on experience in the post-operative care of cancer patients. Alongside clinical work, I prepare notes, MCQ banks and mock papers to help nursing students revise faster and practise in the exam pattern.</span><span class="hi" lang="hi">मैं एक पंजीकृत नर्स और मिडवाइफ़ हूँ और स्टाफ़ नर्स के रूप में कार्यरत हूँ। मुझे कैंसर मरीज़ों की ऑपरेशन के बाद की देखभाल का प्रत्यक्ष अनुभव है। क्लिनिकल कार्य के साथ-साथ मैं नर्सिंग छात्रों के लिए नोट्स, MCQ बैंक और मॉक पेपर तैयार करता हूँ, ताकि वे तेज़ी से दोहरा सकें और परीक्षा पैटर्न में अभ्यास कर सकें।</span></p>
+    </div>
+    <ul class="cr">
+      <li class="t"><span class="en">B.Sc. Nursing — ITM University, Gwalior (2025)</span><span class="hi" lang="hi">बी.एससी. नर्सिंग — ITM यूनिवर्सिटी, ग्वालियर (2025)</span></li>
+      <li class="t"><span class="en">Registered Nurse &amp; Registered Midwife</span><span class="hi" lang="hi">पंजीकृत नर्स एवं पंजीकृत मिडवाइफ़</span></li>
+      <li class="t"><span class="en">Staff nurse · oncology post-operative care</span><span class="hi" lang="hi">स्टाफ़ नर्स · ऑन्कोलॉजी पोस्ट-ऑपरेटिव देखभाल</span></li>
+      <li class="t"><span class="en">NABH Programme on Implementation — 6th Edition hospital standards (QCI-NABH)</span><span class="hi" lang="hi">NABH प्रोग्राम ऑन इम्प्लीमेंटेशन — छठे संस्करण के अस्पताल मानक (QCI-NABH)</span></li>
+    </ul>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+footer{background:var(--tl2);color:#fff}
+.fg{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.fg p{margin:6px 0 0;opacity:.9;font-size:15px}
+.fb2{font:700 22px 'Baloo 2',sans-serif}
+.fl{display:flex;flex-wrap:wrap;gap:4px 18px}.fl a{color:#fff;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+</style>
+<footer class="band">
+  <div class="wrap fg">
+    <div>
+      <div class="fb2 u"><span class="en">Nursing Pathshala</span><span class="hi" lang="hi">नर्सिंग पाठशाला</span></div>
+      <p>© 2026 Harendra Goud, RN &amp; RM, Gwalior</p>
+    </div>
+    <div>
+      <div class="fl u">
+        <a href="#home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
+        <a href="#subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a>
+        <a href="#notes"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></a>
+        <a href="#practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
+        <a href="#mock"><span class="en">Mock test</span><span class="hi" lang="hi">मॉक टेस्ट</span></a>
+        <a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
+        <a href="#about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
+      </div>
+      <p class="t"><span class="en">For study and revision only. Always follow your institution’s protocols and current clinical guidelines.</span><span class="hi" lang="hi">केवल अध्ययन और दोहराव के लिए। हमेशा अपने संस्थान के प्रोटोकॉल और वर्तमान क्लिनिकल दिशानिर्देशों का पालन करें।</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const S={
+fon:{n:['Fundamentals of Nursing','नर्सिंग के मूल सिद्धांत'],sh:['Fundamentals','मूल सिद्धांत'],t:['Vital signs, infection control, hygiene','वाइटल साइन्स, संक्रमण नियंत्रण, स्वच्छता'],ab:'FON'},
+msn:{n:['Medical-Surgical Nursing','मेडिकल-सर्जिकल नर्सिंग'],sh:['Med-Surg','मेड-सर्ज'],t:['Neuro, burns, positioning','न्यूरो, बर्न्स, पोज़िशनिंग'],ab:'MSN'},
+obg:{n:['Obstetrics & Gynaecology','प्रसूति एवं स्त्री रोग'],sh:['OBG','प्रसूति'],t:['Antenatal care, labour, newborn','प्रसव-पूर्व देखभाल, प्रसव, नवजात'],ab:'OBG'},
+ped:{n:['Paediatric Nursing','बाल रोग नर्सिंग'],sh:['Paediatrics','बाल रोग'],t:['Growth, milestones, newborn care','वृद्धि, विकास के पड़ाव, नवजात देखभाल'],ab:'PED'},
+chn:{n:['Community Health Nursing','सामुदायिक स्वास्थ्य नर्सिंग'],sh:['Community','सामुदायिक'],t:['Levels of prevention, cold chain','रोकथाम के स्तर, कोल्ड चेन'],ab:'CHN'},
+mhn:{n:['Mental Health Nursing','मानसिक स्वास्थ्य नर्सिंग'],sh:['Mental health','मानसिक स्वास्थ्य'],t:['Defence mechanisms, behaviour','डिफेंस मैकेनिज़्म, व्यवहार'],ab:'MHN'},
+phr:{n:['Pharmacology','फार्माकोलॉजी (औषध विज्ञान)'],sh:['Pharmacology','फार्माकोलॉजी'],t:['Medication rights, drip rate, antidotes','दवा के राइट्स, ड्रिप दर, एंटीडोट'],ab:'PHR'},
+ccn:{n:['Critical Care & Emergency','क्रिटिकल केयर एवं इमरजेंसी'],sh:['Critical care','क्रिटिकल केयर'],t:['CPR, ABG, electrolytes','CPR, ABG, इलेक्ट्रोलाइट्स'],ab:'CCN'}
+};
+
+const N=[
+['fon',['Vital signs — adult normal ranges','वाइटल साइन्स — वयस्क की सामान्य सीमा'],[
+ ['Temperature: 36.5–37.5 °C (oral)','तापमान: 36.5–37.5 °C (मुँह से)'],
+ ['Pulse: 60–100 beats/min','नाड़ी: 60–100 धड़कन/मिनट'],
+ ['Respiration: 12–20 breaths/min','श्वसन: 12–20 साँस/मिनट'],
+ ['Blood pressure: below 120/80 mmHg is normal','रक्तचाप: 120/80 mmHg से कम सामान्य है'],
+ ['SpO₂: 95–100% on room air','SpO₂: सामान्य हवा में 95–100%']]],
+['fon',['Hand hygiene — WHO 5 moments','हाथ की स्वच्छता — WHO के 5 क्षण'],[
+ ['Before touching a patient','मरीज़ को छूने से पहले'],
+ ['Before a clean or aseptic procedure','साफ़ या एसेप्टिक प्रक्रिया से पहले'],
+ ['After body fluid exposure risk','शरीर के द्रव के संपर्क के जोखिम के बाद'],
+ ['After touching a patient','मरीज़ को छूने के बाद'],
+ ['After touching patient surroundings','मरीज़ के आसपास की वस्तुएँ छूने के बाद'],
+ ['Handrub takes 20–30 s; soap and water 40–60 s','हैंडरब में 20–30 सेकंड; साबुन-पानी से 40–60 सेकंड']]],
+['msn',['Glasgow Coma Scale (GCS)','ग्लासगो कोमा स्केल (GCS)'],[
+ ['Eye opening 1–4, verbal 1–5, motor 1–6','आँख खोलना 1–4, मौखिक 1–5, मोटर 1–6'],
+ ['Total score ranges from 3 to 15','कुल स्कोर 3 से 15 तक होता है'],
+ ['Head injury: 13–15 mild, 9–12 moderate, 3–8 severe','सिर की चोट: 13–15 हल्की, 9–12 मध्यम, 3–8 गंभीर'],
+ ['GCS 8 or less: protect the airway — intubation is usually considered','GCS 8 या कम: एयरवे की सुरक्षा करें — आमतौर पर इंट्यूबेशन पर विचार किया जाता है']]],
+['msn',['Burns — Rule of Nines and Parkland formula','बर्न्स — रूल ऑफ़ नाइन्स और पार्कलैंड फ़ॉर्मूला'],[
+ ['Head and neck 9%, each arm 9%','सिर और गर्दन 9%, प्रत्येक हाथ 9%'],
+ ['Front of trunk 18%, back of trunk 18%','धड़ का अगला भाग 18%, पिछला भाग 18%'],
+ ['Each leg 18%, perineum 1%','प्रत्येक पैर 18%, पेरिनियम 1%'],
+ ['Parkland: 4 mL × weight (kg) × %TBSA of Ringer’s lactate in 24 h','पार्कलैंड: 24 घंटे में 4 mL × वज़न (kg) × %TBSA रिंगर लैक्टेट'],
+ ['Give half in the first 8 h from the time of burn, the rest over the next 16 h','आधा जलने के समय से पहले 8 घंटे में, बाकी अगले 16 घंटे में']]],
+['obg',['APGAR score','APGAR स्कोर'],[
+ ['Appearance, Pulse, Grimace, Activity, Respiration — 0 to 2 each','रंग (Appearance), नाड़ी, ग्रिमेस, गतिविधि, श्वसन — प्रत्येक 0 से 2'],
+ ['Checked at 1 and 5 minutes after birth','जन्म के 1 और 5 मिनट बाद जाँचा जाता है'],
+ ['7–10 reassuring, 4–6 moderately abnormal, 0–3 low','7–10 संतोषजनक, 4–6 मध्यम असामान्य, 0–3 कम'],
+ ['Grimace = reflex irritability; Activity = muscle tone','ग्रिमेस = रिफ्लेक्स इरिटेबिलिटी; एक्टिविटी = मांसपेशियों की टोन']]],
+['obg',['Naegele’s rule and fetal heart rate','नेगेले का नियम और भ्रूण की हृदय गति'],[
+ ['EDD = LMP + 9 months + 7 days','EDD = LMP + 9 महीने + 7 दिन'],
+ ['Or: LMP − 3 months + 7 days + 1 year','या: LMP − 3 महीने + 7 दिन + 1 साल'],
+ ['Assumes a regular 28-day cycle','यह नियमित 28 दिन के चक्र पर आधारित है'],
+ ['Normal fetal heart rate: 110–160 beats/min','सामान्य भ्रूण हृदय गति: 110–160 धड़कन/मिनट']]],
+['ped',['Newborn vitals and milestones','नवजात के वाइटल्स और विकास के पड़ाव'],[
+ ['Heart rate 120–160/min; respiration 30–60/min','हृदय गति 120–160/मिनट; श्वसन 30–60/मिनट'],
+ ['Social smile: about 6–8 weeks','सामाजिक मुस्कान: लगभग 6–8 सप्ताह'],
+ ['Head control: about 3–4 months','सिर पर नियंत्रण: लगभग 3–4 महीने'],
+ ['Sits without support: about 6–8 months','बिना सहारे बैठना: लगभग 6–8 महीने'],
+ ['Walks alone: about 12–15 months','अकेले चलना: लगभग 12–15 महीने']]],
+['chn',['Levels of prevention','रोकथाम के स्तर'],[
+ ['Primordial: stop risk factors from arising, such as a healthy lifestyle from childhood','प्राइमॉर्डियल: जोखिम कारकों को पनपने से रोकना, जैसे बचपन से स्वस्थ जीवनशैली'],
+ ['Primary: before disease starts — immunization, health education','प्राथमिक: बीमारी शुरू होने से पहले — टीकाकरण, स्वास्थ्य शिक्षा'],
+ ['Secondary: early diagnosis and treatment — screening','द्वितीयक: जल्दी निदान और उपचार — स्क्रीनिंग'],
+ ['Tertiary: limit disability and rehabilitate','तृतीयक: विकलांगता सीमित करना और पुनर्वास']]],
+['chn',['Cold chain','कोल्ड चेन'],[
+ ['Vaccines in an ice-lined refrigerator (ILR) are kept at +2 °C to +8 °C','आइस-लाइन्ड रेफ्रिजरेटर (ILR) में टीके +2 °C से +8 °C पर रखे जाते हैं'],
+ ['Deep freezers (−25 °C to −15 °C) are used to freeze ice packs','डीप फ़्रीज़र (−25 °C से −15 °C) आइस पैक जमाने के लिए होते हैं'],
+ ['Check the vaccine vial monitor (VVM) before use','उपयोग से पहले वैक्सीन वायल मॉनिटर (VVM) जाँचें'],
+ ['Discard if the inner square matches or is darker than the outer circle','अगर अंदर का वर्ग बाहरी घेरे जितना या उससे गहरा हो, तो टीका उपयोग न करें']]],
+['mhn',['Common defence mechanisms','सामान्य डिफेंस मैकेनिज़्म'],[
+ ['Denial: refusing to accept a painful reality','डिनायल: दर्दनाक सच्चाई को स्वीकार न करना'],
+ ['Projection: attributing your own unacceptable feelings to others','प्रोजेक्शन: अपनी अस्वीकार्य भावनाओं को दूसरों पर थोपना'],
+ ['Displacement: shifting feelings onto a safer person or object','डिस्प्लेसमेंट: भावनाओं को किसी सुरक्षित व्यक्ति या वस्तु पर निकालना'],
+ ['Regression: returning to behaviour of an earlier age','रिग्रेशन: पहले की उम्र जैसे व्यवहार पर लौटना'],
+ ['Rationalization: giving logical-sounding excuses','रेशनलाइज़ेशन: तर्कसंगत लगने वाले बहाने देना']]],
+['phr',['Medication rights and IV drip rate','दवा देने के राइट्स और IV ड्रिप दर'],[
+ ['Right patient, drug, dose, route and time','सही मरीज़, दवा, डोज़, मार्ग और समय'],
+ ['Also: right documentation, reason, response and the right to refuse','साथ ही: सही दस्तावेज़ीकरण, कारण, प्रतिक्रिया और मना करने का अधिकार'],
+ ['Drops/min = volume (mL) × drop factor ÷ time (min)','बूँद/मिनट = मात्रा (mL) × ड्रॉप फ़ैक्टर ÷ समय (मिनट)'],
+ ['Example: 1000 mL in 8 h at 20 drops/mL → 1000 × 20 ÷ 480 ≈ 42 drops/min','उदाहरण: 8 घंटे में 1000 mL, 20 बूँद/mL → 1000 × 20 ÷ 480 ≈ 42 बूँद/मिनट']]],
+['phr',['Common antidotes','सामान्य एंटीडोट'],[
+ ['Heparin → protamine sulphate','हेपरिन → प्रोटामिन सल्फेट'],
+ ['Warfarin → vitamin K','वारफ़रिन → विटामिन K'],
+ ['Opioids → naloxone','ओपिऑइड्स → नालोक्सोन'],
+ ['Benzodiazepines → flumazenil','बेंज़ोडायज़ेपीन → फ़्लुमाज़ेनिल'],
+ ['Paracetamol → N-acetylcysteine','पैरासिटामोल → N-एसिटाइलसिस्टीन'],
+ ['Organophosphates → atropine (with pralidoxime)','ऑर्गेनोफॉस्फेट → एट्रोपिन (प्रालिडॉक्सिम के साथ)']]],
+['ccn',['Adult CPR — high-quality compressions','वयस्क CPR — उच्च गुणवत्ता वाले कम्प्रेशन'],[
+ ['Rate: 100–120 compressions/min','दर: 100–120 कम्प्रेशन/मिनट'],
+ ['Depth: at least 5 cm, not more than 6 cm','गहराई: कम से कम 5 सेमी, 6 सेमी से अधिक नहीं'],
+ ['Ratio 30:2 without an advanced airway','एडवांस्ड एयरवे के बिना अनुपात 30:2'],
+ ['Allow full chest recoil; keep pauses under 10 seconds','छाती को पूरी तरह वापस उठने दें; रुकावट 10 सेकंड से कम रखें']]],
+['ccn',['ABG — normal values and reading','ABG — सामान्य मान और व्याख्या'],[
+ ['pH 7.35–7.45','pH 7.35–7.45'],
+ ['PaCO₂ 35–45 mmHg (respiratory part)','PaCO₂ 35–45 mmHg (श्वसन घटक)'],
+ ['HCO₃⁻ 22–26 mEq/L (metabolic part)','HCO₃⁻ 22–26 mEq/L (मेटाबॉलिक घटक)'],
+ ['PaO₂ 80–100 mmHg','PaO₂ 80–100 mmHg'],
+ ['ROME: Respiratory — pH and PaCO₂ move Opposite; Metabolic — pH and HCO₃⁻ move Equal (same way)','ROME: रेस्पिरेटरी — pH और PaCO₂ विपरीत दिशा में; मेटाबॉलिक — pH और HCO₃⁻ एक ही दिशा में']]],
+['ccn',['Electrolytes — key values and ECG signs','इलेक्ट्रोलाइट्स — मुख्य मान और ECG संकेत'],[
+ ['Sodium 135–145 mEq/L; potassium 3.5–5.0 mEq/L','सोडियम 135–145 mEq/L; पोटैशियम 3.5–5.0 mEq/L'],
+ ['Hyperkalaemia: tall, peaked T waves','हाइपरकेलेमिया: ऊँची, नुकीली T तरंगें'],
+ ['Hypokalaemia: flat T waves and U waves','हाइपोकेलेमिया: चपटी T तरंगें और U तरंगें'],
+ ['Never give potassium as an IV push','पोटैशियम कभी भी IV पुश के रूप में न दें']]]
+];
+
+const Q=[
+['fon',['What is the normal respiratory rate of a healthy adult at rest?','आराम की अवस्था में एक स्वस्थ वयस्क की सामान्य श्वसन दर क्या है?'],
+ [['8–10/min','8–10/मिनट'],['12–20/min','12–20/मिनट'],['22–28/min','22–28/मिनट'],['30–40/min','30–40/मिनट']],1,
+ ['Adults normally breathe 12–20 times a minute. Below 12 is bradypnoea; above 20 is tachypnoea.','वयस्क सामान्यतः प्रति मिनट 12–20 बार साँस लेते हैं। 12 से कम ब्रैडीप्निया और 20 से अधिक टैकीप्निया है।']],
+['fon',['According to WHO, how long should hand rubbing with an alcohol-based handrub take?','WHO के अनुसार अल्कोहल-आधारित हैंडरब से हाथ रगड़ने में कितना समय लगना चाहिए?'],
+ [['5–10 seconds','5–10 सेकंड'],['20–30 seconds','20–30 सेकंड'],['40–60 seconds','40–60 सेकंड'],['2 minutes','2 मिनट']],1,
+ ['Handrub takes 20–30 seconds. Handwashing with soap and water takes 40–60 seconds.','हैंडरब में 20–30 सेकंड लगते हैं। साबुन-पानी से हाथ धोने में 40–60 सेकंड लगते हैं।']],
+['msn',['Which GCS score indicates a severe head injury?','कौन-सा GCS स्कोर गंभीर सिर की चोट दर्शाता है?'],
+ [['13–15','13–15'],['9–12','9–12'],['8 or less','8 या कम'],['Exactly 15','ठीक 15']],2,
+ ['GCS 3–8 is severe. At 8 or less the patient often cannot protect the airway.','GCS 3–8 गंभीर है। 8 या कम पर मरीज़ अक्सर अपना एयरवे सुरक्षित नहीं रख पाता।']],
+['msn',['By the Rule of Nines, one entire lower limb of an adult is what percentage of body surface area?','रूल ऑफ़ नाइन्स के अनुसार वयस्क का एक पूरा पैर शरीर की सतह का कितना प्रतिशत है?'],
+ ['9%','18%','27%','36%'],1,
+ ['Each lower limb is 18% (front 9% + back 9%).','प्रत्येक पैर 18% है (आगे 9% + पीछे 9%)।']],
+['msn',['A 60 kg patient has 30% TBSA burns. By the Parkland formula, how much fluid is given in the first 8 hours?','60 kg के मरीज़ को 30% TBSA बर्न है। पार्कलैंड फ़ॉर्मूले के अनुसार पहले 8 घंटे में कितना द्रव दिया जाएगा?'],
+ ['1800 mL','2400 mL','3600 mL','7200 mL'],2,
+ ['4 × 60 × 30 = 7200 mL in 24 hours. Half of it, 3600 mL, is given in the first 8 hours.','4 × 60 × 30 = 24 घंटे में 7200 mL। इसका आधा, यानी 3600 mL, पहले 8 घंटे में दिया जाता है।']],
+['msn',['Which position is recommended for a patient with raised intracranial pressure?','बढ़े हुए इंट्राक्रेनियल प्रेशर वाले मरीज़ के लिए कौन-सी स्थिति अनुशंसित है?'],
+ [['Trendelenburg','ट्रेंडेलेनबर्ग'],['Flat supine','सीधा पीठ के बल'],['Head of bed raised to 30°','बिस्तर का सिरहाना 30° ऊँचा'],['Prone','पेट के बल']],2,
+ ['Raising the head 30° with the neck straight helps venous drainage from the brain. Trendelenburg raises ICP.','गर्दन सीधी रखते हुए सिर 30° ऊँचा करने से मस्तिष्क से शिरा-रक्त की निकासी में मदद मिलती है। ट्रेंडेलेनबर्ग से ICP बढ़ता है।']],
+['obg',['LMP is 10 January 2026. By Naegele’s rule, what is the EDD?','LMP 10 जनवरी 2026 है। नेगेले के नियम से EDD क्या होगी?'],
+ [['3 October 2026','3 अक्टूबर 2026'],['10 October 2026','10 अक्टूबर 2026'],['17 October 2026','17 अक्टूबर 2026'],['17 November 2026','17 नवंबर 2026']],2,
+ ['10 January + 9 months = 10 October; + 7 days = 17 October 2026.','10 जनवरी + 9 महीने = 10 अक्टूबर; + 7 दिन = 17 अक्टूबर 2026।']],
+['obg',['What is the normal fetal heart rate?','सामान्य भ्रूण हृदय गति कितनी होती है?'],
+ [['60–100/min','60–100/मिनट'],['100–110/min','100–110/मिनट'],['110–160/min','110–160/मिनट'],['160–200/min','160–200/मिनट']],2,
+ ['A baseline of 110–160 beats/min is normal. Below 110 is bradycardia; above 160 is tachycardia.','110–160 धड़कन/मिनट की बेसलाइन सामान्य है। 110 से कम ब्रैडीकार्डिया और 160 से अधिक टैकीकार्डिया है।']],
+['obg',['In the APGAR score, what does “Grimace” assess?','APGAR स्कोर में “ग्रिमेस” किसका आकलन करता है?'],
+ [['Heart rate','हृदय गति'],['Muscle tone','मांसपेशियों की टोन'],['Reflex irritability','रिफ्लेक्स इरिटेबिलिटी'],['Skin colour','त्वचा का रंग']],2,
+ ['Grimace is the baby’s response to stimulation — reflex irritability. Activity scores muscle tone.','ग्रिमेस उत्तेजना पर शिशु की प्रतिक्रिया है — रिफ्लेक्स इरिटेबिलिटी। एक्टिविटी मांसपेशियों की टोन को दर्शाता है।']],
+['ped',['What is the normal respiratory rate of a newborn?','नवजात शिशु की सामान्य श्वसन दर क्या है?'],
+ [['12–20/min','12–20/मिनट'],['20–30/min','20–30/मिनट'],['30–60/min','30–60/मिनट'],['60–80/min','60–80/मिनट']],2,
+ ['Newborns breathe 30–60 times a minute. A rate that stays above 60 is tachypnoea and needs assessment.','नवजात प्रति मिनट 30–60 बार साँस लेते हैं। लगातार 60 से अधिक दर टैकीप्निया है और इसकी जाँच ज़रूरी है।']],
+['chn',['At what temperature are vaccines stored in an ice-lined refrigerator (ILR)?','आइस-लाइन्ड रेफ्रिजरेटर (ILR) में टीके किस तापमान पर रखे जाते हैं?'],
+ ['−25 °C to −15 °C','0 °C to +2 °C','+2 °C to +8 °C','+8 °C to +15 °C'],2,
+ ['The ILR keeps vaccines at +2 to +8 °C. Deep freezers (−25 to −15 °C) are for freezing ice packs.','ILR टीकों को +2 से +8 °C पर रखता है। डीप फ़्रीज़र (−25 से −15 °C) आइस पैक जमाने के लिए होते हैं।']],
+['mhn',['A man who is angry with his boss comes home and shouts at his wife. Which defence mechanism is this?','बॉस से नाराज़ एक व्यक्ति घर आकर अपनी पत्नी पर चिल्लाता है। यह कौन-सा डिफेंस मैकेनिज़्म है?'],
+ [['Projection','प्रोजेक्शन'],['Displacement','डिस्प्लेसमेंट'],['Denial','डिनायल'],['Regression','रिग्रेशन']],1,
+ ['Displacement moves feelings from the real target (the boss) to a safer one (the wife).','डिस्प्लेसमेंट में भावनाएँ असली लक्ष्य (बॉस) से हटकर सुरक्षित लक्ष्य (पत्नी) पर निकलती हैं।']],
+['phr',['1000 mL of IV fluid is to run over 8 hours with a drop factor of 20 drops/mL. What is the flow rate?','1000 mL IV द्रव 8 घंटे में चढ़ाना है और ड्रॉप फ़ैक्टर 20 बूँद/mL है। प्रवाह दर क्या होगी?'],
+ [['21 drops/min','21 बूँद/मिनट'],['42 drops/min','42 बूँद/मिनट'],['63 drops/min','63 बूँद/मिनट'],['84 drops/min','84 बूँद/मिनट']],1,
+ ['1000 × 20 ÷ 480 min = 41.7 ≈ 42 drops/min.','1000 × 20 ÷ 480 मिनट = 41.7 ≈ 42 बूँद/मिनट।']],
+['phr',['What is the antidote for heparin?','हेपरिन का एंटीडोट क्या है?'],
+ [['Vitamin K','विटामिन K'],['Protamine sulphate','प्रोटामिन सल्फेट'],['Naloxone','नालोक्सोन'],['Flumazenil','फ़्लुमाज़ेनिल']],1,
+ ['Protamine sulphate neutralises heparin. Vitamin K reverses warfarin.','प्रोटामिन सल्फेट हेपरिन को निष्क्रिय करता है। विटामिन K वारफ़रिन का असर उलटता है।']],
+['ccn',['What is the recommended chest compression rate in adult CPR?','वयस्क CPR में छाती दबाने की अनुशंसित दर क्या है?'],
+ [['60–80/min','60–80/मिनट'],['80–100/min','80–100/मिनट'],['100–120/min','100–120/मिनट'],['120–140/min','120–140/मिनट']],2,
+ ['Push at 100–120 compressions a minute, at least 5 cm deep.','प्रति मिनट 100–120 कम्प्रेशन, कम से कम 5 सेमी गहराई तक दें।']],
+['ccn',['ABG: pH 7.30, PaCO₂ 55 mmHg, HCO₃⁻ 24 mEq/L. What is the interpretation?','ABG: pH 7.30, PaCO₂ 55 mmHg, HCO₃⁻ 24 mEq/L। इसकी व्याख्या क्या है?'],
+ [['Metabolic acidosis','मेटाबॉलिक एसिडोसिस'],['Uncompensated respiratory acidosis','अनकम्पेन्सेटेड रेस्पिरेटरी एसिडोसिस'],['Respiratory alkalosis','रेस्पिरेटरी एल्कलोसिस'],['Metabolic alkalosis','मेटाबॉलिक एल्कलोसिस']],1,
+ ['pH is low and PaCO₂ is high (opposite directions), so it is respiratory acidosis. HCO₃⁻ is normal, so it is uncompensated.','pH कम और PaCO₂ अधिक है (विपरीत दिशा), इसलिए यह रेस्पिरेटरी एसिडोसिस है। HCO₃⁻ सामान्य है, इसलिए यह अनकम्पेन्सेटेड है।']],
+['ccn',['Which ECG change is typical of hyperkalaemia?','हाइपरकेलेमिया में कौन-सा ECG परिवर्तन विशिष्ट है?'],
+ [['Prominent U waves','उभरी हुई U तरंगें'],['Tall, peaked T waves','ऊँची, नुकीली T तरंगें'],['ST elevation in all leads','सभी लीड में ST उन्नयन'],['Shortened PR interval','छोटा PR अंतराल']],1,
+ ['Tall, peaked T waves are an early sign of high potassium. U waves suggest hypokalaemia.','ऊँची, नुकीली T तरंगें उच्च पोटैशियम का शुरुआती संकेत हैं। U तरंगें हाइपोकेलेमिया दर्शाती हैं।']]
+].map(([s,q,o,a,r])=>({s,q,o,a,r}));
+
+
+const T=a=>typeof a==='string'||a[0]===a[1]?(typeof a==='string'?a:a[0]):`<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
+const $=id=>document.getElementById(id);
+const K='ABCD';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shq=q=>{const ix=shuffle([0,1,2,3]);return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
+const PH={en:'Search notes',hi:'नोट्स खोजें',both:'Search notes / नोट्स खोजें'};
+const RIGHT=['Correct!','सही!'],WRONG=['Not quite.','सही नहीं।'];
+const KEYS=Object.keys(S);
+
+function setLang(l){
+  const r=document.documentElement;r.dataset.lang=l;r.lang=l==='hi'?'hi':'en';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  $('srch').placeholder=PH[l];
+  try{localStorage.setItem('np-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let saved='both';try{saved=localStorage.getItem('np-lang')||'both'}catch(e){}
+setLang(['en','hi','both'].includes(saved)?saved:'both');
+
+$('stN').textContent=N.length;$('stQ').textContent=Q.length;$('stS').textContent=KEYS.length;
+
+const opts=(q,sel)=>q.o.map((o,i)=>`<button class="opt${sel===i?' sel':''}" data-i="${i}"><span class="k">${K[i]}</span><span class="t">${T(o)}</span></button>`).join('');
+function mark(wrap,a,k){wrap.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===a)b.classList.add('ok');else if(i===k)b.classList.add('no')})}
+const fbox=(right,r)=>`<div class="fb"><b class="u">${T(right?RIGHT:WRONG)}</b><p class="t">${T(r)}</p></div>`;
+const noteCard=n=>`<article class="nc"><span class="tag u">${T(S[n[0]].sh)}</span><h3 class="t">${T(n[1])}</h3><ul>${n[2].map(p=>`<li class="t">${T(p)}</li>`).join('')}</ul></article>`;
+
+// Question of the day
+const d=new Date();
+const doy=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);
+const qd=shq(Q[doy%Q.length]);
+$('qdTag').innerHTML=T(S[qd.s].sh);$('qdQ').innerHTML=T(qd.q);$('qdO').innerHTML=opts(qd);
+$('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd.r)});
+
+// Subject cards
+const cnt=k=>[N.filter(x=>x[0]===k).length,Q.filter(x=>x.s===k).length];
+const cntTxt=k=>{const [n,q]=cnt(k);return [`${n} notes · ${q} questions`,`${n} नोट्स · ${q} प्रश्न`]};
+const cards=KEYS.map(k=>{const v=S[k];return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T(cntTxt(k))}</span></a>`}).join('');
+$('sg').innerHTML=cards;$('sgHome').innerHTML=cards;
+
+// One subject page
+function renderSubject(k){
+  const v=S[k],[n,q]=cnt(k),i=KEYS.indexOf(k),prev=KEYS[(i+KEYS.length-1)%KEYS.length],next=KEYS[(i+1)%KEYS.length];
+  $('subH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / ${T(v.sh)}</p>
+<div class="shd"><span class="ab">${v.ab}</span><div><h1 class="t">${T(v.n)}</h1></div></div>
+<p class="t">${T(v.t)}</p>
+<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T([`Practise ${q} question${q===1?'':'s'}`,`${q} प्रश्नों का अभ्यास करें`])}</a><a class="btn b2" href="#subjects">${T(['All subjects','सभी विषय'])}</a></div>`;
+  $('subN').innerHTML=N.filter(x=>x[0]===k).map(noteCard).join('');
+  $('subNav').innerHTML=`<a href="#subject-${prev}">← ${T(S[prev].sh)}</a><a href="#subject-${next}">${T(S[next].sh)} →</a>`;
+}
+
+function chips(id,cur,fn){
+  $(id).innerHTML=['all',...KEYS].map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===cur}">${T(k==='all'?['All','सभी']:S[k].sh)}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)};
+}
+
+// Notes
+let nSub='all',nQ='';
+function renderNotes(){
+  const q=nQ.trim().toLowerCase();
+  const list=N.filter(n=>{if(nSub!=='all'&&n[0]!==nSub)return false;if(!q)return true;return [...S[n[0]].n,...n[1],...n[2].flat()].join(' ').toLowerCase().includes(q)});
+  $('ng').innerHTML=list.length?list.map(noteCard).join(''):`<p class="empty t">${T(['No notes match your search.','आपकी खोज से कोई नोट्स नहीं मिले।'])}</p>`;
+}
+function setN(k){nSub=k;chips('nch',k,setN);renderNotes()}
+$('srch').addEventListener('input',e=>{nQ=e.target.value;renderNotes()});
+
+// Practice
+let P={};
+function updScore(){const t=P.c+P.w;$('psC').textContent=P.c;$('psW').textContent=P.w;$('psA').textContent=t?Math.round(P.c/t*100)+'%':'–'}
+function startP(s){P={s,deck:shuffle(Q.filter(q=>s==='all'||q.s===s)).map(shq),i:0,c:0,w:0,ans:null};chips('pch',s,startP);renderP()}
+function renderP(){
+  const box=$('qc'),n=P.deck.length;updScore();
+  if(P.i>=n){
+    const pct=n?Math.round(P.c/n*100):0;
+    const msg=pct>=80?['Excellent! You are well prepared on this set.','शानदार! इस सेट पर आपकी तैयारी अच्छी है।']:pct>=50?['Good effort. Revise the notes and try again.','अच्छा प्रयास। नोट्स दोहराएँ और फिर से प्रयास करें।']:['Keep going. Read the notes for this subject first.','जारी रखें। पहले इस विषय के नोट्स पढ़ें।'];
+    box.innerHTML=`<div class="end"><p class="u mut">${T(['Set complete','सेट पूरा हुआ'])}</p><span class="big">${P.c}<small> / ${n}</small></span><p class="t">${T(msg)}</p><button class="btn b1 u nx" id="pAgain">${T(['Practise again','फिर से अभ्यास करें'])}</button></div>`;
+    $('pAgain').onclick=()=>startP(P.s);return;
+  }
+  const q=P.deck[P.i];
+  box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${P.i+1} of ${n}`,`प्रश्न ${P.i+1} / ${n}`])}</span><span class="tag u">${T(S[q.s].sh)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div><p class="qq t">${T(q.q)}</p><div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
+  $('pOpts').onclick=e=>{
+    const b=e.target.closest('.opt');if(!b||P.ans!==null)return;
+    const k=+b.dataset.i;P.ans=k;const right=k===q.a;right?P.c++:P.w++;
+    mark($('pOpts'),q.a,k);
+    $('pFb').innerHTML=fbox(right,q.r)+`<button class="btn b1 u nx" id="pNext">${T(P.i+1<n?['Next question','अगला प्रश्न']:['See result','परिणाम देखें'])}</button>`;
+    $('pNext').onclick=()=>{P.i++;P.ans=null;renderP()};
+    updScore();$('pNext').focus({preventScroll:true});
+  };
+}
+
+// Mock test
+const M={st:'idle',n:10,neg:true};let tick=null;
+const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function timeM(){
+  if(M.st!=='run')return;
+  const left=Math.max(0,M.end-Date.now()),s=Math.ceil(left/1000),el=$('mT');
+  if(el){el.textContent=mmss(s);el.classList.toggle('low',s<=60)}
+  if(left<=0)finishM();
+}
+function startM(){M.qs=shuffle(Q).slice(0,M.n).map(shq);M.ans=Array(M.n).fill(null);M.cur=0;M.conf=false;M.end=Date.now()+M.n*60000;M.st='run';renderM();clearInterval(tick);tick=setInterval(timeM,1000)}
+function finishM(){clearInterval(tick);M.st='done';renderM()}
+function renderM(){
+  const box=$('mc');
+  if(M.st==='idle'){
+    box.innerHTML=`<h3 class="t">${T(['Set up your test','अपना टेस्ट सेट करें'])}</h3>
+<p class="lbl u">${T(['Number of questions','प्रश्नों की संख्या'])}</p>
+<div class="chips" id="mN">${[10,15].map(v=>`<button class="chip" data-v="${v}" aria-pressed="${M.n===v}">${v}</button>`).join('')}</div>
+<p class="u mut">${T([`Time: ${M.n} minutes`,`समय: ${M.n} मिनट`])}</p>
+<label class="tg"><input type="checkbox" id="mNeg"${M.neg?' checked':''}><span class="t">${T(['Negative marking: −⅓ mark per wrong answer','नेगेटिव मार्किंग: हर गलत उत्तर पर −⅓ अंक'])}</span></label>
+<button class="btn b1 u" id="mGo">${T(['Start test','टेस्ट शुरू करें'])}</button>`;
+    $('mN').onclick=e=>{const b=e.target.closest('button');if(b){M.n=+b.dataset.v;renderM()}};
+    $('mNeg').onchange=e=>{M.neg=e.target.checked};
+    $('mGo').onclick=startM;return;
+  }
+  if(M.st==='run'){
+    const q=M.qs[M.cur],done=M.ans.filter(a=>a!==null).length;
+    box.innerHTML=`<div class="mtop"><span class="tm" id="mT" role="timer">--:--</span><span class="u mut">${T([`Answered ${done} of ${M.n}`,`उत्तर दिए: ${done} / ${M.n}`])}</span></div>
+<div class="pal">${M.qs.map((_,i)=>`<button class="pb${M.ans[i]!==null?' a':''}${i===M.cur?' c':''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
+<p class="u mut" style="margin:6px 0 0">${T([`Question ${M.cur+1}`,`प्रश्न ${M.cur+1}`])} · ${T(S[q.s].sh)}</p>
+<p class="qq t">${T(q.q)}</p><div id="mO">${opts(q,M.ans[M.cur])}</div>
+<div class="mnav"><button class="btn b3 u" id="mPrev"${M.cur===0?' disabled':''}>${T(['Previous','पिछला'])}</button><button class="btn b3 u" id="mNext"${M.cur===M.n-1?' disabled':''}>${T(['Next','अगला'])}</button><button class="btn b1 u" id="mSub">${T(M.conf?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Submit test','टेस्ट जमा करें'])}</button></div>`;
+    timeM();
+    box.querySelector('.pal').onclick=e=>{const b=e.target.closest('.pb');if(b){M.cur=+b.dataset.i;M.conf=false;renderM()}};
+    $('mO').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;M.ans[M.cur]=M.ans[M.cur]===i?null:i;M.conf=false;renderM()};
+    $('mPrev').onclick=()=>{M.cur--;M.conf=false;renderM()};
+    $('mNext').onclick=()=>{M.cur++;M.conf=false;renderM()};
+    $('mSub').onclick=()=>{if(M.conf)finishM();else{M.conf=true;renderM()}};
+    return;
+  }
+  let c=0,w=0;M.qs.forEach((q,i)=>{if(M.ans[i]!==null)M.ans[i]===q.a?c++:w++});
+  const sk=M.n-c-w,sc=Math.round((M.neg?c-w/3:c)*100)/100;
+  box.innerHTML=`<h3 class="t">${T(['Your result','आपका परिणाम'])}</h3><span class="big">${sc}<small> / ${M.n}</small></span>
+<div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/M.n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
+<p class="u mut">${T(M.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
+<details class="rev"><summary class="u">${T(['Review answers','उत्तर देखें'])}</summary>${M.qs.map((q,i)=>{const a=M.ans[i],st=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${st[1]}">${T(st[0])}</b>${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p><p class="qq t">${T(q.q)}</p><p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p><p class="t mut">${T(q.r)}</p></div>`}).join('')}</details>
+<button class="btn b1 u" id="mAgain">${T(['Take another test','एक और टेस्ट दें'])}</button>`;
+  $('mAgain').onclick=()=>{M.st='idle';renderM()};
+}
+
+// Study plan
+const PLAN=[
+ [1,2,['Weeks 1–2','सप्ताह 1–2'],['Fundamentals + pharmacology basics','मूल सिद्धांत + फार्माकोलॉजी की बुनियाद'],['fon','phr']],
+ [3,4,['Weeks 3–4','सप्ताह 3–4'],['Medical-surgical nursing','मेडिकल-सर्जिकल नर्सिंग'],['msn']],
+ [5,5,['Week 5','सप्ताह 5'],['OBG + paediatrics','प्रसूति + बाल रोग'],['obg','ped']],
+ [6,6,['Week 6','सप्ताह 6'],['Community health + mental health','सामुदायिक स्वास्थ्य + मानसिक स्वास्थ्य'],['chn','mhn']],
+ [7,7,['Week 7','सप्ताह 7'],['Critical care + weak topics','क्रिटिकल केयर + कमज़ोर विषय'],['ccn']],
+ [8,8,['Week 8','सप्ताह 8'],['Full mock tests and error review','पूरे मॉक टेस्ट और गलतियों की समीक्षा'],[]]
+];
+$('plan').innerHTML=PLAN.map(([a,b,w,t,ks],i)=>`<div class="gr"><div class="gl"><b class="t">${T(t)}</b><span class="u mut">${T(w)}${ks.length?' · '+ks.map(k=>`<a href="#subject-${k}">${T(S[k].sh)}</a>`).join(', '):` · <a href="#mock">${T(['Mock test','मॉक टेस्ट'])}</a>`}</span></div><div class="gt"><i class="${i===PLAN.length-1?'last':''}" style="left:${(a-1)/8*100}%;width:calc(${(b-a+1)/8*100}% - 3px)"></i></div></div>`).join('');
+
+// Router
+const PAGES=['home','subjects','notes','practice','mock','study-plan','about'];
+function route(){
+  let h=decodeURIComponent(location.hash.slice(1))||'home',page=h,sub=null;
+  if(h.startsWith('subject-')){page='subject';sub=h.slice(8)}
+  else if(h.startsWith('practice-')){page='practice';sub=h.slice(9)}
+  if(page==='subject'&&!S[sub])page='subjects';
+  if(page!=='subject'&&!PAGES.includes(page))page='home';
+  document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
+  const navKey=page==='subject'?'subjects':page;
+  document.querySelectorAll('#nav a').forEach(a=>a.dataset.p===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(page==='subject')renderSubject(sub);
+  if(page==='practice'&&sub&&S[sub])startP(sub);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+
+setN('all');startP('all');renderM();route();
+}
+</script>
+</body>
+</html>
