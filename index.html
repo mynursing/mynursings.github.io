@@ -445,6 +445,39 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
   </div>
 </section>
 </div>
+
+<!-- ============ PDF READER ============ -->
+<div data-page="reader" hidden>
+<style>
+.rdr{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:light-dark(#525d60,#0b1517)}
+.rdbar{display:flex;align-items:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left,0px));background:var(--tl2);color:#fff;box-shadow:0 2px 8px #0004}
+.rdbar a,.rdbar button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 10px;border-radius:999px;border:0;background:#ffffff1f;color:#fff;font-weight:700;font-size:15px;text-decoration:none;flex:none}
+.rdbar button:disabled{opacity:.4}
+.rdt{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.rdpg{display:flex;align-items:center;gap:4px;font-size:14px;flex:none}
+.rdpg input{width:3.2em;height:34px;border-radius:8px;border:0;text-align:center;font:600 15px system-ui,sans-serif;background:#fff;color:#0f2a2e}
+.rdv{position:relative;flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.rdps{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 8px 40px;min-width:min-content}
+.rdp{position:relative;background:#fff;box-shadow:0 2px 10px #0006;flex:none}
+.rdp canvas{display:block;width:100%;height:100%}
+.rdp .rdn{position:absolute;inset:auto 0 50% 0;text-align:center;color:#9aa;font:600 14px system-ui,sans-serif}
+.rdmsg{margin:auto;max-width:420px;padding:24px;text-align:center;color:#fff;font-size:16px;line-height:1.5}
+.rdmsg a{color:#fff;font-weight:700}
+.rdtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:51;pointer-events:none;transition:opacity .4s}
+@media(max-width:420px){.rdbar{gap:4px;padding-inline:6px}.rdbar a,.rdbar button{min-width:36px;height:38px;padding:0 6px}.rdpg input{width:2.8em}}
+</style>
+<div class="rdr" role="dialog" aria-modal="true" aria-labelledby="rdT">
+  <div class="rdbar">
+    <a id="rdBack" href="#pdfs" aria-label="Back">←</a>
+    <div class="rdt" id="rdT"></div>
+    <div class="rdpg"><input id="rdPg" type="number" inputmode="numeric" min="1" value="1" aria-label="Page number"><span>/ <span id="rdN">–</span></span></div>
+    <button id="rdOut" type="button" aria-label="Zoom out">−</button>
+    <button id="rdIn" type="button" aria-label="Zoom in">+</button>
+    <a id="rdDl" href="#" download aria-label="Download PDF">⤓</a>
+  </div>
+  <div class="rdv" id="rdV"><div class="rdps" id="rdPs"></div></div>
+</div>
+</div>
 </main>
 
 <style>
@@ -703,7 +736,7 @@ function renderTopic(id){
   $('topH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / <a href="#subject-${t.s}">${T(v.sh)}</a></p>
 <h1 class="t">${T(t.t)}</h1>
 <p class="u">${T([`PDF notes · ${t.pg} pages · ${n} questions`,`PDF नोट्स · ${t.pg} पेज · ${n} प्रश्न`])}</p>
-<div class="sbt u"><a class="btn b1" href="${t.f}" target="_blank" rel="noopener">${T(['Open PDF','PDF खोलें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
+<div class="sbt u"><a class="btn b1" href="#read-${id}">${T(['Read PDF','PDF पढ़ें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
   const q20=Math.min(20,n);
   $('topB').innerHTML=`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick test','क्विक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic test','पूरा टॉपिक टेस्ट'],n,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में']]].map(([h,l,c,s])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}</p><p class="t mut">${T(s)}</p></div><a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a></div>`).join('')}</div>
 <div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
@@ -713,7 +746,7 @@ function renderTopic(id){
 const PK=KEYS.filter(k=>st(k).length);
 $('pdfJump').innerHTML=PK.map(k=>`<button class="chip u" data-k="${k}">${T(S[k].sh)}</button>`).join('');
 $('pdfJump').onclick=e=>{const b=e.target.closest('button');if(b)$('pg-'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})};
-$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T([`${p.pg} pages · ${tq(p.id).length} MCQs · ${p.kb} KB`,`${p.pg} पेज · ${tq(p.id).length} MCQ · ${p.kb} KB`])}</p></div><div class="pbt u"><a class="btn b1" href="${p.f}" target="_blank" rel="noopener">${T(['Open PDF','PDF खोलें'])}</a><a class="btn b3" href="#t-${p.id}">${T(['Topic page & tests','टॉपिक पेज एवं टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');
+$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T([`${p.pg} pages · ${tq(p.id).length} MCQs · ${p.kb} KB`,`${p.pg} पेज · ${tq(p.id).length} MCQ · ${p.kb} KB`])}</p></div><div class="pbt u"><a class="btn b1" href="#read-${p.id}">${T(['Read PDF','PDF पढ़ें'])}</a><a class="btn b3" href="#t-${p.id}">${T(['Topic page & tests','टॉपिक पेज एवं टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');
 
 // Web notes
 let nSub='all',nQ='';
@@ -851,6 +884,95 @@ const PLAN=[
 ];
 $('plan').innerHTML=PLAN.map(([a,b,w,t,ks],i)=>`<div class="gr"><div class="gl"><b class="t">${T(t)}</b><span class="u mut">${T(w)}${ks.length?' · '+ks.map(k=>`<a href="#subject-${k}">${T(S[k].sh)}</a>`).join(', '):` · <a href="#tests">${T(['Tests','टेस्ट'])}</a>`}</span></div><div class="gt"><i class="${i===PLAN.length-1?'last':''}" style="left:${(a-1)/8*100}%;width:calc(${(b-a+1)/8*100}% - 3px)"></i></div></div>`).join('');
 
+
+// ---- in-site PDF reader (PDF.js, self-hosted in /pdfjs) ----
+const RD={id:null,doc:null,pages:[],ratio:1.414,zoom:1,cur:1,io:null,ld:0,prev:'pdfs'};
+const ZOOMS=[1,1.25,1.5,2,2.5,3];
+let PDFJS=null;
+function loadPdfJs(){
+  if(!PDFJS)PDFJS=import(new URL('pdfjs/pdf.min.js',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.js',location.href).href;return m}).catch(e=>{PDFJS=null;throw e});
+  return PDFJS;
+}
+function rdMsg(html){$('rdPs').innerHTML=`<div class="rdmsg">${html}</div>`}
+function rdToast(txt){const d=document.createElement('div');d.className='rdtoast';d.textContent=txt;document.body.appendChild(d);setTimeout(()=>{d.style.opacity=0},1800);setTimeout(()=>d.remove(),2400)}
+function rdWidth(){const v=$('rdV');return Math.min(v.clientWidth-16,900)*RD.zoom}
+function rdLayout(keep){
+  const w=rdWidth(),h=w*RD.ratio,target=keep||RD.cur;
+  RD.pages.forEach(p=>{p.el.style.width=w+'px';p.el.style.height=(w*(p.r||RD.ratio))+'px';rdFree(p)});
+  $('rdOut').disabled=RD.zoom<=ZOOMS[0];$('rdIn').disabled=RD.zoom>=ZOOMS[ZOOMS.length-1];
+  rdGo(target,false);
+  requestAnimationFrame(rdKick);
+}
+function rdKick(){const v=$('rdV'),top=v.scrollTop-v.clientHeight*1.2,bot=v.scrollTop+v.clientHeight*2.2;RD.pages.forEach(p=>{const y=p.el.offsetTop;if(y+p.el.offsetHeight>=top&&y<=bot)rdRender(p)})}
+function rdFree(p){if(p.task){try{p.task.cancel()}catch(e){}p.task=null}if(p.cv){p.cv.width=0;p.cv.height=0;p.cv.remove();p.cv=null}p.done=false}
+async function rdRender(p){
+  if(p.done||p.task||!RD.doc)return;const ld=RD.ld;
+  try{
+    const page=await RD.doc.getPage(p.n);if(ld!==RD.ld)return;
+    const base=page.getViewport({scale:1});p.r=base.height/base.width;
+    const w=rdWidth();p.el.style.height=(w*p.r)+'px';
+    const dpr=Math.min(window.devicePixelRatio||1,RD.zoom>1.5?2:2.5);
+    const vp=page.getViewport({scale:w/base.width*dpr});
+    const cv=document.createElement('canvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
+    p.task=page.render({canvas:cv,viewport:vp});await p.task.promise;p.task=null;
+    if(ld!==RD.ld||p.cv){cv.width=0;return}
+    p.el.textContent='';p.el.appendChild(cv);p.cv=cv;p.done=true;
+  }catch(e){p.task=null}
+}
+function rdGo(n,smooth){
+  n=Math.max(1,Math.min(n|0,RD.pages.length||1));const p=RD.pages[n-1];if(!p)return;
+  $('rdV').scrollTo({top:p.el.offsetTop-8,behavior:smooth?'smooth':'instant'});rdSetCur(n);
+}
+function rdSetCur(n){if(!RD.doc||!RD.pages.length)return;if(n===RD.cur&&$('rdPg').value==n)return;RD.cur=n;$('rdPg').value=n;try{localStorage.setItem('np-read-'+RD.id,n)}catch(e){}}
+function rdOnScroll(){
+  if(!RD.doc||!RD.pages.length)return;
+  const v=$('rdV'),mid=v.scrollTop+v.clientHeight*0.35;let n=1;
+  for(const p of RD.pages){if(p.el.offsetTop<=mid)n=p.n;else break}
+  rdSetCur(n);
+}
+let rdRaf=0;
+async function openReader(id){
+  const t=TP[id];if(!t)return;
+  if(RD.id===id&&RD.doc)return;
+  closeReader();RD.id=id;RD.zoom=1;const ld=++RD.ld;
+  document.documentElement.style.overflow='hidden';
+  $('rdT').innerHTML=T(t.t);$('rdDl').href=t.f;$('rdBack').href='#'+(RD.prev||('t-'+id));
+  $('rdN').textContent=t.pg||'–';$('rdPg').value=1;
+  rdMsg(T(['Loading reader…','रीडर लोड हो रहा है…']));
+  try{
+    const lib=await loadPdfJs();if(ld!==RD.ld)return;
+    const task=lib.getDocument({url:t.f,standardFontDataUrl:new URL('pdfjs/standard_fonts/',location.href).href});
+    task.onProgress=e=>{if(e.total&&ld===RD.ld)rdMsg(T([`Loading PDF… ${Math.round(e.loaded/e.total*100)}%`,`PDF लोड हो रहा है… ${Math.round(e.loaded/e.total*100)}%`]))};
+    RD.task=task;const doc=await task.promise;if(ld!==RD.ld){doc.destroy();return}
+    RD.doc=doc;const p1=await doc.getPage(1);const vp=p1.getViewport({scale:1});RD.ratio=vp.height/vp.width;
+    $('rdN').textContent=doc.numPages;$('rdPg').max=doc.numPages;
+    const box=$('rdPs');box.innerHTML='';
+    RD.pages=Array.from({length:doc.numPages},(_,i)=>{const el=document.createElement('div');el.className='rdp';el.dataset.n=i+1;el.innerHTML=`<span class="rdn">${i+1}</span>`;box.appendChild(el);return {n:i+1,el,cv:null,done:false,task:null,r:0}});
+    RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting)rdRender(p);else rdFree(p)}),{root:$('rdV'),rootMargin:'120% 0px'});
+    RD.pages.forEach(p=>RD.io.observe(p.el));
+    let start=1;try{start=+localStorage.getItem('np-read-'+id)||1}catch(e){}
+    rdLayout(start);
+    if(start>1)rdToast(document.documentElement.dataset.lang==='hi'?`पेज ${start} से फिर शुरू`:`Resumed at page ${start}`);
+  }catch(e){
+    if(ld!==RD.ld)return;
+    rdMsg(T([`The reader could not open this PDF here. <a href="${t.f}" target="_blank" rel="noopener">Open the PDF directly</a>.`,`रीडर यह PDF नहीं खोल सका। <a href="${t.f}" target="_blank" rel="noopener">PDF सीधे खोलें</a>।`]));
+  }
+}
+function closeReader(){
+  RD.ld++;if(RD.io){RD.io.disconnect();RD.io=null}
+  RD.pages.forEach(rdFree);RD.pages=[];
+  if(RD.task){try{RD.task.destroy()}catch(e){}RD.task=null}
+  if(RD.doc){try{RD.doc.destroy()}catch(e){}RD.doc=null}
+  RD.id=null;$('rdPs').innerHTML='';document.documentElement.style.overflow='';
+}
+$('rdV').addEventListener('scroll',()=>{if(!rdRaf)rdRaf=requestAnimationFrame(()=>{rdRaf=0;rdOnScroll()})},{passive:true});
+$('rdPg').addEventListener('change',e=>rdGo(+e.target.value,true));
+$('rdPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();rdGo(+e.target.value,true)}});
+$('rdIn').onclick=()=>{const i=ZOOMS.indexOf(RD.zoom);if(i<ZOOMS.length-1){RD.zoom=ZOOMS[i+1];rdLayout(RD.cur)}};
+$('rdOut').onclick=()=>{const i=ZOOMS.indexOf(RD.zoom);if(i>0){RD.zoom=ZOOMS[i-1];rdLayout(RD.cur)}};
+let rdRz=0;window.addEventListener('resize',()=>{if(!RD.doc)return;clearTimeout(rdRz);rdRz=setTimeout(()=>rdLayout(RD.cur),200)});
+document.addEventListener('keydown',e=>{if(!RD.doc||e.target.tagName==='INPUT')return;if(e.key==='Escape')location.hash=$('rdBack').getAttribute('href').slice(1);if(e.key==='ArrowRight'||e.key==='PageDown')rdGo(RD.cur+1,true);if(e.key==='ArrowLeft'||e.key==='PageUp')rdGo(RD.cur-1,true)});
+
 // Router
 const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about'];
 function route(){
@@ -860,12 +982,15 @@ function route(){
   else if(h.startsWith('t-')){page='topic';arg=h.slice(2);if(!TP[arg])page='pdfs'}
   else if(h.startsWith('practice-')){page='practice';arg=h.slice(9)}
   else if(h.startsWith('test-')){page='tests';arg=h.slice(5)}
+  else if(h.startsWith('read-')){page='reader';arg=h.slice(5);if(!TP[arg])page='pdfs'}
   else if(!PAGES.includes(page))page='home';
+  if(page!=='reader'){closeReader();RD.prev=h}
   document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
   const navKey=page==='subject'||page==='topic'?'subjects':page;
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.p===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(page==='subject')renderSubject(arg);
   if(page==='topic')renderTopic(arg);
+  if(page==='reader'){openReader(arg);return}
   if(page==='practice'&&arg&&(S[arg]||TP[arg]))startP(arg);
   if(page==='tests'&&arg){
     if(tests.R.st!=='run'){
