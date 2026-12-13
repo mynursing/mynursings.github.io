@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /*.pdf$
+Disallow: /pdfjs/
+
+Sitemap: https://mynursings.in/sitemap.xml
