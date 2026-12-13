@@ -460,7 +460,8 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .rdv{position:relative;flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .rdps{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 8px 40px;min-width:min-content}
 .rdp{position:relative;background:#fff;box-shadow:0 2px 10px #0006;flex:none}
-.rdp canvas{display:block;width:100%;height:100%}
+.rdp canvas{display:block;width:100%;height:100%;pointer-events:none}
+.rdr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rdp .rdn{position:absolute;inset:auto 0 50% 0;text-align:center;color:#9aa;font:600 14px system-ui,sans-serif}
 .rdmsg{margin:auto;max-width:420px;padding:24px;text-align:center;color:#fff;font-size:16px;line-height:1.5}
 .rdmsg a{color:#fff;font-weight:700}
@@ -474,7 +475,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
     <div class="rdpg"><input id="rdPg" type="number" inputmode="numeric" min="1" value="1" aria-label="Page number"><span>/ <span id="rdN">–</span></span></div>
     <button id="rdOut" type="button" aria-label="Zoom out">−</button>
     <button id="rdIn" type="button" aria-label="Zoom in">+</button>
-    <a id="rdDl" href="#" download aria-label="Download PDF">⤓</a>
   </div>
   <div class="rdbarp"><i id="rdProg"></i></div>
   <div class="rdv" id="rdV"><div class="rdps" id="rdPs"></div></div>
@@ -951,7 +951,7 @@ async function openReader(id){
   if(RD.id===id&&RD.doc)return;
   closeReader();RD.id=id;RD.zoom=1;const ld=++RD.ld;
   document.documentElement.style.overflow='hidden';
-  $('rdT').innerHTML=T(t.t);$('rdDl').href=t.f;$('rdBack').href='#'+(RD.prev||('t-'+id));
+  $('rdT').innerHTML=T(t.t);$('rdBack').href='#'+(RD.prev||('t-'+id));
   $('rdN').textContent=t.pg||'–';$('rdPg').value=1;
   $('rdProg').style.width='8%';
   rdMsg(T(['Loading reader…','रीडर लोड हो रहा है…']));
@@ -973,7 +973,7 @@ async function openReader(id){
     if(start>1)rdToast(document.documentElement.dataset.lang==='hi'?`पेज ${start} से फिर शुरू`:`Resumed at page ${start}`);
   }catch(e){
     if(ld!==RD.ld)return;
-    rdMsg(T([`The reader could not open this PDF here. <a href="${t.f}" target="_blank" rel="noopener">Open the PDF directly</a>.`,`रीडर यह PDF नहीं खोल सका। <a href="${t.f}" target="_blank" rel="noopener">PDF सीधे खोलें</a>।`]));
+    rdMsg(T(['Could not open this PDF. Please check your internet connection and try again.','PDF नहीं खुल सका। कृपया इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।'])+`<p><button type="button" class="btn b2" onclick="location.reload()">${T(['Try again','फिर से कोशिश करें'])}</button></p>`);
   }
 }
 function closeReader(){
@@ -983,6 +983,7 @@ function closeReader(){
   if(RD.doc){try{RD.doc.destroy()}catch(e){}RD.doc=null}
   RD.id=null;$('rdPs').innerHTML='';document.documentElement.style.overflow='';
 }
+$('rdV').addEventListener('contextmenu',e=>e.preventDefault());
 $('rdV').addEventListener('scroll',()=>{if(!rdRaf)rdRaf=requestAnimationFrame(()=>{rdRaf=0;rdOnScroll()})},{passive:true});
 $('rdPg').addEventListener('change',e=>rdGo(+e.target.value,true));
 $('rdPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();rdGo(+e.target.value,true)}});
