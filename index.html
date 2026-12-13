@@ -456,6 +456,7 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .rdt{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .rdpg{display:flex;align-items:center;gap:4px;font-size:14px;flex:none}
 .rdpg input{width:3.2em;height:34px;border-radius:8px;border:0;text-align:center;font:600 15px system-ui,sans-serif;background:#fff;color:#0f2a2e}
+.rdbarp{height:3px;background:transparent;flex:none}.rdbarp i{display:block;height:100%;width:0;background:#ff7a7a;transition:width .25s}
 .rdv{position:relative;flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .rdps{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 8px 40px;min-width:min-content}
 .rdp{position:relative;background:#fff;box-shadow:0 2px 10px #0006;flex:none}
@@ -475,6 +476,7 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
     <button id="rdIn" type="button" aria-label="Zoom in">+</button>
     <a id="rdDl" href="#" download aria-label="Download PDF">⤓</a>
   </div>
+  <div class="rdbarp"><i id="rdProg"></i></div>
   <div class="rdv" id="rdV"><div class="rdps" id="rdPs"></div></div>
 </div>
 </div>
@@ -886,13 +888,19 @@ $('plan').innerHTML=PLAN.map(([a,b,w,t,ks],i)=>`<div class="gr"><div class="gl">
 
 
 // ---- in-site PDF reader (PDF.js, self-hosted in /pdfjs) ----
-const RD={id:null,doc:null,pages:[],ratio:1.414,zoom:1,cur:1,io:null,ld:0,prev:'pdfs'};
+const RD={q:new Set(),id:null,doc:null,pages:[],ratio:1.414,zoom:1,cur:1,io:null,ld:0,prev:'pdfs'};
 const ZOOMS=[1,1.25,1.5,2,2.5,3];
-let PDFJS=null;
+let PDFJS=null,RDWK=null;
+const PJS=f=>new URL('pdfjs/'+f,location.href).href;
 function loadPdfJs(){
-  if(!PDFJS)PDFJS=import(new URL('pdfjs/pdf.min.js',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.js',location.href).href;return m}).catch(e=>{PDFJS=null;throw e});
+  if(!PDFJS){
+    try{fetch(PJS('pdf.worker.min.js'),{priority:'high'}).catch(()=>{})}catch(e){}   // download worker in parallel
+    PDFJS=import(PJS('pdf.min.js')).then(m=>{m.GlobalWorkerOptions.workerSrc=PJS('pdf.worker.min.js');if(!RDWK){try{RDWK=new m.PDFWorker()}catch(e){RDWK=null}}return m}).catch(e=>{PDFJS=null;throw e});
+  }
   return PDFJS;
 }
+function warmReader(){if(!PDFJS)setTimeout(()=>{try{loadPdfJs().catch(()=>{})}catch(e){}},900)}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('a[href^="#read-"]'))try{loadPdfJs().catch(()=>{})}catch(x){}},{passive:true,capture:true});
 function rdMsg(html){$('rdPs').innerHTML=`<div class="rdmsg">${html}</div>`}
 function rdToast(txt){const d=document.createElement('div');d.className='rdtoast';d.textContent=txt;document.body.appendChild(d);setTimeout(()=>{d.style.opacity=0},1800);setTimeout(()=>d.remove(),2400)}
 function rdWidth(){const v=$('rdV');return Math.min(v.clientWidth-16,900)*RD.zoom}
@@ -903,7 +911,14 @@ function rdLayout(keep){
   rdGo(target,false);
   requestAnimationFrame(rdKick);
 }
-function rdKick(){const v=$('rdV'),top=v.scrollTop-v.clientHeight*1.2,bot=v.scrollTop+v.clientHeight*2.2;RD.pages.forEach(p=>{const y=p.el.offsetTop;if(y+p.el.offsetHeight>=top&&y<=bot)rdRender(p)})}
+function rdKick(){const v=$('rdV'),top=v.scrollTop-v.clientHeight,bot=v.scrollTop+v.clientHeight*2;RD.pages.forEach(p=>{const y=p.el.offsetTop;if(y+p.el.offsetHeight>=top&&y<=bot){p.vis=true;rdQueue(p)}})}
+function rdQueue(p){if(!p.done)RD.q.add(p);rdPump()}
+let rdBusy=false;
+async function rdPump(){
+  if(rdBusy)return;rdBusy=true;
+  try{while(RD.q.size){let b=null;for(const p of RD.q)if(!b||Math.abs(p.n-RD.cur)<Math.abs(b.n-RD.cur))b=p;RD.q.delete(b);if(b.vis&&!b.done)await rdRender(b)}}
+  finally{rdBusy=false}
+}
 function rdFree(p){if(p.task){try{p.task.cancel()}catch(e){}p.task=null}if(p.cv){p.cv.width=0;p.cv.height=0;p.cv.remove();p.cv=null}p.done=false}
 async function rdRender(p){
   if(p.done||p.task||!RD.doc)return;const ld=RD.ld;
@@ -911,7 +926,7 @@ async function rdRender(p){
     const page=await RD.doc.getPage(p.n);if(ld!==RD.ld)return;
     const base=page.getViewport({scale:1});p.r=base.height/base.width;
     const w=rdWidth();p.el.style.height=(w*p.r)+'px';
-    const dpr=Math.min(window.devicePixelRatio||1,RD.zoom>1.5?2:2.5);
+    const dpr=Math.min(window.devicePixelRatio||1,RD.zoom>1.5?1.75:2);
     const vp=page.getViewport({scale:w/base.width*dpr});
     const cv=document.createElement('canvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
     p.task=page.render({canvas:cv,viewport:vp});await p.task.promise;p.task=null;
@@ -938,20 +953,23 @@ async function openReader(id){
   document.documentElement.style.overflow='hidden';
   $('rdT').innerHTML=T(t.t);$('rdDl').href=t.f;$('rdBack').href='#'+(RD.prev||('t-'+id));
   $('rdN').textContent=t.pg||'–';$('rdPg').value=1;
+  $('rdProg').style.width='8%';
   rdMsg(T(['Loading reader…','रीडर लोड हो रहा है…']));
   try{
     const lib=await loadPdfJs();if(ld!==RD.ld)return;
-    const task=lib.getDocument({url:t.f,standardFontDataUrl:new URL('pdfjs/standard_fonts/',location.href).href});
-    task.onProgress=e=>{if(e.total&&ld===RD.ld)rdMsg(T([`Loading PDF… ${Math.round(e.loaded/e.total*100)}%`,`PDF लोड हो रहा है… ${Math.round(e.loaded/e.total*100)}%`]))};
+    const opts={url:t.f,standardFontDataUrl:PJS('standard_fonts/')};if(RDWK)opts.worker=RDWK;
+    const task=lib.getDocument(opts);rdMsg(T(['Opening PDF…','PDF खुल रहा है…']));
+    task.onProgress=e=>{if(e.total&&ld===RD.ld){const pc=Math.min(100,Math.round(e.loaded/e.total*100));$('rdProg').style.width=pc+'%';if(!RD.doc)rdMsg(T([`Loading PDF… ${pc}%`,`PDF लोड हो रहा है… ${pc}%`]))}};
     RD.task=task;const doc=await task.promise;if(ld!==RD.ld){doc.destroy();return}
     RD.doc=doc;const p1=await doc.getPage(1);const vp=p1.getViewport({scale:1});RD.ratio=vp.height/vp.width;
     $('rdN').textContent=doc.numPages;$('rdPg').max=doc.numPages;
     const box=$('rdPs');box.innerHTML='';
     RD.pages=Array.from({length:doc.numPages},(_,i)=>{const el=document.createElement('div');el.className='rdp';el.dataset.n=i+1;el.innerHTML=`<span class="rdn">${i+1}</span>`;box.appendChild(el);return {n:i+1,el,cv:null,done:false,task:null,r:0}});
-    RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting)rdRender(p);else rdFree(p)}),{root:$('rdV'),rootMargin:'120% 0px'});
+    RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting){p.vis=true;rdQueue(p)}else{p.vis=false;RD.q.delete(p);rdFree(p)}}),{root:$('rdV'),rootMargin:'100% 0px'});
     RD.pages.forEach(p=>RD.io.observe(p.el));
     let start=1;try{start=+localStorage.getItem('np-read-'+id)||1}catch(e){}
     rdLayout(start);
+    doc.getDownloadInfo().then(()=>{if(ld===RD.ld)$('rdProg').style.width='0'}).catch(()=>{});
     if(start>1)rdToast(document.documentElement.dataset.lang==='hi'?`पेज ${start} से फिर शुरू`:`Resumed at page ${start}`);
   }catch(e){
     if(ld!==RD.ld)return;
@@ -959,7 +977,7 @@ async function openReader(id){
   }
 }
 function closeReader(){
-  RD.ld++;if(RD.io){RD.io.disconnect();RD.io=null}
+  RD.ld++;RD.q.clear();if(RD.io){RD.io.disconnect();RD.io=null}
   RD.pages.forEach(rdFree);RD.pages=[];
   if(RD.task){try{RD.task.destroy()}catch(e){}RD.task=null}
   if(RD.doc){try{RD.doc.destroy()}catch(e){}RD.doc=null}
@@ -990,6 +1008,7 @@ function route(){
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.p===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(page==='subject')renderSubject(arg);
   if(page==='topic')renderTopic(arg);
+  if(page==='topic'||page==='pdfs')warmReader();
   if(page==='reader'){openReader(arg);return}
   if(page==='practice'&&arg&&(S[arg]||TP[arg]))startP(arg);
   if(page==='tests'&&arg){
