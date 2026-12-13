@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nursing Pathshala</title>
-<meta name="claude:search" content="A multi-page bilingual English and Hindi nursing study website with subject pages, searchable high-yield notes, downloadable PDF notes in four volumes, volume-wise timed tests, MCQ practice with instant rationales, a mini mock test with negative marking, an 8-week study plan and an about page. Deep teal and coral design with a clipboard-style question of the day and an English, Hindi or both language switch. Similar to an exam-prep or e-learning site for nursing officer and staff nurse exams.">
+<title>My Nursing</title>
+<meta name="claude:search" content="My Nursing: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a bank of over 1,700 MCQs with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan and an about page. Deep teal and coral design with a clipboard-style question of the day. Similar to a NORCET or nursing officer test-series site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
@@ -46,9 +46,9 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 </style>
 <header>
   <div class="hd">
-    <a class="brand" href="#home" aria-label="Nursing Pathshala home">
+    <a class="brand" href="#home" aria-label="My Nursing home">
       <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z" fill="#cc3339"/></svg>
-      <span class="u"><span class="en">Nursing Pathshala</span><span class="hi" lang="hi">नर्सिंग पाठशाला</span></span>
+      <span>My Nursing</span>
     </a>
     <nav class="u" id="nav" aria-label="Pages">
       <a href="#home" data-p="home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
@@ -57,7 +57,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
       <a href="#pdfs" data-p="pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
       <a href="#practice" data-p="practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
       <a href="#tests" data-p="tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a>
-      <a href="#mock" data-p="mock"><span class="en">Mock test</span><span class="hi" lang="hi">मॉक टेस्ट</span></a>
       <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
       <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
     </nav>
@@ -108,15 +107,15 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
   <div class="wrap hg">
     <div>
       <p class="by">Harendra Goud, RN &amp; RM</p>
-      <h1 class="t"><span class="en">Nursing Pathshala</span><span class="hi" lang="hi">नर्सिंग पाठशाला</span></h1>
+      <h1>My Nursing</h1>
       <p class="lead t"><span class="en">High-yield notes and MCQ practice for nursing students preparing for NORCET and other nursing officer and staff nurse exams.</span><span class="hi" lang="hi">NORCET और अन्य नर्सिंग ऑफ़िसर व स्टाफ़ नर्स परीक्षाओं की तैयारी कर रहे नर्सिंग छात्रों के लिए महत्वपूर्ण नोट्स और MCQ अभ्यास।</span></p>
       <div class="cta u">
         <a class="btn b1" href="#practice"><span class="en">Start practice</span><span class="hi" lang="hi">अभ्यास शुरू करें</span></a>
         <a class="btn b2" href="#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
       </div>
       <div class="stats u">
-        <div><b id="stN"></b><span><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></span></div>
-        <div><b id="stQ"></b><span><span class="en">Practice questions</span><span class="hi" lang="hi">अभ्यास प्रश्न</span></span></div>
+        <div><b id="stQ"></b><span><span class="en">Questions</span><span class="hi" lang="hi">प्रश्न</span></span></div>
+        <div><b id="stP"></b><span><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></span></div>
         <div><b id="stS"></b><span><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></span></div>
       </div>
     </div>
@@ -134,7 +133,7 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
         <svg class="clip" viewBox="0 0 120 44" aria-hidden="true"><rect x="40" y="2" width="40" height="22" rx="11" fill="none" stroke="#7d8b8f" stroke-width="6"/><rect x="8" y="14" width="104" height="28" rx="8" fill="#95a3a7"/><rect x="8" y="14" width="104" height="9" rx="4.5" fill="#cfd8db"/></svg>
         <div class="paper">
           <div class="qdh"><strong class="u"><span class="en">Question of the day</span><span class="hi" lang="hi">आज का प्रश्न</span></strong><span class="tag u" id="qdTag"></span></div>
-          <p class="qq t" id="qdQ"></p>
+          <div id="qdQ"></div>
           <div id="qdO"></div>
           <div id="qdFb" aria-live="polite"></div>
         </div>
@@ -156,7 +155,7 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
       <a class="stc" href="#pdfs">
         <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M9 4h19l9 9v27H9z" fill="#0c4f58"/><path d="M28 4v9h9z" fill="#86d6da"/><rect x="12" y="22" width="22" height="11" rx="2" fill="#cc3339"/><text x="23" y="30.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">PDF</text></svg>
         <h3 class="t"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></h3>
-        <p class="t"><span class="en">Fundamentals of Nursing in four volumes to open or download.</span><span class="hi" lang="hi">नर्सिंग के मूल सिद्धांत, चार खंडों में — खोलें या डाउनलोड करें।</span></p>
+        <p class="t"><span class="en">Topic-wise notes and MCQ booklets for every subject.</span><span class="hi" lang="hi">हर विषय के टॉपिक-वार नोट्स और MCQ बुकलेट।</span></p>
         <span class="go u"><span class="en">Get the PDFs →</span><span class="hi" lang="hi">PDF देखें →</span></span>
       </a>
       <a class="stc" href="#practice">
@@ -168,19 +167,13 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
       <a class="stc" href="#tests">
         <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="34" rx="4" fill="#0c4f58"/><rect x="15" y="3" width="14" height="8" rx="3" fill="#cc3339"/><path d="M13 22l3 3 6-6M13 33l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="21" width="7" height="2.5" rx="1.2" fill="#fff"/><rect x="25" y="32" width="7" height="2.5" rx="1.2" fill="#fff"/></svg>
         <h3 class="t"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></h3>
-        <p class="t"><span class="en">Volume-wise timed tests with answers and explanations.</span><span class="hi" lang="hi">खंड-वार समयबद्ध टेस्ट, उत्तर और व्याख्या के साथ।</span></p>
-        <span class="go u"><span class="en">Take a test →</span><span class="hi" lang="hi">टेस्ट दें →</span></span>
-      </a>
-      <a class="stc" href="#mock">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="18" y="2" width="8" height="5" rx="2" fill="#0c4f58"/><circle cx="22" cy="25" r="16" fill="#0c4f58"/><circle cx="22" cy="25" r="11" fill="#fff"/><path d="M22 25V17" stroke="#cc3339" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <h3 class="t"><span class="en">Mock test</span><span class="hi" lang="hi">मॉक टेस्ट</span></h3>
-        <p class="t"><span class="en">A timed test with optional negative marking.</span><span class="hi" lang="hi">वैकल्पिक नेगेटिव मार्किंग के साथ समयबद्ध टेस्ट।</span></p>
+        <p class="t"><span class="en">Mini 20, Quick 50, Large 100 and Full 200-question tests, plus topic tests.</span><span class="hi" lang="hi">मिनी 20, क्विक 50, लार्ज 100 और फुल 200 प्रश्नों के टेस्ट, साथ में टॉपिक टेस्ट।</span></p>
         <span class="go u"><span class="en">Take a test →</span><span class="hi" lang="hi">टेस्ट दें →</span></span>
       </a>
       <a class="stc" href="#study-plan">
         <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="32" rx="5" fill="#0c4f58"/><rect x="4" y="8" width="36" height="9" rx="5" fill="#cc3339"/><rect x="11" y="4" width="4" height="9" rx="2" fill="#0c4f58"/><rect x="29" y="4" width="4" height="9" rx="2" fill="#0c4f58"/><g fill="#fff"><rect x="10" y="22" width="6" height="5" rx="1"/><rect x="19" y="22" width="6" height="5" rx="1"/><rect x="28" y="22" width="6" height="5" rx="1"/><rect x="10" y="30" width="6" height="5" rx="1"/><rect x="19" y="30" width="6" height="5" rx="1"/></g></svg>
         <h3 class="t"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></h3>
-        <p class="t"><span class="en">An 8-week plan to cover every subject, then mocks.</span><span class="hi" lang="hi">हर विषय पूरा करने और फिर मॉक के लिए 8 सप्ताह की योजना।</span></p>
+        <p class="t"><span class="en">An 8-week plan to cover every subject, then full tests.</span><span class="hi" lang="hi">हर विषय पूरा करने और फिर फुल टेस्ट के लिए 8 सप्ताह की योजना।</span></p>
         <span class="go u"><span class="en">See the plan →</span><span class="hi" lang="hi">योजना देखें →</span></span>
       </a>
     </div>
@@ -206,7 +199,7 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></h1>
-    <p class="t"><span class="en">Each subject has its own page with notes and a set of practice questions.</span><span class="hi" lang="hi">हर विषय का अपना पेज है, जिसमें नोट्स और अभ्यास प्रश्नों का सेट है।</span></p>
+    <p class="t"><span class="en">Open a subject to see its topics. Each topic has its PDF notes, practice and tests.</span><span class="hi" lang="hi">किसी विषय को खोलें और उसके टॉपिक देखें। हर टॉपिक में PDF नोट्स, अभ्यास और टेस्ट हैं।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="sg" id="sg" style="margin-top:0"></div></div></section>
@@ -223,7 +216,27 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .snav a{color:var(--tx);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 </style>
 <section class="ph band"><div class="wrap" id="subH"></div></section>
-<section class="band"><div class="wrap"><div class="ng" id="subN" style="margin-top:0"></div><div class="snav u" id="subNav"></div></div></section>
+<section class="band"><div class="wrap">
+  <h2 class="t"><span class="en">Topics</span><span class="hi" lang="hi">टॉपिक</span></h2>
+  <div class="tg2" id="subT"></div>
+  <h2 class="t" id="subNH" style="margin-top:40px"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></h2>
+  <div class="ng" id="subN"></div>
+  <div class="snav u" id="subNav"></div>
+</div></section>
+</div>
+
+<!-- ============ ONE TOPIC ============ -->
+<div data-page="topic" hidden>
+<style>
+.tg2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin-top:18px}
+.tpc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1.5px solid var(--ln);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.tpc:hover{border-color:var(--tx)}.tpc b{display:block;font-size:18px;line-height:1.3}.tpc .mut{font-size:15px}
+.tpi{width:46px;height:56px;border-radius:8px;background:var(--tl);color:#fff;display:grid;place-items:end center;padding-bottom:8px;font-size:12px;font-weight:800;box-shadow:4px 4px 0 var(--ce)}
+.arr{font-size:30px;color:var(--co);line-height:1}
+.pre{background:var(--ce);border-radius:12px;padding:10px 14px;font-size:15px;margin:8px 0 6px;line-height:1.45}
+</style>
+<section class="ph band"><div class="wrap" id="topH"></div></section>
+<section class="band"><div class="wrap" id="topB" style="max-width:860px;margin-inline:0"></div></section>
 </div>
 
 <!-- ============ NOTES ============ -->
@@ -287,8 +300,7 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 </section>
 </div>
 
-<!-- ============ MOCK ============ -->
-<div data-page="mock" hidden>
+<!-- shared test styles -->
 <style>
 .rules{list-style:none;padding:0;margin:0}.rules li{padding:13px 0;border-bottom:1px solid var(--ln)}.rules li:first-child{padding-top:0}
 .mc h3{font-size:24px;margin-bottom:6px}
@@ -306,24 +318,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .rev{margin:18px 0}.rev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .ri{border-top:1px solid var(--ln);padding:14px 0}.ri p{margin:4px 0}.okt{color:var(--ok)}.not{color:var(--co)}b.skt{color:var(--mut)}
 </style>
-<section class="ph band">
-  <div class="wrap">
-    <h1 class="t"><span class="en">Mini mock test</span><span class="hi" lang="hi">मिनी मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">Exam-style practice: mixed questions from every subject, a running timer, and answers revealed only after you submit.</span><span class="hi" lang="hi">परीक्षा जैसा अभ्यास: सभी विषयों से मिले-जुले प्रश्न, चलता टाइमर, और उत्तर जमा करने के बाद ही दिखते हैं।</span></p>
-  </div>
-</section>
-<section class="band">
-  <div class="wrap mg">
-    <ul class="rules">
-      <li class="t"><span class="en">1 minute per question</span><span class="hi" lang="hi">हर प्रश्न के लिए 1 मिनट</span></li>
-      <li class="t"><span class="en">Tap a chosen option again to clear it</span><span class="hi" lang="hi">चुना हुआ उत्तर हटाने के लिए उसी विकल्प पर फिर टैप करें</span></li>
-      <li class="t"><span class="en">The timer keeps running if you open another page</span><span class="hi" lang="hi">दूसरा पेज खोलने पर भी टाइमर चलता रहता है</span></li>
-      <li class="t"><span class="en">Turn on negative marking to practise like the real exam</span><span class="hi" lang="hi">असली परीक्षा जैसा अभ्यास करने के लिए नेगेटिव मार्किंग चालू करें</span></li>
-    </ul>
-    <div class="mc" id="mc"></div>
-  </div>
-</section>
-</div>
 
 <!-- ============ PDF NOTES ============ -->
 <div data-page="pdfs" hidden>
@@ -334,15 +328,16 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .cov b{font:800 24px/1 'Baloo 2',sans-serif}.cov span:last-child{background:#cc3339;border-radius:4px;padding:2px 5px;align-self:flex-start;font-weight:700}
 .pc h3{font-size:21px;margin:2px 0 6px}.chs{font-size:15px;color:var(--mut);margin:0}
 .pm{font-weight:700;font-size:15px;margin:10px 0 0;color:var(--co)}
+.pgh{margin:36px 0 16px;scroll-margin-top:90px}
 .pbt{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
 </style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></h1>
-    <p class="t"><span class="en">Fundamentals of Nursing for NORCET in four volumes, with tables, diagrams and 20 practice MCQs at the end of each.</span><span class="hi" lang="hi">NORCET के लिए नर्सिंग के मूल सिद्धांत, चार खंडों में — तालिकाओं, चित्रों और हर खंड के अंत में 20 अभ्यास MCQ के साथ।</span></p>
+    <p class="t"><span class="en">Topic-wise notes and MCQ booklets for NORCET, grouped by subject. Every PDF also has its own topic page with practice and tests.</span><span class="hi" lang="hi">NORCET के लिए टॉपिक-वार नोट्स और MCQ बुकलेट, विषय के अनुसार। हर PDF का अपना टॉपिक पेज है, जिसमें अभ्यास और टेस्ट हैं।</span></p>
   </div>
 </section>
-<section class="band"><div class="wrap"><div class="pg2" id="pdfList"></div></div></section>
+<section class="band"><div class="wrap"><div class="chips" id="pdfJump"></div><div id="pdfList"></div></div></section>
 </div>
 
 <!-- ============ TESTS ============ -->
@@ -355,12 +350,15 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 @media(min-width:600px){.tcard{grid-template-columns:auto minmax(0,1fr) auto}.tcard .btn{grid-column:auto}}
 .tcard h3{font-size:19px}.tcard p{margin:4px 0 0}
 .ttl{font:700 19px 'Baloo 2',sans-serif;margin:0 0 10px}
+.tc2{grid-template-columns:minmax(0,1fr)!important}.tbt{display:flex;gap:8px;flex-wrap:wrap}.tbt .btn{flex:1;min-width:120px;padding:0 14px}
+@media(min-width:600px){.tc2{grid-template-columns:minmax(0,1fr) auto!important}.tbt .btn{flex:none}}
+.tgh{font-size:20px;margin:26px 0 12px}.btn:disabled{opacity:.5;cursor:default}
 .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;margin-top:6px;padding:0;font-size:15px}
 </style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></h1>
-    <p class="t"><span class="en">One test per PDF volume. One minute per question; answers and explanations appear after you submit.</span><span class="hi" lang="hi">हर PDF खंड का एक टेस्ट। हर प्रश्न के लिए 1 मिनट; जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -460,7 +458,7 @@ footer{background:var(--tl2);color:#fff}
 <footer class="band">
   <div class="wrap fg">
     <div>
-      <div class="fb2 u"><span class="en">Nursing Pathshala</span><span class="hi" lang="hi">नर्सिंग पाठशाला</span></div>
+      <div class="fb2">My Nursing · mynursings.in</div>
       <p>© 2026 Harendra Goud, RN &amp; RM, Gwalior</p>
     </div>
     <div>
@@ -471,7 +469,6 @@ footer{background:var(--tl2);color:#fff}
         <a href="#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
         <a href="#practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
         <a href="#tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a>
-        <a href="#mock"><span class="en">Mock test</span><span class="hi" lang="hi">मॉक टेस्ट</span></a>
         <a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
         <a href="#about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
       </div>
@@ -480,17 +477,18 @@ footer{background:var(--tl2);color:#fff}
   </div>
 </footer>
 
+<script src="questions.js"></script>
 <script>
 {
 const S={
 fon:{n:['Fundamentals of Nursing','नर्सिंग के मूल सिद्धांत'],sh:['Fundamentals','मूल सिद्धांत'],t:['Vital signs, infection control, hygiene','वाइटल साइन्स, संक्रमण नियंत्रण, स्वच्छता'],ab:'FON'},
-msn:{n:['Medical-Surgical Nursing','मेडिकल-सर्जिकल नर्सिंग'],sh:['Med-Surg','मेड-सर्ज'],t:['Neuro, burns, positioning','न्यूरो, बर्न्स, पोज़िशनिंग'],ab:'MSN'},
+msn:{n:['Medical-Surgical Nursing','मेडिकल-सर्जिकल नर्सिंग'],sh:['Med-Surg','मेड-सर्ज'],t:['Diabetes, renal failure, blood transfusion','डायबिटीज़, रीनल फेल्योर, रक्त आधान'],ab:'MSN'},
 obg:{n:['Obstetrics & Gynaecology','प्रसूति एवं स्त्री रोग'],sh:['OBG','प्रसूति'],t:['Antenatal care, labour, newborn','प्रसव-पूर्व देखभाल, प्रसव, नवजात'],ab:'OBG'},
-ped:{n:['Paediatric Nursing','बाल रोग नर्सिंग'],sh:['Paediatrics','बाल रोग'],t:['Growth, milestones, newborn care','वृद्धि, विकास के पड़ाव, नवजात देखभाल'],ab:'PED'},
-chn:{n:['Community Health Nursing','सामुदायिक स्वास्थ्य नर्सिंग'],sh:['Community','सामुदायिक'],t:['Levels of prevention, cold chain','रोकथाम के स्तर, कोल्ड चेन'],ab:'CHN'},
+ped:{n:['Paediatric Nursing','बाल रोग नर्सिंग'],sh:['Paediatrics','बाल रोग'],t:['Respiratory problems, emergencies, nutrition','श्वसन समस्याएँ, आपात स्थितियाँ, पोषण'],ab:'PED'},
+chn:{n:['Community Health Nursing','सामुदायिक स्वास्थ्य नर्सिंग'],sh:['Community','सामुदायिक'],t:['Epidemiology, immunization, family planning, TB','महामारी विज्ञान, टीकाकरण, परिवार नियोजन, TB'],ab:'CHN'},
 mhn:{n:['Mental Health Nursing','मानसिक स्वास्थ्य नर्सिंग'],sh:['Mental health','मानसिक स्वास्थ्य'],t:['Defence mechanisms, behaviour','डिफेंस मैकेनिज़्म, व्यवहार'],ab:'MHN'},
-phr:{n:['Pharmacology','फार्माकोलॉजी (औषध विज्ञान)'],sh:['Pharmacology','फार्माकोलॉजी'],t:['Medication rights, drip rate, antidotes','दवा के राइट्स, ड्रिप दर, एंटीडोट'],ab:'PHR'},
-ccn:{n:['Critical Care & Emergency','क्रिटिकल केयर एवं इमरजेंसी'],sh:['Critical care','क्रिटिकल केयर'],t:['CPR, ABG, electrolytes','CPR, ABG, इलेक्ट्रोलाइट्स'],ab:'CCN'}
+phr:{n:['Pharmacology','फार्माकोलॉजी (औषध विज्ञान)'],sh:['Pharmacology','फार्माकोलॉजी'],t:['Antidotes, drug safety, calculations','एंटीडोट, दवा सुरक्षा, गणना'],ab:'PHR'},
+ccn:{n:['Critical Care & Emergency','क्रिटिकल केयर एवं इमरजेंसी'],sh:['Critical care','क्रिटिकल केयर'],t:['ABG, shock, burns, ventilator, CPR, ICU monitoring','ABG, शॉक, बर्न्स, वेंटिलेटर, CPR, ICU मॉनिटरिंग'],ab:'CCN'}
 };
 
 const N=[
@@ -635,118 +633,27 @@ const Q=[
 ].map(([s,q,o,a,r])=>({s,q,o,a,r}));
 
 
-const PDFS=[
- {v:1,f:'fon-vol1-foundations.pdf',test:'fon1',pg:18,kb:140,t:['Foundations of Nursing Practice','नर्सिंग अभ्यास की नींव'],
-  ch:['History of nursing','Nursing theories','Health, illness and human needs','The nursing process','Communication','Ethical and legal aspects','Documentation and reporting','Admission, transfer and discharge']},
- {v:2,f:'fon-vol2-vital-signs.pdf',test:'fon2',pg:23,kb:157,t:['Vital Signs, Infection Control, Hygiene and Comfort','वाइटल साइन्स, संक्रमण नियंत्रण, स्वच्छता और आराम'],
-  ch:['Vital signs and assessment','Infection control and asepsis','Sterilisation, disinfection and biomedical waste','Personal hygiene','Positions, body mechanics and mobility','Pressure injuries, bed making, comfort and safety']},
- {v:3,f:'fon-vol3-nutrition-fluids.pdf',test:'fon3',pg:22,kb:151,t:['Nutrition, Elimination, Oxygenation and Fluids','पोषण, उत्सर्जन, ऑक्सीजनेशन और द्रव'],
-  ch:['Nutrition and feeding','Urinary elimination','Bowel elimination','Oxygenation and airway care','Fluids, electrolytes and acid-base balance','IV therapy and blood transfusion']},
- {v:4,f:'fon-vol4-medication-emergency.pdf',test:'fon4',pg:25,kb:161,t:['Medication, Wound Care, Perioperative, Emergency and Rapid Revision','दवा, घाव देखभाल, पेरिऑपरेटिव, इमरजेंसी और त्वरित दोहराव'],
-  ch:['Administration of medication','Drug calculations','Wound care, dressings and bandaging','Perioperative nursing','First aid and basic life support','Care of the dying','Specimens, lab values and clinical signs','Rapid revision']}
-];
 
-const TESTS=[
-{id:'fon1',t:['FON Volume 1: Foundations of Nursing','FON खंड 1: नर्सिंग अभ्यास की नींव'],qs:[
-['International Nurses Day is observed on:',['7 April','5 May','12 May','1 December'],2,'Birthday of Florence Nightingale (12 May 1820).'],
-['The term “nursing process” was first used by:',['Virginia Henderson','Lydia Hall','Dorothea Orem','Ida Orlando'],1,'Lydia Hall, 1955.'],
-['The self-care deficit theory was proposed by:',['Roy','Orem','Peplau','Neuman'],1,'Orem: self-care, self-care deficit, nursing systems.'],
-['Which is objective data?',['Nausea','Pain score 7/10','Temperature 38.5 °C','Feeling dizzy'],2,'Objective data can be measured or observed. A reported pain score is still subjective.'],
-['The correct order of abdominal examination is:',['Inspection, palpation, percussion, auscultation','Inspection, auscultation, percussion, palpation','Auscultation, inspection, palpation, percussion','Palpation, inspection, auscultation, percussion'],1,'Auscultate before touching so bowel sounds are not altered.'],
-['A risk nursing diagnosis has how many parts?',['One','Two','Three','Four'],1,'Problem and risk factors; there are no signs yet.'],
-['According to Maslow, which need has the highest priority?',['Self-esteem','Safety','Oxygen','Love and belonging'],2,'Physiological needs come first; among them, airway and breathing.'],
-['A Pap smear is an example of which level of prevention?',['Primordial','Primary','Secondary','Tertiary'],2,'Screening = early diagnosis = secondary prevention.'],
-['A nurse gives an injection after the patient has clearly refused. This is:',['Assault','Battery','Negligence','Slander'],1,'Battery is touching without consent; assault is only the threat.'],
-['A written false statement that harms a person’s reputation is:',['Slander','Libel','Assault','Fraud'],1,'Libel is written; slander is spoken.'],
-['Who is responsible for obtaining informed consent for surgery?',['Staff nurse','Ward in-charge','Operating surgeon','Anaesthesia technician'],2,'The nurse only witnesses the signature.'],
-['The principle of “do no harm” is:',['Beneficence','Non-maleficence','Fidelity','Veracity'],1,'Non-maleficence. Beneficence is doing good.'],
-['How should an error in a written nursing record be corrected?',['Erase it neatly','Apply correction fluid','Single line through it, write “error”, sign','Tear out the page'],2,'The original entry must stay readable.'],
-['SBAR stands for:',['Situation, Background, Assessment, Recommendation','Subjective, Background, Action, Response','Situation, Baseline, Action, Report','Symptom, Background, Assessment, Review'],0,'Standard handover and escalation tool.'],
-['The problem-oriented medical record was introduced by:',['Lawrence Weed','Lydia Hall','Abraham Maslow','Carl Rogers'],0,'Weed introduced POMR and SOAP notes.'],
-['Discharge planning should begin:',['On the day of discharge','One day before discharge','At the time of admission','After surgery'],2,'It starts at admission.'],
-['The last sense to be lost in a dying or unconscious patient is:',['Vision','Touch','Hearing','Smell'],2,'Keep speaking to the patient.'],
-['Restraints should be tied to the:',['Side rail','Bed frame','Mattress handle','Headboard only'],1,'Tying to a side rail can injure the patient when the rail is moved.'],
-['In which phase of the nurse-patient relationship is trust established?',['Pre-interaction','Orientation','Working','Termination'],1,'Orientation: introductions, trust, contract.'],
-['After a patient falls, the incident report should be:',['Filed in the patient’s chart','Mentioned in the nurses’ notes as “incident report filed”','Sent to administration and not referred to in the chart','Given to the relatives'],2,'The chart records only the facts of the event and the care given.']
-]},
-{id:'fon2',t:['FON Volume 2: Vital Signs, Infection Control and Comfort','FON खंड 2: वाइटल साइन्स, संक्रमण नियंत्रण और आराम'],qs:[
-['The most reliable routine site for measuring core body temperature is:',['Oral','Axillary','Rectal','Forehead'],2,'Rectal temperature is about 0.5 °C higher than oral and closest to core.'],
-['Pulse deficit is the difference between:',['Systolic and diastolic pressure','Apical and radial pulse rates','Radial and femoral pulse rates','Pulse and respiratory rates'],1,'Seen in atrial fibrillation; counted by two nurses together.'],
-['In adults, diastolic blood pressure corresponds to Korotkoff phase:',['I','III','IV','V'],3,'Phase V = disappearance of sounds.'],
-['A blood pressure cuff that is too narrow will give a reading that is:',['Falsely high','Falsely low','Accurate','Unrecordable'],0,'Narrow or loose cuff reads high; wide cuff reads low.'],
-['Deep, rapid breathing in diabetic ketoacidosis is called:',['Cheyne-Stokes','Biot’s','Kussmaul','Apneustic'],2,'Compensation for metabolic acidosis.'],
-['A patient opens eyes to pain, makes incomprehensible sounds and withdraws from pain. GCS is:',['6','8','9','10'],1,'E2 + V2 + M4 = 8.'],
-['The most common health-care-associated infection is:',['Surgical site infection','Urinary tract infection','Pneumonia','Bloodstream infection'],1,'Mostly catheter-associated; E. coli.'],
-['The correct sequence for removing PPE is:',['Gown, gloves, mask, goggles','Gloves, goggles, gown, mask','Mask, gown, gloves, goggles','Goggles, mask, gown, gloves'],1,'Gloves are most contaminated and come off first; mask last.'],
-['A patient with pulmonary tuberculosis needs:',['Positive-pressure room and surgical mask','Negative-pressure room and N95 respirator','Contact precautions only','Reverse isolation'],1,'Airborne precautions.'],
-['Standard autoclave settings are:',['100 °C for 30 min','121 °C, 15 psi for 15 to 20 min','160 °C for 2 hours','134 °C for 30 min'],1,'160 °C for 2 hours is the hot air oven.'],
-['The biological indicator for an autoclave is:',['Bacillus pumilus','Bacillus atrophaeus','Geobacillus stearothermophilus','Clostridium tetani'],2,'B. atrophaeus: hot air oven and ethylene oxide; B. pumilus: radiation.'],
-['Used IV sets and catheters are discarded in which bag?',['Yellow','Red','Blue','Black'],1,'Red = contaminated recyclable plastic.'],
-['A blood-soaked dressing is discarded in the:',['Yellow bag','Red bag','White container','Blue box'],0,'Soiled waste goes for incineration.'],
-['Laryngoscope blades and endoscopes are which Spaulding category?',['Critical','Semi-critical','Non-critical','General'],1,'They touch mucous membrane: high-level disinfection.'],
-['Mouth care for an unconscious patient is given in which position?',['Supine with head extended','Side-lying with head turned and lowered','High Fowler’s','Prone'],1,'Prevents aspiration.'],
-['After a liver biopsy the patient is placed:',['Left lateral','Right lateral','Prone','Trendelenburg'],1,'Right side-lying compresses the puncture site.'],
-['The position for giving an enema is:',['Right lateral','Left lateral (Sims’)','Lithotomy','Supine'],1,'Follows the anatomy of the sigmoid colon.'],
-['A cane should be held on:',['The weak side','The strong side','Either side','Both sides alternately'],1,'The cane moves with the weak leg.'],
-['Intact skin with non-blanchable redness is a pressure injury of:',['Stage 1','Stage 2','Stage 3','Deep tissue injury'],0,'Stage 2 has partial-thickness skin loss.'],
-['In case of fire in the ward, the first action is to:',['Raise the alarm','Rescue patients in immediate danger','Use the extinguisher','Close the doors'],1,'RACE: Rescue comes first.']
-]},
-{id:'fon3',t:['FON Volume 3: Nutrition, Elimination, Oxygenation and Fluids','FON खंड 3: पोषण, उत्सर्जन, ऑक्सीजनेशन और द्रव'],qs:[
-['One gram of fat gives:',['4 kcal','7 kcal','9 kcal','12 kcal'],2,'Carbohydrate 4, protein 4, fat 9, alcohol 7.'],
-['Pellagra is caused by deficiency of:',['Thiamine','Riboflavin','Niacin','Pyridoxine'],2,'Dermatitis, diarrhoea, dementia.'],
-['The most reliable method to confirm nasogastric tube placement is:',['Auscultation of injected air','pH of aspirate','X-ray','Placing the end in water'],2,'X-ray is the gold standard.'],
-['During NG tube insertion, once the tube reaches the oropharynx the patient should:',['Hyperextend the neck','Flex the chin to the chest and swallow','Hold the breath','Cough'],1,'Flexion closes the airway and opens the oesophagus.'],
-['A Sengstaken-Blakemore tube is used for:',['Gastric lavage','Intestinal decompression','Bleeding oesophageal varices','Enteral feeding'],2,'Triple-lumen balloon tamponade tube.'],
-['If a TPN bag finishes and the next is not ready, the nurse should hang:',['Normal saline','Ringer lactate','10% dextrose','5% dextrose in half saline'],2,'Prevents rebound hypoglycaemia.'],
-['Oliguria in an adult means urine output below:',['100 mL/day','400 mL/day','800 mL/day','1000 mL/day'],1,'Below 100 mL/day is anuria.'],
-['The balloon of a Foley catheter is inflated with:',['Normal saline','Air','Sterile water','Dextrose'],2,'Saline may crystallise and block the channel.'],
-['For a 24-hour urine collection the first voided sample is:',['Collected','Discarded','Sent for culture','Mixed with preservative'],1,'Collection starts with an empty bladder.'],
-['Brick-red colour on Benedict’s test indicates sugar of about:',['0.5%','1%','1.5%','2% or more'],3,'Blue nil, green 0.5%, yellow 1%, orange 1.5%, brick red 2% or more.'],
-['The height of the enema can above the anus for an adult should not exceed:',['15 cm','30 cm','45 cm','90 cm'],2,'30 to 45 cm (12 to 18 inches).'],
-['During an enema the patient complains of cramps. The nurse should first:',['Remove the tube','Raise the can','Lower the can or clamp the tube briefly','Ask the patient to bear down'],2,'Slowing the flow relieves cramping.'],
-['A stoma that looks dusky blue-black indicates:',['Normal healing','Infection','Ischaemia','Prolapse'],2,'Report at once; a healthy stoma is pink to red and moist.'],
-['The oxygen device that delivers the most precise concentration is the:',['Nasal cannula','Simple mask','Non-rebreather mask','Venturi mask'],3,'Fixed-performance device; preferred in COPD.'],
-['Suction should be applied for not more than:',['5 seconds','10 to 15 seconds','30 seconds','1 minute'],1,'Longer suction causes hypoxia.'],
-['Continuous bubbling in the water-seal chamber of a chest drain indicates:',['Normal function','Air leak','Lung re-expansion','Blocked tube'],1,'Tidaling is normal; continuous bubbling is a leak.'],
-['pH 7.30, PaCO₂ 50 mmHg, HCO₃ 24 mEq/L indicates:',['Metabolic acidosis','Respiratory acidosis','Respiratory alkalosis','Metabolic alkalosis'],1,'Low pH with high PaCO₂ (opposite directions) = respiratory.'],
-['Tall peaked T waves are seen in:',['Hypokalaemia','Hyperkalaemia','Hypocalcaemia','Hyponatraemia'],1,'Hypokalaemia shows flat T and U waves.'],
-['1500 mL of fluid is to run over 12 hours with a 20 drops/mL set. The rate is:',['21 drops/min','31 drops/min','42 drops/min','63 drops/min'],2,'(1500 × 20) ÷ 720 = 41.7, about 42.'],
-['A patient receiving blood complains of low back pain and chills. The first action is to:',['Slow the transfusion','Call the doctor','Stop the transfusion','Give an antihistamine'],2,'Stop first, then keep the line open with saline through new tubing.']
-]},
-{id:'fon4',t:['FON Volume 4: Medication, Wound Care, Perioperative and Emergency','FON खंड 4: दवा, घाव देखभाल, पेरिऑपरेटिव और इमरजेंसी'],qs:[
-['The preferred site for an intramuscular injection in a 6-month-old infant is:',['Deltoid','Dorsogluteal','Vastus lateralis','Ventrogluteal'],2,'Best developed muscle in infants.'],
-['The safest intramuscular site in adults is:',['Dorsogluteal','Ventrogluteal','Deltoid','Rectus femoris'],1,'Free of major nerves and vessels.'],
-['The Z-track technique is used to give:',['Insulin','Heparin','Iron dextran','BCG vaccine'],2,'Prevents leakage and staining of subcutaneous tissue.'],
-['An intradermal injection is given at an angle of:',['10 to 15°','45°','60°','90°'],0,'A wheal should form.'],
-['When mixing regular and NPH insulin, the nurse draws up first:',['NPH','Regular','Either','Air only'],1,'Clear before cloudy.'],
-['A Mantoux test is read after:',['12 hours','24 hours','48 to 72 hours','7 days'],2,'Measure the induration, not the redness.'],
-['Ordered: 750 mg. Available: 500 mg in 2 mL. Volume to give:',['1.5 mL','2.5 mL','3 mL','3.5 mL'],2,'(750 ÷ 500) × 2 = 3 mL.'],
-['Using Young’s rule, the dose for an 8-year-old when the adult dose is 250 mg is:',['50 mg','100 mg','125 mg','166 mg'],1,'8 ÷ (8 + 12) × 250 = 100 mg.'],
-['The antidote for heparin is:',['Vitamin K','Protamine sulphate','Naloxone','Flumazenil'],1,'Vitamin K reverses warfarin.'],
-['After instilling eye drops, pressure is applied over the inner canthus to:',['Reduce pain','Prevent systemic absorption','Spread the drug','Prevent blinking'],1,'Blocks drainage through the nasolacrimal duct.'],
-['A sutured surgical incision heals by:',['Primary intention','Secondary intention','Tertiary intention','Granulation'],0,'Edges are approximated.'],
-['Wound dehiscence most often occurs on post-operative day:',['1 to 2','3 to 4','5 to 10','After 21'],2,'Before collagen gives the wound strength.'],
-['In wound evisceration the nurse should first:',['Push the bowel back','Cover it with a saline-soaked sterile dressing','Apply a dry dressing','Give oral fluids'],1,'Also low Fowler’s with knees bent; call the surgeon.'],
-['A figure-of-eight bandage is used for:',['Scalp','Joints','Fingers','Abdomen'],1,'Elbow, knee, ankle.'],
-['In the WHO Surgical Safety Checklist, “time out” is done:',['Before induction of anaesthesia','Before skin incision','Before the patient leaves the theatre','In the ward'],1,'Sign in, time out, sign out.'],
-['The most common early pulmonary complication after surgery is:',['Pulmonary embolism','Atelectasis','Pneumothorax','Pulmonary oedema'],1,'Prevented by deep breathing and early walking.'],
-['The compression to ventilation ratio for two-rescuer CPR in a child is:',['30 : 2','15 : 2','5 : 1','3 : 1'],1,'30 : 2 for adults and for a single rescuer.'],
-['The pulse checked in an infant during CPR is the:',['Carotid','Radial','Brachial','Femoral only'],2,'The infant’s neck is short.'],
-['In a disaster, a walking wounded patient is given which tag?',['Red','Yellow','Green','Black'],2,'Green = minor.'],
-['Rigor mortis first appears in the:',['Legs','Arms','Eyelids and jaw','Abdomen'],2,'It spreads from above downward.']
-]}
-];
-TESTS.forEach(t=>{t.items=t.qs.map(([q,o,a,r])=>({s:'fon',q,o,a,r}))});
-Q.push(...TESTS.flatMap(t=>t.items));
+// ---- question bank from questions.js (topic PDFs) ----
+const TOPICS=window.TOPICS||[],QB=window.QB||[];
+const TP={};TOPICS.forEach(t=>{TP[t.id]=t});
+QB.forEach(([t,pre,q,o,a,r,dep])=>Q.push({s:TP[t]?TP[t].s:'fon',t,pre,q,o,a,r,dep}));
 
-const T=a=>typeof a==='string'||a[0]===a[1]?(typeof a==='string'?a:a[0]):`<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
+const T=a=>typeof a==='string'?a:a[0]===a[1]?a[0]:`<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
 const $=id=>document.getElementById(id);
-const K='ABCD';
+const K='ABCDE';
+const fmt=n=>n.toLocaleString('en-IN');
+const mins=n=>Math.max(1,Math.round(n*0.9));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const shq=q=>{const ix=shuffle([0,1,2,3]);return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
+const shq=q=>{const ix=shuffle(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
+const qh=q=>`${q.pre?`<p class="pre">${q.pre}</p>`:''}<p class="qq t">${T(q.q)}</p>`;
+const qtag=q=>q.t&&TP[q.t]?T(TP[q.t].t):T(S[q.s].sh);
 const PH={en:'Search notes',hi:'नोट्स खोजें',both:'Search notes / नोट्स खोजें'};
 const RIGHT=['Correct!','सही!'],WRONG=['Not quite.','सही नहीं।'];
 const KEYS=Object.keys(S);
+const tq=id=>Q.filter(q=>q.t===id);
+const sq=k=>Q.filter(q=>q.s===k);
+const st=k=>TOPICS.filter(t=>t.s===k);
 
 function setLang(l){
   const r=document.documentElement;r.dataset.lang=l;r.lang=l==='hi'?'hi':'en';
@@ -758,44 +665,62 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 let saved='both';try{saved=localStorage.getItem('np-lang')||'both'}catch(e){}
 setLang(['en','hi','both'].includes(saved)?saved:'both');
 
-$('stN').textContent=N.length;$('stQ').textContent=Q.length;$('stS').textContent=KEYS.length;
+$('stP').textContent=TOPICS.length;$('stQ').textContent=fmt(Q.length);$('stS').textContent=KEYS.length;
 
 const opts=(q,sel)=>q.o.map((o,i)=>`<button class="opt${sel===i?' sel':''}" data-i="${i}"><span class="k">${K[i]}</span><span class="t">${T(o)}</span></button>`).join('');
 function mark(wrap,a,k){wrap.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===a)b.classList.add('ok');else if(i===k)b.classList.add('no')})}
-const fbox=(right,r)=>`<div class="fb"><b class="u">${T(right?RIGHT:WRONG)}</b><p class="t">${T(r)}</p></div>`;
+const fbox=(right,q)=>`<div class="fb"><b class="u">${T(right?RIGHT:WRONG)}</b>${right?'':`<p class="u">${T(['Correct answer','सही उत्तर'])}: ${K[q.a]}. ${T(q.o[q.a])}</p>`}${q.r?`<p class="t">${T(q.r)}</p>`:''}</div>`;
 const noteCard=n=>`<article class="nc"><span class="tag u">${T(S[n[0]].sh)}</span><h3 class="t">${T(n[1])}</h3><ul>${n[2].map(p=>`<li class="t">${T(p)}</li>`).join('')}</ul></article>`;
 
 // Question of the day
 const d=new Date();
 const doy=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);
-const qd=shq(Q[doy%Q.length]);
-$('qdTag').innerHTML=T(S[qd.s].sh);$('qdQ').innerHTML=T(qd.q);$('qdO').innerHTML=opts(qd);
-$('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd.r)});
+const QD=Q.filter(q=>!q.dep);
+const qd=shq(QD[(doy*37)%QD.length]);
+$('qdTag').innerHTML=qtag(qd);$('qdQ').innerHTML=qh(qd);$('qdO').innerHTML=opts(qd);
+$('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd)});
 
 // Subject cards
-const cnt=k=>[N.filter(x=>x[0]===k).length,Q.filter(x=>x.s===k).length];
-const cntTxt=k=>{const [n,q]=cnt(k);return [`${n} notes · ${q} questions`,`${n} नोट्स · ${q} प्रश्न`]};
-const cards=KEYS.map(k=>{const v=S[k];return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T(cntTxt(k))}</span></a>`}).join('');
+const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=sq(k).length;return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+' topics · ':''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
 $('sg').innerHTML=cards;$('sgHome').innerHTML=cards;
 
-// One subject page
+const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
+
 function renderSubject(k){
-  const v=S[k],[n,q]=cnt(k),i=KEYS.indexOf(k),prev=KEYS[(i+KEYS.length-1)%KEYS.length],next=KEYS[(i+1)%KEYS.length];
+  const v=S[k],tps=st(k),nq=sq(k).length,i=KEYS.indexOf(k),prev=KEYS[(i+KEYS.length-1)%KEYS.length],next=KEYS[(i+1)%KEYS.length],notes=N.filter(x=>x[0]===k);
   $('subH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / ${T(v.sh)}</p>
 <div class="shd"><span class="ab">${v.ab}</span><div><h1 class="t">${T(v.n)}</h1></div></div>
 <p class="t">${T(v.t)}</p>
-<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T([`Practise ${q} question${q===1?'':'s'}`,`${q} प्रश्नों का अभ्यास करें`])}</a>${k==='fon'?`<a class="btn b2" href="#pdfs">${T(['PDF notes (4 volumes)','PDF नोट्स (4 खंड)'])}</a>`:''}<a class="btn b2" href="#subjects">${T(['All subjects','सभी विषय'])}</a></div>`;
-  $('subN').innerHTML=N.filter(x=>x[0]===k).map(noteCard).join('');
+<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T([`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a test','टेस्ट दें'])}</a></div>`;
+  $('subT').innerHTML=tps.length?tps.map(topicRow).join(''):`<p class="mut t">${T(['Topic PDFs for this subject are coming soon.','इस विषय के टॉपिक PDF जल्द आएँगे।'])}</p>`;
+  $('subNH').hidden=!notes.length;
+  $('subN').innerHTML=notes.map(noteCard).join('');
   $('subNav').innerHTML=`<a href="#subject-${prev}">← ${T(S[prev].sh)}</a><a href="#subject-${next}">${T(S[next].sh)} →</a>`;
 }
 
-function chips(id,cur,fn){
-  $(id).innerHTML=['all',...KEYS].map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===cur}">${T(k==='all'?['All','सभी']:S[k].sh)}</button>`).join('');
-  $(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)};
+function renderTopic(id){
+  const t=TP[id],v=S[t.s],n=tq(id).length,sib=st(t.s),i=sib.indexOf(t),prev=sib[i-1],next=sib[i+1];
+  $('topH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / <a href="#subject-${t.s}">${T(v.sh)}</a></p>
+<h1 class="t">${T(t.t)}</h1>
+<p class="u">${T([`PDF notes · ${t.pg} pages · ${n} questions`,`PDF नोट्स · ${t.pg} पेज · ${n} प्रश्न`])}</p>
+<div class="sbt u"><a class="btn b1" href="${t.f}" target="_blank" rel="noopener">${T(['Open PDF','PDF खोलें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
+  const q20=Math.min(20,n);
+  $('topB').innerHTML=`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick test','क्विक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic test','पूरा टॉपिक टेस्ट'],n,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में']]].map(([h,l,c,s])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}</p><p class="t mut">${T(s)}</p></div><a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a></div>`).join('')}</div>
+<div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
 }
 
-// Notes
+// PDF notes page, grouped by subject
+const PK=KEYS.filter(k=>st(k).length);
+$('pdfJump').innerHTML=PK.map(k=>`<button class="chip u" data-k="${k}">${T(S[k].sh)}</button>`).join('');
+$('pdfJump').onclick=e=>{const b=e.target.closest('button');if(b)$('pg-'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})};
+$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T([`${p.pg} pages · ${tq(p.id).length} MCQs · ${p.kb} KB`,`${p.pg} पेज · ${tq(p.id).length} MCQ · ${p.kb} KB`])}</p></div><div class="pbt u"><a class="btn b1" href="${p.f}" target="_blank" rel="noopener">${T(['Open PDF','PDF खोलें'])}</a><a class="btn b3" href="#t-${p.id}">${T(['Topic page & tests','टॉपिक पेज एवं टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');
+
+// Web notes
 let nSub='all',nQ='';
+function chips(id,cur,fn,extra){
+  $(id).innerHTML=(extra||'')+['all',...KEYS].map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===cur}">${T(k==='all'?['All','सभी']:S[k].sh)}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)};
+}
 function renderNotes(){
   const q=nQ.trim().toLowerCase();
   const list=N.filter(n=>{if(nSub!=='all'&&n[0]!==nSub)return false;if(!q)return true;return [...S[n[0]].n,...n[1],...n[2].flat()].join(' ').toLowerCase().includes(q)});
@@ -804,10 +729,15 @@ function renderNotes(){
 function setN(k){nSub=k;chips('nch',k,setN);renderNotes()}
 $('srch').addEventListener('input',e=>{nQ=e.target.value;renderNotes()});
 
-// Practice
+// Practice (instant answers)
 let P={};
 function updScore(){const t=P.c+P.w;$('psC').textContent=P.c;$('psW').textContent=P.w;$('psA').textContent=t?Math.round(P.c/t*100)+'%':'–'}
-function startP(s){P={s,deck:shuffle(Q.filter(q=>s==='all'||q.s===s)).map(shq),i:0,c:0,w:0,ans:null};chips('pch',s,startP);renderP()}
+function startP(s){
+  const pool=(s==='all'?Q:TP[s]?tq(s):sq(s)).filter(q=>!q.dep);
+  P={s,deck:shuffle(pool).map(shq),i:0,c:0,w:0,ans:null};
+  chips('pch',TP[s]?'':s,startP,TP[s]?`<button class="chip u" data-k="${s}" aria-pressed="true">${T(TP[s].t)}</button>`:'');
+  renderP();
+}
 function renderP(){
   const box=$('qc'),n=P.deck.length;updScore();
   if(P.i>=n){
@@ -817,19 +747,19 @@ function renderP(){
     $('pAgain').onclick=()=>startP(P.s);return;
   }
   const q=P.deck[P.i];
-  box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${P.i+1} of ${n}`,`प्रश्न ${P.i+1} / ${n}`])}</span><span class="tag u">${T(S[q.s].sh)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div><p class="qq t">${T(q.q)}</p><div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
+  box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${fmt(P.i+1)} of ${fmt(n)}`,`प्रश्न ${fmt(P.i+1)} / ${fmt(n)}`])}</span><span class="tag u">${qtag(q)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div>${qh(q)}<div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
   $('pOpts').onclick=e=>{
     const b=e.target.closest('.opt');if(!b||P.ans!==null)return;
     const k=+b.dataset.i;P.ans=k;const right=k===q.a;right?P.c++:P.w++;
     mark($('pOpts'),q.a,k);
-    $('pFb').innerHTML=fbox(right,q.r)+`<button class="btn b1 u nx" id="pNext">${T(P.i+1<n?['Next question','अगला प्रश्न']:['See result','परिणाम देखें'])}</button>`;
+    $('pFb').innerHTML=fbox(right,q)+`<button class="btn b1 u nx" id="pNext">${T(P.i+1<n?['Next question','अगला प्रश्न']:['See result','परिणाम देखें'])}</button>`;
     $('pNext').onclick=()=>{P.i++;P.ans=null;renderP()};
     updScore();$('pNext').focus({preventScroll:true});
   };
 }
 
-// Timed test engine, shared by the Mock test and Tests pages
-const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+// Timed test engine
+const mmss=s=>`${s>=3600?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function makeRunner(box,idle,againLabel){
   const R={st:'idle'};let tick=null;
   const time=()=>{
@@ -838,10 +768,9 @@ function makeRunner(box,idle,againLabel){
     if(el){el.textContent=mmss(s);el.classList.toggle('low',s<=60)}
     if(left<=0)finish();
   };
-  function start(qs,mins,neg,title){
-    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),cur:0,conf:false,qconf:false,end:Date.now()+mins*60000,neg,title});
+  function start(qs,m,neg,title){
+    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),cur:0,conf:false,qconf:false,end:Date.now()+m*60000,neg,title});
     clearInterval(tick);tick=setInterval(time,1000);render();
-    box.scrollIntoView({block:'start'});
   }
   function finish(){clearInterval(tick);R.st='done';render()}
   function render(){
@@ -850,10 +779,11 @@ function makeRunner(box,idle,againLabel){
     if(R.st==='run'){
       const q=R.qs[R.cur],done=R.ans.filter(a=>a!==null).length;
       box.innerHTML=`${head}<div class="mtop"><span class="tm" role="timer">--:--</span><span class="u mut">${T([`Answered ${done} of ${n}`,`उत्तर दिए: ${done} / ${n}`])}</span></div>
-<div class="pal">${R.qs.map((_,i)=>`<button class="pb${R.ans[i]!==null?' a':''}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
-<p class="u mut" style="margin:6px 0 0">${T([`Question ${R.cur+1}`,`प्रश्न ${R.cur+1}`])} · ${T(S[q.s].sh)}</p>
-<p class="qq t">${T(q.q)}</p><div>${opts(q,R.ans[R.cur])}</div>
+<p class="u mut" style="margin:10px 0 0">${T([`Question ${R.cur+1} of ${n}`,`प्रश्न ${R.cur+1} / ${n}`])} · ${qtag(q)}</p>
+${qh(q)}<div>${opts(q,R.ans[R.cur])}</div>
 <div class="mnav"><button class="btn b3 u" data-act="prev"${R.cur===0?' disabled':''}>${T(['Previous','पिछला'])}</button><button class="btn b3 u" data-act="next"${R.cur===n-1?' disabled':''}>${T(['Next','अगला'])}</button><button class="btn b1 u msub" data-act="sub">${T(R.conf?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Submit test','टेस्ट जमा करें'])}</button></div>
+<p class="u mut" style="margin:18px 0 0;font-size:15px">${T(['Jump to a question','किसी प्रश्न पर जाएँ'])}</p>
+<div class="pal">${R.qs.map((_,i)=>`<button class="pb${R.ans[i]!==null?' a':''}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
 <button class="lnk u" data-act="quit">${T(R.qconf?['Tap again to quit without a result','बिना परिणाम छोड़ने के लिए फिर टैप करें']:['Quit test','टेस्ट छोड़ें'])}</button>`;
       time();return;
     }
@@ -862,7 +792,7 @@ function makeRunner(box,idle,againLabel){
     box.innerHTML=`${head}<h3 class="t">${T(['Your result','आपका परिणाम'])}</h3><span class="big">${sc}<small> / ${n}</small></span>
 <div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
 <p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
-<details class="rev"><summary class="u">${T(['Review answers','उत्तर देखें'])}</summary>${R.qs.map((q,i)=>{const a=R.ans[i],st=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${st[1]}">${T(st[0])}</b>${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p><p class="qq t">${T(q.q)}</p><p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p><p class="t mut">${T(q.r)}</p></div>`}).join('')}</details>
+<details class="rev"><summary class="u">${T(['Review answers','उत्तर देखें'])}</summary>${R.qs.map((q,i)=>{const a=R.ans[i],s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}</div>`}).join('')}</details>
 <button class="btn b1 u" data-act="again">${T(againLabel)}</button>`;
   }
   box.addEventListener('click',e=>{
@@ -870,7 +800,7 @@ function makeRunner(box,idle,againLabel){
     const b=e.target.closest('button');if(!b||!box.contains(b))return;
     if(R.st==='run'){
       if(b.classList.contains('opt')){const i=+b.dataset.i;R.ans[R.cur]=R.ans[R.cur]===i?null:i;R.conf=R.qconf=false;render();return}
-      if(b.dataset.go!=null){R.cur=+b.dataset.go;R.conf=R.qconf=false;render();return}
+      if(b.dataset.go!=null){R.cur=+b.dataset.go;R.conf=R.qconf=false;render();box.scrollIntoView({block:'start'});return}
       const a=b.dataset.act;
       if(a==='prev'&&R.cur>0){R.cur--;R.conf=R.qconf=false;render()}
       else if(a==='next'&&R.cur<R.qs.length-1){R.cur++;R.conf=R.qconf=false;render()}
@@ -883,33 +813,32 @@ function makeRunner(box,idle,againLabel){
   return {render,start,R};
 }
 
-// Mock test
-const MC={n:10,neg:true};
-const mock=makeRunner($('mc'),(box,start)=>{
-  box.innerHTML=`<h3 class="t">${T(['Set up your test','अपना टेस्ट सेट करें'])}</h3>
-<p class="lbl u">${T(['Number of questions','प्रश्नों की संख्या'])}</p>
-<div class="chips" id="mN">${[10,25,50].map(v=>`<button class="chip" data-v="${v}" aria-pressed="${MC.n===v}">${v}</button>`).join('')}</div>
-<p class="u mut">${T([`Time: ${MC.n} minutes`,`समय: ${MC.n} मिनट`])}</p>
-<label class="tg"><input type="checkbox" id="mNeg"${MC.neg?' checked':''}><span class="t">${T(['Negative marking: −⅓ mark per wrong answer','नेगेटिव मार्किंग: हर गलत उत्तर पर −⅓ अंक'])}</span></label>
-<button class="btn b1 u" id="mGo">${T(['Start test','टेस्ट शुरू करें'])}</button>`;
-  box.querySelector('#mN').onclick=e=>{const b=e.target.closest('button');if(b){MC.n=+b.dataset.v;mock.render()}};
-  box.querySelector('#mNeg').onchange=e=>{MC.neg=e.target.checked};
-  box.querySelector('#mGo').onclick=()=>start(shuffle(Q).slice(0,MC.n),MC.n,MC.neg,null);
-},['Take another test','एक और टेस्ट दें']);
-
 // Tests page
-let TNEG=true;
-const tests=makeRunner($('tc'),(box)=>{
-  box.innerHTML=`<label class="tg" style="margin-top:0"><input type="checkbox" id="tNeg"${TNEG?' checked':''}><span class="t">${T(['Negative marking: −⅓ mark per wrong answer','नेगेटिव मार्किंग: हर गलत उत्तर पर −⅓ अंक'])}</span></label>
-<div class="tl">${TESTS.map((t,i)=>`<div class="tcard"><span class="ab">V${i+1}</span><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${t.qs.length} questions · ${t.qs.length} minutes`,`${t.qs.length} प्रश्न · ${t.qs.length} मिनट`])}</p></div><button class="btn b1 u" data-start="${t.id}">${T(['Start test','टेस्ट शुरू करें'])}</button></div>`).join('')}</div>
-<p class="mut t" style="margin-top:16px">${T(['Questions are in English, as in the PDF notes.','प्रश्न अंग्रेज़ी में हैं, जैसे PDF नोट्स में।'])}</p>`;
+let TSUB='all',TNEG=true;
+const SIZES=[[20,['Mini test','मिनी टेस्ट']],[50,['Quick test','क्विक टेस्ट']],[100,['Large test','लार्ज टेस्ट']],[200,['Full test · NORCET pattern','फुल टेस्ट · NORCET पैटर्न']]];
+const pool=()=>Q.filter(q=>!q.dep&&(TSUB==='all'||q.s===TSUB));
+const tests=makeRunner($('tc'),box=>{
+  const p=pool().length;
+  box.innerHTML=`<h2 class="t">${T(['Mixed tests','मिक्स्ड टेस्ट'])}</h2>
+<p class="lbl u">${T(['Questions from','प्रश्न किससे'])}</p>
+<div class="chips" id="tS">${['all',...KEYS].filter(k=>k==='all'||sq(k).length>=20).map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===TSUB}">${T(k==='all'?['All subjects','सभी विषय']:S[k].sh)}</button>`).join('')}</div>
+<label class="tg"><input type="checkbox" id="tNeg"${TNEG?' checked':''}><span class="t">${T(['Negative marking: −⅓ mark per wrong answer','नेगेटिव मार्किंग: हर गलत उत्तर पर −⅓ अंक'])}</span></label>
+<div class="tl">${SIZES.map(([n,l])=>{const ok=p>=n;return `<div class="tcard"><span class="ab">${n}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${n} questions · ${mins(n)} minutes`,`${n} प्रश्न · ${mins(n)} मिनट`])}</p></div><button class="btn b1 u" data-mix="${n}"${ok?'':' disabled'}>${T(ok?['Start','शुरू करें']:[`Only ${p} questions`,`सिर्फ़ ${p} प्रश्न`])}</button></div>`}).join('')}</div>
+<p class="mut t" style="margin-top:14px">${T([`${fmt(p)} questions in this pool, picked at random each time. Time follows the NORCET pace of 0.9 minutes per question.`,`इस पूल में ${fmt(p)} प्रश्न, हर बार रैंडम चुने जाते हैं। समय NORCET की गति पर: हर प्रश्न के लिए 0.9 मिनट।`])}</p>
+<h2 class="t" style="margin-top:36px">${T(['Topic tests','टॉपिक टेस्ट'])}</h2>
+${PK.map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{const n=tq(t.id).length;return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T(['20 questions','20 प्रश्न'])}</a><a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a></div></div>`}).join('')}</div>`).join('')}`;
+  box.querySelector('#tS').onclick=e=>{const b=e.target.closest('button');if(b){TSUB=b.dataset.k;tests.render()}};
   box.querySelector('#tNeg').onchange=e=>{TNEG=e.target.checked};
-  box.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startTest(b.dataset.start));
+  box.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.mix,l=SIZES.find(s=>s[0]===n)[1],sub=TSUB==='all'?['All subjects','सभी विषय']:S[TSUB].sh;
+    tests.start(shuffle(pool()).slice(0,n),mins(n),TNEG,[`${l[0]} · ${sub[0]}`,`${l[1]} · ${sub[1]}`]);
+    box.scrollIntoView({block:'start'});
+  });
 },['All tests','सभी टेस्ट']);
-function startTest(id){const t=TESTS.find(x=>x.id===id);if(t)tests.start(t.items,t.qs.length,TNEG,t.t)}
-
-// PDF notes page
-$('pdfList').innerHTML=PDFS.map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>FON</b><span>Vol ${p.v}</span></div><div><span class="tag u">${T([`Volume ${p.v} of 4`,`खंड ${p.v} / 4`])}</span><h3 class="t">${T(p.t)}</h3><p class="chs">${p.ch.join(' · ')}</p><p class="pm u">${T([`${p.pg} pages · 20 MCQs · ${p.kb} KB`,`${p.pg} पेज · 20 MCQ · ${p.kb} KB`])}</p></div><div class="pbt u"><a class="btn b1" href="${p.f}" target="_blank" rel="noopener">${T(['Open PDF','PDF खोलें'])}</a><a class="btn b3" href="#test-${p.test}">${T(['Take the test','टेस्ट दें'])}</a></div></article>`).join('');
+function startTopicTest(id,size){
+  const t=TP[id],all=tq(id),qs=size==='all'?all:shuffle(all.filter(q=>!q.dep)).slice(0,20);
+  tests.start(qs,mins(qs.length),TNEG,[`${t.t[0]} · ${size==='all'?'Full test':'Quick test'}`,`${t.t[1]} · ${size==='all'?'पूरा टेस्ट':'क्विक टेस्ट'}`]);
+}
 
 // Study plan
 const PLAN=[
@@ -918,30 +847,38 @@ const PLAN=[
  [5,5,['Week 5','सप्ताह 5'],['OBG + paediatrics','प्रसूति + बाल रोग'],['obg','ped']],
  [6,6,['Week 6','सप्ताह 6'],['Community health + mental health','सामुदायिक स्वास्थ्य + मानसिक स्वास्थ्य'],['chn','mhn']],
  [7,7,['Week 7','सप्ताह 7'],['Critical care + weak topics','क्रिटिकल केयर + कमज़ोर विषय'],['ccn']],
- [8,8,['Week 8','सप्ताह 8'],['Full mock tests and error review','पूरे मॉक टेस्ट और गलतियों की समीक्षा'],[]]
+ [8,8,['Week 8','सप्ताह 8'],['Full 200-question tests and error review','फुल 200 प्रश्न टेस्ट और गलतियों की समीक्षा'],[]]
 ];
-$('plan').innerHTML=PLAN.map(([a,b,w,t,ks],i)=>`<div class="gr"><div class="gl"><b class="t">${T(t)}</b><span class="u mut">${T(w)}${ks.length?' · '+ks.map(k=>`<a href="#subject-${k}">${T(S[k].sh)}</a>`).join(', '):` · <a href="#mock">${T(['Mock test','मॉक टेस्ट'])}</a>`}</span></div><div class="gt"><i class="${i===PLAN.length-1?'last':''}" style="left:${(a-1)/8*100}%;width:calc(${(b-a+1)/8*100}% - 3px)"></i></div></div>`).join('');
+$('plan').innerHTML=PLAN.map(([a,b,w,t,ks],i)=>`<div class="gr"><div class="gl"><b class="t">${T(t)}</b><span class="u mut">${T(w)}${ks.length?' · '+ks.map(k=>`<a href="#subject-${k}">${T(S[k].sh)}</a>`).join(', '):` · <a href="#tests">${T(['Tests','टेस्ट'])}</a>`}</span></div><div class="gt"><i class="${i===PLAN.length-1?'last':''}" style="left:${(a-1)/8*100}%;width:calc(${(b-a+1)/8*100}% - 3px)"></i></div></div>`).join('');
 
 // Router
-const PAGES=['home','subjects','notes','pdfs','practice','tests','mock','study-plan','about'];
+const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about'];
 function route(){
-  let h=decodeURIComponent(location.hash.slice(1))||'home',page=h,sub=null;
-  if(h.startsWith('subject-')){page='subject';sub=h.slice(8)}
-  else if(h.startsWith('practice-')){page='practice';sub=h.slice(9)}
-  else if(h.startsWith('test-')){page='tests';sub=h.slice(5)}
-  if(page==='subject'&&!S[sub])page='subjects';
-  if(page!=='subject'&&!PAGES.includes(page))page='home';
+  const h=decodeURIComponent(location.hash.slice(1))||'home';let page=h,arg=null;
+  if(h==='mock')page='tests';
+  else if(h.startsWith('subject-')){page='subject';arg=h.slice(8);if(!S[arg])page='subjects'}
+  else if(h.startsWith('t-')){page='topic';arg=h.slice(2);if(!TP[arg])page='pdfs'}
+  else if(h.startsWith('practice-')){page='practice';arg=h.slice(9)}
+  else if(h.startsWith('test-')){page='tests';arg=h.slice(5)}
+  else if(!PAGES.includes(page))page='home';
   document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
-  const navKey=page==='subject'?'subjects':page;
+  const navKey=page==='subject'||page==='topic'?'subjects':page;
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.p===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(page==='subject')renderSubject(sub);
-  if(page==='practice'&&sub&&S[sub])startP(sub);
-  if(page==='tests'&&sub&&tests.R.st!=='run')startTest(sub);
+  if(page==='subject')renderSubject(arg);
+  if(page==='topic')renderTopic(arg);
+  if(page==='practice'&&arg&&(S[arg]||TP[arg]))startP(arg);
+  if(page==='tests'&&arg){
+    if(tests.R.st!=='run'){
+      if(arg.startsWith('sub-')){const k=arg.slice(4);if(S[k]){TSUB=k;tests.R.st='idle';tests.render()}}
+      else{const m=arg.match(/^(.+)-(20|all)$/);if(m&&TP[m[1]])startTopicTest(m[1],m[2])}
+    }
+    try{history.replaceState(null,'','#tests')}catch(e){}
+  }
   window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',route);
 
-setN('all');startP('all');mock.render();tests.render();route();
+setN('all');startP('all');tests.render();route();
 }
 </script>
 </body>
