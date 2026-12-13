@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "in.mynursings.twa",
+        "sha256_cert_fingerprints": ["C9:AA:87:FC:8C:8B:02:C5:26:B9:4C:62:DE:03:49:50:FA:9F:44:6F:7E:61:77:EE:E0:EA:04:1B:59:3E:DB:23"]
+      }
+    }]
