@@ -1,0 +1,34 @@
+rules_version = '2';
+// My Nursing - who can read what in the database.
+// Only the payment functions (server) can write plans and payments.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function plans() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function hasSubject(s) {
+      let p = plans();
+      return (p.get('all', null) != null && p.all > request.time)
+          || (p.get('subjects', {}).get(s, null) != null && p.subjects[s] > request.time);
+    }
+
+    // a student can read only their own plan record
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // full question banks: only students with a valid plan for that subject
+    match /banks/{topic} {
+      allow read: if request.auth != null
+                  && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+                  && hasSubject(resource.data.s);
+      allow write: if false;
+    }
+
+    match /payments/{id} {
+      allow read, write: if false;
+    }
+  }
+}

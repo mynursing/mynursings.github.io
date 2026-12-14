@@ -1,0 +1,18 @@
+rules_version = '2';
+// My Nursing - full PDF notes are stored as full/<subject>/<file>.pdf
+// and can be read only by logged-in students with a valid plan for that subject.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function hasSubject(s) {
+      let p = firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+      return (p.get('all', null) != null && p.all > request.time)
+          || (p.get('subjects', {}).get(s, null) != null && p.subjects[s] > request.time);
+    }
+
+    match /full/{subject}/{file} {
+      allow read: if request.auth != null && hasSubject(subject);
+      allow write: if false;
+    }
+  }
+}

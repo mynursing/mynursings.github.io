@@ -1,0 +1,5 @@
+_local_paid
+_paid_export/
+firebase/functions/node_modules/
+firebase/.firebase/
+firebase/service-account*.json

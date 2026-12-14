@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://mynursings.in", "https://www.mynursings.in", "http://localhost:8765"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]
