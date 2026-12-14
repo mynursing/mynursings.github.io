@@ -9,11 +9,11 @@
  */
 window.MN_CONFIG = {
   FIREBASE: {
-    apiKey: '',              // from Firebase console > Project settings > Your apps > Web app
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    appId: ''
+    apiKey: 'AIzaSyALfERf41gCaOdwy8V8DwJ5dGaU6cl6EXQ',   // from Firebase console > Project settings > Your apps > Web app
+    authDomain: 'mynursing.firebaseapp.com',
+    projectId: 'mynursing',
+    storageBucket: 'mynursing.firebasestorage.app',
+    appId: '1:35897305266:web:d25ddc8bbea78dafd981ab'
   },
   REGION: 'asia-south1',     // where the payment functions run (Mumbai)
   PRICES: { subject: 99, all: 799 },   // rupees
