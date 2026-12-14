@@ -28,7 +28,7 @@ Change prices in **two** places: `paid-config.js` (shown on the site) and
 - `tools/split_content.py` - re-creates the free/paid split when you add new notes or questions.
 
 The **paid content** (full PDFs + full question bank) is in the private zip
-"My Nursing paid content (private)". Never upload it to GitHub.
+"My Nursing paid content PRIVATE.zip". Never upload it to GitHub.
 
 ## Step 1 - Firebase (login, database, file storage, payment functions)
 
