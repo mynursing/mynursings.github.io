@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # My Nursing - paid plans setup. Run in Google Cloud Shell (works from a tablet):
 #
-#   git clone -b paid-version https://github.com/mynursing/mynursings.github.io mn && bash mn/firebase/setup.sh
+#   git clone --depth 1 https://github.com/mynursing/mynursings.github.io mn && bash mn/firebase/setup.sh
 #
 # Before running, upload "My Nursing paid content PRIVATE.zip" to Cloud Shell
 # (three-dot menu > Upload). Safe to run again: it updates what is already there.
-# Run it again later to switch Razorpay from test keys to live keys.
+# To change only the Razorpay keys (e.g. test -> live), run: bash mn/firebase/set-keys.sh
 set -euo pipefail
 
 PROJECT=mynursing
@@ -64,42 +64,4 @@ if ! ask "Do you have your Razorpay Key Id and Key Secret ready?"; then
   exit 0
 fi
 
-for S in RAZORPAY_KEY_ID RAZORPAY_KEY_SECRET; do
-  if has_secret "$S" && ! ask "$S is already saved. Replace it (for example test -> live keys)?"; then
-    continue
-  fi
-  warn "Paste your $S below and press Enter (the text stays hidden)."
-  firebase functions:secrets:set "$S" --project "$PROJECT"
-done
-
-if ! has_secret RAZORPAY_WEBHOOK_SECRET; then
-  TMP="$(mktemp)"; openssl rand -hex 24 | tr -d '\n' > "$TMP"
-  firebase functions:secrets:set RAZORPAY_WEBHOOK_SECRET --data-file="$TMP" --project "$PROJECT" >/dev/null
-  rm -f "$TMP"
-fi
-
-(cd functions && npm install --no-audit --no-fund --loglevel=error)
-
-deploy_functions() { firebase deploy --only functions --force --project "$PROJECT"; }
-if ! deploy_functions; then
-  warn "Deploy failed. Giving the build account the permission new projects often lack, then retrying..."
-  NUM="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
-  gcloud projects add-iam-policy-binding "$PROJECT" \
-    --member="serviceAccount:${NUM}-compute@developer.gserviceaccount.com" \
-    --role="roles/cloudbuild.builds.builder" --condition=None >/dev/null
-  sleep 60
-  deploy_functions
-fi
-ok "payment functions are live"
-
-WH="$(gcloud secrets versions access latest --secret=RAZORPAY_WEBHOOK_SECRET --project "$PROJECT")"
-say "ALL DONE. Last step in the Razorpay dashboard"
-cat <<EOF
-Razorpay > Account & Settings > Webhooks > Add new webhook:
-
-  Webhook URL:     https://$REGION-$PROJECT.cloudfunctions.net/razorpayWebhook
-  Secret:          $WH
-  Active events:   order.paid   (tick only this one)
-
-Copy the URL and secret from here into Razorpay (do not send the secret to anyone).
-EOF
+exec bash "$HERE/set-keys.sh"

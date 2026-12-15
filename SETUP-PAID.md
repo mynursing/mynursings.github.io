@@ -1,7 +1,6 @@
 # Paid plans for mynursings.in - setup guide
 
-This branch (`paid-version`) adds login, plans and locked content. The live site is not
-affected until this branch is merged into `main`.
+This adds login, plans and locked content. It went live on `main` on 15 December 2026.
 
 ## What is free and what is paid
 
@@ -61,7 +60,7 @@ Done once, and again whenever you change rules, functions or paid content. No co
 3. Paste this one line and press Enter:
 
 ```
-git clone -b paid-version https://github.com/mynursing/mynursings.github.io mn && bash mn/firebase/setup.sh
+git clone --depth 1 https://github.com/mynursing/mynursings.github.io mn && bash mn/firebase/setup.sh
 ```
 
 The script (`firebase/setup.sh`):
@@ -91,11 +90,13 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
 
 ## Step 6 - Test, then launch
 
-1. Open the site from this branch locally, log in, buy a plan with Razorpay **test** payment
-   details, check that notes and big tests unlock.
-2. Run `bash ~/mn/firebase/setup.sh` again in Cloud Shell, answer **y** to replace the keys,
-   and paste your **Live** keys. Add the webhook in Razorpay Live mode too.
-3. Merge `paid-version` into `main` - the site goes live with plans.
+1. The site is live with plans (merged into `main` on 15 Dec 2026) while Razorpay is in
+   **Test Mode**. Log in, buy a plan with Razorpay **test** payment details (UPI
+   `success@razorpay`), check that notes and big tests unlock.
+2. After Razorpay activates the account, generate **Live** keys and run
+   `bash ~/mn/firebase/set-keys.sh` in Cloud Shell. It checks the keys with Razorpay, saves them,
+   makes a new webhook secret and redeploys. Then add the webhook in Razorpay **Live** mode
+   with the URL and secret it prints.
 
 ## Important before launch
 
