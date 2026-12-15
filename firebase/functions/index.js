@@ -124,9 +124,20 @@ exports.razorpayWebhook = onRequest({secrets: [KEY_ID, KEY_SECRET, WEBHOOK_SECRE
   try {
     const ev = req.body || {};
     if (ev.event === 'order.paid') {
-      const order = ev.payload.order.entity, pay = ev.payload.payment.entity;
-      if (order.notes && order.notes.uid && order.notes.plan) {
-        await grant(order.notes.uid, order.notes.plan, pay.id, order.id, pay.amount);
+      const p = ev.payload || {};
+      const orderId = p.order && p.order.entity && p.order.entity.id;
+      const paymentId = p.payment && p.payment.entity && p.payment.entity.id;
+      if (orderId && paymentId) {
+        // Ask Razorpay itself instead of trusting the message, so only a real,
+        // completed payment can unlock a plan (even if the webhook secret leaked).
+        const [order, pay] = await Promise.all([
+          razorpay('/orders/' + encodeURIComponent(orderId)),
+          razorpay('/payments/' + encodeURIComponent(paymentId)),
+        ]);
+        if (order.status === 'paid' && pay.status === 'captured' && pay.order_id === order.id &&
+            order.notes && order.notes.uid && order.notes.plan) {
+          await grant(order.notes.uid, order.notes.plan, pay.id, order.id, pay.amount);
+        }
       }
     }
     res.status(200).send('ok');
