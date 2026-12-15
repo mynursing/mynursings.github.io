@@ -19,5 +19,5 @@ window.MN_CONFIG = {
   PRICES: { subject: 99, all: 799 },   // rupees
   DAYS: { subject: 365, all: 365 },    // validity of each plan
   FREE_TEST_SIZE: 20,        // free tests have this many questions
-  CONTACT_EMAIL: ''          // shown on plan and account pages for payment help
+  CONTACT_EMAIL: 'strangegroup01@gmail.com'          // shown on plan and account pages for payment help
 };
