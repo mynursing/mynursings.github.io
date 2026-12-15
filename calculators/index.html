@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nursing Calculators – IV Drip Rate, Drug Dose, GCS, EDD, BMI &amp; Normal Lab Values | My Nursing</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0c4f58">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Free nursing calculators in English and Hindi: normal laboratory values, IV drip rate, drug dosage (D/H × Q), infusion mL/hr, BMI, intake-output fluid balance, Glasgow Coma Scale, EDD by Naegele's rule and paediatric dose. With step-by-step working for NORCET and staff nurse exams.">
+<link rel="canonical" href="https://mynursings.in/calculators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Nursing">
+<meta property="og:title" content="Nursing Calculators &amp; Normal Lab Values | My Nursing">
+<meta property="og:description" content="IV drip rate, drug dose, GCS, EDD, BMI, fluid balance, paediatric dose and normal lab values — with step-by-step working, in English and Hindi.">
+<meta property="og:url" content="https://mynursings.in/calculators/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.lang=localStorage.getItem('np-lang')||'both'}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d20);--ink:light-dark(#0f2a2e,#e6f2f2);--mut:light-dark(#4b6467,#9db9bb);--tl:#0c4f58;--tl2:light-dark(#0c4f58,#0a3a41);--tx:light-dark(#0c4f58,#86d6da);--ce:light-dark(#e4f2f1,#11302f);--card:light-dark(#fff,#13292c);--ln:light-dark(#cde2e1,#24464a);--co:light-dark(#cc3339,#ff7a7a);--ok:light-dark(#0f7a5a,#4fd1a5);--am:light-dark(#9a5b00,#ffc46b);--amb:light-dark(#fff4e0,#3a2a10);--rdb:light-dark(#fdeceb,#3a1a1c);--okb:light-dark(#e2f4ec,#0f362b)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Mukta,sans-serif;line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+html[data-lang=en] .hi,html[data-lang=hi] .en{display:none}
+html[data-lang=both] .hi{display:none}
+html[data-lang=both] .t>.hi{display:block;font-size:.86em;opacity:.8;margin-top:.1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:16px}
+.b1{background:#cc3339;color:#fff}.b3{background:var(--ce);color:var(--ink)}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:relative;z-index:5;background:var(--tl2);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid #ffffff1f}
+.hd{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.brand{display:flex;gap:10px;align-items:center;font:700 22px/1 'Baloo 2',sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:2px;overflow-x:auto;order:3;width:100%;margin-inline:-8px}
+@media(min-width:1000px){nav{order:0;width:auto;margin:0}}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 11px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px}
+nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:#0c4f58}
+.lang{display:flex;background:#ffffff1f;border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-height:42px;padding:0 13px;border-radius:999px;font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:#0c4f58}
+
+.ph{background:var(--tl2);color:#fff;padding-top:clamp(26px,4vw,48px);padding-bottom:clamp(26px,4vw,48px)}
+.ph h1{font-size:clamp(32px,5vw,46px)}.ph p{opacity:.92;max-width:44em;margin:10px 0 0}
+
+/* tool picker */
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.pk{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--ln);text-decoration:none;color:var(--ink);font-weight:700;line-height:1.25;transition:transform .15s,border-color .15s}
+.pk:hover{transform:translateY(-2px);border-color:var(--tx)}
+.pk svg{width:38px;height:38px;flex:none}
+.pk[aria-current=true]{background:var(--tl);border-color:var(--tl);color:#fff}
+.pk[aria-current=true] .ic1{fill:#fff}.pk[aria-current=true] .ic2{fill:#ffb3b0}
+.ic1{fill:#0c4f58}.ic2{fill:#cc3339}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ic1{fill:#86d6da}}
+body.open .pick{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:thin}
+body.open .pk{flex:none;flex-direction:row;align-items:center;padding:8px 14px 8px 10px;border-radius:999px;font-size:15px}
+body.open .pk svg{width:26px;height:26px}
+body.open .pk .hi{display:none}
+html[data-lang=hi] body.open .pk .hi{display:inline}
+body.open .intro{display:none}
+
+/* panels */
+.tool{margin-top:22px}
+.th{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.th h2{color:var(--tx)}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:20px;padding:clamp(16px,2.4vw,24px)}
+.g2{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.f{display:block}
+.f>.lb{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f>.lb.t>.hi{font-weight:500}
+.ip{display:flex;align-items:stretch;border:1.5px solid var(--ln);border-radius:14px;background:var(--bg);overflow:hidden}
+.ip:focus-within{border-color:var(--tx);box-shadow:0 0 0 3px light-dark(#0c4f5822,#86d6da33)}
+.ip input,.ip select{flex:1 1 auto;width:100%;min-height:50px;border:0;background:transparent;padding:0 14px;font-size:18px;outline:none}
+.ip select{font-size:16px;font-weight:600;cursor:pointer}
+.ip .un{flex:none;display:flex;align-items:center;padding:0 14px;color:var(--mut);font-weight:600;font-size:15px;background:var(--ce);white-space:nowrap}
+.ip .us{flex:none;width:auto;max-width:48%;border-left:1.5px solid var(--ln);background:var(--ce);font-size:15px;padding:0 10px}
+.ip input[type=date]{font-size:17px}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--tl);border-color:var(--tl);color:#fff}
+.tabs{margin-bottom:16px}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+
+.res{margin-top:18px;border-radius:18px;background:var(--tl2);color:#fff;padding:18px 20px}
+.res.wait{background:var(--ce);color:var(--mut);font-weight:600}
+.big{font:800 clamp(36px,7vw,48px)/1 'Baloo 2',sans-serif}.big small{font:700 18px Mukta,sans-serif;opacity:.9;margin-left:6px}
+.rl{font-size:15px;opacity:.9;font-weight:600}
+.rg{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.rg>div{padding-top:4px}
+.sub{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff2e;font-size:16px}
+.sub p{margin:4px 0}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:15px;background:#fff;color:#0c4f58}
+.pill.ok{background:#d3f4e6;color:#0b5b43}.pill.am{background:#ffe7bf;color:#7a4800}.pill.rd{background:#ffd5d3;color:#9b1c22}
+.work{margin-top:14px;background:var(--ce);color:var(--ink);border-radius:14px;padding:12px 16px;font-size:15.5px}
+.work b{color:var(--tx)}.work p{margin:4px 0}
+.work summary{cursor:pointer;font-weight:700;color:var(--tx)}
+.warn{margin-top:12px;border-left:4px solid var(--co);background:var(--rdb);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:15.5px}
+.info{margin-top:12px;border-left:4px solid var(--tx);background:var(--ce);padding:10px 14px;border-radius:10px;font-size:15px}
+.safe{margin-top:18px;font-size:14.5px;color:var(--mut);border-top:1.5px dashed var(--ln);padding-top:12px}
+
+/* lab values */
+.lsrch{min-height:50px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);width:min(100%,420px);font-size:16px}
+.lg{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px;align-items:start}
+.lgc{background:var(--card);border:1.5px solid var(--ln);border-radius:18px;padding:16px 18px}
+.lgc h3{color:var(--tx);margin-bottom:6px}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-top:1px solid var(--ln);align-items:baseline}
+.lv:first-of-type{border-top:0}
+.lv .nm{font-weight:600;line-height:1.35}
+.lv .vl{font-weight:700;color:var(--tx);text-align:right;white-space:normal;max-width:15em;line-height:1.35}
+.lv .nt{grid-column:1/-1;font-size:14px;color:var(--mut);line-height:1.4}
+@media(max-width:420px){.lv{grid-template-columns:1fr}.lv .vl{text-align:left}}
+
+/* fluid */
+.io{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.ior{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center;margin-top:8px}
+.ior .nm{font-weight:600;font-size:15.5px;line-height:1.3}
+.ior input.nmi{min-height:44px;border:1.5px dashed var(--ln);border-radius:12px;background:var(--bg);padding:0 10px;font-size:15px}
+.ior .ip input{min-height:44px;font-size:17px;padding:0 10px}
+.tot{display:flex;justify-content:space-between;font-weight:800;margin-top:12px;padding-top:10px;border-top:1.5px solid var(--ln);font-size:17px}
+.addr{margin-top:10px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--ln);background:none;font-weight:700;font-size:14px;color:var(--tx)}
+
+/* gcs */
+.gcs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gcs fieldset{border:1.5px solid var(--ln);border-radius:18px;padding:12px 14px 14px;margin:0;background:var(--card)}
+.gcs legend{font:700 19px 'Baloo 2',sans-serif;color:var(--tx);padding:0 6px}
+.op{display:flex;gap:12px;align-items:center;padding:9px 12px;border:1.5px solid var(--ln);border-radius:14px;margin-top:8px;cursor:pointer;line-height:1.3;background:var(--bg)}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op .sc{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ce);font-weight:800}
+.op:has(input:checked){border-color:var(--tl);background:var(--ce)}
+.op:has(input:checked) .sc{background:var(--tl);color:#fff}
+.op:has(input:focus-visible){outline:3px solid var(--co);outline-offset:2px}
+.op small{display:block;color:var(--mut);font-size:13.5px}
+
+/* bmi scale */
+.scale{position:relative;margin-top:16px;height:16px;border-radius:999px;overflow:hidden;display:flex}
+.scale i{display:block;height:100%}
+.mk{position:relative;height:22px}
+.mk b{position:absolute;top:2px;width:4px;height:20px;border-radius:2px;background:#fff;transform:translateX(-2px);box-shadow:0 0 0 2px #0c4f58}
+.sl{display:flex;justify-content:space-between;font-size:12.5px;opacity:.85;margin-top:4px}
+
+/* milestones */
+.ms{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+.ms td{padding:8px 6px;border-top:1px solid var(--ln);vertical-align:top}
+.ms td:last-child{text-align:right;font-weight:700;color:var(--tx);min-width:7.5em}
+.ms tr.past td{opacity:.55}
+
+footer{background:var(--tl2);color:#fff;margin-top:40px}
+.fg{display:grid;gap:20px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.fg p{margin:6px 0 0;opacity:.9;font-size:15px}
+.fb2{font:700 22px 'Baloo 2',sans-serif}
+.fl{display:flex;flex-wrap:wrap;gap:4px 18px}.fl a{color:#fff;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+@media print{header,footer,.pick,.lang{display:none!important}.res{color:#000;background:#fff;border:2px solid #000}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="brand" href="/#home" aria-label="My Nursing home">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z" fill="#cc3339"/></svg>
+      <span>My Nursing</span>
+    </a>
+    <nav class="u" aria-label="Pages">
+      <a href="/#home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
+      <a href="/#subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a>
+      <a href="/#notes"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></a>
+      <a href="/#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
+      <a href="/#practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
+      <a href="/#tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a>
+      <a href="/calculators/" aria-current="page"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
+      <a href="/#plans"><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></a>
+      <a href="/#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
+      <a href="/#about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="hi" aria-pressed="false" lang="hi">हिं</button>
+      <button data-l="both" aria-pressed="true">EN+हिं</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">Nursing calculators</span><span class="hi" lang="hi">नर्सिंग कैलकुलेटर</span></h1>
+    <p class="t"><span class="en">Normal lab values and 7 bedside calculators, each with step-by-step working — useful on the ward and for exam sums.</span><span class="hi" lang="hi">सामान्य लैब मान और 7 कैलकुलेटर, हर एक में स्टेप-बाय-स्टेप हल — वार्ड और परीक्षा के प्रश्नों दोनों के लिए।</span></p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:22px">
+  <div class="wrap">
+    <div class="pick" id="pick" role="navigation" aria-label="Calculators">
+      <a class="pk t" href="#lab" data-t="lab"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="ic1" x="14" y="3" width="12" height="4" rx="2"/><path class="ic1" d="M15 7h10v24a5 5 0 0 1-10 0z" opacity=".25"/><path class="ic2" d="M15 19h10v12a5 5 0 0 1-10 0z"/><rect class="ic1" x="13.5" y="6" width="13" height="2.5" rx="1"/></svg><span class="en">Normal lab values</span><span class="hi" lang="hi">सामान्य लैब मान</span></a>
+      <a class="pk t" href="#iv" data-t="iv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="ic1" x="10" y="3" width="20" height="22" rx="5"/><rect x="14" y="9" width="12" height="2.5" rx="1" fill="#fff"/><rect x="14" y="14" width="8" height="2.5" rx="1" fill="#fff"/><rect class="ic1" x="18.5" y="25" width="3" height="5"/><path class="ic2" d="M20 30c3 4 4 5.5 4 7a4 4 0 0 1-8 0c0-1.5 1-3 4-7z"/></svg><span class="en">IV drip rate</span><span class="hi" lang="hi">IV ड्रिप रेट</span></a>
+      <a class="pk t" href="#dose" data-t="dose"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-45 20 20)"><rect class="ic1" x="6" y="14" width="28" height="12" rx="6"/><path class="ic2" d="M20 14h8a6 6 0 0 1 0 12h-8z"/></g></svg><span class="en">Drug dosage</span><span class="hi" lang="hi">दवा की खुराक</span></a>
+      <a class="pk t" href="#bmi" data-t="bmi"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="ic1" x="4" y="8" width="32" height="26" rx="7"/><path d="M11 22a9 9 0 0 1 18 0z" fill="#fff"/><path class="ic2" d="M20 22l4-7 1.2.7-4 7z"/></svg><span class="en">BMI</span><span class="hi" lang="hi">BMI</span></a>
+      <a class="pk t" href="#fluid" data-t="fluid"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ic1" d="M8 6h24l-3 28a3 3 0 0 1-3 2.6H14A3 3 0 0 1 11 34z"/><path d="M10.5 17h19l-1.9 16.5a1.5 1.5 0 0 1-1.5 1.3H13.9a1.5 1.5 0 0 1-1.5-1.3z" fill="#86d6da"/><path class="ic2" d="M20 9l5 5h-3v5h-4v-5h-3z"/></svg><span class="en">Fluid balance (I/O)</span><span class="hi" lang="hi">फ़्लूइड बैलेंस (I/O)</span></a>
+      <a class="pk t" href="#gcs" data-t="gcs"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ic1" d="M20 9C11 9 5 20 5 20s6 11 15 11 15-11 15-11S29 9 20 9z"/><circle cx="20" cy="20" r="6.5" fill="#fff"/><circle class="ic2" cx="20" cy="20" r="3.5"/></svg><span class="en">GCS</span><span class="hi" lang="hi">GCS</span></a>
+      <a class="pk t" href="#edd" data-t="edd"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="ic1" x="4" y="7" width="32" height="29" rx="5"/><rect class="ic2" x="4" y="7" width="32" height="8" rx="4"/><rect class="ic1" x="10" y="3" width="4" height="8" rx="2"/><rect class="ic1" x="26" y="3" width="4" height="8" rx="2"/><path d="M20 32s-7-4.3-7-9a3.6 3.6 0 0 1 7-1.4 3.6 3.6 0 0 1 7 1.4c0 4.7-7 9-7 9z" fill="#fff"/></svg><span class="en">EDD (due date)</span><span class="hi" lang="hi">EDD (प्रसव की तिथि)</span></a>
+      <a class="pk t" href="#ped" data-t="ped"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ic1" cx="20" cy="17" r="12"/><circle cx="15.5" cy="16" r="1.8" fill="#fff"/><circle cx="24.5" cy="16" r="1.8" fill="#fff"/><path d="M16 21.5a5 5 0 0 0 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path class="ic2" d="M20 5c2 0 3 1.4 3 2.6h-6C17 6.4 18 5 20 5z"/><rect class="ic2" x="11" y="31" width="18" height="6" rx="3"/></svg><span class="en">Paediatric dose</span><span class="hi" lang="hi">बाल चिकित्सा खुराक</span></a>
+    </div>
+    <p class="intro mut t" style="margin:18px 0 0"><span class="en">Choose a calculator above. Everything works on your phone, even without internet once the page has opened.</span><span class="hi" lang="hi">ऊपर से कोई कैलकुलेटर चुनें। सब कुछ आपके फ़ोन पर चलता है — पेज एक बार खुलने के बाद बिना इंटरनेट के भी।</span></p>
+
+<!-- ================= NORMAL LAB VALUES ================= -->
+<section class="tool" id="p-lab" data-tool="lab" hidden aria-labelledby="h-lab">
+  <div class="th"><h2 id="h-lab" class="t"><span class="en">Normal laboratory values</span><span class="hi" lang="hi">सामान्य प्रयोगशाला मान</span></h2></div>
+  <input class="lsrch" id="labQ" type="search" placeholder="Search: potassium, INR, सोडियम…" aria-label="Search lab values">
+  <div class="seg u" id="labC" style="margin-top:12px"></div>
+  <p class="info t"><span class="en">Adult values unless marked. Ranges differ slightly between laboratories and textbooks — on the ward, follow the range printed on your lab report; in exams, follow your main textbook. M = male, F = female.</span><span class="hi" lang="hi">जब तक अलग न लिखा हो, मान वयस्कों के हैं। अलग-अलग लैब और किताबों में रेंज थोड़ी अलग हो सकती है — वार्ड में अपनी लैब रिपोर्ट पर छपी रेंज मानें; परीक्षा में अपनी मुख्य किताब। पु = पुरुष, म = महिला।</span></p>
+  <div class="lg" id="labG"></div>
+  <p class="mut" id="labNone" hidden style="margin-top:16px"><span class="en">No match. Try another word.</span><span class="hi" lang="hi">कुछ नहीं मिला। कोई दूसरा शब्द लिखें।</span></p>
+</section>
+
+<!-- ================= IV DRIP RATE ================= -->
+<section class="tool" id="p-iv" data-tool="iv" hidden aria-labelledby="h-iv">
+  <div class="th"><h2 id="h-iv" class="t"><span class="en">IV drip rate calculator</span><span class="hi" lang="hi">IV ड्रिप रेट कैलकुलेटर</span></h2></div>
+  <div class="card">
+    <div class="seg u tabs" data-seg="ivMode"><button data-v="rate" aria-pressed="true"><span class="en">Find drops/min</span><span class="hi" lang="hi">बूँद/मिनट निकालें</span></button><button data-v="time" aria-pressed="false"><span class="en">Find time to finish</span><span class="hi" lang="hi">समय निकालें</span></button></div>
+    <div class="g2">
+      <label class="f"><span class="lb t"><span class="en">Volume to infuse</span><span class="hi" lang="hi">चढ़ाने की मात्रा</span></span><span class="ip"><input id="ivVol" type="number" inputmode="decimal" min="0" step="any" placeholder="1000"><span class="un">mL</span></span></label>
+      <div class="f" data-ivm="rate"><span class="lb t"><span class="en">Time</span><span class="hi" lang="hi">समय</span></span><div style="display:flex;gap:8px"><span class="ip" style="flex:1"><input id="ivH" type="number" inputmode="numeric" min="0" step="any" placeholder="8" aria-label="Hours"><span class="un"><span class="en">hr</span><span class="hi" lang="hi">घंटे</span></span></span><span class="ip" style="flex:1"><input id="ivM" type="number" inputmode="numeric" min="0" step="any" placeholder="0" aria-label="Minutes"><span class="un"><span class="en">min</span><span class="hi" lang="hi">मिनट</span></span></span></div></div>
+      <label class="f" data-ivm="time" hidden><span class="lb t"><span class="en">Drip rate</span><span class="hi" lang="hi">ड्रिप रेट</span></span><span class="ip"><input id="ivG" type="number" inputmode="decimal" min="0" step="any" placeholder="40"><span class="un"><span class="en">drops/min</span><span class="hi" lang="hi">बूँद/मिनट</span></span></span></label>
+    </div>
+    <div class="f" style="margin-top:14px"><span class="lb t"><span class="en">Drop factor of the IV set (printed on the pack)</span><span class="hi" lang="hi">IV सेट का ड्रॉप फ़ैक्टर (पैकेट पर लिखा होता है)</span></span>
+      <div class="seg" data-seg="ivDF"><button data-v="10" aria-pressed="false">10 gtt/mL</button><button data-v="15" aria-pressed="false">15 gtt/mL</button><button data-v="20" aria-pressed="true">20 gtt/mL</button><button data-v="60" aria-pressed="false">60 (micro) gtt/mL</button></div>
+      <p class="hint t"><span class="en">Adult (macro) sets are usually 15 or 20 drops/mL; paediatric microdrip sets are 60 drops/mL.</span><span class="hi" lang="hi">वयस्क (मैक्रो) सेट प्रायः 15 या 20 बूँद/mL के होते हैं; बच्चों का माइक्रोड्रिप सेट 60 बूँद/mL का होता है।</span></p>
+    </div>
+    <div id="ivOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= DRUG DOSAGE ================= -->
+<section class="tool" id="p-dose" data-tool="dose" hidden aria-labelledby="h-dose">
+  <div class="th"><h2 id="h-dose" class="t"><span class="en">Drug dosage calculator</span><span class="hi" lang="hi">दवा की खुराक कैलकुलेटर</span></h2></div>
+  <div class="card">
+    <div class="seg u tabs" data-seg="dMode"><button data-v="dhq" aria-pressed="true"><span class="en">Tablet / syrup / injection</span><span class="hi" lang="hi">टैबलेट / सिरप / इंजेक्शन</span></button><button data-v="kg" aria-pressed="false"><span class="en">By body weight</span><span class="hi" lang="hi">वज़न के अनुसार</span></button><button data-v="inf" aria-pressed="false"><span class="en">Infusion pump (mL/hr)</span><span class="hi" lang="hi">इन्फ्यूज़न पंप (mL/hr)</span></button></div>
+
+    <div data-dm="dhq">
+      <p class="hint t" style="margin-top:0"><span class="en">Formula: Amount to give = (Desired dose ÷ Dose you have) × Quantity</span><span class="hi" lang="hi">फ़ॉर्मूला: देने की मात्रा = (चाही गई खुराक ÷ उपलब्ध खुराक) × मात्रा</span></p>
+      <div class="g2">
+        <label class="f"><span class="lb t"><span class="en">Ordered dose (D)</span><span class="hi" lang="hi">लिखी गई खुराक (D)</span></span><span class="ip"><input id="dD" type="number" inputmode="decimal" min="0" step="any" placeholder="500"><select class="us" id="dDu" aria-label="Unit"><option>mg</option><option>mcg</option><option>g</option><option>units</option><option>mEq</option></select></span></label>
+        <label class="f"><span class="lb t"><span class="en">Strength you have (H)</span><span class="hi" lang="hi">उपलब्ध स्ट्रेंथ (H)</span></span><span class="ip"><input id="dH" type="number" inputmode="decimal" min="0" step="any" placeholder="250"><select class="us" id="dHu" aria-label="Unit"><option>mg</option><option>mcg</option><option>g</option><option>units</option><option>mEq</option></select></span></label>
+        <label class="f"><span class="lb t"><span class="en">…in this quantity (Q)</span><span class="hi" lang="hi">…इतनी मात्रा में (Q)</span></span><span class="ip"><input id="dQ" type="number" inputmode="decimal" min="0" step="any" placeholder="5"><select class="us" id="dQu" aria-label="Form"><option value="mL">mL</option><option value="tab">tablet</option></select></span></label>
+      </div>
+      <p class="hint t"><span class="en">Example: 250 mg in 5 mL syrup → H = 250 mg, Q = 5 mL. For a 250 mg tablet → H = 250 mg, Q = 1 tablet.</span><span class="hi" lang="hi">उदाहरण: 5 mL सिरप में 250 mg → H = 250 mg, Q = 5 mL। 250 mg की टैबलेट → H = 250 mg, Q = 1 टैबलेट।</span></p>
+      <div id="dhqOut" aria-live="polite"></div>
+    </div>
+
+    <div data-dm="kg" hidden><div id="wkA"></div></div>
+
+    <div data-dm="inf" hidden>
+      <p class="hint t" style="margin-top:0"><span class="en">For drugs given by pump as a dose rate — e.g. dopamine in mcg/kg/min, insulin or heparin in units/hr.</span><span class="hi" lang="hi">पंप से डोज़-रेट के रूप में दी जाने वाली दवाओं के लिए — जैसे डोपामिन mcg/kg/min में, इंसुलिन या हेपरिन units/hr में।</span></p>
+      <div class="g2">
+        <label class="f"><span class="lb t"><span class="en">Drug in the bag / syringe</span><span class="hi" lang="hi">बैग / सिरिंज में दवा</span></span><span class="ip"><input id="iA" type="number" inputmode="decimal" min="0" step="any" placeholder="400"><select class="us" id="iAu" aria-label="Unit"><option>mg</option><option>mcg</option><option>g</option><option>units</option></select></span></label>
+        <label class="f"><span class="lb t"><span class="en">Total volume of the bag / syringe</span><span class="hi" lang="hi">बैग / सिरिंज का कुल आयतन</span></span><span class="ip"><input id="iV" type="number" inputmode="decimal" min="0" step="any" placeholder="250"><span class="un">mL</span></span></label>
+        <label class="f"><span class="lb t"><span class="en">Ordered dose rate</span><span class="hi" lang="hi">लिखा गया डोज़ रेट</span></span><span class="ip"><input id="iR" type="number" inputmode="decimal" min="0" step="any" placeholder="5"><select class="us" id="iRu" aria-label="Unit"><option value="mcg/kg/min">mcg/kg/min</option><option value="mcg/min">mcg/min</option><option value="mg/min">mg/min</option><option value="mg/hr">mg/hr</option><option value="mg/kg/hr">mg/kg/hr</option><option value="units/hr">units/hr</option><option value="units/kg/hr">units/kg/hr</option></select></span></label>
+        <label class="f" id="iWf"><span class="lb t"><span class="en">Patient's weight</span><span class="hi" lang="hi">मरीज़ का वज़न</span></span><span class="ip"><input id="iW" type="number" inputmode="decimal" min="0" step="any" placeholder="70"><span class="un">kg</span></span></label>
+      </div>
+      <div id="infOut" aria-live="polite"></div>
+    </div>
+    <p class="safe t"><span class="en">Calculator for checking your maths only. Give only what is prescribed, follow your hospital protocol, and get an independent double-check for high-alert drugs (insulin, heparin, potassium, inotropes, opioids).</span><span class="hi" lang="hi">यह केवल आपकी गणना जाँचने के लिए है। वही दें जो प्रिस्क्राइब किया गया है, अस्पताल का प्रोटोकॉल मानें, और हाई-अलर्ट दवाओं (इंसुलिन, हेपरिन, पोटैशियम, इनोट्रोप्स, ओपिओइड्स) के लिए दूसरे नर्स से स्वतंत्र डबल-चेक कराएँ।</span></p>
+  </div>
+</section>
+
+<!-- ================= BMI ================= -->
+<section class="tool" id="p-bmi" data-tool="bmi" hidden aria-labelledby="h-bmi">
+  <div class="th"><h2 id="h-bmi" class="t"><span class="en">BMI calculator</span><span class="hi" lang="hi">BMI कैलकुलेटर</span></h2></div>
+  <div class="card">
+    <div class="seg u tabs" data-seg="bU"><button data-v="cm" aria-pressed="true">cm</button><button data-v="ft" aria-pressed="false"><span class="en">feet + inches</span><span class="hi" lang="hi">फ़ुट + इंच</span></button></div>
+    <div class="g2">
+      <label class="f"><span class="lb t"><span class="en">Weight</span><span class="hi" lang="hi">वज़न</span></span><span class="ip"><input id="bW" type="number" inputmode="decimal" min="0" step="any" placeholder="60"><span class="un">kg</span></span></label>
+      <label class="f" data-bu="cm"><span class="lb t"><span class="en">Height</span><span class="hi" lang="hi">लंबाई</span></span><span class="ip"><input id="bH" type="number" inputmode="decimal" min="0" step="any" placeholder="160"><span class="un">cm</span></span></label>
+      <div class="f" data-bu="ft" hidden><span class="lb t"><span class="en">Height</span><span class="hi" lang="hi">लंबाई</span></span><div style="display:flex;gap:8px"><span class="ip" style="flex:1"><input id="bF" type="number" inputmode="numeric" min="0" step="any" placeholder="5" aria-label="Feet"><span class="un">ft</span></span><span class="ip" style="flex:1"><input id="bI" type="number" inputmode="decimal" min="0" step="any" placeholder="3" aria-label="Inches"><span class="un">in</span></span></div></div>
+    </div>
+    <div id="bmiOut" aria-live="polite"></div>
+    <p class="safe t"><span class="en">For adults (18+). Not for children (use BMI-for-age charts), pregnancy, or very muscular people.</span><span class="hi" lang="hi">वयस्कों (18+) के लिए। बच्चों (BMI-for-age चार्ट देखें), गर्भावस्था या बहुत मांसल लोगों के लिए नहीं।</span></p>
+  </div>
+</section>
+
+<!-- ================= FLUID BALANCE ================= -->
+<section class="tool" id="p-fluid" data-tool="fluid" hidden aria-labelledby="h-fluid">
+  <div class="th"><h2 id="h-fluid" class="t"><span class="en">Fluid balance (intake–output) calculator</span><span class="hi" lang="hi">फ़्लूइड बैलेंस (इनटेक–आउटपुट) कैलकुलेटर</span></h2><button class="btn b3" id="ioReset" type="button" style="min-height:40px;font-size:14px"><span class="en">Clear all</span><span class="hi" lang="hi">सब मिटाएँ</span></button></div>
+  <div class="io">
+    <div class="card"><h3 class="t" style="color:var(--ok)"><span class="en">Intake (in)</span><span class="hi" lang="hi">इनटेक (अंदर)</span></h3><div id="ioIn"></div><button class="addr" type="button" data-add="in">+ <span class="en">Add a row</span><span class="hi" lang="hi">पंक्ति जोड़ें</span></button><div class="tot"><span class="en">Total intake</span><span class="hi" lang="hi">कुल इनटेक</span><span id="ioTI">0 mL</span></div></div>
+    <div class="card"><h3 class="t" style="color:var(--co)"><span class="en">Output (out)</span><span class="hi" lang="hi">आउटपुट (बाहर)</span></h3><div id="ioOut"></div><button class="addr" type="button" data-add="out">+ <span class="en">Add a row</span><span class="hi" lang="hi">पंक्ति जोड़ें</span></button><div class="tot"><span class="en">Total output</span><span class="hi" lang="hi">कुल आउटपुट</span><span id="ioTO">0 mL</span></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 class="t"><span class="en">Urine output rate (optional)</span><span class="hi" lang="hi">यूरिन आउटपुट दर (वैकल्पिक)</span></h3>
+    <div class="g2" style="margin-top:10px">
+      <label class="f"><span class="lb t"><span class="en">Weight</span><span class="hi" lang="hi">वज़न</span></span><span class="ip"><input id="ioW" type="number" inputmode="decimal" min="0" step="any" placeholder="60"><span class="un">kg</span></span></label>
+      <label class="f"><span class="lb t"><span class="en">Charting period</span><span class="hi" lang="hi">चार्टिंग अवधि</span></span><span class="ip"><input id="ioH" type="number" inputmode="decimal" min="0" step="any" value="24"><span class="un"><span class="en">hours</span><span class="hi" lang="hi">घंटे</span></span></span></label>
+      <div class="f"><span class="lb t"><span class="en">Patient</span><span class="hi" lang="hi">मरीज़</span></span><div class="seg u" data-seg="ioP"><button data-v="a" aria-pressed="true"><span class="en">Adult</span><span class="hi" lang="hi">वयस्क</span></button><button data-v="c" aria-pressed="false"><span class="en">Child</span><span class="hi" lang="hi">बच्चा</span></button></div></div>
+    </div>
+  </div>
+  <div id="ioRes" aria-live="polite"></div>
+  <p class="safe t"><span class="en">An I/O chart does not measure insensible losses (sweat, breathing) — these rise with fever, fast breathing and burns.</span><span class="hi" lang="hi">I/O चार्ट में इनसेंसिबल लॉस (पसीना, साँस) नहीं मापा जाता — बुखार, तेज़ साँस और बर्न में ये बढ़ जाते हैं।</span></p>
+</section>
+
+<!-- ================= GCS ================= -->
+<section class="tool" id="p-gcs" data-tool="gcs" hidden aria-labelledby="h-gcs">
+  <div class="th"><h2 id="h-gcs" class="t"><span class="en">Glasgow Coma Scale (GCS)</span><span class="hi" lang="hi">ग्लासगो कोमा स्केल (GCS)</span></h2><button class="btn b3" id="gcsReset" type="button" style="min-height:40px;font-size:14px"><span class="en">Reset</span><span class="hi" lang="hi">रीसेट</span></button></div>
+  <div id="gcsRes" aria-live="polite"></div>
+  <div class="gcs" id="gcsF" style="margin-top:16px"></div>
+  <p class="safe t"><span class="en">Record the best response seen. Score each part separately — e.g. E3 V4 M6. For children under 2 years, use the paediatric GCS (different verbal scale).</span><span class="hi" lang="hi">सबसे अच्छी प्रतिक्रिया दर्ज करें। हर भाग का स्कोर अलग लिखें — जैसे E3 V4 M6। 2 वर्ष से छोटे बच्चों के लिए पीडियाट्रिक GCS (अलग वर्बल स्केल) का प्रयोग करें।</span></p>
+</section>
+
+<!-- ================= EDD ================= -->
+<section class="tool" id="p-edd" data-tool="edd" hidden aria-labelledby="h-edd">
+  <div class="th"><h2 id="h-edd" class="t"><span class="en">EDD calculator (Naegele's rule)</span><span class="hi" lang="hi">EDD कैलकुलेटर (नेगेले का नियम)</span></h2></div>
+  <div class="card">
+    <div class="g2">
+      <label class="f"><span class="lb t"><span class="en">First day of last menstrual period (LMP)</span><span class="hi" lang="hi">अंतिम मासिक धर्म का पहला दिन (LMP)</span></span><span class="ip"><input id="eL" type="date"></span></label>
+      <label class="f"><span class="lb t"><span class="en">Usual cycle length</span><span class="hi" lang="hi">सामान्य चक्र की अवधि</span></span><span class="ip"><input id="eC" type="number" inputmode="numeric" min="20" max="45" step="1" value="28"><span class="un"><span class="en">days</span><span class="hi" lang="hi">दिन</span></span></span></label>
+      <label class="f"><span class="lb t"><span class="en">Find pregnancy age on</span><span class="hi" lang="hi">इस तिथि पर गर्भ की आयु</span></span><span class="ip"><input id="eT" type="date"></span></label>
+    </div>
+    <div id="eddOut" aria-live="polite"></div>
+    <p class="safe t"><span class="en">LMP dating assumes regular cycles. An early ultrasound date is more accurate — if the doctor has revised the EDD by scan, use that.</span><span class="hi" lang="hi">LMP से गणना नियमित चक्र मानकर होती है। शुरुआती अल्ट्रासाउंड की तिथि अधिक सटीक होती है — अगर डॉक्टर ने स्कैन से EDD बदली है तो वही मानें।</span></p>
+  </div>
+</section>
+
+<!-- ================= PAEDIATRIC DOSE ================= -->
+<section class="tool" id="p-ped" data-tool="ped" hidden aria-labelledby="h-ped">
+  <div class="th"><h2 id="h-ped" class="t"><span class="en">Paediatric dose calculator</span><span class="hi" lang="hi">बाल चिकित्सा खुराक कैलकुलेटर</span></h2></div>
+  <div class="card">
+    <div class="seg u tabs" data-seg="pMode"><button data-v="kg" aria-pressed="true"><span class="en">mg/kg dose</span><span class="hi" lang="hi">mg/kg खुराक</span></button><button data-v="rules" aria-pressed="false"><span class="en">Clark / Young / Fried / BSA</span><span class="hi" lang="hi">क्लार्क / यंग / फ़्राइड / BSA</span></button><button data-v="mf" aria-pressed="false"><span class="en">Maintenance fluid</span><span class="hi" lang="hi">मेंटेनेंस फ़्लूइड</span></button></div>
+
+    <div data-pm="kg"><div id="wkB"></div></div>
+
+    <div data-pm="rules" hidden>
+      <p class="hint t" style="margin-top:0"><span class="en">Rules that estimate a child's dose from the adult dose — asked often in exams.</span><span class="hi" lang="hi">वयस्क खुराक से बच्चे की खुराक निकालने के नियम — परीक्षा में अक्सर पूछे जाते हैं।</span></p>
+      <div class="g2">
+        <label class="f"><span class="lb t"><span class="en">Adult dose</span><span class="hi" lang="hi">वयस्क खुराक</span></span><span class="ip"><input id="rA" type="number" inputmode="decimal" min="0" step="any" placeholder="500"><select class="us" id="rAu" aria-label="Unit"><option>mg</option><option>mcg</option><option>g</option><option>units</option><option>mL</option></select></span></label>
+        <label class="f"><span class="lb t"><span class="en">Child's weight</span><span class="hi" lang="hi">बच्चे का वज़न</span></span><span class="ip"><input id="rW" type="number" inputmode="decimal" min="0" step="any" placeholder="20"><span class="un">kg</span></span></label>
+        <div class="f"><span class="lb t"><span class="en">Child's age</span><span class="hi" lang="hi">बच्चे की आयु</span></span><div style="display:flex;gap:8px"><span class="ip" style="flex:1"><input id="rY" type="number" inputmode="numeric" min="0" step="any" placeholder="6" aria-label="Years"><span class="un"><span class="en">yr</span><span class="hi" lang="hi">वर्ष</span></span></span><span class="ip" style="flex:1"><input id="rM" type="number" inputmode="numeric" min="0" step="any" placeholder="0" aria-label="Months"><span class="un"><span class="en">mo</span><span class="hi" lang="hi">माह</span></span></span></div></div>
+        <label class="f"><span class="lb t"><span class="en">Height (for BSA rule)</span><span class="hi" lang="hi">लंबाई (BSA नियम के लिए)</span></span><span class="ip"><input id="rH" type="number" inputmode="decimal" min="0" step="any" placeholder="115"><span class="un">cm</span></span></label>
+      </div>
+      <div id="rulesOut" aria-live="polite"></div>
+    </div>
+
+    <div data-pm="mf" hidden>
+      <p class="hint t" style="margin-top:0"><span class="en">Holliday–Segar method (4-2-1 rule): 100 mL/kg/day for the first 10 kg, 50 mL/kg/day for the next 10 kg, 20 mL/kg/day for each kg above 20.</span><span class="hi" lang="hi">हॉलिडे–सेगर विधि (4-2-1 नियम): पहले 10 kg के लिए 100 mL/kg/दिन, अगले 10 kg के लिए 50 mL/kg/दिन, 20 kg से ऊपर हर kg के लिए 20 mL/kg/दिन।</span></p>
+      <div class="g2"><label class="f"><span class="lb t"><span class="en">Child's weight</span><span class="hi" lang="hi">बच्चे का वज़न</span></span><span class="ip"><input id="mW" type="number" inputmode="decimal" min="0" step="any" placeholder="25"><span class="un">kg</span></span></label></div>
+      <div id="mfOut" aria-live="polite"></div>
+    </div>
+    <p class="safe t"><span class="en">Children's doses must come from the prescription and a paediatric formulary. Use this only to check the maths, and get a second nurse to double-check.</span><span class="hi" lang="hi">बच्चों की खुराक प्रिस्क्रिप्शन और पीडियाट्रिक फ़ॉर्मुलरी से ही लें। इसे केवल गणना जाँचने के लिए इस्तेमाल करें और दूसरे नर्स से डबल-चेक कराएँ।</span></p>
+  </div>
+</section>
+
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap fg">
+    <div>
+      <div class="fb2">My Nursing · mynursings.in</div>
+      <p class="t"><span class="en">For study and revision. Always follow the prescription, your institution's protocols and current clinical guidelines.</span><span class="hi" lang="hi">अध्ययन और दोहराव के लिए। हमेशा प्रिस्क्रिप्शन, अपने संस्थान के प्रोटोकॉल और वर्तमान क्लिनिकल दिशानिर्देशों का पालन करें।</span></p>
+    </div>
+    <div class="fl u">
+      <a href="/#home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
+      <a href="/#subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a>
+      <a href="/notes/"><span class="en">All topics</span><span class="hi" lang="hi">सभी टॉपिक</span></a>
+      <a href="/#practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
+      <a href="/#tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a>
+      <a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
+      <a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const B=(en,hi)=>`<span class="en">${en}</span><span class="hi" lang="hi">${hi==null?en:hi}</span>`;
+const num=id=>{const v=parseFloat(($(id)||{}).value);return isFinite(v)?v:NaN};
+const ok=v=>isFinite(v)&&v>0;
+const fmt=(n,d=2)=>isFinite(n)?Number(n).toLocaleString('en-IN',{maximumFractionDigits:d}):'–';
+const WAIT=(en,hi)=>`<div class="res wait t">${B(en,hi)}</div>`;
+const ENTER=()=>WAIT('Enter the values above to see the answer.','उत्तर देखने के लिए ऊपर मान भरें।');
+
+/* ---------- language ---------- */
+const langBtns=document.querySelectorAll('.lang button');
+function setLang(l){document.documentElement.dataset.lang=l;langBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('np-lang',l)}catch(e){}}
+langBtns.forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(document.documentElement.dataset.lang||'both');
+
+/* ---------- segmented buttons ---------- */
+const SEG={};const segHooks={};
+document.querySelectorAll('[data-seg]').forEach(g=>{
+  const k=g.dataset.seg;const on=g.querySelector('[aria-pressed=true]');SEG[k]=on?on.dataset.v:null;
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));SEG[k]=b.dataset.v;(segHooks[k]||[]).forEach(f=>f())});
+});
+const onSeg=(k,f)=>(segHooks[k]=segHooks[k]||[]).push(f);
+const showBy=(attr,val)=>document.querySelectorAll(`[${attr}]`).forEach(el=>el.hidden=el.getAttribute(attr)!==val);
+
+/* ---------- router ---------- */
+const TOOLS=['lab','iv','dose','bmi','fluid','gcs','edd','ped'];
+const TITLES={lab:'Normal Laboratory Values',iv:'IV Drip Rate Calculator',dose:'Drug Dosage Calculator',bmi:'BMI Calculator',fluid:'Fluid Balance (Intake–Output) Calculator',gcs:'Glasgow Coma Scale (GCS) Calculator',edd:'EDD Calculator (Naegele’s Rule)',ped:'Paediatric Dose Calculator'};
+const BASE_TITLE=document.title;
+function route(scroll){
+  const h=location.hash.slice(1);const t=TOOLS.includes(h)?h:null;
+  document.querySelectorAll('[data-tool]').forEach(s=>s.hidden=s.dataset.tool!==t);
+  document.querySelectorAll('.pk').forEach(a=>a.setAttribute('aria-current',a.dataset.t===t));
+  document.body.classList.toggle('open',!!t);
+  document.title=t?TITLES[t]+' | My Nursing':BASE_TITLE;
+  if(t){const cur=document.querySelector('.pk[aria-current=true]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'});
+    if(scroll){const p=$('pick');window.scrollTo({top:p.getBoundingClientRect().top+window.scrollY-12,behavior:'instant'})}}
+}
+window.addEventListener('hashchange',()=>route(true));
+
+/* =====================================================================
+   1. NORMAL LAB VALUES
+   row: [nameEn, nameHi, value (string or [en,hi]), noteEn, noteHi]
+   ===================================================================== */
+const MF=(m,f,u)=>[`M ${m} · F ${f} ${u}`,`पु ${m} · म ${f} ${u}`];
+const LAB=[
+['vital','Vital signs (adult)','वाइटल साइन्स (वयस्क)',[
+ ['Temperature (oral)','तापमान (मौखिक)','36.5–37.5 °C (97.7–99.5 °F)'],
+ ['Pulse','नाड़ी','60–100 /min','Below 60 bradycardia; above 100 tachycardia','60 से कम ब्रैडीकार्डिया; 100 से अधिक टैकीकार्डिया'],
+ ['Respiratory rate','श्वसन दर','12–20 /min','Below 12 bradypnoea; above 20 tachypnoea','12 से कम ब्रैडीप्निया; 20 से अधिक टैकीप्निया'],
+ ['Blood pressure','रक्तचाप',['Below 120/80 mmHg','120/80 mmHg से कम'],'Hypertension: 140/90 mmHg or more','हाइपरटेंशन: 140/90 mmHg या अधिक'],
+ ['Mean arterial pressure (MAP)','माध्य धमनी दाब (MAP)','70–100 mmHg','MAP = (SBP + 2 × DBP) ÷ 3. Keep at least 65 mmHg for organ perfusion.','MAP = (SBP + 2 × DBP) ÷ 3। अंगों में रक्त प्रवाह के लिए कम से कम 65 mmHg रखें।'],
+ ['Pulse pressure','पल्स प्रेशर','30–50 mmHg','SBP − DBP','SBP − DBP'],
+ ['SpO₂','SpO₂','95–100%','COPD target usually 88–92%','COPD में लक्ष्य प्रायः 88–92%'],
+ ['Central venous pressure (CVP)','सेंट्रल वीनस प्रेशर (CVP)',['2–8 mmHg (about 3–10 cm H₂O)','2–8 mmHg (लगभग 3–10 cm H₂O)']],
+ ['Intracranial pressure (ICP)','इंट्राक्रेनियल प्रेशर (ICP)','5–15 mmHg','Above 20 mmHg = raised ICP','20 mmHg से अधिक = बढ़ा हुआ ICP'],
+ ['Cardiac output','कार्डियक आउटपुट','4–8 L/min'],
+ ['Capillary refill time','कैपिलरी रिफ़िल टाइम',['2 seconds or less','2 सेकंड या कम']]]],
+['child','Newborn & child','नवजात और बच्चे',[
+ ['Newborn heart rate','नवजात की हृदय गति','120–160 /min'],
+ ['Newborn respiratory rate','नवजात की श्वसन दर','30–60 /min'],
+ ['Newborn temperature','नवजात का तापमान','36.5–37.5 °C','Below 36.5 °C = hypothermia','36.5 °C से कम = हाइपोथर्मिया'],
+ ['Fast breathing (IMNCI)','तेज़ साँस (IMNCI)',['≥60/min under 2 months · ≥50/min 2–12 months · ≥40/min 1–5 years','2 माह से कम ≥60/मिनट · 2–12 माह ≥50/मिनट · 1–5 वर्ष ≥40/मिनट']],
+ ['Birth weight','जन्म का वज़न','2.5–4.0 kg','Low birth weight below 2.5 kg; very low below 1.5 kg; extremely low below 1 kg','कम जन्म वज़न 2.5 kg से कम; बहुत कम 1.5 kg से कम; अत्यंत कम 1 kg से कम'],
+ ['Head circumference at birth','जन्म के समय सिर की परिधि','33–35 cm','Chest is about 2–3 cm smaller than the head at birth','जन्म के समय छाती, सिर से लगभग 2–3 cm कम होती है'],
+ ['Length at birth','जन्म के समय लंबाई','48–52 cm'],
+ ['Newborn haemoglobin','नवजात का हीमोग्लोबिन','14–22 g/dL'],
+ ['Newborn blood sugar','नवजात का ब्लड शुगर',['Hypoglycaemia: below 45 mg/dL','हाइपोग्लाइसीमिया: 45 mg/dL से कम'],'Older books give below 40 mg/dL','पुरानी किताबों में 40 mg/dL से कम'],
+ ['APGAR score','APGAR स्कोर',['7–10 normal','7–10 सामान्य'],'4–6 moderate depression; 0–3 severe','4–6 मध्यम डिप्रेशन; 0–3 गंभीर']]],
+['preg','Pregnancy','गर्भावस्था',[
+ ['Fetal heart rate (FHR)','भ्रूण की हृदय गति (FHR)','110–160 /min','Older books: 120–160/min','पुरानी किताबें: 120–160/मिनट'],
+ ['Haemoglobin in pregnancy','गर्भावस्था में हीमोग्लोबिन',['11 g/dL or more','11 g/dL या अधिक'],'Below 11 = anaemia; below 7 = severe anaemia (WHO)','11 से कम = एनीमिया; 7 से कम = गंभीर एनीमिया (WHO)'],
+ ['Gestational diabetes (DIPSI, India)','गर्भकालीन मधुमेह (DIPSI, भारत)',['2-hr plasma glucose ≥140 mg/dL after 75 g glucose','75 g ग्लूकोज़ के 2 घंटे बाद प्लाज़्मा ग्लूकोज़ ≥140 mg/dL'],'Fasting not needed','खाली पेट होना ज़रूरी नहीं'],
+ ['Amniotic fluid index (AFI)','एम्नियोटिक फ़्लूइड इंडेक्स (AFI)','5–25 cm','Below 5 oligohydramnios; above 25 polyhydramnios','5 से कम ओलिगोहाइड्रामनियोस; 25 से अधिक पॉलीहाइड्रामनियोस'],
+ ['Amniotic fluid at term','टर्म पर एम्नियोटिक द्रव',['About 800–1,000 mL','लगभग 800–1,000 mL']],
+ ['Blood loss at delivery','प्रसव में रक्तस्राव',['Below 500 mL (vaginal)','500 mL से कम (योनि प्रसव)'],'PPH: 500 mL or more after vaginal birth; 1,000 mL or more after caesarean','PPH: योनि प्रसव के बाद 500 mL या अधिक; सिज़ेरियन के बाद 1,000 mL या अधिक'],
+ ['Weight gain in pregnancy','गर्भावस्था में वज़न बढ़ना',['About 10–12 kg (normal BMI)','लगभग 10–12 kg (सामान्य BMI)']]]],
+['cbc','Complete blood count (CBC)','संपूर्ण रक्त गणना (CBC)',[
+ ['Haemoglobin (Hb)','हीमोग्लोबिन (Hb)',MF('13.5–17.5','12.0–15.5','g/dL')],
+ ['RBC count','RBC गणना',MF('4.7–6.1','4.2–5.4','million/mm³')],
+ ['Haematocrit (PCV)','हीमेटोक्रिट (PCV)',MF('40–54%','36–48%','')],
+ ['Total leucocyte count (TLC/WBC)','कुल श्वेत रक्त कोशिका (TLC/WBC)','4,000–11,000 /mm³','Below 4,000 leucopenia; above 11,000 leucocytosis','4,000 से कम ल्यूकोपीनिया; 11,000 से अधिक ल्यूकोसाइटोसिस'],
+ ['Neutrophils','न्यूट्रोफ़िल्स','40–80%','DLC order, most to least: "Never Let Monkeys Eat Bananas"','DLC क्रम, अधिक से कम: "Never Let Monkeys Eat Bananas"'],
+ ['Lymphocytes','लिम्फ़ोसाइट्स','20–40%'],
+ ['Monocytes','मोनोसाइट्स','2–10%'],
+ ['Eosinophils','इओसिनोफ़िल्स','1–6%','Raised in allergy and worm infestation','एलर्जी और कृमि संक्रमण में बढ़ते हैं'],
+ ['Basophils','बेसोफ़िल्स','0–2%'],
+ ['Absolute neutrophil count (ANC)','एब्सोल्यूट न्यूट्रोफ़िल काउंट (ANC)','1,500–8,000 /mm³','Below 1,500 neutropenia; below 500 severe (protective isolation)','1,500 से कम न्यूट्रोपीनिया; 500 से कम गंभीर (प्रोटेक्टिव आइसोलेशन)'],
+ ['Platelets','प्लेटलेट्स',['1.5–4.5 lakh/mm³','1.5–4.5 लाख/mm³'],'Below 1.5 lakh thrombocytopenia; below 20,000 high risk of bleeding','1.5 लाख से कम थ्रोम्बोसाइटोपीनिया; 20,000 से कम पर रक्तस्राव का अधिक ख़तरा'],
+ ['ESR (Westergren)','ESR (वेस्टरग्रेन)',MF('0–15','0–20','mm/hr')],
+ ['MCV','MCV','80–100 fL','Below 80 microcytic (iron deficiency); above 100 macrocytic (B12/folate deficiency)','80 से कम माइक्रोसाइटिक (आयरन की कमी); 100 से अधिक मैक्रोसाइटिक (B12/फ़ोलेट की कमी)'],
+ ['MCH','MCH','27–32 pg'],
+ ['MCHC','MCHC','32–36 g/dL'],
+ ['Reticulocytes','रेटिकुलोसाइट्स','0.5–2.5%']]],
+['coag','Coagulation','कोएगुलेशन (रक्त जमना)',[
+ ['Prothrombin time (PT)','प्रोथ्रोम्बिन टाइम (PT)',['11–13.5 seconds','11–13.5 सेकंड']],
+ ['INR','INR','0.8–1.1','On warfarin the target is usually 2–3 (2.5–3.5 for mechanical heart valves)','वारफ़ेरिन पर लक्ष्य प्रायः 2–3 (मैकेनिकल हार्ट वाल्व में 2.5–3.5)'],
+ ['aPTT','aPTT',['25–35 seconds','25–35 सेकंड'],'On heparin infusion usually 1.5–2.5 × control','हेपरिन इन्फ्यूज़न पर प्रायः कंट्रोल का 1.5–2.5 गुना'],
+ ['Bleeding time (Ivy)','ब्लीडिंग टाइम (आइवी)',['2–7 minutes','2–7 मिनट']],
+ ['Fibrinogen','फ़ाइब्रिनोजन','200–400 mg/dL'],
+ ['D-dimer','डी-डाइमर',['Below 0.5 µg/mL (FEU)','0.5 µg/mL (FEU) से कम'],'Raised in DVT, pulmonary embolism, DIC','DVT, पल्मोनरी एम्बोलिज़्म, DIC में बढ़ता है']]],
+['elec','Electrolytes','इलेक्ट्रोलाइट्स',[
+ ['Sodium (Na⁺)','सोडियम (Na⁺)','135–145 mEq/L'],
+ ['Potassium (K⁺)','पोटैशियम (K⁺)','3.5–5.0 mEq/L','High K⁺: tall peaked T waves; low K⁺: flat T and U waves. Never give KCl as IV push.','अधिक K⁺: ऊँची नुकीली T तरंगें; कम K⁺: चपटी T और U तरंगें। KCl कभी IV पुश न दें।'],
+ ['Chloride (Cl⁻)','क्लोराइड (Cl⁻)','98–106 mEq/L'],
+ ['Calcium (total)','कैल्शियम (कुल)','8.5–10.5 mg/dL','Low calcium: Chvostek’s and Trousseau’s signs','कम कैल्शियम: शवोस्टेक और ट्रूसो के चिह्न'],
+ ['Ionised calcium','आयनीकृत कैल्शियम','4.5–5.3 mg/dL'],
+ ['Magnesium','मैग्नीशियम','1.7–2.2 mg/dL','Many nursing books write 1.5–2.5 mEq/L','कई नर्सिंग किताबों में 1.5–2.5 mEq/L लिखा है'],
+ ['Phosphate','फ़ॉस्फ़ेट','2.5–4.5 mg/dL'],
+ ['Serum osmolality','सीरम ऑस्मोलैलिटी','275–295 mOsm/kg'],
+ ['Anion gap','एनायन गैप','8–12 mEq/L','Na⁺ − (Cl⁻ + HCO₃⁻); some books give 8–16','Na⁺ − (Cl⁻ + HCO₃⁻); कुछ किताबों में 8–16']]],
+['abg','Arterial blood gas (ABG)','आर्टेरियल ब्लड गैस (ABG)',[
+ ['pH','pH','7.35–7.45','Below 7.35 acidosis; above 7.45 alkalosis. ROME: Respiratory Opposite, Metabolic Equal.','7.35 से कम एसिडोसिस; 7.45 से अधिक एल्कलोसिस। ROME: रेस्पिरेटरी विपरीत, मेटाबॉलिक समान।'],
+ ['PaCO₂','PaCO₂','35–45 mmHg','Respiratory component','श्वसन घटक'],
+ ['HCO₃⁻','HCO₃⁻','22–26 mEq/L','Metabolic component','मेटाबॉलिक घटक'],
+ ['PaO₂','PaO₂','80–100 mmHg','Below 60 mmHg = respiratory failure','60 mmHg से कम = रेस्पिरेटरी फ़ेल्योर'],
+ ['SaO₂','SaO₂','95–100%'],
+ ['Base excess','बेस एक्सेस','−2 to +2 mEq/L'],
+ ['Lactate','लैक्टेट','0.5–2.0 mmol/L','Above 2 suggests poor perfusion (sepsis, shock); above 4 is severe','2 से अधिक कम परफ़्यूज़न (सेप्सिस, शॉक) दर्शाता है; 4 से अधिक गंभीर']]],
+['kidney','Kidney function (KFT/RFT)','किडनी फ़ंक्शन (KFT/RFT)',[
+ ['Blood urea','ब्लड यूरिया','15–40 mg/dL'],
+ ['Blood urea nitrogen (BUN)','ब्लड यूरिया नाइट्रोजन (BUN)','7–20 mg/dL'],
+ ['Serum creatinine','सीरम क्रिएटिनिन',MF('0.7–1.3','0.6–1.1','mg/dL')],
+ ['Uric acid','यूरिक एसिड',MF('3.4–7.0','2.4–6.0','mg/dL')],
+ ['eGFR','eGFR',['90 or more mL/min/1.73 m²','90 या अधिक mL/min/1.73 m²'],'Below 60 for 3 months or more = chronic kidney disease','3 माह या अधिक तक 60 से कम = क्रॉनिक किडनी डिज़ीज़'],
+ ['BUN : creatinine ratio','BUN : क्रिएटिनिन अनुपात','10:1 – 20:1']]],
+['sugar','Blood sugar','ब्लड शुगर',[
+ ['Fasting blood sugar','फ़ास्टिंग ब्लड शुगर','70–99 mg/dL','100–125 prediabetes; 126 or more diabetes','100–125 प्रीडायबिटीज़; 126 या अधिक डायबिटीज़'],
+ ['2 hours after 75 g glucose (OGTT)','75 g ग्लूकोज़ के 2 घंटे बाद (OGTT)',['Below 140 mg/dL','140 mg/dL से कम'],'140–199 prediabetes; 200 or more diabetes','140–199 प्रीडायबिटीज़; 200 या अधिक डायबिटीज़'],
+ ['Post-prandial (2 hr after a meal)','पोस्ट-प्रैंडियल (भोजन के 2 घंटे बाद)',['Below 140 mg/dL','140 mg/dL से कम']],
+ ['Random blood sugar','रैंडम ब्लड शुगर',['200 mg/dL or more with symptoms = diabetes','लक्षणों के साथ 200 mg/dL या अधिक = डायबिटीज़']],
+ ['HbA1c','HbA1c',['Below 5.7%','5.7% से कम'],'5.7–6.4% prediabetes; 6.5% or more diabetes','5.7–6.4% प्रीडायबिटीज़; 6.5% या अधिक डायबिटीज़'],
+ ['Hypoglycaemia (adult)','हाइपोग्लाइसीमिया (वयस्क)',['Below 70 mg/dL','70 mg/dL से कम'],'Below 54 mg/dL is clinically significant','54 mg/dL से कम क्लिनिकली गंभीर']]],
+['liver','Liver function (LFT)','लिवर फ़ंक्शन (LFT)',[
+ ['Total bilirubin','कुल बिलीरुबिन','0.3–1.2 mg/dL','Jaundice is usually visible above 2–3 mg/dL','पीलिया प्रायः 2–3 mg/dL से ऊपर दिखता है'],
+ ['Direct (conjugated) bilirubin','डायरेक्ट (कंजुगेटेड) बिलीरुबिन','0–0.3 mg/dL'],
+ ['Indirect (unconjugated) bilirubin','इनडायरेक्ट (अनकंजुगेटेड) बिलीरुबिन','0.2–0.8 mg/dL'],
+ ['SGOT (AST)','SGOT (AST)','5–40 U/L','Upper limit varies by lab','ऊपरी सीमा लैब के अनुसार बदलती है'],
+ ['SGPT (ALT)','SGPT (ALT)','5–40 U/L','More specific to the liver than AST','AST की तुलना में लिवर के लिए अधिक विशिष्ट'],
+ ['Alkaline phosphatase (ALP)','एल्कलाइन फ़ॉस्फ़ेटेज़ (ALP)','44–147 U/L','Higher in growing children and pregnancy','बढ़ते बच्चों और गर्भावस्था में अधिक'],
+ ['Total protein','कुल प्रोटीन','6.0–8.0 g/dL'],
+ ['Albumin','एल्ब्यूमिन','3.5–5.0 g/dL'],
+ ['Globulin','ग्लोब्युलिन','2.0–3.5 g/dL'],
+ ['Serum ammonia','सीरम अमोनिया','15–45 µg/dL','Raised in hepatic encephalopathy','हेपेटिक एन्सेफ़ैलोपैथी में बढ़ता है'],
+ ['Amylase','एमाइलेज़','30–110 U/L','3 × upper limit or more suggests acute pancreatitis','ऊपरी सीमा का 3 गुना या अधिक एक्यूट पैंक्रियाटाइटिस दर्शाता है'],
+ ['Lipase','लाइपेज़','10–140 U/L','More specific for pancreatitis than amylase','पैंक्रियाटाइटिस के लिए एमाइलेज़ से अधिक विशिष्ट']]],
+['lipid','Lipid profile','लिपिड प्रोफ़ाइल',[
+ ['Total cholesterol','कुल कोलेस्ट्रॉल',['Below 200 mg/dL','200 mg/dL से कम']],
+ ['LDL cholesterol','LDL कोलेस्ट्रॉल',['Below 100 mg/dL','100 mg/dL से कम'],'Lower targets for heart and diabetic patients','हृदय और डायबिटीज़ के मरीज़ों में लक्ष्य और कम'],
+ ['HDL cholesterol','HDL कोलेस्ट्रॉल',['M above 40 · F above 50 mg/dL','पु 40 से अधिक · म 50 से अधिक mg/dL'],'60 or more is protective','60 या अधिक सुरक्षात्मक'],
+ ['Triglycerides','ट्राइग्लिसराइड्स',['Below 150 mg/dL','150 mg/dL से कम']]]],
+['heart','Heart & thyroid','हृदय और थायरॉइड',[
+ ['Troponin I','ट्रोपोनिन I',['Below 0.04 ng/mL','0.04 ng/mL से कम'],'Cut-off depends on the test kit; high-sensitivity tests report in ng/L','सीमा टेस्ट किट पर निर्भर; हाई-सेंसिटिविटी टेस्ट ng/L में रिपोर्ट करते हैं'],
+ ['CK-MB','CK-MB',['Up to 25 U/L','25 U/L तक'],'Kit-dependent; rises 4–6 hours after MI','किट पर निर्भर; MI के 4–6 घंटे बाद बढ़ता है'],
+ ['BNP','BNP',['Below 100 pg/mL','100 pg/mL से कम'],'Raised in heart failure','हार्ट फ़ेल्योर में बढ़ता है'],
+ ['LDH','LDH','140–280 U/L'],
+ ['TSH','TSH','0.4–4.0 mIU/L','High TSH = hypothyroidism; low TSH = hyperthyroidism','अधिक TSH = हाइपोथायरॉइडिज़्म; कम TSH = हाइपरथायरॉइडिज़्म'],
+ ['Free T4','फ़्री T4','0.8–1.8 ng/dL'],
+ ['Total T4','कुल T4','5–12 µg/dL'],
+ ['Total T3','कुल T3','80–200 ng/dL']]],
+['urine','Urine','मूत्र',[
+ ['Urine output (adult)','यूरिन आउटपुट (वयस्क)',['0.5 mL/kg/hr or more (about 30 mL/hr)','0.5 mL/kg/hr या अधिक (लगभग 30 mL/hr)']],
+ ['Urine output (child)','यूरिन आउटपुट (बच्चा)',['1 mL/kg/hr or more','1 mL/kg/hr या अधिक'],'Infants 1–2 mL/kg/hr','शिशु 1–2 mL/kg/hr'],
+ ['24-hour urine volume','24 घंटे का मूत्र','800–2,000 mL','Oliguria below 400 mL/day; anuria below 100 mL/day; polyuria above 2.5–3 L/day','ओलिगुरिया 400 mL/दिन से कम; एनुरिया 100 mL/दिन से कम; पॉलीयूरिया 2.5–3 L/दिन से अधिक'],
+ ['Specific gravity','विशिष्ट गुरुत्व','1.005–1.030'],
+ ['pH','pH',['4.5–8.0 (average 6)','4.5–8.0 (औसत 6)']],
+ ['Protein','प्रोटीन',['Nil or trace (below 150 mg/day)','शून्य या ट्रेस (150 mg/दिन से कम)']],
+ ['Glucose and ketones','ग्लूकोज़ और कीटोन',['Nil','शून्य']],
+ ['Pus cells','पस सेल्स','0–5 /HPF'],
+ ['Red blood cells','लाल रक्त कोशिकाएँ','0–2 /HPF']]],
+['csf','Cerebrospinal fluid (CSF)','सेरेब्रोस्पाइनल फ़्लूइड (CSF)',[
+ ['Appearance','दिखावट',['Clear, colourless','साफ़, रंगहीन']],
+ ['Opening pressure (lying)','ओपनिंग प्रेशर (लेटे हुए)','80–180 mm H₂O'],
+ ['Protein','प्रोटीन','15–45 mg/dL'],
+ ['Glucose','ग्लूकोज़',['45–80 mg/dL (about ⅔ of blood glucose)','45–80 mg/dL (ब्लड ग्लूकोज़ का लगभग ⅔)'],'Low in bacterial meningitis','बैक्टीरियल मेनिनजाइटिस में कम'],
+ ['Cells','कोशिकाएँ',['0–5 lymphocytes/mm³','0–5 लिम्फ़ोसाइट्स/mm³'],'No RBCs or neutrophils normally','सामान्यतः RBC या न्यूट्रोफ़िल नहीं'],
+ ['Volume','आयतन',['About 150 mL (adult)','लगभग 150 mL (वयस्क)'],'About 500 mL is made each day','प्रतिदिन लगभग 500 mL बनता है']]],
+['other','Iron, vitamins & inflammation','आयरन, विटामिन और सूजन',[
+ ['Serum iron','सीरम आयरन','60–170 µg/dL'],
+ ['TIBC','TIBC','250–450 µg/dL','High in iron deficiency','आयरन की कमी में अधिक'],
+ ['Ferritin','फ़ेरिटिन',MF('24–336','11–307','ng/mL'),'Below 15 ng/mL confirms iron deficiency','15 ng/mL से कम आयरन की कमी की पुष्टि करता है'],
+ ['Vitamin B12','विटामिन B12','200–900 pg/mL'],
+ ['Vitamin D (25-OH)','विटामिन D (25-OH)','30–100 ng/mL','Below 20 deficient; 20–29 insufficient','20 से कम कमी; 20–29 अपर्याप्त'],
+ ['C-reactive protein (CRP)','सी-रिएक्टिव प्रोटीन (CRP)',['Below 10 mg/L','10 mg/L से कम'],'Raised in infection and inflammation','संक्रमण और सूजन में बढ़ता है']]],
+['drug','Therapeutic drug levels','दवाओं के चिकित्सीय स्तर',[
+ ['Digoxin','डिगॉक्सिन','0.5–2.0 ng/mL','Toxic above 2: nausea, yellow-green vision, bradycardia. Check apical pulse for a full minute; withhold if below 60 (adult).','2 से अधिक विषाक्त: मतली, पीला-हरा दिखना, ब्रैडीकार्डिया। एपिकल पल्स पूरे 1 मिनट गिनें; 60 से कम (वयस्क) हो तो रोकें।'],
+ ['Lithium','लिथियम','0.6–1.2 mEq/L','Toxic above 1.5 mEq/L: coarse tremor, vomiting, confusion','1.5 mEq/L से अधिक विषाक्त: मोटा कंपन, उल्टी, भ्रम'],
+ ['Phenytoin','फ़ेनिटोइन','10–20 µg/mL','Gum hypertrophy; give IV only with normal saline','मसूड़ों की वृद्धि; IV केवल नॉर्मल सलाइन के साथ'],
+ ['Theophylline / aminophylline','थियोफ़िलिन / एमिनोफ़िलिन','10–20 µg/mL'],
+ ['Valproate','वैल्प्रोएट','50–100 µg/mL'],
+ ['Carbamazepine','कार्बामाज़ेपिन','4–12 µg/mL'],
+ ['Magnesium sulphate (eclampsia)','मैग्नीशियम सल्फ़ेट (एक्लेम्पसिया)',['4–7 mEq/L (therapeutic)','4–7 mEq/L (चिकित्सीय)'],'Knee jerk lost at about 10 mEq/L; breathing depressed above about 12 mEq/L. Antidote: 10 mL of 10% calcium gluconate IV.','लगभग 10 mEq/L पर नी-जर्क ग़ायब; लगभग 12 mEq/L से ऊपर साँस दबती है। एंटीडोट: 10% कैल्शियम ग्लूकोनेट 10 mL IV।']]]
+];
+let labCat='all';
+function labChips(){
+  const c=$('labC');
+  c.innerHTML=`<button data-v="all" aria-pressed="true">${B('All','सभी')}</button>`+LAB.map(g=>`<button data-v="${g[0]}" aria-pressed="false">${B(g[1],g[2])}</button>`).join('');
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));labCat=b.dataset.v;labRender()};
+}
+const V=v=>Array.isArray(v)?B(v[0],v[1]):v;
+const low=s=>(Array.isArray(s)?s.join(' '):(s||'')).toLowerCase();
+function labRender(){
+  const q=$('labQ').value.trim().toLowerCase();let html='',n=0;
+  for(const g of LAB){
+    if(labCat!=='all'&&g[0]!==labCat)continue;
+    const gm=q&&(g[1].toLowerCase().includes(q)||g[2].includes(q));
+    const rows=g[3].filter(r=>!q||gm||[r[0],r[1],r[2],r[3],r[4]].some(x=>low(x).includes(q)));
+    if(!rows.length)continue;n+=rows.length;
+    html+=`<div class="lgc"><h3 class="t">${B(g[1],g[2])}</h3>`+rows.map(r=>`<div class="lv"><div class="nm t">${B(r[0],r[1])}</div><div class="vl">${V(r[2])}</div>${r[3]?`<div class="nt">${B(r[3],r[4])}</div>`:''}</div>`).join('')+`</div>`;
+  }
+  $('labG').innerHTML=html;$('labNone').hidden=n>0;
+}
+labChips();labRender();$('labQ').addEventListener('input',labRender);
+
+/* =====================================================================
+   2. IV DRIP RATE
+   ===================================================================== */
+const hm=min=>{const h=Math.floor(min/60),m=Math.round(min-h*60);return m===60?[h+1,0]:[h,m]};
+const hmTxt=min=>{const[h,m]=hm(min);return B(`${h} hr ${m} min`,`${h} घंटे ${m} मिनट`)};
+const clock=d=>B(d.toLocaleString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,day:'numeric',month:'short'}),d.toLocaleString('hi-IN',{hour:'numeric',minute:'2-digit',hour12:true,day:'numeric',month:'short'}));
+function iv(){
+  const mode=SEG.ivMode;showBy('data-ivm',mode);
+  const vol=num('ivVol'),df=+SEG.ivDF,out=$('ivOut');
+  if(mode==='rate'){
+    const h=num('ivH')||0,m=num('ivM')||0,tmin=(isFinite(h)?h:0)*60+(isFinite(m)?m:0);
+    if(!ok(vol)||!ok(tmin)){out.innerHTML=ENTER();return}
+    const g=vol*df/tmin,mlhr=vol/(tmin/60),r=Math.round(g),fin=new Date(Date.now()+tmin*60000);
+    out.innerHTML=`<div class="res"><div class="rg">
+      <div><div class="rl t">${B('Drip rate','ड्रिप रेट')}</div><div class="big">${fmt(r,0)}<small>${B('drops/min','बूँद/मिनट')}</small></div><div class="rl">${B('exact','सटीक')} ${fmt(g,2)}</div></div>
+      <div><div class="rl t">${B('Pump rate','पंप रेट')}</div><div class="big">${fmt(mlhr,1)}<small>mL/hr</small></div></div></div>
+      <div class="sub t"><p>${B(`Count about <b>${fmt(g/4,0)}</b> drops in 15 seconds (about 1 drop every ${fmt(60/g,1)} s).`,`15 सेकंड में लगभग <b>${fmt(g/4,0)}</b> बूँदें गिनें (लगभग हर ${fmt(60/g,1)} सेकंड में 1 बूँद)।`)}</p><p>${B('If started now, finishes at','अभी शुरू करें तो ख़त्म होगा')} <b>${clock(fin)}</b></p></div></div>
+      <div class="work"><p><b>${B('Working','हल')}</b></p>
+      <p>${B('Drops/min = Volume (mL) × Drop factor ÷ Time (min)','बूँद/मिनट = आयतन (mL) × ड्रॉप फ़ैक्टर ÷ समय (मिनट)')}</p>
+      <p>= ${fmt(vol)} × ${df} ÷ ${fmt(tmin)} = <b>${fmt(g,2)}</b> ≈ <b>${r}</b></p>
+      <p>${B('mL/hr = Volume ÷ Time (hr)','mL/hr = आयतन ÷ समय (घंटे)')} = ${fmt(vol)} ÷ ${fmt(tmin/60,2)} = <b>${fmt(mlhr,1)}</b></p></div>`+
+      (mlhr>500?`<div class="warn t">${B('This is a very fast rate. Check the order and the patient’s condition (heart and kidney disease, elderly, children).','यह बहुत तेज़ रेट है। ऑर्डर और मरीज़ की स्थिति (हृदय व किडनी रोग, बुज़ुर्ग, बच्चे) जाँचें।')}</div>`:'')+
+      (df<60&&g>0&&g<8?`<div class="info t">${B('Very slow drip with a macro set — a microdrip set (60 drops/mL) or a pump will be more accurate.','मैक्रो सेट से बहुत धीमी ड्रिप — माइक्रोड्रिप सेट (60 बूँद/mL) या पंप अधिक सटीक रहेगा।')}</div>`:'');
+  }else{
+    const g=num('ivG');
+    if(!ok(vol)||!ok(g)){out.innerHTML=ENTER();return}
+    const tmin=vol*df/g,mlhr=g*60/df,fin=new Date(Date.now()+tmin*60000);
+    out.innerHTML=`<div class="res"><div class="rg">
+      <div><div class="rl t">${B('Time to finish','ख़त्म होने का समय')}</div><div class="big" style="font-size:clamp(30px,6vw,42px)">${hmTxt(tmin)}</div></div>
+      <div><div class="rl t">${B('Equals','बराबर')}</div><div class="big">${fmt(mlhr,1)}<small>mL/hr</small></div></div></div>
+      <div class="sub"><p>${B('If started now, finishes at','अभी शुरू करें तो ख़त्म होगा')} <b>${clock(fin)}</b></p></div></div>
+      <div class="work"><p><b>${B('Working','हल')}</b></p>
+      <p>${B('Time (min) = Volume × Drop factor ÷ Drops per min','समय (मिनट) = आयतन × ड्रॉप फ़ैक्टर ÷ बूँद प्रति मिनट')}</p>
+      <p>= ${fmt(vol)} × ${df} ÷ ${fmt(g)} = <b>${fmt(tmin,1)}</b> ${B('min','मिनट')} = <b>${hmTxt(tmin)}</b></p></div>`;
+  }
+}
+['ivVol','ivH','ivM','ivG'].forEach(i=>$(i).addEventListener('input',iv));onSeg('ivMode',iv);onSeg('ivDF',iv);iv();
+
+/* =====================================================================
+   3. DRUG DOSAGE
+   ===================================================================== */
+const MASS={mcg:0.001,mg:1,g:1000};
+const fam=u=>u in MASS?'mass':u;
+const toBase=(v,u)=>u in MASS?v*MASS[u]:v;
+const niceTabs=x=>{const q=Math.round(x*4)/4;if(q===0||Math.abs(q-x)>0.01)return null;const w=Math.floor(q),f=q-w;const fr={0:'',0.25:'¼',0.5:'½',0.75:'¾'}[f];return (w?w:'')+fr||'0'};
+function dhq(){
+  const D=num('dD'),H=num('dH'),Q=num('dQ'),du=$('dDu').value,hu=$('dHu').value,qu=$('dQu').value,out=$('dhqOut');
+  if(!ok(D)||!ok(H)||!ok(Q)){out.innerHTML=ENTER();return}
+  if(fam(du)!==fam(hu)){out.innerHTML=`<div class="warn t">${B('The ordered dose and the strength must be in the same kind of unit (both mg/mcg/g, or both units, or both mEq).','लिखी गई खुराक और स्ट्रेंथ एक ही प्रकार की इकाई में होनी चाहिए (दोनों mg/mcg/g, या दोनों units, या दोनों mEq)।')}</div>`;return}
+  const Db=toBase(D,du),Hb=toBase(H,hu),amt=Db/Hb*Q,tab=qu==='tab';
+  const unitTxt=tab?B(amt===1?'tablet':'tablets','टैबलेट'):'mL';
+  const conv=du!==hu?`<p>${B('Convert to the same unit','एक ही इकाई में बदलें')}: ${fmt(D,4)} ${du} = <b>${fmt(Db/MASS[hu]||Db,4)} ${hu}</b></p>`:'';
+  const Dsame=du!==hu&&fam(du)==='mass'?Db/MASS[hu]:D;
+  let warn='';
+  if(tab){const n=niceTabs(amt);if(n===null)warn+=`<div class="warn t">${B(`${fmt(amt,2)} of a tablet cannot be measured accurately. Check the order, or ask the pharmacy for a liquid or a different strength.`,`टैबलेट का ${fmt(amt,2)} भाग सही नहीं नापा जा सकता। ऑर्डर जाँचें, या फ़ार्मेसी से सिरप या दूसरी स्ट्रेंथ माँगें।`)}</div>`;
+    if(amt>3)warn+=`<div class="warn t">${B('More than 3 tablets for one dose is unusual — recheck the order and the strength.','एक खुराक में 3 से अधिक टैबलेट असामान्य है — ऑर्डर और स्ट्रेंथ दोबारा जाँचें।')}</div>`}
+  else if(amt<0.1)warn+=`<div class="warn t">${B('Very small volume — check the order; it may need dilution or a 1 mL syringe.','बहुत कम मात्रा — ऑर्डर जाँचें; डाइल्यूशन या 1 mL सिरिंज की ज़रूरत हो सकती है।')}</div>`;
+  if(Db/Hb>=10)warn+=`<div class="warn t">${B('The dose is 10 or more times the strength in hand — a decimal or unit error is likely. Recheck mg vs mcg.','खुराक, उपलब्ध स्ट्रेंथ से 10 गुना या अधिक है — दशमलव या इकाई की ग़लती की संभावना है। mg और mcg दोबारा जाँचें।')}</div>`;
+  const show=tab&&niceTabs(amt)!==null?niceTabs(amt):fmt(amt,2);
+  out.innerHTML=`<div class="res"><div class="rl t">${B('Give','दें')}</div><div class="big">${show}<small>${unitTxt}</small></div></div>
+   <div class="work"><p><b>${B('Working','हल')}</b></p>${conv}
+   <p>${B('Amount = (D ÷ H) × Q','मात्रा = (D ÷ H) × Q')} = (${fmt(Dsame,4)} ${hu} ÷ ${fmt(H,4)} ${hu}) × ${fmt(Q,4)} ${tab?B('tablet','टैबलेट'):'mL'} = <b>${fmt(amt,3)}</b> ${unitTxt}</p></div>`+warn;
+}
+['dD','dH','dQ','dDu','dHu','dQu'].forEach(i=>$(i).addEventListener('input',dhq));
+const RATE={'mcg/kg/min':['mcg',true,60],'mcg/min':['mcg',false,60],'mg/min':['mg',false,60],'mg/hr':['mg',false,1],'mg/kg/hr':['mg',true,1],'units/hr':['units',false,1],'units/kg/hr':['units',true,1]};
+function inf(){
+  const A=num('iA'),Vb=num('iV'),R=num('iR'),W=num('iW'),au=$('iAu').value,ru=$('iRu').value,[rUnit,perKg,mult]=RATE[ru],out=$('infOut');
+  $('iWf').hidden=!perKg;
+  if(!ok(A)||!ok(Vb)||!ok(R)||(perKg&&!ok(W))){out.innerHTML=ENTER();return}
+  if(fam(au)!==fam(rUnit)){out.innerHTML=`<div class="warn t">${B('The drug in the bag and the ordered rate must use the same kind of unit (mass with mass, units with units).','बैग में दवा और ऑर्डर की गई रेट एक ही प्रकार की इकाई में हों (mass के साथ mass, units के साथ units)।')}</div>`;return}
+  const concR=toBase(A,au)/Vb/(rUnit in MASS?MASS[rUnit]:1); // in rUnit per mL
+  const perHr=R*(perKg?W:1)*mult; // rUnit per hr
+  const mlhr=perHr/concR;
+  out.innerHTML=`<div class="res"><div class="rl t">${B('Set the pump at','पंप सेट करें')}</div><div class="big">${fmt(mlhr,1)}<small>mL/hr</small></div>
+   <div class="sub t"><p>${B(`With a microdrip set (60 drops/mL): ${fmt(mlhr,0)} drops/min.`,`माइक्रोड्रिप सेट (60 बूँद/mL) से: ${fmt(mlhr,0)} बूँद/मिनट।`)}</p></div></div>
+   <div class="work"><p><b>${B('Working','हल')}</b></p>
+   <p>1. ${B('Concentration','सांद्रता')} = ${fmt(A,4)} ${au} ÷ ${fmt(Vb)} mL = <b>${fmt(concR,4)} ${rUnit}/mL</b></p>
+   <p>2. ${B('Dose per hour','प्रति घंटा खुराक')} = ${fmt(R,4)} ${ru}${perKg?` × ${fmt(W)} kg`:''}${mult===60?' × 60 min':''} = <b>${fmt(perHr,3)} ${rUnit}/hr</b></p>
+   <p>3. ${B('Rate','रेट')} = ${fmt(perHr,3)} ÷ ${fmt(concR,4)} = <b>${fmt(mlhr,2)} mL/hr</b></p></div>`+
+   (mlhr>300?`<div class="warn t">${B('Unusually high pump rate — check the concentration and the dose unit (mcg vs mg, per min vs per hr).','असामान्य रूप से अधिक पंप रेट — सांद्रता और डोज़ की इकाई (mcg या mg, प्रति मिनट या प्रति घंटा) जाँचें।')}</div>`:'')+
+   (mlhr<0.5?`<div class="warn t">${B('Very low pump rate — check the concentration and the dose unit.','बहुत कम पंप रेट — सांद्रता और डोज़ की इकाई जाँचें।')}</div>`:'');
+}
+['iA','iV','iR','iW','iAu','iRu'].forEach(i=>$(i).addEventListener('input',inf));
+
+/* weight-based dose (used in Drug dosage and Paediatric) */
+function mountWeight(root,p,paed){
+  const r=$(root);
+  r.innerHTML=`<p class="hint t" style="margin-top:0">${B('Dose = dose per kg × weight. If the order is per day, it is divided into the number of doses.','खुराक = प्रति kg खुराक × वज़न। अगर ऑर्डर प्रति दिन का है, तो उसे खुराकों की संख्या में बाँटा जाता है।')}</p>
+  <div class="g2">
+   <label class="f"><span class="lb t">${B('Dose per kg','प्रति kg खुराक')}</span><span class="ip"><input id="${p}K" type="number" inputmode="decimal" min="0" step="any" placeholder="15"><select class="us" id="${p}Ku" aria-label="Unit"><option value="mg">mg/kg</option><option value="mcg">mcg/kg</option><option value="units">units/kg</option><option value="mEq">mEq/kg</option></select></span></label>
+   <label class="f"><span class="lb t">${B(paed?'Child’s weight':'Patient’s weight',paed?'बच्चे का वज़न':'मरीज़ का वज़न')}</span><span class="ip"><input id="${p}W" type="number" inputmode="decimal" min="0" step="any" placeholder="${paed?12:60}"><span class="un">kg</span></span></label>
+   <div class="f"><span class="lb t">${B('The dose per kg is','प्रति kg खुराक है')}</span><div class="seg u" data-wseg="${p}B"><button data-v="dose" aria-pressed="true">${B('per dose','प्रति खुराक')}</button><button data-v="day" aria-pressed="false">${B('per day','प्रति दिन')}</button></div></div>
+   <label class="f" id="${p}Nf" hidden><span class="lb t">${B('Divided into','इतनी खुराकों में बाँटें')}</span><span class="ip"><select id="${p}N"><option value="1">1 ${'dose/day'} (OD · 24-hourly)</option><option value="2" selected>2 doses/day (BD · 12-hourly)</option><option value="3">3 doses/day (TDS · 8-hourly)</option><option value="4">4 doses/day (QID · 6-hourly)</option><option value="6">6 doses/day (4-hourly)</option></select></span></label>
+   <label class="f"><span class="lb t">${B('Maximum single dose (optional)','अधिकतम एक खुराक (वैकल्पिक)')}</span><span class="ip"><input id="${p}X" type="number" inputmode="decimal" min="0" step="any" placeholder=""><span class="un" id="${p}Xu">mg</span></span></label>
+  </div>
+  <p class="hint t" style="margin-top:14px">${B('Medicine strength (optional) — to get the volume in mL','दवा की स्ट्रेंथ (वैकल्पिक) — mL में मात्रा जानने के लिए')}</p>
+  <div class="g2">
+   <label class="f"><span class="lb t">${B('Contains','इसमें है')}</span><span class="ip"><input id="${p}S" type="number" inputmode="decimal" min="0" step="any" placeholder="${paed?120:250}"><span class="un" id="${p}Su">mg</span></span></label>
+   <label class="f"><span class="lb t">${B('in','इतने में')}</span><span class="ip"><input id="${p}SV" type="number" inputmode="decimal" min="0" step="any" placeholder="5"><span class="un">mL</span></span></label>
+  </div>
+  <div id="${p}Out" aria-live="polite"></div>`;
+  let basis='dose';
+  const sg=r.querySelector(`[data-wseg="${p}B"]`);
+  sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));basis=b.dataset.v;calc()});
+  function calc(){
+    const K=num(p+'K'),W=num(p+'W'),u=$(p+'Ku').value,N=+$(p+'N').value,X=num(p+'X'),S=num(p+'S'),SV=num(p+'SV'),out=$(p+'Out');
+    $(p+'Nf').hidden=basis!=='day';$(p+'Xu').textContent=u;$(p+'Su').textContent=u;
+    if(!ok(K)||!ok(W)){out.innerHTML=ENTER();return}
+    const total=K*W,per=basis==='day'?total/N:total,capped=ok(X)&&per>X,give=capped?X:per;
+    let vol='',volW='';
+    if(ok(S)&&ok(SV)){const v=give/S*SV;vol=`<div><div class="rl t">${B('Volume per dose','प्रति खुराक मात्रा')}</div><div class="big">${fmt(v,2)}<small>mL</small></div></div>`;
+      volW=`<p>${B('Volume','मात्रा')} = ${fmt(give,3)} ${u} ÷ ${fmt(S,3)} ${u} × ${fmt(SV,3)} mL = <b>${fmt(v,2)} mL</b></p>`}
+    out.innerHTML=`<div class="res"><div class="rg"><div><div class="rl t">${B('Dose per dose','प्रति खुराक')}</div><div class="big">${fmt(give,2)}<small>${u}</small></div>${basis==='day'?`<div class="rl t">${B(`${N} times a day`,`दिन में ${N} बार`)}</div>`:''}</div>${vol}</div>
+      ${basis==='day'?`<div class="sub"><p>${B('Total per day','प्रति दिन कुल')}: <b>${fmt(capped?X*N:total,2)} ${u}</b></p></div>`:''}</div>
+      <div class="work"><p><b>${B('Working','हल')}</b></p>
+      <p>${fmt(K,4)} ${u}/kg × ${fmt(W,3)} kg = <b>${fmt(total,3)} ${u}</b> ${basis==='day'?B('per day','प्रति दिन'):B('per dose','प्रति खुराक')}</p>
+      ${basis==='day'?`<p>${fmt(total,3)} ÷ ${N} = <b>${fmt(per,3)} ${u}</b> ${B('per dose','प्रति खुराक')}</p>`:''}${volW}</div>`+
+      (capped?`<div class="warn t">${B(`The calculated dose (${fmt(per,2)} ${u}) is above the maximum (${fmt(X,2)} ${u}). Do not exceed the maximum — confirm with the doctor.`,`गणना की गई खुराक (${fmt(per,2)} ${u}) अधिकतम (${fmt(X,2)} ${u}) से अधिक है। अधिकतम से ज़्यादा न दें — डॉक्टर से पुष्टि करें।`)}</div>`:'');
+  }
+  r.addEventListener('input',calc);r.addEventListener('change',calc);calc();
+}
+mountWeight('wkA','wa',false);
+onSeg('dMode',()=>showBy('data-dm',SEG.dMode));
+dhq();inf();
+
+/* =====================================================================
+   4. BMI
+   ===================================================================== */
+function bmi(){
+  showBy('data-bu',SEG.bU);
+  const w=num('bW');let hcm=SEG.bU==='cm'?num('bH'):((num('bF')||0)*30.48+(num('bI')||0)*2.54);
+  const out=$('bmiOut');
+  if(!ok(w)||!ok(hcm)){out.innerHTML=ENTER();return}
+  if(hcm<50||hcm>250){out.innerHTML=`<div class="warn t">${B('Check the height — enter it in centimetres (e.g. 160).','लंबाई जाँचें — सेंटीमीटर में लिखें (जैसे 160)।')}</div>`;return}
+  const m=hcm/100,b=w/(m*m);
+  const ind=b<18?['Underweight','कम वज़न','am']:b<23?['Normal','सामान्य','ok']:b<25?['Overweight','अधिक वज़न','am']:['Obese','मोटापा','rd'];
+  const who=b<18.5?['Underweight','कम वज़न']:b<25?['Normal','सामान्य']:b<30?['Overweight','अधिक वज़न']:b<35?['Obese class I','मोटापा श्रेणी I']:b<40?['Obese class II','मोटापा श्रेणी II']:['Obese class III','मोटापा श्रेणी III'];
+  const lo=12,hi=40,pos=Math.min(100,Math.max(0,(b-lo)/(hi-lo)*100)),seg=(a,c)=>(c-a)/(hi-lo)*100;
+  out.innerHTML=`<div class="res"><div class="rg"><div><div class="rl t">${B('Your BMI','BMI')}</div><div class="big">${fmt(b,1)}<small>kg/m²</small></div></div>
+    <div><div class="rl t">${B('Asian Indian cut-offs','एशियाई भारतीय मानक')}</div><div style="margin-top:6px"><span class="pill ${ind[2]}">${B(ind[0],ind[1])}</span></div></div>
+    <div><div class="rl t">${B('WHO (international)','WHO (अंतरराष्ट्रीय)')}</div><div style="margin-top:6px"><span class="pill">${B(who[0],who[1])}</span></div></div></div>
+    <div class="scale" aria-hidden="true"><i style="width:${seg(lo,18)}%;background:#7fb7e8"></i><i style="width:${seg(18,23)}%;background:#4fd1a5"></i><i style="width:${seg(23,25)}%;background:#ffc46b"></i><i style="width:${seg(25,hi)}%;background:#ff8a7a"></i></div>
+    <div class="mk" aria-hidden="true"><b style="left:${pos}%"></b></div>
+    <div class="sl" aria-hidden="true"><span>12</span><span>18</span><span>23</span><span>25</span><span>30</span><span>40</span></div>
+    <div class="sub"><p>${B('Healthy weight for this height','इस लंबाई के लिए स्वस्थ वज़न')}: <b>${fmt(18*m*m,1)}–${fmt(22.9*m*m,1)} kg</b> ${B('(Asian Indian)','(एशियाई भारतीय)')} · ${fmt(18.5*m*m,1)}–${fmt(24.9*m*m,1)} kg (WHO)</p></div></div>
+    <div class="work"><p><b>${B('Working','हल')}</b></p><p>BMI = ${B('weight (kg) ÷ height (m)²','वज़न (kg) ÷ लंबाई (m)²')} = ${fmt(w,1)} ÷ (${fmt(m,2)} × ${fmt(m,2)}) = <b>${fmt(b,1)}</b></p></div>
+    <div class="work"><p><b>${B('Cut-offs','मानक')}</b></p>
+    <p>${B('Asian Indian (Indian consensus, 2009): below 18 underweight · 18–22.9 normal · 23–24.9 overweight · 25 or more obese','एशियाई भारतीय (भारतीय सहमति, 2009): 18 से कम कम वज़न · 18–22.9 सामान्य · 23–24.9 अधिक वज़न · 25 या अधिक मोटापा')}</p>
+    <p>${B('WHO: below 18.5 underweight · 18.5–24.9 normal · 25–29.9 overweight · 30 or more obese','WHO: 18.5 से कम कम वज़न · 18.5–24.9 सामान्य · 25–29.9 अधिक वज़न · 30 या अधिक मोटापा')}</p>
+    <p class="mut">${B('The 2025 Indian revision counts BMI above 23 as obesity, staged by waist size and related health problems.','2025 के भारतीय संशोधन में BMI 23 से ऊपर को मोटापा माना गया है, जिसकी स्टेज कमर के माप और संबंधित बीमारियों से तय होती है।')}</p></div>`;
+}
+['bW','bH','bF','bI'].forEach(i=>$(i).addEventListener('input',bmi));onSeg('bU',bmi);bmi();
+
+/* =====================================================================
+   5. FLUID BALANCE
+   ===================================================================== */
+const IO_IN=[['Oral fluids','मुँह से तरल'],['IV fluids','IV फ़्लूइड'],['IV medicines & flushes','IV दवाएँ और फ़्लश'],['Tube feed (NG/PEG)','ट्यूब फ़ीड (NG/PEG)'],['Blood & blood products','रक्त और रक्त उत्पाद']];
+const IO_OUT=[['Urine','मूत्र'],['Vomitus','उल्टी'],['NG aspirate','NG एस्पिरेट'],['Drain(s)','ड्रेन'],['Stool (liquid)','मल (तरल)']];
+const ioRow=(side,i,lab)=>`<div class="ior">${lab?`<div class="nm t">${B(lab[0],lab[1])}</div>`:`<input class="nmi" type="text" placeholder="Other / अन्य" aria-label="Name">`}<span class="ip"><input type="number" inputmode="decimal" min="0" step="any" data-io="${side}"${side==='out'&&i===0?' id="ioUrine"':''} aria-label="${lab?lab[0]:'Other'} mL"><span class="un">mL</span></span></div>`;
+function ioBuild(){$('ioIn').innerHTML=IO_IN.map((l,i)=>ioRow('in',i,l)).join('');$('ioOut').innerHTML=IO_OUT.map((l,i)=>ioRow('out',i,l)).join('')}
+function io(){
+  const sum=s=>[...document.querySelectorAll(`[data-io="${s}"]`)].reduce((a,el)=>{const v=parseFloat(el.value);return a+(isFinite(v)&&v>0?v:0)},0);
+  const I=sum('in'),O=sum('out'),bal=I-O;
+  $('ioTI').textContent=fmt(I,0)+' mL';$('ioTO').textContent=fmt(O,0)+' mL';
+  const out=$('ioRes');
+  if(!I&&!O){out.innerHTML=WAIT('Enter the amounts from the intake–output chart.','इनटेक–आउटपुट चार्ट से मात्राएँ भरें।');return}
+  const sign=bal>0?'+':bal<0?'−':'';
+  let html=`<div class="res"><div class="rg">
+    <div><div class="rl t">${B('Fluid balance','फ़्लूइड बैलेंस')}</div><div class="big">${sign}${fmt(Math.abs(bal),0)}<small>mL</small></div><div style="margin-top:8px"><span class="pill ${bal>0?'am':bal<0?'rd':'ok'}">${bal>0?B('Positive — more in than out','पॉज़िटिव — अंदर ज़्यादा, बाहर कम'):bal<0?B('Negative — more out than in','नेगेटिव — बाहर ज़्यादा, अंदर कम'):B('Even','बराबर')}</span></div></div>
+    <div><div class="rl t">${B('Intake','इनटेक')}</div><div class="big" style="font-size:30px">${fmt(I,0)}<small>mL</small></div></div>
+    <div><div class="rl t">${B('Output','आउटपुट')}</div><div class="big" style="font-size:30px">${fmt(O,0)}<small>mL</small></div></div></div>`;
+  const u=parseFloat($('ioUrine').value),W=num('ioW'),H=num('ioH');
+  if(isFinite(u)&&u>=0&&ok(W)&&ok(H)){
+    const r=u/W/H,lim=SEG.ioP==='c'?1:0.5,low=r<lim;
+    html+=`<div class="sub"><p>${B('Urine output','यूरिन आउटपुट')}: <b>${fmt(r,2)} mL/kg/hr</b> &nbsp;<span class="pill ${low?'rd':'ok'}">${low?B(`Low — below ${lim} mL/kg/hr. Report.`,`कम — ${lim} mL/kg/hr से कम। रिपोर्ट करें।`):B('Adequate','पर्याप्त')}</span></p>
+    <p style="font-size:14.5px;opacity:.9">${fmt(u,0)} mL ÷ ${fmt(W,1)} kg ÷ ${fmt(H,1)} hr</p></div>`;
+  }
+  html+=`</div><div class="work"><p><b>${B('Working','हल')}</b></p><p>${B('Balance = Total intake − Total output','बैलेंस = कुल इनटेक − कुल आउटपुट')} = ${fmt(I,0)} − ${fmt(O,0)} = <b>${sign}${fmt(Math.abs(bal),0)} mL</b></p></div>`;
+  out.innerHTML=html;
+}
+ioBuild();
+$('p-fluid').addEventListener('input',io);
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const box=$(b.dataset.add==='in'?'ioIn':'ioOut');box.insertAdjacentHTML('beforeend',ioRow(b.dataset.add,99,null));box.lastElementChild.querySelector('.nmi').focus()});
+$('ioReset').onclick=()=>{ioBuild();io()};
+onSeg('ioP',io);io();
+
+/* =====================================================================
+   6. GCS
+   ===================================================================== */
+const GCS=[
+ ['E','Eye opening','आँखें खोलना',[[4,'Spontaneous','अपने आप'],[3,'To sound (to speech)','आवाज़ पर (बोलने पर)'],[2,'To pressure (to pain)','दबाव पर (दर्द पर)'],[1,'None','कोई नहीं'],['C','Not testable (eyes swollen shut)','जाँच संभव नहीं (आँखें सूजन से बंद)']]],
+ ['V','Verbal response','मौखिक प्रतिक्रिया',[[5,'Oriented','ओरिएंटेड (समय, स्थान, व्यक्ति का ज्ञान)'],[4,'Confused','भ्रमित'],[3,'Words (inappropriate)','शब्द (अनुचित)'],[2,'Sounds (incomprehensible)','आवाज़ें (समझ से बाहर)'],[1,'None','कोई नहीं'],['T','Not testable (intubated / tracheostomy)','जाँच संभव नहीं (इंट्यूबेटेड / ट्रेकियोस्टॉमी)']]],
+ ['M','Motor response','मोटर प्रतिक्रिया',[[6,'Obeys commands','आदेश मानता है'],[5,'Localises to pain','दर्द की जगह पहचानता है'],[4,'Normal flexion (withdraws)','सामान्य फ़्लेक्शन (हाथ हटाता है)'],[3,'Abnormal flexion (decorticate)','असामान्य फ़्लेक्शन (डीकॉर्टिकेट)'],[2,'Extension (decerebrate)','एक्सटेंशन (डीसेरेब्रेट)'],[1,'None','कोई नहीं']]]
+];
+$('gcsF').innerHTML=GCS.map(([k,en,hi,opts])=>`<fieldset><legend class="u">${k} — ${B(en,hi)}</legend>${opts.map(([s,oe,oh])=>`<label class="op"><input type="radio" name="g${k}" value="${s}"><span class="sc">${typeof s==='number'?s:k==='V'?'T':'C'}</span><span class="t">${B(oe,oh)}</span></label>`).join('')}</fieldset>`).join('');
+function gcs(){
+  const val=k=>{const el=document.querySelector(`input[name=g${k}]:checked`);return el?el.value:null};
+  const e=val('E'),v=val('V'),m=val('M'),out=$('gcsRes');
+  if(!e||!v||!m){const n=[e,v,m].filter(Boolean).length;out.innerHTML=WAIT(`Choose the best response in each of the 3 parts below (${n}/3 done).`,`नीचे तीनों भागों में सबसे अच्छी प्रतिक्रिया चुनें (${n}/3 पूरे)।`);return}
+  const code=`E${e} V${v} M${m}`,nums=[e,v,m].filter(x=>/^\d$/.test(x)).map(Number),sum=nums.reduce((a,b)=>a+b,0),full=nums.length===3;
+  let sev='';
+  if(full){sev=sum<=8?`<span class="pill rd">${B('Severe (3–8)','गंभीर (3–8)')}</span>`:sum<=12?`<span class="pill am">${B('Moderate (9–12)','मध्यम (9–12)')}</span>`:`<span class="pill ok">${B('Mild (13–15)','हल्का (13–15)')}</span>`}
+  out.innerHTML=`<div class="res"><div class="rg"><div><div class="rl t">${B('GCS','GCS')}</div><div class="big">${full?sum:sum+(v==='T'?'T':'')+(e==='C'?'C':'')}<small>/ 15</small></div></div>
+   <div><div class="rl t">${B('Record as','ऐसे लिखें')}</div><div class="big" style="font-size:30px">${code}</div></div>
+   <div><div class="rl t">${B('Severity','गंभीरता')}</div><div style="margin-top:8px">${full?sev:`<span class="pill">${B('Not graded','ग्रेड नहीं')}</span>`}</div></div></div>
+   <div class="sub t">${full?(sum<=8?B('GCS 8 or less: the patient may not protect the airway ("8 — intubate"). Call for help and keep the airway open.','GCS 8 या कम: मरीज़ अपना एयरवे सुरक्षित नहीं रख सकता ("8 — इंट्यूबेट")। मदद बुलाएँ और एयरवे खुला रखें।'):B('Lowest possible score is 3, highest is 15. A fall of 2 or more points needs urgent review.','सबसे कम स्कोर 3, सबसे अधिक 15। 2 या अधिक अंक गिरने पर तुरंत समीक्षा ज़रूरी।')):B('One part is not testable, so the total is not a true GCS and severity bands do not apply. Record each part (e.g. E3 VT M5).','एक भाग जाँचा नहीं जा सकता, इसलिए कुल स्कोर असली GCS नहीं है और गंभीरता ग्रेड लागू नहीं होते। हर भाग अलग लिखें (जैसे E3 VT M5)।')}</div></div>`;
+}
+$('gcsF').addEventListener('change',gcs);
+$('gcsReset').onclick=()=>{document.querySelectorAll('#gcsF input').forEach(i=>i.checked=false);gcs()};
+gcs();
+
+/* =====================================================================
+   7. EDD (Naegele's rule)
+   ===================================================================== */
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addMclamp=(d,n)=>{const y=d.getFullYear(),mo=d.getMonth()+n,last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(d.getDate(),last))};
+const dd=(a,b)=>Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
+const dt=d=>B(d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'}));
+const dtw=d=>B(d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),d.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+const wd=n=>{const w=Math.floor(n/7),d=n-w*7;return B(`${w} weeks ${d} days`,`${w} सप्ताह ${d} दिन`)};
+const today=new Date();$('eT').value=iso(today);$('eL').max=iso(today);
+function edd(){
+  const L=pd($('eL').value),T=pd($('eT').value)||today,C=Math.round(num('eC')),out=$('eddOut');
+  if(!L){out.innerHTML=ENTER();return}
+  if(!(C>=20&&C<=45)){out.innerHTML=`<div class="warn t">${B('Enter a cycle length between 20 and 45 days.','20 से 45 दिन के बीच चक्र की अवधि लिखें।')}</div>`;return}
+  if(L>today){out.innerHTML=`<div class="warn t">${B('The LMP cannot be in the future.','LMP भविष्य की तिथि नहीं हो सकती।')}</div>`;return}
+  const adj=C-28,s1=addD(L,7),s2=addMclamp(s1,-3),s3=addMclamp(s2,12),E=addD(s3,adj);
+  const ga=dd(T,L)-adj,left=dd(E,T);
+  let gaHtml='',warn='';
+  if(ga<0)warn=`<div class="warn t">${B('The chosen date is before conception dating begins — check the dates.','चुनी गई तिथि गणना शुरू होने से पहले की है — तिथियाँ जाँचें।')}</div>`;
+  else{
+    const w=Math.floor(ga/7),tri=w<14?B('1st trimester','पहली तिमाही'):w<28?B('2nd trimester','दूसरी तिमाही'):B('3rd trimester','तीसरी तिमाही');
+    gaHtml=`<div><div class="rl t">${B('Pregnancy age on','गर्भ की आयु')} ${dt(T)}</div><div class="big" style="font-size:clamp(28px,6vw,38px)">${wd(ga)}</div><div style="margin-top:8px"><span class="pill">${tri}</span></div></div>`;
+    if(ga>44*7)warn=`<div class="warn t">${B('More than 44 weeks — check the LMP date.','44 सप्ताह से अधिक — LMP की तिथि जाँचें।')}</div>`;
+  }
+  const base=addD(L,adj),MS=[[11*7,13*7+6,'First-trimester (NT) scan window','पहली तिमाही (NT) स्कैन'],[14*7,null,'2nd trimester begins','दूसरी तिमाही शुरू'],[18*7,20*7+6,'Anomaly (level II) scan window','एनॉमली (लेवल II) स्कैन'],[28*7,null,'3rd trimester begins','तीसरी तिमाही शुरू'],[37*7,null,'Term begins (37 weeks)','टर्म शुरू (37 सप्ताह)'],[42*7,null,'Post-term (42 weeks)','पोस्ट-टर्म (42 सप्ताह)']];
+  const rows=MS.map(([a,b,en,hi])=>{const da=addD(base,a),db=b?addD(base,b):null,past=dd(T,db||da)>0;return `<tr class="${past?'past':''}"><td class="t">${B(en,hi)}</td><td>${db?B(`${da.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} – ${db.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`,`${da.toLocaleDateString('hi-IN',{day:'numeric',month:'short'})} – ${db.toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'})}`):dt(da)}</td></tr>`}).join('');
+  out.innerHTML=`<div class="res"><div class="rg"><div><div class="rl t">${B('Expected date of delivery (EDD)','प्रसव की अनुमानित तिथि (EDD)')}</div><div class="big" style="font-size:clamp(28px,6vw,40px)">${dt(E)}</div><div class="rl" style="margin-top:6px">${dtw(E)}</div></div>${gaHtml}</div>
+    ${ga>=0&&left>=0?`<div class="sub"><p>${B(`${left} days to go`,`${left} दिन बाकी`)}</p></div>`:''}${ga>=0&&left<0?`<div class="sub"><p>${B(`${-left} days past the EDD`,`EDD से ${-left} दिन अधिक`)}</p></div>`:''}</div>
+    <div class="work"><p><b>${B('Working — Naegele’s rule: LMP + 7 days − 3 months + 1 year','हल — नेगेले का नियम: LMP + 7 दिन − 3 महीने + 1 वर्ष')}</b></p>
+    <p>LMP ${dt(L)}</p><p>+ 7 ${B('days','दिन')} → ${dt(s1)}</p><p>− 3 ${B('months','महीने')} → ${dt(s2)}</p><p>+ 1 ${B('year','वर्ष')} → <b>${dt(s3)}</b></p>
+    ${adj?`<p>${B(`Cycle of ${C} days, so ${adj>0?'add':'subtract'} ${Math.abs(adj)} days`,`${C} दिन का चक्र, इसलिए ${Math.abs(adj)} दिन ${adj>0?'जोड़ें':'घटाएँ'}`)} → <b>${dt(E)}</b></p>`:''}
+    ${(()=>{const e280=addD(base,280),diff=dd(E,e280);return diff?`<p class="mut">${B('Counting exactly 280 days (40 weeks) from the LMP gives','LMP से ठीक 280 दिन (40 सप्ताह) गिनने पर')} ${dt(e280)} — ${B(`${Math.abs(diff)} day${Math.abs(diff)>1?'s':''} different, because months have different lengths. In exams, use Naegele\u2019s rule.`,`${Math.abs(diff)} दिन का अंतर, क्योंकि महीनों के दिन अलग-अलग होते हैं। परीक्षा में नेगेले का नियम ही प्रयोग करें।`)}</p>`:`<p class="mut">${B('This is 280 days (40 weeks) from the LMP.','यह LMP से 280 दिन (40 सप्ताह) है।')}</p>`})()}
+    <p class="mut">${B('Most babies are born within 2 weeks either side of the EDD.','अधिकतर बच्चे EDD के 2 सप्ताह आगे-पीछे जन्म लेते हैं।')}</p></div>
+    <div class="work"><p><b>${B('Key dates','मुख्य तिथियाँ')}</b></p><table class="ms">${rows}</table></div>`+warn;
+}
+['eL','eC','eT'].forEach(i=>$(i).addEventListener('input',edd));edd();
+
+/* =====================================================================
+   8. PAEDIATRIC
+   ===================================================================== */
+mountWeight('wkB','wb',true);
+onSeg('pMode',()=>showBy('data-pm',SEG.pMode));
+function rules(){
+  const A=num('rA'),u=$('rAu').value,W=num('rW'),Y=num('rY'),Mo=num('rM'),H=num('rH'),out=$('rulesOut');
+  if(!ok(A)){out.innerHTML=WAIT('Enter the adult dose, then the child’s weight, age and/or height.','वयस्क खुराक भरें, फिर बच्चे का वज़न, आयु और/या लंबाई।');return}
+  const yrs=(isFinite(Y)?Y:0)+(isFinite(Mo)?Mo:0)/12,months=(isFinite(Y)?Y:0)*12+(isFinite(Mo)?Mo:0),hasAge=(isFinite(Y)&&Y>0)||(isFinite(Mo)&&Mo>0);
+  const R=[];
+  if(ok(W)){const lb=W*2.2046;R.push(['Clark’s rule (weight)','क्लार्क का नियम (वज़न)',lb/150*A,`${B('Child dose = weight (lb) ÷ 150 × adult dose','बच्चे की खुराक = वज़न (lb) ÷ 150 × वयस्क खुराक')}<br>${fmt(W,1)} kg × 2.2 = ${fmt(lb,1)} lb → ${fmt(lb,1)} ÷ 150 × ${fmt(A,3)}`,null])}
+  if(hasAge&&yrs>=1){R.push(['Young’s rule (age 1–12 years)','यंग का नियम (आयु 1–12 वर्ष)',yrs/(yrs+12)*A,`${B('Child dose = age (years) ÷ (age + 12) × adult dose','बच्चे की खुराक = आयु (वर्ष) ÷ (आयु + 12) × वयस्क खुराक')}<br>${fmt(yrs,2)} ÷ (${fmt(yrs,2)} + 12) × ${fmt(A,3)}`,yrs>12?B('Young’s rule is meant for ages 1–12.','यंग का नियम 1–12 वर्ष के लिए है।'):null])}
+  if(hasAge&&months<24){R.push(['Fried’s rule (infants under 1–2 years)','फ़्राइड का नियम (1–2 वर्ष से छोटे शिशु)',months/150*A,`${B('Child dose = age (months) ÷ 150 × adult dose','बच्चे की खुराक = आयु (महीने) ÷ 150 × वयस्क खुराक')}<br>${fmt(months,1)} ÷ 150 × ${fmt(A,3)}`,null])}
+  if(ok(W)&&ok(H)){const bsa=Math.sqrt(H*W/3600);R.push(['Body surface area (BSA) rule','बॉडी सरफ़ेस एरिया (BSA) नियम',bsa/1.73*A,`${B('BSA (Mosteller) = √(height cm × weight kg ÷ 3600)','BSA (मोस्टेलर) = √(लंबाई cm × वज़न kg ÷ 3600)')} = √(${fmt(H,1)} × ${fmt(W,1)} ÷ 3600) = <b>${fmt(bsa,2)} m²</b><br>${B('Child dose = BSA ÷ 1.73 × adult dose','बच्चे की खुराक = BSA ÷ 1.73 × वयस्क खुराक')} = ${fmt(bsa,2)} ÷ 1.73 × ${fmt(A,3)}`,null])}
+  if(!R.length){out.innerHTML=WAIT('Now enter the child’s weight, age or height.','अब बच्चे का वज़न, आयु या लंबाई भरें।');return}
+  out.innerHTML=`<div class="res"><div class="rg">${R.map(r=>`<div><div class="rl t">${B(r[0],r[1])}</div><div class="big" style="font-size:clamp(28px,6vw,38px)">${fmt(r[2],2)}<small>${u}</small></div></div>`).join('')}</div></div>
+   <div class="work"><p><b>${B('Working','हल')}</b></p>${R.map(r=>`<p style="margin:10px 0"><b>${B(r[0],r[1])}</b><br>${r[3]} = <b>${fmt(r[2],3)} ${u}</b></p>${r[4]?`<p class="mut">${r[4]}</p>`:''}`).join('')}</div>
+   <div class="info t">${B('Different rules give different answers — which is why real paediatric dosing uses mg/kg (or BSA for chemotherapy) from the prescription.','अलग-अलग नियम अलग उत्तर देते हैं — इसीलिए असली बाल चिकित्सा खुराक प्रिस्क्रिप्शन के mg/kg (या कीमोथेरेपी में BSA) से दी जाती है।')}</div>`;
+}
+['rA','rAu','rW','rY','rM','rH'].forEach(i=>$(i).addEventListener('input',rules));rules();
+function mf(){
+  const w=num('mW'),out=$('mfOut');
+  if(!ok(w)){out.innerHTML=ENTER();return}
+  const day=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20);
+  const hr=w<=10?4*w:w<=20?40+2*(w-10):60+(w-20);
+  const wk=w<=10?`${fmt(w,1)} × 100 = <b>${fmt(day,0)} mL/${B('day','दिन')}</b>`:w<=20?`(10 × 100) + (${fmt(w-10,1)} × 50) = 1,000 + ${fmt(50*(w-10),0)} = <b>${fmt(day,0)} mL/${B('day','दिन')}</b>`:`(10 × 100) + (10 × 50) + (${fmt(w-20,1)} × 20) = 1,500 + ${fmt(20*(w-20),0)} = <b>${fmt(day,0)} mL/${B('day','दिन')}</b>`;
+  const wh=w<=10?`${fmt(w,1)} × 4 = <b>${fmt(hr,1)} mL/hr</b>`:w<=20?`(10 × 4) + (${fmt(w-10,1)} × 2) = <b>${fmt(hr,1)} mL/hr</b>`:`(10 × 4) + (10 × 2) + (${fmt(w-20,1)} × 1) = <b>${fmt(hr,1)} mL/hr</b>`;
+  out.innerHTML=`<div class="res"><div class="rg"><div><div class="rl t">${B('Maintenance fluid per day','प्रति दिन मेंटेनेंस फ़्लूइड')}</div><div class="big">${fmt(day,0)}<small>mL/${B('day','दिन')}</small></div></div>
+   <div><div class="rl t">${B('Hourly rate (4-2-1 rule)','प्रति घंटा रेट (4-2-1 नियम)')}</div><div class="big">${fmt(hr,1)}<small>mL/hr</small></div></div></div></div>
+   <div class="work"><p><b>${B('Working','हल')}</b></p><p>${B('Per day','प्रति दिन')}: ${wk}</p><p>${B('Per hour','प्रति घंटा')}: ${wh}</p></div>`+
+   (w>=50?`<div class="info t">${B('Holliday–Segar is a children’s method. Adults are usually given 25–30 mL/kg/day (NICE).','हॉलिडे–सेगर बच्चों की विधि है। वयस्कों को प्रायः 25–30 mL/kg/दिन दिया जाता है (NICE)।')}</div>`:'')+
+   `<div class="info t">${B('Sick children often need less (for example in meningitis or after surgery) — always give the fluid the doctor prescribes.','बीमार बच्चों को अक्सर कम फ़्लूइड चाहिए होता है (जैसे मेनिनजाइटिस या सर्जरी के बाद) — हमेशा डॉक्टर द्वारा लिखा फ़्लूइड ही दें।')}</div>`;
+}
+$('mW').addEventListener('input',mf);mf();
+
+route(false);
+if(location.hash&&TOOLS.includes(location.hash.slice(1)))setTimeout(()=>route(true),0);
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
