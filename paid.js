@@ -1,0 +1,361 @@
+/* My Nursing - login, plans and paid content (works with paid-config.js).
+ * Exposes window.MN. Firebase and Razorpay are loaded only when needed. */
+(function () {
+  'use strict';
+  const C = window.MN_CONFIG || {};
+  const DEMO = !(C.FIREBASE && C.FIREBASE.apiKey);
+  const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
+  const PR = C.PRICES || {subject: 99, all: 799};
+  const L = a => typeof a === 'string' ? a : a[0] === a[1] ? a[0] : `<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const day = ms => new Date(ms).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+  const ls = {get(k) {try {return localStorage.getItem(k)} catch (e) {return null}}, set(k, v) {try {localStorage.setItem(k, v)} catch (e) {}}, del(k) {try {localStorage.removeItem(k)} catch (e) {}}};
+
+  let S = {}, TOPICS = [], user = null, plans = {all: 0, subjects: {}}, fb = null, watching = false, after = null;
+  const listeners = [], loaded = {};
+  let readyDone;
+  const ready = new Promise(r => readyDone = r);
+
+  const has = k => plans.all > Date.now() || (plans.subjects[k] || 0) > Date.now();
+  const hasAll = () => plans.all > Date.now();
+  function notify() {renderHeader(); listeners.forEach(f => {try {f()} catch (e) {console.error(e)}})}
+
+  /* ---------------- Firebase ---------------- */
+  async function firebase() {
+    if (fb) return fb;
+    const [A, Au, Fs, St, Fn] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js', 'firebase-storage.js', 'firebase-functions.js'].map(f => import(FB + f)));
+    const app = A.initializeApp(C.FIREBASE);
+    const auth = Au.getAuth(app);
+    auth.useDeviceLanguage();
+    fb = {Au, Fs, St, Fn, auth, db: Fs.getFirestore(app), st: St.getStorage(app), fn: Fn.getFunctions(app, C.REGION || 'asia-south1')};
+    return fb;
+  }
+  async function loadPlans() {
+    if (!user) {plans = {all: 0, subjects: {}}; return}
+    if (DEMO) {plans = JSON.parse(ls.get('mn-demo-plans') || '{"all":0,"subjects":{}}'); return}
+    const f = await firebase();
+    const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'users', user.uid));
+    const d = snap.exists() ? snap.data() : {};
+    const ms = t => t && t.toMillis ? t.toMillis() : 0;
+    plans = {all: ms(d.all), subjects: Object.fromEntries(Object.entries(d.subjects || {}).map(([k, v]) => [k, ms(v)]))};
+  }
+  async function watchAuth() {
+    if (watching) return ready;
+    watching = true;
+    const f = await firebase();
+    let first = true;
+    f.Au.onAuthStateChanged(f.auth, async u => {
+      user = u ? {uid: u.uid, phone: u.phoneNumber || '', email: u.email || '', label: u.phoneNumber || u.email || 'Student'} : null;
+      u ? ls.set('mn-auth', '1') : ls.del('mn-auth');
+      try {await loadPlans()} catch (e) {console.error(e)}
+      if (first) {first = false; readyDone()}
+      notify();
+      if (u && after) {const a = after; after = null; a()}
+    });
+    return ready;
+  }
+  async function start() {
+    if (DEMO) {
+      user = JSON.parse(ls.get('mn-demo-user') || 'null');
+      await loadPlans(); readyDone(); notify(); return;
+    }
+    if (ls.get('mn-auth') === '1') {try {await watchAuth()} catch (e) {console.error(e); readyDone(); notify()}}
+    else {readyDone(); notify()}
+  }
+
+  /* ---------------- dialog ---------------- */
+  const css = `
+#mnDlg{border:0;border-radius:22px;padding:0;width:min(460px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink,#0f2a2e);box-shadow:0 20px 60px #0005}
+#mnDlg::backdrop{background:#0008}
+.mnb{padding:22px 22px 18px}.mnb h2{font-size:28px;margin:0 0 6px}.mnb p{margin:8px 0}
+.mnx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;min-width:44px;min-height:44px;color:var(--mut,#4b6467)}
+.mntabs{display:flex;gap:6px;margin:12px 0}.mntabs button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--ln,#cde2e1);background:none;font-weight:700}
+.mntabs button[aria-pressed=true]{background:var(--tl,#0c4f58);color:#fff;border-color:var(--tl,#0c4f58)}
+.mnf label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+.mnf input{width:100%;min-height:48px;border:1.5px solid var(--ln,#cde2e1);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg,#fff);color:inherit}
+.mnf .btn{width:100%;margin-top:14px}.mnlink{background:none;border:0;color:var(--tx,#0c4f58);text-decoration:underline;min-height:44px;padding:0;font:inherit}
+.mnerr{color:#cc3339;font-weight:700}.mnok{color:#1e7d46;font-weight:700}.mnsmall{font-size:14px;color:var(--mut,#4b6467)}
+.mndemo{display:inline-block;background:#ffcc00;color:#000;font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+#acct .btn{min-height:42px;padding:0 16px;font-size:15px}
+.mnplans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:8px}
+.mnplan{border:2px solid var(--ln,#cde2e1);border-radius:22px;padding:22px;background:var(--card,#fff);display:flex;flex-direction:column;gap:6px}
+.mnplan.best{border-color:#cc3339}.mnprice{font:800 40px/1 'Baloo 2',sans-serif;color:var(--tx,#0c4f58)}.mnprice small{font-size:17px;font-weight:600;color:var(--mut,#4b6467)}
+.mnplan ul{margin:8px 0 12px;padding-left:20px}.mnplan li{margin:3px 0}.mnplan .btn{margin-top:auto}
+.mnbadge{align-self:flex-start;background:#cc3339;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px}
+.mnact{background:#e3f5ea;color:#1e7d46;font-weight:700;border-radius:12px;padding:8px 12px}
+.mnfree{margin-top:22px;border:1.5px dashed var(--ln,#cde2e1);border-radius:18px;padding:16px 18px}
+.mnchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.mnchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln,#cde2e1);background:none;font-weight:600;font-size:15px}
+.mnchips button[aria-pressed=true]{background:var(--tl,#0c4f58);color:#fff;border-color:var(--tl,#0c4f58)}
+.mnrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ln,#cde2e1);padding:10px 0}`;
+  function dlg() {
+    let d = document.getElementById('mnDlg');
+    if (!d) {
+      const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+      d = document.createElement('dialog'); d.id = 'mnDlg'; document.body.appendChild(d);
+      d.addEventListener('click', e => {if (e.target === d) d.close()});
+      const rc = document.createElement('div'); rc.id = 'mnRc'; document.body.appendChild(rc);
+    }
+    return d;
+  }
+  function show(html) {
+    const d = dlg();
+    d.innerHTML = `<button class="mnx" aria-label="Close" onclick="this.closest('dialog').close()">×</button><div class="mnb">${html}</div>`;
+    if (!d.open) d.showModal();
+    return d;
+  }
+  const close = () => {const d = document.getElementById('mnDlg'); if (d && d.open) d.close()};
+  const msg = (h, cls) => show(`<p class="${cls || ''} t">${L(h)}</p>`);
+
+  /* ---------------- login ---------------- */
+  const ERR = {
+    'auth/invalid-phone-number': ['Please enter a valid 10-digit mobile number.', 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।'],
+    'auth/too-many-requests': ['Too many attempts. Please wait a few minutes and try again.', 'बहुत अधिक प्रयास। कुछ मिनट बाद फिर कोशिश करें।'],
+    'auth/invalid-verification-code': ['That OTP is not correct.', 'OTP सही नहीं है।'],
+    'auth/code-expired': ['The OTP has expired. Please request a new one.', 'OTP की समय-सीमा समाप्त। नया OTP मँगाएँ।'],
+    'auth/invalid-credential': ['Email or password is not correct.', 'ईमेल या पासवर्ड सही नहीं है।'],
+    'auth/wrong-password': ['Email or password is not correct.', 'ईमेल या पासवर्ड सही नहीं है।'],
+    'auth/user-not-found': ['No account with this email. Choose "Create account".', 'इस ईमेल से कोई खाता नहीं है। "खाता बनाएँ" चुनें।'],
+    'auth/email-already-in-use': ['An account with this email already exists. Please log in.', 'इस ईमेल से खाता पहले से है। कृपया लॉग इन करें।'],
+    'auth/weak-password': ['Password must be at least 6 characters.', 'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।'],
+    'auth/invalid-email': ['Please enter a valid email address.', 'कृपया सही ईमेल पता लिखें।']
+  };
+  const errText = e => L(ERR[e && e.code] || ['Something went wrong. Please check your internet and try again.', 'कुछ गड़बड़ हुई। इंटरनेट जाँचकर फिर कोशिश करें।']);
+  let rv = null, conf = null;
+
+  function openLogin(then, tab) {
+    if (then) after = then;
+    tab = tab || 'phone';
+    const d = show(`<h2 class="t">${L(['Log in', 'लॉग इन'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2>
+<p class="mnsmall t">${L(['Log in to buy a plan and open your full tests and notes on any device.', 'प्लान खरीदने और किसी भी डिवाइस पर पूरे टेस्ट व नोट्स खोलने के लिए लॉग इन करें।'])}</p>
+<div class="mntabs u"><button data-tab="phone" aria-pressed="${tab === 'phone'}">${L(['Mobile OTP', 'मोबाइल OTP'])}</button><button data-tab="email" aria-pressed="${tab === 'email'}">${L(['Email', 'ईमेल'])}</button></div>
+<div class="mnf" id="mnForm"></div>`);
+    d.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => openLogin(null, b.dataset.tab));
+    tab === 'phone' ? phoneForm() : emailForm('login');
+  }
+  function phoneForm() {
+    const f = document.getElementById('mnForm');
+    f.innerHTML = `<label class="t" for="mnPh">${L(['Mobile number', 'मोबाइल नंबर'])}</label><input id="mnPh" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" maxlength="13">
+<button class="btn b1 u" id="mnSend">${L(['Send OTP', 'OTP भेजें'])}</button><p id="mnE" class="mnerr" role="alert"></p>
+${DEMO ? '<p class="mnsmall">Demo mode: any number works, OTP is 123456.</p>' : ''}`;
+    document.getElementById('mnSend').onclick = async () => {
+      const raw = document.getElementById('mnPh').value.replace(/[^\d+]/g, '');
+      const phone = raw.startsWith('+') ? raw : '+91' + raw.replace(/^0+/, '').slice(-10);
+      const e = document.getElementById('mnE');
+      if (!/^\+\d{10,13}$/.test(phone)) {e.innerHTML = L(ERR['auth/invalid-phone-number']); return}
+      e.textContent = '';
+      const b = document.getElementById('mnSend'); b.disabled = true;
+      try {
+        if (!DEMO) {
+          const fbx = await firebase(); watchAuth();
+          if (!rv) rv = new fbx.Au.RecaptchaVerifier(fbx.auth, 'mnRc', {size: 'invisible'});
+          conf = await fbx.Au.signInWithPhoneNumber(fbx.auth, phone, rv);
+        }
+        otpForm(phone);
+      } catch (err) {
+        console.error(err); b.disabled = false; e.innerHTML = errText(err);
+        if (rv) {try {rv.clear()} catch (x) {} rv = null}
+      }
+    };
+  }
+  function otpForm(phone) {
+    const f = document.getElementById('mnForm');
+    f.innerHTML = `<p class="t">${L([`OTP sent to ${esc(phone)}`, `${esc(phone)} पर OTP भेजा गया`])}</p>
+<label class="t" for="mnOtp">${L(['Enter OTP', 'OTP लिखें'])}</label><input id="mnOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+<button class="btn b1 u" id="mnVer">${L(['Verify and log in', 'सत्यापित करें और लॉग इन करें'])}</button><p id="mnE" class="mnerr" role="alert"></p>
+<button class="mnlink u" id="mnBack">${L(['Change number', 'नंबर बदलें'])}</button>`;
+    document.getElementById('mnBack').onclick = phoneForm;
+    document.getElementById('mnVer').onclick = async () => {
+      const code = document.getElementById('mnOtp').value.trim(), e = document.getElementById('mnE');
+      const b = document.getElementById('mnVer'); b.disabled = true;
+      try {
+        if (DEMO) {
+          if (code !== '123456') throw {code: 'auth/invalid-verification-code'};
+          demoLogin({uid: 'demo-' + phone.slice(-10), phone, email: '', label: phone});
+        } else {await conf.confirm(code); close()}
+      } catch (err) {b.disabled = false; e.innerHTML = errText(err)}
+    };
+  }
+  function emailForm(mode) {
+    const f = document.getElementById('mnForm');
+    const title = mode === 'create' ? ['Create account', 'खाता बनाएँ'] : mode === 'reset' ? ['Send reset link', 'रीसेट लिंक भेजें'] : ['Log in', 'लॉग इन'];
+    f.innerHTML = `<label class="t" for="mnEm">${L(['Email', 'ईमेल'])}</label><input id="mnEm" type="email" autocomplete="email">
+${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पासवर्ड'])}</label><input id="mnPw" type="password" autocomplete="${mode === 'create' ? 'new-password' : 'current-password'}" minlength="6">`}
+<button class="btn b1 u" id="mnGo">${L(title)}</button><p id="mnE" class="mnerr" role="alert"></p>
+<p class="u">${mode === 'login' ? `<button class="mnlink" data-m="create">${L(['New here? Create account', 'नए हैं? खाता बनाएँ'])}</button><br><button class="mnlink" data-m="reset">${L(['Forgot password?', 'पासवर्ड भूल गए?'])}</button>` : `<button class="mnlink" data-m="login">${L(['Back to log in', 'लॉग इन पर वापस'])}</button>`}</p>`;
+    f.querySelectorAll('[data-m]').forEach(b => b.onclick = () => emailForm(b.dataset.m));
+    document.getElementById('mnGo').onclick = async () => {
+      const em = document.getElementById('mnEm').value.trim(), pw = (document.getElementById('mnPw') || {}).value || '';
+      const e = document.getElementById('mnE'), b = document.getElementById('mnGo');
+      if (!/^\S+@\S+\.\S+$/.test(em)) {e.innerHTML = L(ERR['auth/invalid-email']); return}
+      if (mode !== 'reset' && pw.length < 6) {e.innerHTML = L(ERR['auth/weak-password']); return}
+      b.disabled = true;
+      try {
+        if (DEMO) {
+          if (mode === 'reset') {e.className = 'mnok'; e.textContent = 'Demo mode: no email is sent.'; b.disabled = false; return}
+          demoLogin({uid: 'demo-' + em.toLowerCase(), phone: '', email: em, label: em});
+          return;
+        }
+        const fbx = await firebase(); watchAuth();
+        if (mode === 'reset') {
+          await fbx.Au.sendPasswordResetEmail(fbx.auth, em);
+          e.className = 'mnok'; e.innerHTML = L(['Reset link sent. Please check your email.', 'रीसेट लिंक भेजा गया। अपना ईमेल देखें।']); b.disabled = false;
+        } else if (mode === 'create') {await fbx.Au.createUserWithEmailAndPassword(fbx.auth, em, pw); close()}
+        else {await fbx.Au.signInWithEmailAndPassword(fbx.auth, em, pw); close()}
+      } catch (err) {b.disabled = false; e.className = 'mnerr'; e.innerHTML = errText(err)}
+    };
+  }
+  async function logout() {
+    if (DEMO) {ls.del('mn-demo-user'); user = null; await loadPlans(); notify(); return}
+    const f = await firebase(); await f.Au.signOut(f.auth);
+  }
+  function demoLogin(u) {
+    user = u; ls.set('mn-demo-user', JSON.stringify(u));
+    loadPlans().then(() => {close(); notify(); if (after) {const a = after; after = null; a()}});
+  }
+
+  /* ---------------- buying ---------------- */
+  const planName = code => code === 'all' ? ['All-access pass', 'ऑल-एक्सेस पास'] : [`${S[code.slice(4)] ? S[code.slice(4)].n[0] : code} pass`, `${S[code.slice(4)] ? S[code.slice(4)].n[1] : code} पास`];
+  function loadScript(src) {
+    return new Promise((res, rej) => {const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s)});
+  }
+  async function buy(code) {
+    if (!user) {openLogin(() => buy(code)); return}
+    const price = code === 'all' ? PR.all : PR.subject;
+    if (DEMO) {
+      show(`<h2 class="t">${L(planName(code))}<span class="mndemo">DEMO</span></h2><p class="t">${L([`Demo payment of ₹${price}. No money is charged.`, `₹${price} का डेमो भुगतान। कोई पैसा नहीं कटेगा।`])}</p><button class="btn b1 u" id="mnPay" style="width:100%">${L(['Complete demo payment', 'डेमो भुगतान पूरा करें'])}</button>`);
+      document.getElementById('mnPay').onclick = () => {
+        const p = JSON.parse(ls.get('mn-demo-plans') || '{"all":0,"subjects":{}}'), now = Date.now();
+        const days = (code === 'all' ? C.DAYS.all : C.DAYS.subject) * 864e5;
+        if (code === 'all') p.all = Math.max(now, p.all || 0) + days;
+        else p.subjects[code.slice(4)] = Math.max(now, p.subjects[code.slice(4)] || 0) + days;
+        ls.set('mn-demo-plans', JSON.stringify(p));
+        loadPlans().then(() => {notify(); paid(code)});
+      };
+      return;
+    }
+    msg(['Starting secure payment…', 'सुरक्षित भुगतान शुरू हो रहा है…']);
+    try {
+      const f = await firebase();
+      const [{data: o}] = await Promise.all([f.Fn.httpsCallable(f.fn, 'createOrder')({plan: code}), loadScript('https://checkout.razorpay.com/v1/checkout.js')]);
+      close();
+      const rz = new window.Razorpay({
+        key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId,
+        name: 'My Nursing', description: o.label,
+        prefill: user.phone ? {contact: user.phone} : user.email ? {email: user.email} : {},
+        theme: {color: '#0c4f58'},
+        handler: async r => {
+          msg(['Payment received. Confirming…', 'भुगतान मिला। पुष्टि हो रही है…']);
+          try {
+            await f.Fn.httpsCallable(f.fn, 'verifyPayment')({orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature});
+            await loadPlans(); notify(); paid(code);
+          } catch (e) {
+            console.error(e);
+            msg([`We received your payment (ID ${esc(r.razorpay_payment_id)}) but could not confirm it yet. It usually unlocks within a few minutes - please reopen the site. If not, contact us with this payment ID.`, `आपका भुगतान (ID ${esc(r.razorpay_payment_id)}) मिल गया है, पर पुष्टि अभी नहीं हो पाई। कुछ मिनट में अनलॉक हो जाएगा - साइट दोबारा खोलें। न हो तो इस ID के साथ संपर्क करें।`], 'mnerr');
+          }
+        }
+      });
+      rz.on('payment.failed', r => msg([`Payment failed: ${esc(r.error && r.error.description)}. No plan was activated.`, `भुगतान विफल: ${esc(r.error && r.error.description)}। कोई प्लान सक्रिय नहीं हुआ।`], 'mnerr'));
+      rz.open();
+    } catch (e) {console.error(e); msg([e.message || 'Could not start the payment. Please try again.', 'भुगतान शुरू नहीं हो सका। फिर कोशिश करें।'], 'mnerr')}
+  }
+  function paid(code) {
+    const until = code === 'all' ? plans.all : plans.subjects[code.slice(4)];
+    show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L([`${planName(code)[0]} is active until ${day(until)}.`, `${planName(code)[1]} ${day(until)} तक सक्रिय है।`])}</p>
+<button class="btn b1 u" style="width:100%" onclick="this.closest('dialog').close()">${L(['Continue', 'आगे बढ़ें'])}</button>`);
+  }
+
+  /* ---------------- paywall, plans page, account ---------------- */
+  function paywall(k) {
+    const sub = S[k];
+    const why = ['Full topic tests, 50/100/200-question tests, every question and the complete PDF notes are part of a plan. 20-question tests and the first pages of every PDF stay free.',
+      'पूरे टॉपिक टेस्ट, 50/100/200 प्रश्न के टेस्ट, सभी प्रश्न और पूरे PDF नोट्स प्लान में हैं। 20 प्रश्न के टेस्ट और हर PDF के पहले पेज मुफ़्त हैं।'];
+    show(`<h2 class="t">${L(['Unlock with a plan', 'प्लान से अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
+${sub ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} · ₹${PR.subject}/year`, `${sub.n[1]} · ₹${PR.subject}/वर्ष`])}</button>` : ''}
+<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All subjects · ₹${PR.all}/year`, `सभी विषय · ₹${PR.all}/वर्ष`])}</button>
+<p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans', 'प्लान की तुलना करें'])}</a></p>`)
+      .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
+  }
+  let pickSub = null;
+  function renderPlans(el, k) {
+    if (k && S[k]) pickSub = k;
+    if (!pickSub) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S)[0];
+    const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
+    const subOk = has(pickSub) && !hasAll();
+    el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
+<div class="mnplans">
+ <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
+  <div class="mnprice">₹${PR.all}<small> / ${L(['year', 'वर्ष'])}</small></div>
+  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers', 'उत्तर सहित सभी MCQ'], ['50, 100 and 200-question timed tests', '50, 100 और 200 प्रश्न के टाइम्ड टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+  ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
+ <div class="mnplan"><h3 class="t">${L(['Subject pass', 'विषय पास'])}</h3>
+  <div class="mnprice">₹${PR.subject}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
+  <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
+  <div class="mnchips u">${Object.keys(S).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
+  <ul class="t">${[['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every MCQ of this subject', 'इस विषय के सभी MCQ'], ['Big tests and full topic tests of this subject', 'इस विषय के बड़े व पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+  ${active(hasAll() ? 0 : plans.subjects[pickSub] || 0)}${hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `<button class="btn b3 u" data-buy="sub:${pickSub}">${L(subOk ? [`Extend ${S[pickSub].sh[0]} by 1 year`, `${S[pickSub].sh[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} pass`, `${S[pickSub].sh[1]} पास खरीदें`])}</button>`}</div>
+</div>
+<div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_TEST_SIZE || 20}-question tests (topic and mixed)`, `${C.FREE_TEST_SIZE || 20} प्रश्न के टेस्ट (टॉपिक और मिक्स्ड)`], ['Free practice questions in every topic', 'हर टॉपिक में मुफ़्त अभ्यास प्रश्न'], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
+<p class="mnsmall t">${L(['One-time payment through Razorpay (UPI, cards, net banking). Plans do not renew automatically. Prices include applicable taxes.', 'Razorpay से एक बार का भुगतान (UPI, कार्ड, नेट बैंकिंग)। प्लान अपने-आप रिन्यू नहीं होते। कीमतों में लागू कर शामिल हैं।'])}
+ <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
+    el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {pickSub = b.dataset.sub; renderPlans(el)});
+    el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
+  }
+  function renderAccount(el) {
+    if (!user) {
+      el.innerHTML = `<p class="t">${L(['You are not logged in.', 'आप लॉग इन नहीं हैं।'])}</p><button class="btn b1 u" id="mnLi">${L(['Log in', 'लॉग इन'])}</button>`;
+      document.getElementById('mnLi').onclick = () => openLogin();
+      return;
+    }
+    const rows = [];
+    if (plans.all) rows.push([['All-access pass', 'ऑल-एक्सेस पास'], plans.all]);
+    Object.entries(plans.subjects).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} pass`, `${S[k].n[1]} पास`], v])});
+    el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE</p>' : ''}<p class="t">${L(['Logged in as', 'लॉग इन खाता'])}</p><p style="margin-top:0"><b>${esc(user.label)}</b></p>
+<h3 class="t" style="margin-top:18px">${L(['Your plans', 'आपके प्लान'])}</h3>
+${rows.length ? rows.map(([n, ms]) => `<div class="mnrow"><span class="t">${L(n)}</span><b class="${ms > Date.now() ? 'mnok' : 'mnerr'}">${ms > Date.now() ? L(['Active until ' + day(ms), day(ms) + ' तक सक्रिय']) : L(['Expired ' + day(ms), day(ms) + ' को समाप्त'])}</b></div>`).join('') : `<p class="mut t">${L(['No plan yet.', 'अभी कोई प्लान नहीं।'])}</p>`}
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a><button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>
+${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुगतान संबंधी प्रश्न:'])} <a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a></p>` : ''}`;
+    document.getElementById('mnLo').onclick = () => logout();
+  }
+  function renderHeader() {
+    const el = document.getElementById('acct');
+    if (!el) return;
+    el.innerHTML = user ? `<a class="btn b2 u" href="#account">${L(['My account', 'मेरा खाता'])}</a>` : `<button class="btn b2 u" id="mnHdr">${L(['Log in', 'लॉग इन'])}</button>`;
+    if (DEMO) el.insertAdjacentHTML('beforeend', '<span class="mndemo">DEMO</span>');
+    const b = document.getElementById('mnHdr'); if (b) b.onclick = () => openLogin();
+  }
+
+  /* ---------------- paid content ---------------- */
+  // full question banks for the given subjects (only those the student has bought); returns {topicId: rows}
+  async function ensure(keys) {
+    await ready;
+    const want = TOPICS.filter(t => keys.includes(t.s) && has(t.s) && !loaded[t.id] && (t.nq || 0) > (t.fq || 0));
+    const out = {};
+    await Promise.all(want.map(async t => {
+      let rows;
+      if (DEMO) rows = (await (await fetch('_local_paid/banks/' + t.id + '.json')).json()).qs;
+      else {
+        const f = await firebase();
+        const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'banks', t.id));
+        rows = JSON.parse(snap.data().data);
+      }
+      loaded[t.id] = true; out[t.id] = rows;
+    }));
+    return out;
+  }
+  async function fullPdf(t) {
+    if (DEMO) {
+      const r = await fetch('_local_paid/full/' + t.f);
+      if (!r.ok) throw new Error('missing');
+      return new Uint8Array(await r.arrayBuffer());
+    }
+    const f = await firebase();
+    return new Uint8Array(await f.St.getBytes(f.St.ref(f.st, 'full/' + t.s + '/' + t.f)));
+  }
+
+  window.MN = {
+    DEMO, ready, has, hasAll, ensure, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
+    login: openLogin, get user() {return user},
+    onChange(fn) {listeners.push(fn)},
+    init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}
+  };
+})();
