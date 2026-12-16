@@ -98,8 +98,16 @@ def bar_html(tid):
             f'<a href="/#practice-{tid}">Practise MCQs</a><a href="/#test-{tid}-20">Take a test</a></nav>')
 
 
+# pictures stored with a question ({img:src|alt|w|h} at the start of its case text)
+MARKED = []
+for r in QB:
+    mm = re.match(r'^\{img:([^|}]+)\|([^|}]*)\|(\d+)\|(\d+)\}', r[1] or '')
+    if mm:
+        MARKED.append({'k': r[2][:70], 'src': mm.group(1), 'alt': mm.group(2), 'w': int(mm.group(3)), 'h': int(mm.group(4))})
+
+
 def img_for(text):
-    for m in QIMG:
+    for m in QIMG + MARKED:
         if m['k'] in text:
             return m
     return None
@@ -141,7 +149,8 @@ def make_page(t, info):
     K = 'ABCD'
     sample = ''
     for i, q in enumerate(qs, 1):
-        pre = (html.escape(q[1]) + ' ') if q[1] else ''
+        pre = re.sub(r'^\{img:[^}]*\}\s*', '', q[1] or '')
+        pre = (html.escape(pre) + ' ') if pre else ''
         opts = ''.join(f'<li>{html.escape(o)}</li>' for o in q[3])
         sample += (f'<div class="q"><p>Q{i}. {pre}{html.escape(q[2])}</p><ol type="A">{opts}</ol><details><summary>Show answer</summary>'
                    f'<p><b>Answer: {K[q[4]]}. {html.escape(q[3][q[4]])}</b><br>{html.escape(q[5] or "")}</p></details></div>')

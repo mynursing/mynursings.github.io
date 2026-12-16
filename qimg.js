@@ -106,7 +106,7 @@ window.QIMG=[
 "cut": "\\s*📸 Graphic/Image Description:.*$"
 },
 {
-"k": "dicrotic notch",
+"k": "does the dicrotic notch",
 "src": "/img/q/arterial-waveform.svg",
 "alt": "Normal arterial waveform with the dicrotic notch labelled",
 "w": 640,

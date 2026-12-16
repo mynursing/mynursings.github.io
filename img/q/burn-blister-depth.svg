@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="387.976451pt" height="180.72pt" viewBox="0 0 387.976451 180.72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T23:02:08.555180</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180.72 
+L 387.976451 180.72 
+L 387.976451 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 97.347879 53.7696 
+L 380.776451 53.7696 
+L 380.776451 40.464 
+L 97.347879 40.464 
+z
+" clip-path="url(#p08c6aaad61)" style="fill: #e8c4a4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 97.347879 106.992 
+L 380.776451 106.992 
+L 380.776451 53.7696 
+L 97.347879 53.7696 
+z
+" clip-path="url(#p08c6aaad61)" style="fill: #e0ad8c; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 97.347879 160.2144 
+L 380.776451 160.2144 
+L 380.776451 106.992 
+L 97.347879 106.992 
+z
+" clip-path="url(#p08c6aaad61)" style="fill: #f6e3a8; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 171.039308 63.7488 
+L 307.085022 63.7488 
+L 307.085022 53.10432 
+L 171.039308 53.10432 
+z
+" clip-path="url(#p08c6aaad61)" style="fill: #e86b5c"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 309.919308 53.10432 
+L 309.883634 51.943382 
+L 309.77665 50.783613 
+L 309.598461 49.626181 
+L 309.349249 48.472251 
+L 309.029264 47.322986 
+L 308.638827 46.179541 
+L 308.178333 45.043069 
+L 307.648245 43.914715 
+L 307.049096 42.795613 
+L 306.38149 41.686891 
+L 305.646099 40.589666 
+L 304.843664 39.505042 
+L 303.974993 38.434111 
+L 303.04096 37.377952 
+L 302.042506 36.337628 
+L 300.980635 35.314187 
+L 299.856418 34.308659 
+L 298.670987 33.322056 
+L 297.425534 32.355373 
+L 296.121315 31.409582 
+L 294.759642 30.485635 
+L 293.341886 29.584464 
+L 291.869475 28.706976 
+L 290.343891 27.854053 
+L 288.766672 27.026555 
+L 287.139403 26.225316 
+L 285.463726 25.451141 
+L 283.741326 24.70481 
+L 281.973937 23.987076 
+L 280.16334 23.29866 
+L 278.311358 22.640256 
+L 276.419855 22.012527 
+L 274.490737 21.416104 
+L 272.525944 20.851589 
+L 270.527457 20.319549 
+L 268.497286 19.820521 
+L 266.437477 19.355007 
+L 264.350103 18.923476 
+L 262.237267 18.526362 
+L 260.101095 18.164065 
+L 257.943738 17.83695 
+L 255.76737 17.545346 
+L 253.574181 17.289547 
+L 251.366379 17.06981 
+L 249.146188 16.886358 
+L 246.915843 16.739373 
+L 244.677591 16.629005 
+L 242.433684 16.555365 
+L 240.186382 16.518526 
+L 237.937948 16.518526 
+L 235.690647 16.555365 
+L 233.44674 16.629005 
+L 231.208487 16.739373 
+L 228.978142 16.886358 
+L 226.757951 17.06981 
+L 224.55015 17.289547 
+L 222.356961 17.545346 
+L 220.180592 17.83695 
+L 218.023236 18.164065 
+L 215.887064 18.526362 
+L 213.774227 18.923476 
+L 211.686853 19.355007 
+L 209.627044 19.820521 
+L 207.596874 20.319549 
+L 205.598386 20.851589 
+L 203.633594 21.416104 
+L 201.704475 22.012527 
+L 199.812972 22.640256 
+L 197.96099 23.29866 
+L 196.150393 23.987076 
+L 194.383005 24.70481 
+L 192.660605 25.451141 
+L 190.984927 26.225316 
+L 189.357659 27.026555 
+L 187.780439 27.854053 
+L 186.254856 28.706976 
+L 184.782445 29.584464 
+L 183.364689 30.485635 
+L 182.003016 31.409582 
+L 180.698796 32.355373 
+L 179.453343 33.322056 
+L 178.267912 34.308659 
+L 177.143695 35.314187 
+L 176.081825 36.337628 
+L 175.08337 37.377952 
+L 174.149337 38.434111 
+L 173.280666 39.505042 
+L 172.478231 40.589666 
+L 171.74284 41.686891 
+L 171.075234 42.795613 
+L 170.476086 43.914715 
+L 169.945997 45.043069 
+L 169.485503 46.179541 
+L 169.095067 47.322986 
+L 168.775081 48.472251 
+L 168.525869 49.626181 
+L 168.347681 50.783613 
+L 168.240696 51.943382 
+L 168.205022 53.10432 
+z
+" clip-path="url(#p08c6aaad61)" style="fill: #fff2c8; opacity: 0.95; stroke: #c9a85a; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4b6467" x="94.513594" y="49.32514" transform="rotate(-0 94.513594 49.32514)">epidermis</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4b6467" x="94.513594" y="82.58914" transform="rotate(-0 94.513594 82.58914)">dermis</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #4b6467" x="94.513594" y="135.81154" transform="rotate(-0 94.513594 135.81154)">subcutaneous tissue</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #0f2a2e" transform="translate(217.928376 25.272076)">fluid-filled</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #0f2a2e" transform="translate(225.760329 35.4744)">blister</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p08c6aaad61">
+   <rect x="23.656451" y="7.2" width="357.12" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>
