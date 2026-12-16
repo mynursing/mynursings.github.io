@@ -116,3 +116,12 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
   new subject is added). Keep every add-on zip with your private paid content.
 - **Subjects:** the subject list is in `index.html` (`const S`) and in `firebase/functions/index.js`
   (`SUBJECTS`). Keep the two in step. Anatomy & Physiology (`ana`) was added on 16 December 2026.
+
+## After adding new topics
+
+1. Put the new topic(s) and their 20 free questions in `questions.js`, and the first 5 pages in `preview/`.
+2. Add the chapter list of each new PDF to `chapters.js` (used by the reader's Chapters drawer) and, for a
+   brand-new `/notes/<topic>/` page, its contents to `tools/new_topic_pages.json`.
+3. Run `python3 tools/sync_site.py` - it creates the new `/notes/` pages, updates every count, the
+   `/notes/` index, "More notes" cards and `sitemap.xml`.
+4. Upload the paid part (full PDFs + question banks) with an add-on pack: `bash firebase/add-notes.sh`.

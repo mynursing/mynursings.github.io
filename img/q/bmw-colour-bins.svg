@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="180.72pt" viewBox="0 0 416.16 180.72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T21:36:36.704901</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180.72 
+L 416.16 180.72 
+L 416.16 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.94 63.7488 
+L 97.596 63.7488 
+L 90.9 146.9088 
+L 30.636 146.9088 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #f2c230; stroke: #555555; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 20.592 63.7488 
+L 100.944 63.7488 
+L 100.944 53.7696 
+L 20.592 53.7696 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #f2c230; stroke: #555555; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 124.38 63.7488 
+L 198.036 63.7488 
+L 191.34 146.9088 
+L 131.076 146.9088 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #d33a3a; stroke: #555555; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 121.032 63.7488 
+L 201.384 63.7488 
+L 201.384 53.7696 
+L 121.032 53.7696 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #d33a3a; stroke: #555555; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 242.5644 147.57408 
+L 280.7316 147.57408 
+Q 285.7536 147.57408 285.7536 142.58448 
+L 285.7536 64.74672 
+Q 285.7536 59.75712 280.7316 59.75712 
+L 242.5644 59.75712 
+Q 237.5424 59.75712 237.5424 64.74672 
+L 237.5424 142.58448 
+Q 237.5424 147.57408 242.5644 147.57408 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #f4f4f4; stroke: #888888; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 243.234 60.4224 
+L 280.062 60.4224 
+L 280.062 48.78 
+L 243.234 48.78 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #bbbbbb; stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 328.608 146.9088 
+L 395.568 146.9088 
+L 395.568 67.0752 
+L 328.608 67.0752 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #d9b98a; stroke: #8a6a3a; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 328.608 120.2976 
+L 395.568 120.2976 
+L 395.568 100.3392 
+L 328.608 100.3392 
+z
+" clip-path="url(#p185b1248dd)" style="fill: #3f6fd1"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f2a2e" x="60.768" y="164.215491" transform="rotate(-0 60.768 164.215491)">YELLOW</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6467" x="60.768" y="28.8216" transform="rotate(-0 60.768 28.8216)">Bin A</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f2a2e" x="161.208" y="164.215491" transform="rotate(-0 161.208 164.215491)">RED</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6467" x="161.208" y="28.8216" transform="rotate(-0 161.208 28.8216)">Bin B</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; fill: #0f2a2e" transform="translate(245.100656 158.81426)">WHITE</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; fill: #0f2a2e" transform="translate(228.426047 169.616721)">(translucent)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6467" x="261.648" y="28.8216" transform="rotate(-0 261.648 28.8216)">Bin C</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f2a2e" x="362.088" y="164.215491" transform="rotate(-0 362.088 164.215491)">BLUE</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6467" x="362.088" y="28.8216" transform="rotate(-0 362.088 28.8216)">Bin D</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p185b1248dd">
+   <rect x="7.2" y="7.2" width="401.76" height="166.32"/>
+  </clipPath>
+ </defs>
+</svg>

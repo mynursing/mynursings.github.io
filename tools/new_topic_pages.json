@@ -1,0 +1,702 @@
+{
+ "obg4": {
+  "toc": [
+   [
+    "Antenatal Care in India",
+    3,
+    1
+   ],
+   [
+    "Visits: national and WHO schedules",
+    3,
+    2
+   ],
+   [
+    "History at the first visit",
+    3,
+    2
+   ],
+   [
+    "Routine investigations",
+    3,
+    2
+   ],
+   [
+    "Supplements and immunisation",
+    4,
+    2
+   ],
+   [
+    "Danger signs — teach every woman",
+    4,
+    2
+   ],
+   [
+    "Obstetric Examination",
+    4,
+    1
+   ],
+   [
+    "General examination",
+    4,
+    2
+   ],
+   [
+    "Fundal height",
+    5,
+    2
+   ],
+   [
+    "Leopold manoeuvres (abdominal palpation)",
+    5,
+    2
+   ],
+   [
+    "Engagement and station",
+    5,
+    2
+   ],
+   [
+    "Fetal skull diameters",
+    6,
+    2
+   ],
+   [
+    "Fetal heart",
+    6,
+    2
+   ],
+   [
+    "Fetal Well-being and CTG",
+    6,
+    1
+   ],
+   [
+    "Tests of fetal well-being",
+    6,
+    2
+   ],
+   [
+    "Reading a CTG: DR C BRAVADO",
+    6,
+    2
+   ],
+   [
+    "Normal Labour and its Mechanism",
+    8,
+    1
+   ],
+   [
+    "True versus false labour",
+    8,
+    2
+   ],
+   [
+    "Stages of labour",
+    8,
+    2
+   ],
+   [
+    "Cardinal movements (mechanism of normal labour, LOA)",
+    8,
+    2
+   ],
+   [
+    "Bishop score (cervical ripeness before induction)",
+    9,
+    2
+   ],
+   [
+    "Partograph and WHO Labour Care Guide",
+    9,
+    1
+   ],
+   [
+    "What is recorded",
+    9,
+    2
+   ],
+   [
+    "WHO Labour Care Guide (LCG, 2020)",
+    10,
+    2
+   ],
+   [
+    "Managing the Four Stages of Labour",
+    10,
+    1
+   ],
+   [
+    "First stage",
+    10,
+    2
+   ],
+   [
+    "Second stage",
+    10,
+    2
+   ],
+   [
+    "Third stage: AMTSL",
+    11,
+    2
+   ],
+   [
+    "Fourth stage",
+    11,
+    2
+   ],
+   [
+    "Intrapartum Emergencies",
+    11,
+    1
+   ],
+   [
+    "Cord prolapse",
+    11,
+    2
+   ],
+   [
+    "Shoulder dystocia",
+    11,
+    2
+   ],
+   [
+    "Postpartum haemorrhage (PPH)",
+    12,
+    2
+   ],
+   [
+    "Other emergencies in brief",
+    12,
+    2
+   ],
+   [
+    "Answer key with explanations",
+    20,
+    2
+   ]
+  ],
+  "intro": "In-depth notes on antenatal visits and supplements under national programmes, obstetric examination and Leopold grips, CTG reading and fetal well-being tests, the mechanism and stages of labour, the partograph and WHO Labour Care Guide, AMTSL and intrapartum emergencies, with 60 case-based MCQs."
+ },
+ "obg5": {
+  "toc": [
+   [
+    "The Normal Puerperium",
+    3,
+    1
+   ],
+   [
+    "Involution of the uterus",
+    3,
+    2
+   ],
+   [
+    "Lochia",
+    4,
+    2
+   ],
+   [
+    "Other changes",
+    4,
+    2
+   ],
+   [
+    "Postnatal Care of the Mother",
+    4,
+    1
+   ],
+   [
+    "Postnatal check: BUBBLE-HE",
+    4,
+    2
+   ],
+   [
+    "Stay and postnatal visits (India)",
+    5,
+    2
+   ],
+   [
+    "Perineal and general care",
+    5,
+    2
+   ],
+   [
+    "Postpartum family planning",
+    5,
+    2
+   ],
+   [
+    "Puerperal Complications",
+    5,
+    1
+   ],
+   [
+    "Breast problems",
+    6,
+    2
+   ],
+   [
+    "Postpartum mood disorders",
+    6,
+    2
+   ],
+   [
+    "Breastfeeding",
+    6,
+    1
+   ],
+   [
+    "Key messages",
+    6,
+    2
+   ],
+   [
+    "Hormones",
+    7,
+    2
+   ],
+   [
+    "Position and attachment (WHO)",
+    7,
+    2
+   ],
+   [
+    "Special situations",
+    7,
+    2
+   ],
+   [
+    "Essential Newborn Care",
+    7,
+    1
+   ],
+   [
+    "At birth (within the first minutes)",
+    7,
+    2
+   ],
+   [
+    "APGAR score (at 1 and 5 minutes)",
+    8,
+    2
+   ],
+   [
+    "Prophylaxis and immunisation at birth",
+    8,
+    2
+   ],
+   [
+    "Thermal care: the warm chain",
+    8,
+    2
+   ],
+   [
+    "Normal values in a term newborn",
+    8,
+    2
+   ],
+   [
+    "Newborn Assessment and Reflexes",
+    9,
+    1
+   ],
+   [
+    "Common normal findings (reassure parents)",
+    9,
+    2
+   ],
+   [
+    "Scalp swellings",
+    9,
+    2
+   ],
+   [
+    "Primitive reflexes",
+    10,
+    2
+   ],
+   [
+    "Neonatal Resuscitation",
+    10,
+    1
+   ],
+   [
+    "Key numbers",
+    11,
+    2
+   ],
+   [
+    "Meconium-stained liquor",
+    12,
+    2
+   ],
+   [
+    "Common Newborn Problems",
+    12,
+    1
+   ],
+   [
+    "Neonatal jaundice",
+    12,
+    2
+   ],
+   [
+    "Low birth weight and Kangaroo Mother Care",
+    13,
+    2
+   ],
+   [
+    "Hypoglycaemia",
+    13,
+    2
+   ],
+   [
+    "Danger signs in a young infant (IMNCI)",
+    13,
+    2
+   ],
+   [
+    "Answer key with explanations",
+    21,
+    2
+   ]
+  ],
+  "intro": "In-depth notes on the normal puerperium, postnatal checks and family planning, puerperal and breast complications, breastfeeding, essential newborn care and APGAR, newborn reflexes, neonatal resuscitation (NRP) and common newborn problems, with 60 case-based MCQs."
+ },
+ "mhn3": {
+  "toc": [
+   [
+    "Schizophrenia Spectrum Disorders",
+    3,
+    1
+   ],
+   [
+    "Symptoms",
+    3,
+    2
+   ],
+   [
+    "Schneider’s first-rank symptoms",
+    3,
+    2
+   ],
+   [
+    "Related disorders",
+    3,
+    2
+   ],
+   [
+    "Nursing care",
+    3,
+    2
+   ],
+   [
+    "Mood Disorders and Suicide",
+    4,
+    1
+   ],
+   [
+    "Depression",
+    4,
+    2
+   ],
+   [
+    "Mania and bipolar disorder",
+    4,
+    2
+   ],
+   [
+    "Suicide: assessment and prevention",
+    4,
+    2
+   ],
+   [
+    "Anxiety, OCD and Trauma-related Disorders",
+    5,
+    1
+   ],
+   [
+    "Substance Use Disorders",
+    5,
+    1
+   ],
+   [
+    "Alcohol withdrawal",
+    6,
+    2
+   ],
+   [
+    "Wernicke and Korsakoff",
+    6,
+    2
+   ],
+   [
+    "Drugs for alcohol dependence",
+    6,
+    2
+   ],
+   [
+    "Opioids, cannabis and nicotine",
+    6,
+    2
+   ],
+   [
+    "Antipsychotics",
+    7,
+    1
+   ],
+   [
+    "Extrapyramidal side effects",
+    7,
+    2
+   ],
+   [
+    "Neuroleptic malignant syndrome (NMS)",
+    7,
+    2
+   ],
+   [
+    "Clozapine",
+    8,
+    2
+   ],
+   [
+    "Antidepressants",
+    8,
+    1
+   ],
+   [
+    "What to teach",
+    8,
+    2
+   ],
+   [
+    "TCA overdose",
+    8,
+    2
+   ],
+   [
+    "Serotonin syndrome and the MAOI diet",
+    8,
+    2
+   ],
+   [
+    "Mood Stabilisers, Anxiolytics and ECT",
+    9,
+    1
+   ],
+   [
+    "Lithium",
+    9,
+    2
+   ],
+   [
+    "Other mood stabilisers",
+    9,
+    2
+   ],
+   [
+    "Anxiolytics and hypnotics",
+    9,
+    2
+   ],
+   [
+    "Electroconvulsive therapy (ECT)",
+    10,
+    2
+   ],
+   [
+    "Answer key with explanations",
+    18,
+    2
+   ]
+  ],
+  "intro": "In-depth notes on schizophrenia, mood disorders and suicide, anxiety and OCD, alcohol and drug use, antipsychotics and their side effects (EPS, NMS, clozapine), antidepressants, lithium and other mood stabilisers, and ECT, with 60 case-based MCQs."
+ },
+ "fon5": {
+  "toc": [
+   [
+    "How to Answer Scenario Questions",
+    3,
+    1
+   ],
+   [
+    "Step 1: what is the question really asking?",
+    3,
+    2
+   ],
+   [
+    "Step 2: use the priority rules",
+    3,
+    2
+   ],
+   [
+    "Step 3: delegation and teamwork",
+    3,
+    2
+   ],
+   [
+    "Infection Control and Biomedical Waste",
+    4,
+    1
+   ],
+   [
+    "Hand hygiene",
+    4,
+    2
+   ],
+   [
+    "Transmission-based precautions",
+    4,
+    2
+   ],
+   [
+    "PPE order",
+    4,
+    2
+   ],
+   [
+    "Needle-stick injury",
+    4,
+    2
+   ],
+   [
+    "Biomedical Waste Management Rules 2016 (amended 2018)",
+    5,
+    2
+   ],
+   [
+    "Medication Safety and Calculations",
+    5,
+    1
+   ],
+   [
+    "Rights of medication administration",
+    5,
+    2
+   ],
+   [
+    "High-alert drugs",
+    5,
+    2
+   ],
+   [
+    "Injection technique",
+    6,
+    2
+   ],
+   [
+    "Calculations",
+    6,
+    2
+   ],
+   [
+    "IV Therapy and Blood Transfusion",
+    6,
+    1
+   ],
+   [
+    "Local IV complications",
+    6,
+    2
+   ],
+   [
+    "Systemic IV complications",
+    6,
+    2
+   ],
+   [
+    "Blood transfusion",
+    6,
+    2
+   ],
+   [
+    "Oxygen, Airway and Tubes",
+    7,
+    1
+   ],
+   [
+    "Oxygen delivery",
+    7,
+    2
+   ],
+   [
+    "Suctioning",
+    7,
+    2
+   ],
+   [
+    "Nasogastric tube",
+    7,
+    2
+   ],
+   [
+    "Urinary catheter",
+    8,
+    2
+   ],
+   [
+    "Chest drain (water-seal)",
+    8,
+    2
+   ],
+   [
+    "Skin, Mobility and Safety",
+    8,
+    1
+   ],
+   [
+    "Pressure injury",
+    8,
+    2
+   ],
+   [
+    "Positions worth remembering",
+    9,
+    2
+   ],
+   [
+    "Falls and restraints",
+    9,
+    2
+   ],
+   [
+    "Vital signs: traps",
+    9,
+    2
+   ],
+   [
+    "Documentation, Consent and Emergencies",
+    9,
+    1
+   ],
+   [
+    "Documentation",
+    9,
+    2
+   ],
+   [
+    "Consent",
+    9,
+    2
+   ],
+   [
+    "Adult basic life support (AHA)",
+    10,
+    2
+   ],
+   [
+    "Other quick rules",
+    10,
+    2
+   ],
+   [
+    "Answer key with explanations",
+    18,
+    2
+   ]
+  ],
+  "intro": "Fundamentals of nursing as NORCET asks it now: priority and delegation rules, infection control and biomedical waste, medication safety and calculations, IV therapy and transfusion, oxygen and tubes, pressure injury, positions, documentation and consent, with 60 clinical-scenario MCQs."
+ }
+}

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="472.72858pt" height="172.21694pt" viewBox="0 0 472.72858 172.21694" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T21:36:35.192869</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 172.21694 
+L 472.72858 172.21694 
+L 472.72858 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 195.9642 113.670983 
+C 189.772946 96.660652 178.493644 81.961181 163.665341 71.578291 
+C 148.837039 61.195402 131.166305 55.623841 113.06429 55.623841 
+C 94.962274 55.623841 77.291541 61.195402 62.463238 71.578291 
+C 47.634935 81.961181 36.355634 96.660652 30.16438 113.670983 
+" clip-path="url(#pb79627e826)" style="fill: none; stroke: #c9cfd0; stroke-width: 7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 204.254191 110.653673 
+C 197.443811 91.942309 185.03658 75.772891 168.725447 64.351712 
+C 152.414313 52.930534 132.976507 46.801817 113.06429 46.801817 
+C 93.152073 46.801817 73.714266 52.930534 57.403133 64.351712 
+C 41.092 75.772891 28.684768 91.942309 21.874389 110.653673 
+" clip-path="url(#pb79627e826)" style="fill: none; stroke: #e8c4a4; stroke-width: 4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 113.06429 55.623841 
+C 129.909612 55.623841 146.067262 53.950661 157.978704 50.972801 
+C 169.890146 47.994941 176.582864 43.955528 176.582864 39.744197 
+C 176.582864 35.532867 169.890146 31.493454 157.978704 28.515594 
+C 146.067262 25.537733 129.909612 23.864554 113.06429 23.864554 
+C 96.218967 23.864554 80.061317 25.537733 68.149875 28.515594 
+C 56.238434 31.493454 49.545716 35.532867 49.545716 39.744197 
+C 49.545716 43.955528 56.238434 47.994941 68.149875 50.972801 
+C 80.061317 53.950661 96.218967 55.623841 113.06429 55.623841 
+z
+" clip-path="url(#pb79627e826)" style="fill: #f2b8a8; opacity: 0.85; stroke: #b0604e; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 113.06429 61.975698 
+L 113.06429 47.86046 
+" clip-path="url(#pb79627e826)" style="fill: none; stroke: #0f2a2e; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6467" x="113.06429" y="45.037412" transform="rotate(-0 113.06429 45.037412)">suture</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f2a2e" x="113.06429" y="159.723726" transform="rotate(-0 113.06429 159.723726)">Swelling A: soft, pitting, crosses the suture</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 442.5642 113.670983 
+C 436.372946 96.660652 425.093644 81.961181 410.265341 71.578291 
+C 395.437039 61.195402 377.766305 55.623841 359.66429 55.623841 
+C 341.562274 55.623841 323.891541 61.195402 309.063238 71.578291 
+C 294.234935 81.961181 282.955634 96.660652 276.76438 113.670983 
+" clip-path="url(#p9affecaa34)" style="fill: none; stroke: #c9cfd0; stroke-width: 7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 450.854191 110.653673 
+C 444.043811 91.942309 431.63658 75.772891 415.325447 64.351712 
+C 399.014313 52.930534 379.576507 46.801817 359.66429 46.801817 
+C 339.752073 46.801817 320.314266 52.930534 304.003133 64.351712 
+C 287.692 75.772891 275.284768 91.942309 268.474389 110.653673 
+" clip-path="url(#p9affecaa34)" style="fill: none; stroke: #e8c4a4; stroke-width: 4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 321.614633 64.530018 
+C 329.08964 67.250698 336.73638 68.550083 342.870748 68.142 
+C 349.005116 67.733916 353.126267 65.651682 354.326567 62.353885 
+C 355.526867 59.056088 353.708316 54.811979 349.271429 50.556273 
+C 344.834541 46.300567 338.141569 42.380725 330.666563 39.660045 
+C 323.191557 36.939365 315.544816 35.639979 309.410448 36.048063 
+C 303.27608 36.456146 299.154929 38.53838 297.954629 41.836177 
+C 296.754329 45.133974 298.57288 49.378084 303.009767 53.633789 
+C 307.446655 57.889495 314.139627 61.809338 321.614633 64.530018 
+z
+" clip-path="url(#p9affecaa34)" style="fill: #8e2a2a; opacity: 0.9; stroke: #5a1414; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 359.66429 61.975698 
+L 359.66429 47.86046 
+" clip-path="url(#p9affecaa34)" style="fill: none; stroke: #0f2a2e; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6467" x="359.66429" y="13.278125" transform="rotate(-0 359.66429 13.278125)">suture</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f2a2e" x="359.66429" y="159.723726" transform="rotate(-0 359.66429 159.723726)">Swelling B: firm, stops at the suture line</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb79627e826">
+   <rect x="7.2" y="30.922173" width="211.72858" height="134.094767"/>
+  </clipPath>
+  <clipPath id="p9affecaa34">
+   <rect x="253.8" y="30.922173" width="211.72858" height="134.094767"/>
+  </clipPath>
+ </defs>
+</svg>

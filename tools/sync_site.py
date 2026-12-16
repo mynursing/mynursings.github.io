@@ -126,7 +126,7 @@ def make_page(t, info):
     """A new /notes/<id>/ page in the same layout as the existing ones."""
     tpl = open('notes/obg1/index.html', encoding='utf-8').read()
     head = tpl.split('<body>')[0]
-    sn_en, sn_hi = SUBJ.get(t['s'], (info['subject'], info.get('subject_hi', '')))
+    sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
     title = f"{t['t'][0]} – {sn_en} Notes &amp; MCQs | My Nursing".replace('&amp;amp;', '&amp;')
     desc = (f"Free {sn_en} notes for NORCET, ESIC, RRB and staff nurse exams: {t['t'][0]}. "
             f"{t['pg']}-page notes to read online and {t['nq']} MCQs with answers, in English and Hindi.")
@@ -181,6 +181,14 @@ for t in TOPICS:
     for x in TOPICS:   # "More ... notes" cards
         s = re.sub(r'(<a class="card" href="/notes/' + re.escape(x['id']) + r'/"><b>[^<]*</b><span>)\d+ pages',
                    lambda m: m.group(1) + f"{x['pg']} pages", s)
+    # add cards for sibling topics that are missing from "More ... notes"
+    m = re.search(r'(<h2>More [^<]*notes</h2><div class="grid">)(.*?)(</div>)', s, re.S)
+    if m:
+        grid = m.group(2)
+        for x in TOPICS:
+            if x['s'] == t['s'] and x['id'] != t['id'] and f'href="/notes/{x["id"]}/"' not in grid:
+                grid += f'<a class="card" href="/notes/{x["id"]}/"><b>{html.escape(x["t"][0])}</b><span>{x["pg"]} pages · notes &amp; MCQs</span></a>'
+        s = s[:m.start(2)] + grid + s[m.end(2):]
     s = ensure_canonical(s, f"{SITE}/notes/{t['id']}/")
     if '.sbar{' not in s:
         s = s.replace('</style>', BAR_CSS + '</style>', 1)
