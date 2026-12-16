@@ -9,7 +9,7 @@
  *
  * If you change this file, raise CACHE_VERSION (v1 -> v2).
  */
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = `mynursing-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -22,6 +22,8 @@ const PRECACHE = [
   '/revision/data-abbr.js',
   '/revision/data-drugs.js',
   '/revision/data-clinical.js',
+  '/chapters.js',
+  '/qimg.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
