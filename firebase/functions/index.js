@@ -27,7 +27,7 @@ const KEY_ID = defineSecret('RAZORPAY_KEY_ID');
 const KEY_SECRET = defineSecret('RAZORPAY_KEY_SECRET');
 const WEBHOOK_SECRET = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 
-const SUBJECTS = ['fon', 'msn', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
+const SUBJECTS = ['ana', 'fon', 'msn', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
 const PRICES = {subject: 99, all: 799};          // rupees
 const DAYS = {subject: 365, all: 365};           // validity
 const DAY_MS = 24 * 60 * 60 * 1000;

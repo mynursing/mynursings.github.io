@@ -332,11 +332,17 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
     const out = {};
     await Promise.all(want.map(async t => {
       let rows;
-      if (DEMO) rows = (await (await fetch('_local_paid/banks/' + t.id + '.json')).json()).qs;
-      else {
-        const f = await firebase();
-        const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'banks', t.id));
-        rows = JSON.parse(snap.data().data);
+      try {
+        if (DEMO) rows = (await (await fetch('_local_paid/banks/' + t.id + '.json')).json()).qs;
+        else {
+          const f = await firebase();
+          const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'banks', t.id));
+          rows = JSON.parse(snap.data().data);
+        }
+      } catch (e) {
+        // one missing bank (e.g. a new topic not uploaded yet) must not block the others
+        console.warn('Question bank not available: ' + t.id, e);
+        return;
       }
       loaded[t.id] = true; out[t.id] = rows;
     }));

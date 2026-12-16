@@ -108,3 +108,11 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
 - **Adding new notes later:** add the full PDF and its questions to your private
   `questions-FULL.js`, run `python3 tools/split_content.py questions-FULL.js /path/to/paid-export`,
   then run the setup script again (or `node upload_paid.js ~/paid-export mynursing mynursing.firebasestorage.app` in Cloud Shell).
+- **Quick way to add new notes (add-on pack):** the public part (preview, free questions, topic
+  entry) goes to GitHub, and the paid part comes as a small private zip with `ADDON` in its name.
+  In Cloud Shell upload that zip and run:
+  `rm -rf ~/mn && git clone --depth 1 https://github.com/mynursing/mynursings.github.io ~/mn && bash ~/mn/firebase/add-notes.sh`
+  It uploads only the new full PDFs and questions and redeploys the payment functions (needed when a
+  new subject is added). Keep every add-on zip with your private paid content.
+- **Subjects:** the subject list is in `index.html` (`const S`) and in `firebase/functions/index.js`
+  (`SUBJECTS`). Keep the two in step. Anatomy & Physiology (`ana`) was added on 16 December 2026.
