@@ -9,7 +9,7 @@
  *
  * If you change this file, raise CACHE_VERSION (v1 -> v2).
  */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `mynursing-${CACHE_VERSION}`;
 
 const PRECACHE = [
