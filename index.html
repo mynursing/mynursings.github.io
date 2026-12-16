@@ -997,28 +997,35 @@ function rdLayout(keep){
   requestAnimationFrame(rdKick);
 }
 function rdKick(){const v=$('rdV'),top=v.scrollTop-v.clientHeight,bot=v.scrollTop+v.clientHeight*2;RD.pages.forEach(p=>{const y=p.el.offsetTop;if(y+p.el.offsetHeight>=top&&y<=bot){p.vis=true;rdQueue(p)}})}
-function rdQueue(p){if(!p.done)RD.q.add(p);rdPump()}
+const RD_MAXPX=5242880; // pixel budget per page canvas, same as PDF.js uses on phones (keeps memory safe)
+function rdQ(){const vv=window.visualViewport,z=vv&&vv.scale>1?vv.scale:1;return Math.min(6,Math.max(1,window.devicePixelRatio||1)*z)}
+function rdQueue(p){if(!p.done||p.q<rdQ()*0.9)RD.q.add(p);rdPump()}
 let rdBusy=false;
 async function rdPump(){
   if(rdBusy)return;rdBusy=true;
-  try{while(RD.q.size){let b=null;for(const p of RD.q)if(!b||Math.abs(p.n-RD.cur)<Math.abs(b.n-RD.cur))b=p;RD.q.delete(b);if(b.vis&&!b.done)await rdRender(b)}}
+  try{while(RD.q.size){let b=null;for(const p of RD.q)if(!b||Math.abs(p.n-RD.cur)<Math.abs(b.n-RD.cur))b=p;RD.q.delete(b);if(b.vis)await rdRender(b)}}
   finally{rdBusy=false}
 }
-function rdFree(p){if(p.task){try{p.task.cancel()}catch(e){}p.task=null}if(p.cv){p.cv.width=0;p.cv.height=0;p.cv.remove();p.cv=null}p.done=false}
+function rdFree(p){if(p.task){try{p.task.cancel()}catch(e){}p.task=null}if(p.cv){p.cv.width=0;p.cv.height=0;p.cv.remove();p.cv=null}p.done=false;p.q=0}
 async function rdRender(p){
-  if(p.done||p.task||!RD.doc)return;const ld=RD.ld;
+  if(p.task||!RD.doc)return;const ld=RD.ld,q=rdQ();
+  if(p.done&&p.q>=q*0.9)return;            // already sharp enough
   try{
     const page=await RD.doc.getPage(p.n);if(ld!==RD.ld)return;
     const base=page.getViewport({scale:1});p.r=base.height/base.width;
     const w=rdWidth();p.el.style.height=(w*p.r)+'px';
-    const dpr=Math.min(window.devicePixelRatio||1,RD.zoom>1.5?1.75:2);
-    const vp=page.getViewport({scale:w/base.width*dpr});
+    // draw at the screen's real pixel density (and pinch-zoom level), within a memory budget
+    let sc=w/base.width*q;const px=base.width*base.height*sc*sc;if(px>RD_MAXPX)sc*=Math.sqrt(RD_MAXPX/px);
+    const vp=page.getViewport({scale:sc});
     const cv=document.createElement('canvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
     p.task=page.render({canvas:cv,viewport:vp});await p.task.promise;p.task=null;
-    if(ld!==RD.ld||p.cv){cv.width=0;return}
-    p.el.textContent='';p.el.appendChild(cv);p.cv=cv;p.done=true;
+    if(ld!==RD.ld||!p.vis){cv.width=0;cv.height=0;return}
+    if(p.cv){p.cv.width=0;p.cv.height=0;p.cv.remove()}else p.el.textContent='';   // swap in the sharper copy without a blank flash
+    p.el.appendChild(cv);p.cv=cv;p.done=true;p.q=q;
   }catch(e){p.task=null}
 }
+// redraw visible pages sharper after a pinch-zoom
+if(window.visualViewport){let vvT=0;visualViewport.addEventListener('resize',()=>{if(!RD.doc)return;clearTimeout(vvT);vvT=setTimeout(()=>RD.pages.forEach(p=>{if(p.vis)rdQueue(p)}),300)})}
 function rdGo(n,smooth){
   n=Math.max(1,Math.min(n|0,RD.pages.length||1));const p=RD.pages[n-1];if(!p)return;
   $('rdV').scrollTo({top:p.el.offsetTop-8,behavior:smooth?'smooth':'instant'});rdSetCur(n);
