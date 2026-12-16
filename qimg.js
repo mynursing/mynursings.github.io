@@ -141,5 +141,47 @@ window.QIMG=[
 "w": 640,
 "h": 300,
 "cut": "\\s*12 ?mm Induration\\s*$"
+},
+{
+"k": "The CTG shown above is from a woman on an oxytocin infusion",
+"src": "/img/q/ctg-recurrent-late-decelerations.svg",
+"alt": "CTG with recurrent late decelerations after each contraction",
+"w": 605,
+"h": 240
+},
+{
+"k": "The partograph shown above was started at 4 cm",
+"src": "/img/q/obg4-partograph.svg",
+"alt": "Partograph: cervical dilatation plotted to the right of the alert line",
+"w": 624,
+"h": 374
+},
+{
+"k": "The swelling shown in picture B",
+"src": "/img/q/newborn-scalp-swellings.svg",
+"alt": "Two newborn scalp swellings: A crosses the suture, B stops at the suture",
+"w": 630,
+"h": 230
+},
+{
+"k": "The lab report shown above belongs to a patient on lithium",
+"src": "/img/q/lab-lithium-1-9.svg",
+"alt": "Lab report: serum lithium 1.9 mmol/L, sodium 131",
+"w": 361,
+"h": 211
+},
+{
+"k": "Look at the bins shown above",
+"src": "/img/q/bmw-colour-bins.svg",
+"alt": "Biomedical waste bins: A yellow, B red, C white translucent, D blue",
+"w": 555,
+"h": 241
+},
+{
+"k": "Picture 3 above shows an ulcer",
+"src": "/img/q/pressure-injury-depths.svg",
+"alt": "Four skin cross-sections showing wounds of increasing depth",
+"w": 702,
+"h": 211
 }
 ];
