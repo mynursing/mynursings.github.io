@@ -9,14 +9,15 @@
 <meta name="theme-color" content="#0c4f58">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 1,800+ MCQs with answers and timed mock tests, in English and Hindi.">
+<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 2,220 MCQs with answers and timed mock tests, in English and Hindi.">
 <link rel="canonical" href="https://mynursings.in/">
+<script>if(location.hostname==="www.mynursings.in")location.replace("https://mynursings.in"+location.pathname+location.search+location.hash)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Nursing">
 <meta property="og:title" content="My Nursing – Free NORCET Nursing Notes, MCQs &amp; Tests">
-<meta property="og:description" content="Topic-wise nursing notes, 1,800+ MCQs with answers and mock tests in English and Hindi.">
+<meta property="og:description" content="Topic-wise nursing notes, 2,220 MCQs with answers and mock tests in English and Hindi.">
 <meta property="og:url" content="https://mynursings.in/">
-<meta name="claude:search" content="My Nursing: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a bank of over 1,700 MCQs with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan and an about page. Deep teal and coral design with a clipboard-style question of the day. Similar to a NORCET or nursing officer test-series site.">
+<meta name="claude:search" content="My Nursing: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a bank of 2,220 MCQs with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan and an about page. Deep teal and coral design with a clipboard-style question of the day. Similar to a NORCET or nursing officer test-series site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
@@ -340,6 +341,13 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .pal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
 .pb{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);font-weight:700}
 .pb.a{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pb.c{outline:3px solid var(--co);outline-offset:1px}
+.pb.v{border-color:var(--co);color:var(--co);background:light-dark(#fff4f4,#2a1416)}
+.pb.m,.pb.am{background:#6c4bc4;color:#fff;border-color:#6c4bc4;border-radius:50%}.pb.am{box-shadow:inset 0 0 0 3px #6c4bc4,inset 0 0 0 6px #fff}
+.pleg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mut);margin:8px 0 0}.pleg span{display:inline-flex;align-items:center;gap:6px}.pleg i.pb{width:20px;height:20px;border-radius:6px;display:inline-block}.pleg i.pb.m,.pleg i.pb.am{border-radius:50%}.pleg i.pb.am{box-shadow:inset 0 0 0 2px #6c4bc4,inset 0 0 0 4px #fff}
+.mkb.on{background:#6c4bc4;color:#fff;border-color:#6c4bc4}.ngb{color:var(--co);font-weight:700}
+.subsum{background:var(--ce);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:15px}
+.rfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.rfil .chip:disabled{opacity:.45}
+.qimg{margin:12px 0 6px;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:8px;max-width:640px}.qimg img{display:block;width:100%;height:auto}
 .mnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mnav #mSub{margin-left:auto}
 .row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:9px 0}
 .track{height:12px;background:var(--ce);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;border-radius:9px}
@@ -511,18 +519,36 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 .rdmsg{margin:auto;max-width:420px;padding:24px;text-align:center;color:#fff;font-size:16px;line-height:1.5}
 .rdmsg a{color:#fff;font-weight:700}
 .rdtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:51;pointer-events:none;transition:opacity .4s}
+.rdrp{height:3px;background:#ffffff26;flex:none}.rdrp i{display:block;height:100%;width:0;background:#86d6da;transition:width .2s}
+.rdfoot{display:flex;align-items:center;gap:8px;padding:6px max(10px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-bottom,0px));background:var(--tl2);color:#fff;flex:none;box-shadow:0 -2px 8px #0004}
+.rdfoot a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:#ffffff1f;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.rdfoot a#rdPr{background:#cc3339}
+.rdcur{flex:1;min-width:0;font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdscrim{position:absolute;inset:0;background:#0007;z-index:2}
+.rdch{position:absolute;top:0;bottom:0;left:0;width:min(88vw,380px);background:var(--bg);color:var(--ink);z-index:3;display:flex;flex-direction:column;box-shadow:4px 0 18px #0006}
+.rdchh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--tl2);color:#fff}.rdchh b{font-size:17px}.rdchh button{width:40px;height:40px;border-radius:999px;border:0;background:#ffffff1f;color:#fff;font-size:22px}
+.rdch ol{list-style:none;margin:0;padding:6px 0 30px;overflow:auto;flex:1}
+.rdch li button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;padding:10px 16px;font:600 15px/1.35 system-ui,sans-serif;min-height:44px;align-items:center}
+.rdch li.l2 button{font-weight:400;font-size:14px;padding-left:30px;color:var(--mut);min-height:38px}
+.rdch li button span{flex:1}.rdch li button em{font-style:normal;font-size:13px;color:var(--mut);flex:none}
+.rdch li[aria-current="true"] button{background:var(--ce);color:var(--tx);box-shadow:inset 4px 0 0 var(--co)}
+.rdch li.lk button{opacity:.55}
 @media(max-width:420px){.rdbar{gap:4px;padding-inline:6px}.rdbar a,.rdbar button{min-width:36px;height:38px;padding:0 6px}.rdpg input{width:2.8em}}
 </style>
 <div class="rdr" role="dialog" aria-modal="true" aria-labelledby="rdT">
   <div class="rdbar">
     <a id="rdBack" href="#pdfs" aria-label="Back">←</a>
+    <button id="rdCh" type="button" aria-label="Chapters" aria-expanded="false" hidden>☰</button>
     <div class="rdt" id="rdT"></div>
     <div class="rdpg"><input id="rdPg" type="number" inputmode="numeric" min="1" value="1" aria-label="Page number"><span>/ <span id="rdN">–</span></span></div>
     <button id="rdOut" type="button" aria-label="Zoom out">−</button>
     <button id="rdIn" type="button" aria-label="Zoom in">+</button>
   </div>
   <div class="rdbarp"><i id="rdProg"></i></div>
+  <div class="rdrp" aria-hidden="true"><i id="rdRead"></i></div>
   <div class="rdv" id="rdV"><div class="rdps" id="rdPs"></div></div>
+  <div class="rdfoot u" id="rdFoot"><span class="rdcur" id="rdCur"></span><a id="rdPr" href="#practice">Practise MCQs</a><a id="rdTs" href="#tests">Take a test</a></div>
+  <div class="rdscrim" id="rdScrim" hidden></div>
+  <nav class="rdch" id="rdChP" hidden aria-label="Chapters"><div class="rdchh"><b id="rdChH" class="u">Chapters</b><button type="button" id="rdChX" aria-label="Close">×</button></div><ol id="rdChL"></ol></nav>
 </div>
 </div>
 </main>
@@ -563,6 +589,8 @@ footer{background:var(--tl2);color:#fff}
 </footer>
 
 <script src="questions.js"></script>
+<script src="chapters.js"></script>
+<script src="qimg.js"></script>
 <script src="paid-config.js"></script>
 <script src="paid.js"></script>
 <script>
@@ -734,7 +762,9 @@ const fmt=n=>n.toLocaleString('en-IN');
 const mins=n=>Math.max(1,Math.round(n*0.9));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const shq=q=>{const ix=shuffle(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
-const qh=q=>`${q.pre?`<p class="pre">${q.pre}</p>`:''}<p class="qq t">${T(q.q)}</p>`;
+const qimg=q=>{const L=window.QIMG||[],s=(q.pre||'')+' '+(Array.isArray(q.q)?q.q[0]:q.q);for(const m of L)if(s.includes(m.k))return m;return null};
+const qcut=(x,m)=>m&&m.cut&&typeof x==='string'?x.replace(new RegExp(m.cut,'s'),'').trim():x;
+const qh=q=>{const m=qimg(q),pre=m&&m.np?'':(m&&m.cp&&q.pre?q.pre.replace(new RegExp(m.cp,'s'),'').trim():q.pre);return `${pre?`<p class="pre">${pre}</p>`:''}${m?`<figure class="qimg"><img src="${m.src}" alt="${m.alt}" width="${m.w||640}" height="${m.h||360}" loading="lazy" decoding="async"></figure>`:''}<p class="qq t">${T(qcut(q.q,m))}</p>`};
 const qtag=q=>q.t&&TP[q.t]?T(TP[q.t].t):T(S[q.s].sh);
 const PH={en:'Search notes',hi:'नोट्स खोजें',both:'Search notes / नोट्स खोजें'};
 const RIGHT=['Correct!','सही!'],WRONG=['Not quite.','सही नहीं।'];
@@ -748,6 +778,7 @@ const FREE=(window.MN_CONFIG&&MN_CONFIG.FREE_TEST_SIZE)||20;
 const has=k=>!!(window.MN&&MN.has(k));
 const hasAll=()=>!!(window.MN&&MN.hasAll());
 const nqT=id=>Math.max(TP[id].nq||0,tq(id).length);
+const totS=k=>st(k).reduce((a,t)=>a+(t.nq||tq(t.id).length),0),TOTQ=TOPICS.reduce((a,t)=>a+(t.nq||0),0);
 const nqS=k=>st(k).reduce((a,t)=>a+nqT(t.id),0)+Q.filter(q=>q.s===k&&!q.t).length;
 const lockB=(k,l)=>`<button class="btn b1 u" data-unlock="${k}">🔒 ${T(l||['Unlock','अनलॉक करें'])}</button>`;
 const PL={};
@@ -776,7 +807,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 let saved='both';try{saved=localStorage.getItem('np-lang')||'both'}catch(e){}
 setLang(['en','hi','both'].includes(saved)?saved:'both');
 
-$('stP').textContent=TOPICS.length;$('stQ').textContent=fmt(Q.length);$('stS').textContent=KEYS.length;
+$('stP').textContent=TOPICS.length;$('stQ').textContent=fmt(TOTQ);$('stS').textContent=KEYS.length;
 
 const opts=(q,sel)=>q.o.map((o,i)=>`<button class="opt${sel===i?' sel':''}" data-i="${i}"><span class="k">${K[i]}</span><span class="t">${T(o)}</span></button>`).join('');
 function mark(wrap,a,k){wrap.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===a)b.classList.add('ok');else if(i===k)b.classList.add('no')})}
@@ -792,7 +823,7 @@ $('qdTag').innerHTML=qtag(qd);$('qdQ').innerHTML=qh(qd);$('qdO').innerHTML=opts(
 $('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd)});
 
 // Subject cards
-const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=sq(k).length;return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
+const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
 $('sg').innerHTML=cards;$('sgHome').innerHTML=cards;
 
 const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
@@ -885,7 +916,7 @@ function makeRunner(box,idle,againLabel){
     if(left<=0)finish();
   };
   function start(qs,m,neg,title){
-    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),cur:0,conf:false,qconf:false,end:Date.now()+m*60000,neg,title});
+    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),mk:Array(qs.length).fill(false),vis:new Set([0]),cur:0,conf:false,qconf:false,rf:null,end:Date.now()+m*60000,neg,title});
     clearInterval(tick);tick=setInterval(time,1000);render();
   }
   function finish(){clearInterval(tick);R.st='done';render()}
@@ -893,13 +924,18 @@ function makeRunner(box,idle,againLabel){
     if(R.st==='idle'){idle(box,start);return}
     const n=R.qs.length,head=R.title?`<p class="ttl t">${T(R.title)}</p>`:'';
     if(R.st==='run'){
-      const q=R.qs[R.cur],done=R.ans.filter(a=>a!==null).length;
+      const q=R.qs[R.cur],done=R.ans.filter(a=>a!==null).length,nm=R.mk.filter(Boolean).length,cnt={a:0,v:0,m:0,am:0,n:0};
+      const pcls=i=>{const a=R.ans[i]!==null,m=R.mk[i];return m&&a?' am':m?' m':a?' a':R.vis.has(i)?' v':''};
+      R.qs.forEach((_,i)=>{cnt[pcls(i).trim()||'n']++});
       box.innerHTML=`${head}<div class="mtop"><span class="tm" role="timer">--:--</span><span class="u mut">${T([`Answered ${done} of ${n}`,`उत्तर दिए: ${done} / ${n}`])}</span></div>
-<p class="u mut" style="margin:10px 0 0">${T([`Question ${R.cur+1} of ${n}`,`प्रश्न ${R.cur+1} / ${n}`])} · ${qtag(q)}</p>
+<p class="u mut" style="margin:10px 0 0">${T([`Question ${R.cur+1} of ${n}`,`प्रश्न ${R.cur+1} / ${n}`])} · ${qtag(q)}${R.neg?` · <span class="ngb">${T(['−⅓ for wrong','गलत पर −⅓'])}</span>`:''}</p>
 ${qh(q)}<div>${opts(q,R.ans[R.cur])}</div>
-<div class="mnav"><button class="btn b3 u" data-act="prev"${R.cur===0?' disabled':''}>${T(['Previous','पिछला'])}</button><button class="btn b3 u" data-act="next"${R.cur===n-1?' disabled':''}>${T(['Next','अगला'])}</button><button class="btn b1 u msub" data-act="sub">${T(R.conf?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Submit test','टेस्ट जमा करें'])}</button></div>
-<p class="u mut" style="margin:18px 0 0;font-size:15px">${T(['Jump to a question','किसी प्रश्न पर जाएँ'])}</p>
-<div class="pal">${R.qs.map((_,i)=>`<button class="pb${R.ans[i]!==null?' a':''}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
+<div class="mnav"><button class="btn b3 u" data-act="prev"${R.cur===0?' disabled':''}>${T(['Previous','पिछला'])}</button><button class="btn b3 u" data-act="next"${R.cur===n-1?' disabled':''}>${T(['Next','अगला'])}</button><button class="btn b3 u mkb${R.mk[R.cur]?' on':''}" data-act="mark" aria-pressed="${R.mk[R.cur]}">${T(R.mk[R.cur]?['Unmark review','रिव्यू हटाएँ']:['Mark for review','रिव्यू के लिए चिह्नित करें'])}</button>${R.ans[R.cur]!==null?`<button class="lnk u" data-act="clear">${T(['Clear response','उत्तर हटाएँ'])}</button>`:''}</div>
+${R.conf?`<p class="u subsum">${T([`Answered ${done} · Marked for review ${nm} · Not answered ${n-done}. Tap Submit again to finish.`,`उत्तर दिए ${done} · रिव्यू के लिए चिह्नित ${nm} · बिना उत्तर ${n-done}। समाप्त करने के लिए फिर से जमा करें।`])}</p>`:''}
+<div class="mnav" style="margin-top:12px"><button class="btn b1 u msub" data-act="sub">${T(R.conf?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Submit test','टेस्ट जमा करें'])}</button></div>
+<p class="u mut" style="margin:18px 0 0;font-size:15px">${T(['Question palette','प्रश्न पैलेट'])}</p>
+<div class="pleg u"><span><i class="pb a"></i>${T(['Answered','उत्तर दिया'])} ${cnt.a}</span><span><i class="pb v"></i>${T(['Not answered','उत्तर नहीं'])} ${cnt.v}</span><span><i class="pb m"></i>${T(['Marked for review','रिव्यू के लिए'])} ${cnt.m}</span><span><i class="pb am"></i>${T(['Answered & marked','उत्तर व चिह्नित'])} ${cnt.am}</span><span><i class="pb"></i>${T(['Not visited','नहीं देखा'])} ${cnt.n}</span></div>
+<div class="pal">${R.qs.map((_,i)=>`<button class="pb${pcls(i)}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
 <button class="lnk u" data-act="quit">${T(R.qconf?['Tap again to quit without a result','बिना परिणाम छोड़ने के लिए फिर टैप करें']:['Quit test','टेस्ट छोड़ें'])}</button>`;
       time();return;
     }
@@ -908,7 +944,8 @@ ${qh(q)}<div>${opts(q,R.ans[R.cur])}</div>
     box.innerHTML=`${head}<h3 class="t">${T(['Your result','आपका परिणाम'])}</h3><span class="big">${sc}<small> / ${n}</small></span>
 <div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
 <p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
-<details class="rev"><summary class="u">${T(['Review answers','उत्तर देखें'])}</summary>${R.qs.map((q,i)=>{const a=R.ans[i],s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}</div>`}).join('')}</details>
+<div class="rfil u" role="group" aria-label="Review">${[['all',['Review all','सभी देखें'],n],['wrong',['Incorrect only','केवल गलत'],w],['skip',['Skipped','छोड़े गए'],sk],['mark',['Marked for review','रिव्यू वाले'],R.mk.filter(Boolean).length]].map(([k,l,v])=>`<button class="chip" data-rf="${k}" aria-pressed="${R.rf===k}"${v?'':' disabled'}>${T(l)} (${v})</button>`).join('')}</div>
+${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&!(a!==null&&a!==q.a))return '';if(R.rf==='skip'&&a!==null)return '';if(R.rf==='mark'&&!R.mk[i])return '';const s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${R.mk[i]?` · ${T(['marked','चिह्नित'])}`:''}${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}</div>`}).join('')}</div>`:''}
 <button class="btn b1 u" data-act="again">${T(againLabel)}</button>`;
   }
   box.addEventListener('click',e=>{
@@ -916,14 +953,17 @@ ${qh(q)}<div>${opts(q,R.ans[R.cur])}</div>
     const b=e.target.closest('button');if(!b||!box.contains(b))return;
     if(R.st==='run'){
       if(b.classList.contains('opt')){const i=+b.dataset.i;R.ans[R.cur]=R.ans[R.cur]===i?null:i;R.conf=R.qconf=false;render();return}
-      if(b.dataset.go!=null){R.cur=+b.dataset.go;R.conf=R.qconf=false;render();box.scrollIntoView({block:'start'});return}
+      if(b.dataset.go!=null){R.cur=+b.dataset.go;R.vis.add(R.cur);R.conf=R.qconf=false;render();box.scrollIntoView({block:'start'});return}
       const a=b.dataset.act;
-      if(a==='prev'&&R.cur>0){R.cur--;R.conf=R.qconf=false;render()}
-      else if(a==='next'&&R.cur<R.qs.length-1){R.cur++;R.conf=R.qconf=false;render()}
+      if(a==='prev'&&R.cur>0){R.cur--;R.vis.add(R.cur);R.conf=R.qconf=false;render()}
+      else if(a==='next'&&R.cur<R.qs.length-1){R.cur++;R.vis.add(R.cur);R.conf=R.qconf=false;render()}
+      else if(a==='mark'){R.mk[R.cur]=!R.mk[R.cur];R.conf=R.qconf=false;if(R.mk[R.cur]&&R.cur<R.qs.length-1){R.cur++;R.vis.add(R.cur)}render()}
+      else if(a==='clear'){R.ans[R.cur]=null;R.conf=R.qconf=false;render()}
       else if(a==='sub'){if(R.conf)finish();else{R.conf=true;R.qconf=false;render()}}
       else if(a==='quit'){if(R.qconf){clearInterval(tick);R.st='idle';render()}else{R.qconf=true;R.conf=false;render()}}
       return;
     }
+    if(b.dataset.rf){R.rf=R.rf===b.dataset.rf?null:b.dataset.rf;render();const r=box.querySelector('.rfil');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}
     if(b.dataset.act==='again'){R.st='idle';render()}
   });
   return {render,start,R};
@@ -1031,7 +1071,27 @@ function rdGo(n,smooth){
   n=Math.max(1,Math.min(n|0,RD.pages.length||1));const p=RD.pages[n-1];if(!p)return;
   $('rdV').scrollTo({top:p.el.offsetTop-8,behavior:smooth?'smooth':'instant'});rdSetCur(n);
 }
-function rdSetCur(n){if(!RD.doc||!RD.pages.length)return;if(n===RD.cur&&$('rdPg').value==n)return;RD.cur=n;$('rdPg').value=n;try{localStorage.setItem('np-read-'+RD.id,n)}catch(e){}}
+function rdSetCur(n){if(!RD.doc||!RD.pages.length)return;if(n===RD.cur&&$('rdPg').value==n)return;RD.cur=n;$('rdPg').value=n;try{localStorage.setItem('np-read-'+RD.id,n)}catch(e){}rdProgress()}
+function rdProgress(){
+  const tp=TP[RD.id]||{},tot=(RD.full?RD.pages.length:(tp.pg||RD.pages.length))||1,n=RD.cur;$('rdRead').style.width=(n/tot*100)+'%';
+  const ch=RD.ch||[];let c=-1;ch.forEach((e,i)=>{if(e[1]<=n)c=i});
+  let top=-1;for(let i=c;i>=0;i--)if(ch[i][2]===1){top=i;break}
+  const lab=c>=0?ch[c][0]:'';$('rdCur').textContent=`${Math.round(n/tot*100)}% · `+(lab||(document.documentElement.dataset.lang==='hi'?`पेज ${n}`:`Page ${n}`));
+  $('rdChL').querySelectorAll('li').forEach((li,i)=>li.setAttribute('aria-current',i===c?'true':'false'));
+  RD.chc=c;
+}
+function rdChOpen(on){
+  $('rdChP').hidden=!on;$('rdScrim').hidden=!on;$('rdCh').setAttribute('aria-expanded',on);
+  if(on){const li=$('rdChL').querySelector('li[aria-current="true"]');if(li)li.scrollIntoView({block:'center'});const b=$('rdChL').querySelector('button');if(b&&!li)b.focus()}
+}
+function rdChSetup(id,t){
+  const ch=(window.CHAPTERS||{})[id]||null;RD.ch=ch;$('rdCh').hidden=!ch;rdChOpen(false);
+  $('rdChH').innerHTML=T(['Chapters','अध्याय']);
+  $('rdPr').href='#practice-'+id;$('rdTs').href='#test-'+id+'-20';
+  $('rdPr').innerHTML=T(['Practise MCQs','MCQ अभ्यास']);$('rdTs').innerHTML=T(['Take a test','टेस्ट दें']);
+  $('rdChL').innerHTML=ch?ch.map(([title,p,l])=>`<li class="l${l}"><button type="button" data-p="${p}"><span>${title.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><em>p ${p}</em></button></li>`).join(''):'';
+}
+function rdChLock(){if(!RD.ch||!RD.doc)return;const max=RD.doc.numPages;$('rdChL').querySelectorAll('button').forEach(b=>{const lk=+b.dataset.p>max;b.parentNode.classList.toggle('lk',lk);if(lk&&!b.querySelector('.lkI'))b.querySelector('em').insertAdjacentHTML('afterbegin','<span class="lkI">🔒 </span>')})}
 function rdOnScroll(){
   if(!RD.doc||!RD.pages.length)return;
   const v=$('rdV'),mid=v.scrollTop+v.clientHeight*0.35;let n=1;
@@ -1044,7 +1104,7 @@ async function openReader(id){
   if(RD.id===id&&RD.doc)return;
   closeReader();RD.id=id;RD.zoom=1;const ld=++RD.ld;
   document.documentElement.style.overflow='hidden';
-  $('rdT').innerHTML=T(t.t);$('rdBack').href='#'+(RD.prev||('t-'+id));
+  $('rdT').innerHTML=T(t.t);$('rdBack').href='#'+(RD.prev||('t-'+id));rdChSetup(id,t);
   $('rdN').textContent=t.pg||'–';$('rdPg').value=1;
   $('rdProg').style.width='8%';
   rdMsg(T(['Loading reader…','रीडर लोड हो रहा है…']));
@@ -1058,7 +1118,7 @@ async function openReader(id){
     task.onProgress=e=>{if(e.total&&ld===RD.ld){const pc=Math.min(100,Math.round(e.loaded/e.total*100));$('rdProg').style.width=pc+'%';if(!RD.doc)rdMsg(T([`Loading PDF… ${pc}%`,`PDF लोड हो रहा है… ${pc}%`]))}};
     RD.task=task;const doc=await task.promise;if(ld!==RD.ld){doc.destroy();return}
     RD.doc=doc;const p1=await doc.getPage(1);const vp=p1.getViewport({scale:1});RD.ratio=vp.height/vp.width;
-    $('rdN').textContent=doc.numPages;$('rdPg').max=doc.numPages;
+    $('rdN').textContent=doc.numPages;$('rdPg').max=doc.numPages;rdChLock();
     const box=$('rdPs');box.innerHTML='';
     RD.pages=Array.from({length:doc.numPages},(_,i)=>{const el=document.createElement('div');el.className='rdp';el.dataset.n=i+1;el.innerHTML=`<span class="rdn">${i+1}</span>`;box.appendChild(el);return {n:i+1,el,cv:null,done:false,task:null,r:0}});
     RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting){p.vis=true;rdQueue(p)}else{p.vis=false;RD.q.delete(p);rdFree(p)}}),{root:$('rdV'),rootMargin:'100% 0px'});
@@ -1066,7 +1126,7 @@ async function openReader(id){
     if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'])}`;box.appendChild(end)}
     let start=1;try{start=+localStorage.getItem('np-read-'+id)||1}catch(e){}
     start=Math.min(Math.max(1,start),doc.numPages);
-    rdLayout(start);
+    rdLayout(start);rdProgress();
     doc.getDownloadInfo().then(()=>{if(ld===RD.ld)$('rdProg').style.width='0'}).catch(()=>{});
     if(start>1)rdToast(document.documentElement.dataset.lang==='hi'?`पेज ${start} से फिर शुरू`:`Resumed at page ${start}`);
   }catch(e){
@@ -1079,16 +1139,20 @@ function closeReader(){
   RD.pages.forEach(rdFree);RD.pages=[];
   if(RD.task){try{RD.task.destroy()}catch(e){}RD.task=null}
   if(RD.doc){try{RD.doc.destroy()}catch(e){}RD.doc=null}
-  RD.id=null;$('rdPs').innerHTML='';document.documentElement.style.overflow='';
+  RD.id=null;$('rdPs').innerHTML='';document.documentElement.style.overflow='';RD.ch=null;rdChOpen(false);$('rdRead').style.width='0';
 }
 $('rdV').addEventListener('contextmenu',e=>e.preventDefault());
 $('rdV').addEventListener('scroll',()=>{if(!rdRaf)rdRaf=requestAnimationFrame(()=>{rdRaf=0;rdOnScroll()})},{passive:true});
 $('rdPg').addEventListener('change',e=>rdGo(+e.target.value,true));
+$('rdCh').onclick=()=>rdChOpen($('rdChP').hidden);$('rdChX').onclick=()=>rdChOpen(false);$('rdScrim').onclick=()=>rdChOpen(false);
+$('rdChL').onclick=e=>{const b=e.target.closest('button');if(!b||!RD.doc)return;const p=+b.dataset.p;
+  if(p>RD.doc.numPages){rdChOpen(false);const t=TP[RD.id];rdToast(document.documentElement.dataset.lang==='hi'?'यह अध्याय पूरे नोट्स में है':'This chapter is in the full notes');if(t&&window.MN)setTimeout(()=>MN.paywall(t.s),700);return}
+  rdChOpen(false);rdGo(p,false)};
 $('rdPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();rdGo(+e.target.value,true)}});
 $('rdIn').onclick=()=>{const i=ZOOMS.indexOf(RD.zoom);if(i<ZOOMS.length-1){RD.zoom=ZOOMS[i+1];rdLayout(RD.cur)}};
 $('rdOut').onclick=()=>{const i=ZOOMS.indexOf(RD.zoom);if(i>0){RD.zoom=ZOOMS[i-1];rdLayout(RD.cur)}};
 let rdRz=0;window.addEventListener('resize',()=>{if(!RD.doc)return;clearTimeout(rdRz);rdRz=setTimeout(()=>rdLayout(RD.cur),200)});
-document.addEventListener('keydown',e=>{if(!RD.doc||e.target.tagName==='INPUT')return;if(e.key==='Escape')location.hash=$('rdBack').getAttribute('href').slice(1);if(e.key==='ArrowRight'||e.key==='PageDown')rdGo(RD.cur+1,true);if(e.key==='ArrowLeft'||e.key==='PageUp')rdGo(RD.cur-1,true)});
+document.addEventListener('keydown',e=>{if(!RD.doc||e.target.tagName==='INPUT')return;if(e.key==='Escape'&&!$('rdChP').hidden){rdChOpen(false);return}if(e.key==='Escape')location.hash=$('rdBack').getAttribute('href').slice(1);if(e.key==='ArrowRight'||e.key==='PageDown')rdGo(RD.cur+1,true);if(e.key==='ArrowLeft'||e.key==='PageUp')rdGo(RD.cur-1,true)});
 
 // Router
 const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account'];
