@@ -568,6 +568,7 @@ footer{background:var(--tl2);color:#fff}
 <script>
 {
 const S={
+ana:{n:['Anatomy & Physiology','शरीर रचना एवं शरीर क्रिया विज्ञान'],sh:['Anatomy & Physiology','शरीर रचना एवं क्रिया'],t:['Body organisation, the cell, tissues, homeostasis — chapter-wise notes','शरीर का संगठन, कोशिका, ऊतक, होमियोस्टेसिस — अध्यायवार नोट्स'],ab:'A&amp;P'},
 fon:{n:['Fundamentals of Nursing','नर्सिंग के मूल सिद्धांत'],sh:['Fundamentals','मूल सिद्धांत'],t:['Vital signs, infection control, hygiene','वाइटल साइन्स, संक्रमण नियंत्रण, स्वच्छता'],ab:'FON'},
 msn:{n:['Medical-Surgical Nursing','मेडिकल-सर्जिकल नर्सिंग'],sh:['Med-Surg','मेड-सर्ज'],t:['Complete notes in 7 volumes, plus diabetes, renal failure & blood transfusion','7 खंडों में संपूर्ण नोट्स, साथ में डायबिटीज़, रीनल फेल्योर एवं रक्त आधान'],ab:'MSN'},
 obg:{n:['Obstetrics & Gynaecology','प्रसूति एवं स्त्री रोग'],sh:['OBG','प्रसूति'],t:['Antenatal care, labour, emergencies, newborn, family planning','प्रसव-पूर्व देखभाल, प्रसव, आपात स्थितियाँ, नवजात, परिवार नियोजन'],ab:'OBG'},
@@ -791,7 +792,7 @@ $('qdTag').innerHTML=qtag(qd);$('qdQ').innerHTML=qh(qd);$('qdO').innerHTML=opts(
 $('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd)});
 
 // Subject cards
-const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=sq(k).length;return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+' topics · ':''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
+const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=sq(k).length;return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
 $('sg').innerHTML=cards;$('sgHome').innerHTML=cards;
 
 const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
