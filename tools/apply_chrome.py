@@ -1,0 +1,135 @@
+"""Give the pages outside the main app the same header, footer and colours as the main site.
+
+Usage (from the repository root):  python3 tools/apply_chrome.py
+Safe to run again: the header, footer and icons sit between <!--mn:...--> markers and are replaced each time.
+Run it after adding a new page under notes/ so the new page gets the current header and footer.
+"""
+import glob
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def B(en, hi):
+    return f'<span class="en">{en}</span><span class="hi" lang="hi">{hi}</span>'
+
+
+NAV = [('/#home', 'Home', 'होम'), ('/#subjects', 'Subjects', 'विषय'), ('/#pdfs', 'PDF notes', 'PDF नोट्स'),
+       ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Tests', 'टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
+MORE = [('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
+        ('/revision/', 'Revision', 'रिवीज़न'), ('/calculators/', 'Calculators', 'कैलकुलेटर'),
+        ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#about', 'About', 'परिचय')]
+LANG = ('<div class="lang" role="group" aria-label="Language">'
+        '<button type="button" data-l="en" aria-pressed="false">EN</button>'
+        '<button type="button" data-l="hi" aria-pressed="false" lang="hi">हिं</button>'
+        '<button type="button" data-l="both" aria-pressed="true">EN+हिं</button></div>')
+ARROW = '<svg class="mn-ico"><use href="#i-arrow"/></svg>'
+
+SPRITE = '''<!--mn:icons--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b59a"/><stop offset="1" stop-color="#0a6156"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 48 48"><path d="M24 2.5c6 4 12 5.2 18.5 5.2V21c0 11.2-7.8 19.4-18.5 24.5C13.3 40.4 5.5 32.2 5.5 21V7.7C12 7.7 18 6.5 24 2.5z" fill="url(#lg)"/><path d="M12.5 27.5c1.3-6.3 5.6-9.8 11.5-9.8s10.2 3.5 11.5 9.8z" fill="#fff"/><rect x="12.5" y="27.5" width="23" height="3.4" rx="1.2" fill="#fff"/><path d="M24 20.2v5.6M21.2 23h5.6" stroke="#0d8f7c" stroke-width="2.2" stroke-linecap="round"/><path d="M15 36h5l1.8-2.8 2.8 4.8 1.9-3h6.5" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol><symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.5 1.6a11 11 0 0 0 5.4 5.4l1.6-2.5 5 2v3.5a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+</svg><!--/mn:icons-->'''
+
+HEADER = ('<!--mn:header--><header class="mn-hdr" id="hdr"><div class="mn-wrap hrow">'
+          '<a class="brand" href="/#home" aria-label="MyNursings home"><svg><use href="#logo"/></svg><span>MyNursings</span></a>'
+          '<nav class="nav" aria-label="Pages">'
+          + ''.join(f'<a href="{h}">{B(e, i)}</a>' for h, e, i in NAV)
+          + '<div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">' + B('More', 'और')
+          + '<svg class="mn-ico"><use href="#i-chev"/></svg></button><div class="dd-menu">'
+          + ''.join(f'<a href="{h}">{B(e, i)}</a>' for h, e, i in MORE)
+          + '</div></div></nav><div class="hdr-actions">' + LANG
+          + '<a class="mn-acct" id="mnAcct" href="/#account">' + B('Log in', 'लॉग इन') + '</a>'
+          '<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="mn-ico"><use href="#i-menu"/></svg></button>'
+          '</div></div><div class="drawer" id="drawer"><div class="mn-wrap">' + LANG
+          + ''.join(f'<a href="{h}"><span>{B(e, i)}</span>{ARROW}</a>' for h, e, i in NAV + MORE)
+          + '</div></div></header><!--/mn:header-->')
+
+
+def LI(h, e, i):
+    return f'<li><a href="{h}">{B(e, i)}</a></li>'
+
+
+FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div class="f-grid">'
+          '<div class="f-brand"><a class="brand" href="/#home"><svg><use href="#logo"/></svg><span>MyNursings</span></a>'
+          '<p class="t">' + B('High-yield notes, MCQ practice and timed tests for NORCET and staff nurse exams — in English and Hindi.',
+                              'NORCET और स्टाफ़ नर्स परीक्षाओं के लिए महत्वपूर्ण नोट्स, MCQ अभ्यास और टाइम्ड टेस्ट — English और हिंदी में।') + '</p></div>'
+          '<div class="u"><h4>' + B('Study', 'पढ़ाई') + '</h4><ul>'
+          + LI('/#subjects', 'Subjects', 'विषय') + LI('/#pdfs', 'PDF notes', 'PDF नोट्स') + LI('/#notes', 'Quick notes', 'त्वरित नोट्स')
+          + LI('/notes/', 'All topics', 'सभी टॉपिक') + LI('/revision/', 'Revision', 'रिवीज़न') + '</ul></div>'
+          '<div class="u"><h4>' + B('Practice', 'अभ्यास') + '</h4><ul>'
+          + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Tests', 'टेस्ट') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
+          + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
+          '<div class="u"><h4>' + B('Help', 'सहायता') + '</h4><ul>'
+          + LI('/#plans', 'Plans', 'प्लान') + LI('/#about', 'About', 'परिचय')
+          + '<li><a href="/contact.html">Contact</a></li><li><a href="/terms.html">Terms</a></li>'
+          '<li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refund policy</a></li></ul></div>'
+          '<div class="f-contact"><h4 class="u">' + B('Contact', 'संपर्क') + '</h4><ul>'
+          '<li><svg class="mn-ico"><use href="#i-mail"/></svg><a href="mailto:strangegroup01@gmail.com">strangegroup01@gmail.com</a></li>'
+          '<li><svg class="mn-ico"><use href="#i-call"/></svg><a href="tel:+918629931233">+91 86299 31233</a></li>'
+          '<li><svg class="mn-ico"><use href="#i-pin"/></svg><span>Gwalior, Madhya Pradesh 474009, India</span></li></ul></div>'
+          '</div><div class="f-bottom"><p class="t">'
+          + B('For study and revision only. Always follow your institution’s protocols and current clinical guidelines.',
+              'केवल अध्ययन और दोहराव के लिए। हमेशा अपने संस्थान के प्रोटोकॉल और वर्तमान क्लिनिकल दिशानिर्देशों का पालन करें।')
+          + '</p><span>© 2026 Harendra Goud, RN &amp; RM, Gwalior · mynursings.in</span></div></div></footer><!--/mn:footer-->')
+
+FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
+HEADLINK = '<!--mn:head-->' + FONT + '<link rel="stylesheet" href="/assets/site.css"><!--/mn:head-->'
+SCRIPT = '<!--mn:js--><script src="/assets/site.js" defer></script><!--/mn:js-->'
+
+
+def swap(s, tag, new):
+    """Replace a marked block, or else the first <tag ...>...</tag> element."""
+    marked = re.compile(rf'<!--mn:{tag}-->.*?<!--/mn:{tag}-->', re.S)
+    if marked.search(s):
+        return marked.sub(lambda m: new, s, count=1)
+    el = re.compile(rf'<{tag}\b[^>]*>.*?</{tag}>', re.S)
+    assert el.search(s), tag
+    return el.sub(lambda m: new, s, count=1)
+
+
+def patch(path, kind):
+    s = open(path, encoding='utf-8').read()
+    s = swap(s, 'header', HEADER)
+    s = swap(s, 'footer', FOOTER)
+    # icons right after <body>
+    s = re.sub(r'<!--mn:icons-->.*?<!--/mn:icons-->', '', s, flags=re.S)
+    s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + SPRITE, s, count=1)
+    # fonts + shared stylesheet, after the page's own style
+    s = re.sub(r'<!--mn:head-->.*?<!--/mn:head-->', '', s, flags=re.S)
+    s = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*', '', s)
+    s = re.sub(r'<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\s*', '', s)
+    s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?family=Baloo[^"]*" rel="stylesheet">\s*', '', s)
+    s = s.replace('</head>', HEADLINK + '</head>', 1)
+    s = re.sub(r'<!--mn:js-->.*?<!--/mn:js-->', '', s, flags=re.S)
+    s = s.replace('</body>', SCRIPT + '</body>', 1)
+    s = s.replace('<meta name="theme-color" content="#0c4f58">', '<meta name="theme-color" content="#0c2a66">')
+    if 'data-theme=' not in s.split('>', 2)[1]:
+        s = re.sub(r'<html\b', '<html data-theme="light"', s, count=1)
+    if kind == 'app':
+        s = s.replace("'Baloo 2',Mukta,sans-serif", 'Poppins,sans-serif').replace("'Baloo 2',sans-serif", 'Poppins,sans-serif')
+        s = s.replace('Mukta,system-ui,sans-serif', 'Poppins,system-ui,sans-serif').replace('Mukta,sans-serif', 'Poppins,sans-serif')
+    else:
+        # drop the old one-line header/footer rules of the simple pages
+        s = s.replace('header{background:var(--tl);color:#fff;padding:14px 18px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}', '')
+        s = re.sub(r'footer\{background:var\(--tl\);color:#fff;text-align:center;padding:18px;font-size:15px\}(footer a\{[^}]*\})?', '', s)
+        if 'mn-simple' not in s:
+            s = re.sub(r'<body(?![^>]*class=)', '<body class="mn-simple"', s, count=1)
+    open(path, 'w', encoding='utf-8').write(s)
+
+
+def main():
+    os.chdir(ROOT)
+    pages = [('calculators/index.html', 'app'), ('revision/index.html', 'app')]
+    pages += [(p, 'simple') for p in sorted(glob.glob('notes/*/index.html'))]
+    pages += [('notes/index.html', 'simple')]
+    pages += [(p, 'simple') for p in ('contact.html', 'terms.html', 'privacy.html', 'refund.html')]
+    for p, k in pages:
+        patch(p, k)
+    print('updated', len(pages), 'pages')
+
+
+if __name__ == '__main__':
+    main()
