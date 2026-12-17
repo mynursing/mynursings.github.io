@@ -66,8 +66,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
           + '<li><a href="/contact.html">Contact</a></li><li><a href="/terms.html">Terms</a></li>'
           '<li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refund policy</a></li></ul></div>'
           '<div class="f-contact"><h4 class="u">' + B('Contact', 'संपर्क') + '</h4><ul>'
-          '<li><svg class="mn-ico"><use href="#i-mail"/></svg><a href="mailto:strangegroup01@gmail.com">strangegroup01@gmail.com</a></li>'
-          '<li><svg class="mn-ico"><use href="#i-call"/></svg><a href="tel:+918629931233">+91 86299 31233</a></li>'
+          '<li><svg class="mn-ico"><use href="#i-mail"/></svg><a href="mailto:support@mynursings.in">support@mynursings.in</a></li>'
           '<li><svg class="mn-ico"><use href="#i-pin"/></svg><span>Gwalior, Madhya Pradesh 474009, India</span></li></ul></div>'
           '</div><div class="f-bottom"><p class="t">'
           + B('For study and revision only. Always follow your institution’s protocols and current clinical guidelines.',
