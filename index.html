@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="ymy8hnViGXdX0-kQjoJz_INV38SP2OEZt_-j5iaQI9s" />
-<title>My Nursing – Free NORCET Nursing Notes, MCQs &amp; Tests in English and Hindi</title>
+<title>MyNursings – Free NORCET Nursing Notes, MCQs &amp; Tests in English and Hindi</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0c4f58">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -13,75 +13,722 @@
 <link rel="canonical" href="https://mynursings.in/">
 <script>if(location.hostname==="www.mynursings.in")location.replace("https://mynursings.in"+location.pathname+location.search+location.hash)</script>
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="My Nursing">
-<meta property="og:title" content="My Nursing – Free NORCET Nursing Notes, MCQs &amp; Tests">
+<meta property="og:site_name" content="MyNursings">
+<meta property="og:title" content="MyNursings – Free NORCET Nursing Notes, MCQs &amp; Tests">
 <meta property="og:description" content="Topic-wise nursing notes, 2,520 MCQs with answers and mock tests in English and Hindi.">
 <meta property="og:url" content="https://mynursings.in/">
-<meta name="claude:search" content="My Nursing: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a bank of 2,220 MCQs with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan and an about page. Deep teal and coral design with a clipboard-style question of the day. Similar to a NORCET or nursing officer test-series site.">
+<meta name="claude:search" content="MyNursings: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a large MCQ bank with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan, plans and an about page. Light design in navy, teal and orange with a daily MCQ card, a NORCET countdown, a study checklist and an English, Hindi or both language switch. Similar to a NORCET or nursing officer test-series site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d20);--ink:light-dark(#0f2a2e,#e6f2f2);--mut:light-dark(#4b6467,#9db9bb);--tl:#0c4f58;--tl2:light-dark(#0c4f58,#0a3a41);--tx:light-dark(#0c4f58,#86d6da);--ce:light-dark(#e4f2f1,#11302f);--card:light-dark(#fff,#13292c);--ln:light-dark(#cde2e1,#24464a);--co:light-dark(#cc3339,#ff7a7a);--ok:light-dark(#0f7a5a,#4fd1a5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Baloo 2',Mukta,sans-serif;line-height:1.08;margin:0}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
-.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+:root{
+  color-scheme:light;
+  --navy:#0c2a66; --blue:#1d5fd0; --blue2:#2f7be6;
+  --teal:#0d8f7c; --teal2:#12b096; --tealD:#0a5f55;
+  --orange:#f59e0b; --orange2:#ffb933;
+  --ink:#0f1e3a; --muted:#5a6a85; --line:#e2eaf4; --bg:#f5f9fd;
+  --sky:#eaf4fe; --mint:#e7f7f3; --ce:#eaf3fd;
+  --ok:#1fa774; --co:#e5484d;
+  /* names used by paid.js and the PDF reader */
+  --card:#fff; --ln:#e2eaf4; --mut:#5a6a85; --tl:#0c2a66; --tl2:#0c2a66; --tx:#1d5fd0;
+  --r:18px;
+  --shadow:0 12px 32px -14px rgba(16,42,92,.22);
+  --shadow-sm:0 4px 14px -8px rgba(16,42,92,.18);
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;font-size:15.5px;overflow-x:clip}
+h1,h2,h3{line-height:1.2;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);color:var(--navy);letter-spacing:-.4px}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid #9cc7f3;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mut{color:var(--muted)}
+
+/* ---------- language: EN / हिं / both ---------- */
 html[data-lang=en] .hi,html[data-lang=hi] .en{display:none}
 html[data-lang=both] .t>.hi{display:block;font-size:.88em;opacity:.8;margin-top:.12em}
 html[data-lang=both] .u .hi{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:17px}
-.b1{background:#cc3339;color:#fff}.b2{background:#fff;color:#0c4f58}.b3{background:var(--ce);color:var(--ink)}.b3:disabled{opacity:.45;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);font-weight:600;font-size:15px}.chip[aria-pressed=true]{background:var(--tl);border-color:var(--tl);color:#fff}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--tx);background:var(--ce);border-radius:999px;padding:3px 11px}.mut{color:var(--mut)}
-.ph{background:var(--tl2);color:#fff}.ph h1{font-size:clamp(34px,5vw,50px)}.ph p{opacity:.92;max-width:42em;margin:12px 0 0}.ph a:not(.btn){color:#fff}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[data-lang=both] .hero h1 .t>.hi,html[data-lang=both] .exam h2>.hi{font-size:.5em;opacity:.85;margin-top:.25em;letter-spacing:0}
+html[data-lang=both] .ph h1>.hi{font-size:.6em}
+
+/* ---------- buttons, chips, tags, badges ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:15px;line-height:1.2;transition:transform .15s,box-shadow .15s,filter .15s;white-space:nowrap}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .ico{width:18px;height:18px;stroke-width:2.2}
+.btn-sm{min-height:38px;padding:0 16px;font-size:13.5px}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;box-shadow:0 10px 22px -10px rgba(13,143,124,.75)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-blue,.b1{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 18px -10px rgba(29,95,208,.8)}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#2a1800;box-shadow:0 10px 24px -10px rgba(245,158,11,.85)}
+.btn-white,.b2{background:#fff;color:var(--navy)}
+.b2{border:1.5px solid var(--line)}
+.btn-dteal{background:var(--tealD);color:#fff}
+.b3{background:var(--ce);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:14px;color:var(--navy);transition:border-color .15s}
+.chip:hover{border-color:#9cc7f3}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--blue);background:#e5efff;border-radius:999px;padding:3px 10px;line-height:1.4;width:max-content;max-width:100%}
+.tag .ico{width:12px;height:12px;stroke-width:2.4}
+.tag.free{background:#e3f6ec;color:#137a52}
+.tag.pro{background:#fff0d2;color:#995800}
+.ab{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-weight:700;font-size:14px;line-height:1}
+.ab .ico{width:26px;height:26px}
+.c-orange{background:#fff0d2;color:#dd8600}.c-blue{background:#e5efff;color:var(--blue)}
+.c-teal{background:var(--mint);color:var(--teal)}.c-red{background:#ffe7ea;color:#e03a50}
+.c-purple{background:#efeaff;color:#6a4be3}.c-pink{background:#ffe9f2;color:#d4366f}
+.c-amber{background:#fff2d4;color:#cf8500}.c-sky{background:#e3f4ff;color:#1784c7}
+.c-indigo{background:#e8eaff;color:#4f46e5}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hdr.scrolled{border-color:var(--line);box-shadow:0 6px 20px -14px rgba(16,42,92,.35)}
+.hrow{display:flex;align-items:center;gap:14px;height:70px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;color:var(--navy);letter-spacing:-.4px;flex:none}
+.brand svg{width:38px;height:38px}
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav>a,.dd>button{font-size:14px;font-weight:500;color:#2a3a5a;padding:8px 11px;border-radius:10px;display:flex;align-items:center;gap:3px;transition:background .15s,color .15s;white-space:nowrap}
+.nav>a:hover,.dd>button:hover{color:var(--teal);background:var(--mint)}
+.nav>a[aria-current=page],.dd.cur>button{color:var(--navy);box-shadow:inset 0 -2px 0 var(--teal);border-radius:0;background:none}
+.dd{position:relative}
+.dd>button .ico{width:15px;height:15px;transition:transform .2s}
+.dd.open>button .ico{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:9px 12px;border-radius:9px;font-size:14px}
+.dd-menu a:hover{background:var(--sky);color:var(--navy)}
+.dd-menu a[aria-current=page]{color:var(--teal);font-weight:600}
+.hdr-actions{display:flex;align-items:center;gap:10px;flex:none}
+.lang{display:flex;background:var(--sky);border-radius:999px;padding:3px;width:max-content}
+.lang button{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;color:var(--muted);line-height:1.3;white-space:nowrap}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.acct{display:flex;align-items:center;gap:4px}
+.hdr #acct .btn{min-height:38px;padding:0 16px;font-size:13.5px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:0;box-shadow:0 10px 22px -12px rgba(13,143,124,.75)}
+.menu-btn{display:none;width:42px;height:42px;border-radius:12px;place-items:center;background:var(--sky);color:var(--navy)}
+.drawer{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(16,42,92,.35);max-height:calc(100vh - 62px);overflow:auto}
+.drawer.open{display:block}
+.drawer .wrap{padding-top:10px;padding-bottom:18px}
+.drawer .lang{margin:4px 0 8px}
+.drawer a{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--line);font-weight:500;color:var(--navy)}
+.drawer a[aria-current=page]{color:var(--teal)}
+.drawer a .ico{width:18px;height:18px;color:var(--muted)}
+
+/* ---------- inner page header ---------- */
+.band{padding:44px 0}
+.ph{position:relative;overflow:hidden;color:#fff;padding:46px 0 50px;background:radial-gradient(520px 300px at 88% 20%,rgba(47,123,230,.55),transparent 70%),linear-gradient(135deg,#0a235c,#12398a)}
+.ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.2px);background-size:20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 75%);mask-image:linear-gradient(90deg,transparent,#000 75%)}
+.ph .wrap{position:relative}
+.ph h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.ph p{color:#dbe6ff;max-width:46em;margin-top:10px;font-size:15.5px}
+.ph a:not(.btn){color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(800px 480px at 88% 18%,#d6eaff 0,transparent 62%),radial-gradient(560px 380px at 6% 96%,#ddf4ee 0,transparent 62%),linear-gradient(180deg,#fff,#f2f8ff)}
+.hwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;padding-top:50px;padding-bottom:110px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:5px 14px 5px 6px;border-radius:999px;font-size:13px;color:#3b4b69;font-weight:500;box-shadow:var(--shadow-sm)}
+.eyebrow i{background:var(--orange);color:#fff;font-style:normal;font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.4px}
+.hero h1{font-size:clamp(36px,5.3vw,62px);line-height:1.06;letter-spacing:-1.6px;font-weight:800;color:var(--navy);margin:18px 0 16px}
+.hero h1>.t{display:block}
+.hero h1 .teal{color:var(--teal)}
+html[lang=hi] .hero h1{letter-spacing:0;line-height:1.2}
+.lead{font-size:clamp(16px,1.6vw,19px);color:#33456a;max-width:540px}
+.search{position:relative;margin-top:26px;max-width:560px}
+.search form{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow)}
+.search form:focus-within{border-color:#9cc7f3;box-shadow:0 0 0 4px rgba(47,123,230,.12),var(--shadow)}
+.search form>.ico{color:#7a8aa6;width:20px;height:20px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:15px;padding:10px;background:transparent;color:var(--ink)}
+.search .btn{min-height:44px}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:none;z-index:20}
+.sugg.show{display:block}
+.sugg a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;color:var(--navy)}
+.sugg a:hover,.sugg a.hl{background:var(--sky)}
+.sugg small{color:var(--muted);font-size:12px;white-space:nowrap}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.ticks>span{display:flex;align-items:center;gap:6px}
+.ticks .ico{width:17px;height:17px;color:var(--teal);stroke-width:2.2}
+.ticks b{color:var(--navy)}
+.hero-art svg{width:100%;height:auto}
+.float{animation:float 6s ease-in-out infinite}
+.float2{animation:float 7s ease-in-out -2s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* ---------- home sections ---------- */
+.quick{margin-top:-70px;position:relative;z-index:2}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 14px 18px;text-align:center;box-shadow:var(--shadow);transition:transform .2s;display:block}
+.qcard:hover{transform:translateY(-4px)}
+.qcard.warm{background:linear-gradient(180deg,#fff5e1,#fff 70%)}
+.ic{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center}
+.ic .ico{width:28px;height:28px}
+.qcard h3{font-size:16px;font-weight:600;color:var(--navy);line-height:1.3}
+.qcard p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.sec{padding-top:64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.more{color:var(--blue);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.more .ico{width:16px;height:16px;stroke-width:2.2}
+
+.exam{position:relative;color:#fff;border-radius:28px;padding:46px 46px 130px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:center;background:radial-gradient(520px 320px at 82% 35%,rgba(47,123,230,.6),transparent 70%),linear-gradient(135deg,#0a235c,#12398a)}
+.exam::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px);background-size:20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.exam>*{position:relative}
+.exam h2{font-size:clamp(28px,4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-1px;color:#fff}
+html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
+.exam h2 em{font-style:normal;color:var(--orange2);display:block}
+.exam .exams{margin:14px 0 24px;font-weight:500;color:#dbe6ff;letter-spacing:.3px}
+.exam-art svg{width:100%;max-width:300px;margin-left:auto;height:auto}
+.exam-card{position:relative;z-index:3;margin:-96px 30px 0;background:#fff;border-radius:22px;box-shadow:0 24px 44px -20px rgba(12,42,102,.45);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:22px 26px;gap:24px;border:1px solid var(--line)}
+.cd-title{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);justify-content:center;font-size:16.5px}
+.cd-title .ico{color:#e08900}
+.cd{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.cd>div{background:var(--sky);border-radius:14px;min-width:86px;padding:10px 8px;text-align:center}
+.cd b{display:block;font-size:30px;font-weight:700;color:var(--navy);line-height:1.15;font-variant-numeric:tabular-nums}
+.cd span{font-size:12.5px;color:var(--muted)}
+.cd-note{text-align:center;font-size:12px;color:var(--muted);margin-top:9px}
+.cd-note a{color:var(--blue);font-weight:500}
+.qt{border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding-left:20px}
+.qt h3{font-weight:600;color:var(--navy);font-size:17px}
+.qt p{font-size:13px;color:var(--muted);margin-top:-6px}
+.qt .bolt{fill:currentColor;stroke:none}
+
+.subj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.subj{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px;line-height:1.3;color:var(--navy);transition:transform .2s,border-color .2s;box-shadow:var(--shadow-sm)}
+.subj:hover{border-color:#bcd6f5;transform:translateY(-3px)}
+.subj .ic{margin:0;width:52px;height:52px;border-radius:14px;flex:none}
+.subj small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
+
+.mcq{background:linear-gradient(135deg,#fff8e7,#fff1d6);border:1px solid #f6dfb0;border-radius:22px;padding:24px 26px;position:relative;overflow:hidden}
+.mcq-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:90px}
+.mcq-top h3{display:flex;gap:8px;align-items:center;color:var(--navy);font-size:19px}
+.mcq-top h3 .ico{color:var(--orange);fill:var(--orange);stroke-width:1.5}
+.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;color:#a36100;border:1px solid #f4d593}
+.mcq #qdQ{max-width:820px;margin-top:8px}
+.mcq .qq{margin:10px 0 4px}
+.mcq-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:820px;margin-top:10px}
+.mcq-opts .opt{margin-top:0;border-color:#f0ddb4}
+.mcq-opts .opt:not(.ok):not(.no) .k{background:#fff1d1;color:#9c5d00}
+.mcq .fb{max-width:820px}
+.bulb{position:absolute;right:26px;top:22px;width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.45);color:#f0a300}
+.bulb .ico{width:38px;height:38px}
+
+.course-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.course{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.course:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{aspect-ratio:16/10;overflow:hidden}
+.thumb svg{width:100%;height:100%}
+.course .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.course h3{font-size:16px;color:var(--navy);font-weight:600;line-height:1.3}
+.course .meta{font-size:12.5px;color:var(--muted)}
+.course .btn{margin-top:auto;width:100%}
+.course .body>.tag{margin-bottom:4px}
+.course .meta+.btn{margin-top:10px}
+
+.mock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mock{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm);position:relative}
+.mock h3{font-size:17px;color:var(--navy);line-height:1.3;padding-right:100px}
+.mock .meta{font-size:13px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+.mock .meta>span{display:flex;align-items:center;gap:5px}
+.mock .meta .ico{width:15px;height:15px}
+.mock .btn{align-self:flex-start;margin-top:12px}
+.mock>.tag{position:absolute;top:18px;right:18px}
+
+.dash-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.dash{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow-sm)}
+.dash h3{color:var(--navy);font-size:18px}
+.dash .sub{font-size:12.5px;color:var(--muted);margin:2px 0 16px}
+.dash-in{display:flex;gap:28px;align-items:center}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg);width:132px;height:132px}
+.ring circle{fill:none;stroke-width:12}
+.ring .bgc{stroke:#e8eef7}
+.ring .fg{stroke:url(#ringg);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:700;color:var(--navy)}
+.ring-cap{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.35}
+.checks{list-style:none;display:flex;flex-direction:column;gap:11px;flex:1}
+.checks label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14.5px;line-height:1.35}
+.checks small{display:block;font-size:12px;color:var(--muted)}
+.checks input{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;border:2px solid #c6d3e6;display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s;cursor:pointer;margin-top:1px}
+.checks input:checked{background:var(--ok);border-color:var(--ok)}
+.checks input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.dream{border-radius:20px;background:linear-gradient(160deg,#e4f1ff,#cfe6ff);padding:26px;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.dream h3{font-size:27px;line-height:1.2;color:var(--navy);font-weight:700;position:relative;z-index:1}
+.dream .btn{position:relative;z-index:1;margin-top:auto}
+.dream .dream-art{position:absolute;right:-6px;bottom:-4px;width:52%;max-width:240px}
+
+.skill-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.skill{background:linear-gradient(180deg,#eef6ff,#e2eefc);border:1px solid #d5e6fa;border-radius:18px;padding:24px 10px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:600;color:var(--navy);font-size:14.5px;line-height:1.3;transition:transform .2s,box-shadow .2s}
+.skill:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.skill .ico{width:46px;height:46px;stroke-width:1.5}
+.k1{color:#1d5fd0}.k2{color:#6a4be3}.k3{color:#0d8f7c}.k4{color:#e03a50}.k5{color:#e03a50}.k6{color:#e7772b}
+
+.art-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.arts{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 20px;box-shadow:var(--shadow-sm)}
+.art{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.art:last-child{border-bottom:0}
+.art .cov{width:64px;flex:none}
+.art.feat .cov{width:92px}
+.art .cat{font-size:11.5px;color:var(--teal);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.art h3{font-size:15.5px;color:var(--navy);line-height:1.35;font-weight:600;margin-top:2px}
+.art.feat h3{font-size:19px}
+.art .pts{font-size:12.5px;margin-top:4px}
+.art .rm{display:inline-block;color:var(--blue);font-size:13px;font-weight:600;margin-top:6px}
+.art:hover h3{color:var(--blue)}
+.refs{background:linear-gradient(160deg,#e2f6f0,#cdeee5);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.refs h3{font-size:25px;color:var(--navy);line-height:1.2;max-width:72%}
+.refs .stack{position:absolute;right:18px;top:18px;width:64px;height:64px;color:var(--navy)}
+.refs ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.refs li a{display:flex;align-items:center;gap:10px;font-weight:500;color:#1b3150}
+.refs li a:hover{color:var(--teal)}
+.refs li .ico{color:#fff;background:var(--teal);border-radius:50%;padding:3px;width:22px;height:22px;stroke-width:2.6}
+.refs .btn{margin-top:auto}
+
+.upd{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 20px;box-shadow:var(--shadow-sm)}
+.upd>a,.upd>div{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.upd>:last-child{border-bottom:0}
+.upd>a:hover .txt{color:var(--blue)}
+.upd .new{background:var(--co);color:#fff;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;letter-spacing:.5px;flex:none}
+.upd .dot{width:8px;height:8px;border-radius:50%;background:#c8d5e8;flex:none;margin:0 14px 0 6px}
+.upd .d{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap;padding-left:10px}
+
+.cta{margin-top:64px;border-radius:24px;background:linear-gradient(110deg,#09524b,#0d8f7c 55%,#13a98f);color:#fff;padding:26px 30px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden}
+.cta .tro{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none;color:#ffd166}
+.cta .tro .ico{width:32px;height:32px}
+.cta h3{font-size:22px;line-height:1.25}
+.cta p{opacity:.9;font-size:14.5px}
+.cta .btn{margin-left:auto;position:relative;z-index:1}
+.cta .pulse{position:absolute;right:190px;top:50%;transform:translateY(-50%);width:380px;opacity:.22}
+.strip{margin-top:26px;background:linear-gradient(90deg,#0a235c,#12398a);border-radius:999px;color:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:18px 10px}
+.strip>div{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:16px;border-right:1px solid rgba(255,255,255,.22);padding:0 8px;line-height:1.25}
+.strip>div:last-child{border:0}
+.strip .ico{width:30px;height:30px;stroke-width:1.7}
+
+/* ---------- subjects + topics ---------- */
+.sg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr))}
+.sc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sc h3{font-size:17px;color:var(--navy);font-weight:600;line-height:1.3}
+.tp{color:var(--muted);font-size:14px}
+.cnt{margin-top:auto;font-weight:600;color:var(--blue);font-size:13.5px}
+.crumb{font-size:14px;color:#cfe0ff;margin:0 0 14px}
+.shd{display:flex;gap:16px;align-items:center}
+.shd .ab{width:64px;height:64px;background:#fff;color:var(--navy)}
+.shd .ab .ico{width:32px;height:32px}
+#subH>p.t,#topH>p{margin-top:12px}
+.sbt{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ph .sbt .b1{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#2a1800}
+.snav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:30px}
+.snav a{color:var(--blue);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tg2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin-top:18px}
+.tpc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.tpc:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.tpc b{display:block;font-size:15.5px;line-height:1.35;color:var(--navy);font-weight:600}
+.tpc .mut{font-size:13px}
+.tpi{width:44px;height:54px;border-radius:8px;background:linear-gradient(160deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:end center;padding-bottom:7px;font-size:11px;font-weight:700;box-shadow:4px 4px 0 #dbe8fb}
+.arr{font-size:28px;color:var(--blue);line-height:1}
+.pre{background:var(--ce);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:8px 0 6px;line-height:1.5}
+
+/* ---------- quick notes ---------- */
+.srch{min-height:48px;font:inherit;font-size:15px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);width:min(100%,380px);box-shadow:var(--shadow-sm);outline:0}
+.srch:focus{border-color:#9cc7f3;box-shadow:0 0 0 4px rgba(47,123,230,.12)}
+.ntop{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.ng{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));margin-top:20px;align-items:start}
+.nc{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.nc h3{font-size:18px;color:var(--navy);margin:12px 0 10px;line-height:1.3}
+.nc ul{padding-left:20px}
+.nc li{margin:7px 0;line-height:1.5;font-size:14.5px}
+.nc li::marker{color:var(--teal)}
+.empty{padding:30px 0;color:var(--muted)}
+
+/* ---------- PDF notes ---------- */
+.pgh{margin:34px 0 14px;scroll-margin-top:90px}
+.pg2{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr))}
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm)}
+.cov{width:80px;aspect-ratio:3/4;border-radius:8px;background:linear-gradient(160deg,#1d5fd0,#0c2a66);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8px;box-shadow:5px 5px 0 #dbe8fb;font-size:10.5px;line-height:1.2;font-weight:600}
+.cov b{font-size:20px;font-weight:800;line-height:1}
+.cov span:last-child{background:var(--orange);color:#2a1800;border-radius:4px;padding:2px 5px;align-self:flex-start;font-weight:700}
+.pc h3{font-size:17px;color:var(--navy);margin:2px 0 6px;line-height:1.3}
+.chs{font-size:14px;color:var(--muted)}
+.pm{font-weight:600;font-size:13.5px;margin-top:8px;color:var(--blue)}
+.pbt{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
+.pbt .btn{min-height:40px;padding:0 18px;font-size:14px}
+
+/* ---------- practice + question cards ---------- */
+.pg,.mg{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.ps>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;box-shadow:var(--shadow-sm)}
+.ps b{display:block;font-size:32px;font-weight:700;line-height:1.1;color:var(--navy)}
+.ps span{color:var(--muted);font-size:13px}
+#psC{color:var(--ok)}#psW{color:var(--co)}
+.qc,.mc{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:500;color:var(--muted);font-size:14px}
+.bar{height:8px;background:var(--ce);border-radius:9px;margin:12px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:9px;transition:width .3s}
+.qq{font-size:clamp(16px,1.8vw,19px);font-weight:600;line-height:1.45;margin:6px 0;color:var(--ink)}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);margin-top:9px;line-height:1.45;font-size:15px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:#9cc7f3}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ce);color:var(--navy);font-weight:700;font-size:13px}
+.opt>.t{padding-top:2px}
+.opt.sel{border-color:var(--blue);background:#eef4ff}.opt.sel .k{background:var(--blue);color:#fff}
+.opt.ok{border-color:var(--ok);background:#ebfaf3}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--co);background:#fff0f0}.opt.no .k{background:var(--co);color:#fff}
+.fb{margin-top:14px;padding:13px 16px;border-radius:14px;background:#fff;border-left:4px solid var(--teal);font-size:14.5px;box-shadow:var(--shadow-sm)}
+.fb p{margin-top:4px}
+.nx{margin-top:14px}
+.end{text-align:center;padding:16px 0}.end p{margin:6px 0}
+.big{display:block;font-size:clamp(44px,7vw,62px);font-weight:800;line-height:1;color:var(--navy);margin:12px 0}
+.big small{font-size:.42em;color:var(--muted);font-weight:600}
+.qimg{margin:12px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;max-width:640px}
+.qimg img{display:block;width:100%;height:auto}
+
+/* ---------- tests ---------- */
+.tbox{max-width:860px}
+.mc>h2{margin-bottom:4px}
+.tl{display:grid;gap:12px;margin-top:6px}
+.tcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.tcard .btn{grid-column:1/-1}
+.tcard h3{font-size:16.5px;color:var(--navy)}
+.tcard p{margin-top:3px;font-size:13.5px}
+.ttl{font-size:17px;font-weight:700;color:var(--navy);margin:0 0 10px}
+.tc2{grid-template-columns:minmax(0,1fr)!important}
+.tbt{display:flex;gap:8px;flex-wrap:wrap}
+.tbt .btn{flex:1;min-width:120px;padding:0 14px;min-height:40px;font-size:14px}
+.tgh{font-size:17px;color:var(--navy);margin:24px 0 10px}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;margin-top:6px;padding:0;font-size:14px}
+.lbl{font-weight:600;margin:16px 0 8px;color:var(--navy)}
+.tg{display:flex;gap:12px;align-items:center;min-height:50px;margin:10px 0 18px;cursor:pointer;font-size:14.5px}
+.tg input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tm{font-size:32px;font-weight:700;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums;background:var(--ce);padding:8px 14px;border-radius:12px}
+.tm.low{color:var(--co);background:#fff0f0}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.pb{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;color:var(--navy)}
+.pb.a{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pb.c{outline:3px solid var(--orange);outline-offset:1px}
+.pb.v{border-color:var(--co);color:var(--co);background:#fff4f4}
+.pb.m,.pb.am{background:#6c4bc4;color:#fff;border-color:#6c4bc4;border-radius:50%}
+.pb.am{box-shadow:inset 0 0 0 3px #6c4bc4,inset 0 0 0 6px #fff}
+.pleg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.pleg span{display:inline-flex;align-items:center;gap:6px}
+.pleg i.pb{width:18px;height:18px;border-radius:6px;display:inline-block}
+.pleg i.pb.m,.pleg i.pb.am{border-radius:50%}
+.pleg i.pb.am{box-shadow:inset 0 0 0 2px #6c4bc4,inset 0 0 0 4px #fff}
+.mkb.on{background:#6c4bc4;color:#fff;border-color:#6c4bc4}
+.ngb{color:var(--co);font-weight:600}
+.subsum{background:var(--ce);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:14.5px}
+.rfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.rfil .chip:disabled{opacity:.45}
+.mnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}
+.track{height:12px;background:var(--ce);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px}
+.track .ok{background:var(--ok)}.track .no{background:var(--co)}.track .sk{background:#9aa8bf}
+.rev{margin:18px 0}
+.ri{border-top:1px solid var(--line);padding:14px 0}.ri p{margin:4px 0}
+.okt{color:var(--ok)}.not{color:var(--co)}b.skt{color:var(--muted)}
+
+/* ---------- study plan ---------- */
+.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:12.5px;color:var(--muted);text-align:center;margin-top:18px;font-weight:600;padding:0 22px}
+#plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 22px 6px;box-shadow:var(--shadow-sm);margin-top:8px}
+.gr{padding:14px 0;border-bottom:1px solid var(--line)}
+.gr:last-child{border:0}
+.gl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.gl b{font-size:16px;font-weight:600;color:var(--navy)}
+.gl a{color:var(--blue);font-weight:500;font-size:14px}
+.gt{position:relative;height:16px;border-radius:8px;margin-top:8px;background:repeating-linear-gradient(90deg,var(--ce) 0 calc(12.5% - 3px),transparent calc(12.5% - 3px) 12.5%)}
+.gt i{position:absolute;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--navy),var(--blue))}
+.gt i.last{background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.two>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow-sm)}
+.lst{list-style:none;margin-top:10px}
+.lst li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.lst li:last-child{border:0}
+.lst b{color:var(--teal)}
+.lst a{color:var(--blue)!important;font-weight:500}
+
+/* ---------- about ---------- */
+.ag{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
+.av{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:grid;place-items:center;font-size:clamp(38px,4.6vw,54px);font-weight:800;box-shadow:0 0 0 10px #e3f4ef}
+.ag h2{margin-bottom:12px}
+.ag p{font-size:15px;line-height:1.75}
+.cr{list-style:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 20px;box-shadow:var(--shadow-sm)}
+.cr li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.cr li:last-child{border:0}
+
+/* ---------- plans + account (drawn by paid.js) ---------- */
+body .mnplans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:8px}
+body .mnplan{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm)}
+body .mnplan.best{border:2px solid var(--orange);background:linear-gradient(180deg,#fff8e8,#fff 45%)}
+body .mnplan h3{color:var(--navy);font-size:20px}
+body .mnprice{font:800 40px/1 var(--font);color:var(--navy)}
+body .mnprice small{font-size:15px;font-weight:600;color:var(--muted)}
+body .mnplan ul{margin:8px 0 12px;padding-left:20px}
+body .mnplan li{margin:4px 0;font-size:14.5px}
+body .mnplan li::marker{color:var(--teal)}
+body .mnplan .btn{margin-top:auto}
+body .mnbadge{align-self:flex-start;background:var(--orange);color:#2a1800;font-weight:700;font-size:12px;border-radius:999px;padding:3px 12px}
+body .mnact{background:#e3f6ec;color:#137a52;font-weight:600;border-radius:12px;padding:8px 12px}
+body .mnfree{margin-top:22px;border:1.5px dashed #c6d3e6;border-radius:18px;padding:16px 18px;background:#fff}
+body .mnchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+body .mnchips button{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:14px;color:var(--navy)}
+body .mnchips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+body .mnrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+body .mnerr{color:var(--co);font-weight:600}
+body .mnok{color:#137a52;font-weight:600}
+body .mnsmall{font-size:13.5px;color:var(--muted)}
+body .mnb h2{font-size:24px;color:var(--navy)}
+body .mntabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+body .mnlink{color:var(--blue)}
+#acctBox h3{color:var(--navy)}
+dialog{margin:auto}
+html[data-lang=both] .mnplan li>.hi{display:block;font-size:.88em;opacity:.8}
+html[data-lang=both] .mnprice .hi,html[data-lang=both] .rdt .hi{display:none}
+
+/* ---------- footer ---------- */
+footer{margin-top:56px;background:#0a1b42;color:#c4d0e6;padding:50px 0 26px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:28px}
+.f-brand .brand{color:#fff;margin-bottom:12px}
+.f-brand p{font-size:13.5px;color:#9fb0cc;max-width:290px}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px;font-weight:600}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+footer a:hover{color:#fff}
+.f-contact li{display:flex;gap:9px;align-items:flex-start}
+.f-contact .ico{width:18px;height:18px;color:#5fd3bd;margin-top:2px}
+.f-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#8a9bba}
+.f-bottom p{max-width:680px}
+
+/* ---------- responsive ---------- */
+@media (min-width:600px){
+  .tcard{grid-template-columns:auto minmax(0,1fr) auto}.tcard .btn{grid-column:auto}
+  .tc2{grid-template-columns:minmax(0,1fr) auto!important}.tbt .btn{flex:none}
+}
+@media (min-width:860px){
+  .ag{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (min-width:900px){
+  .pg,.mg{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+@media (max-width:1180px){
+  .nav>a,.dd>button{padding:8px 8px;font-size:13.5px}
+  .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .hdr-actions{margin-left:auto}
+}
+@media (max-width:980px){
+  .hwrap{grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:100px}
+  .hero-art{max-width:440px;width:100%;margin:0 auto}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exam{grid-template-columns:minmax(0,1fr) 200px;padding:34px 30px 120px}
+  .subj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-row,.art-row{grid-template-columns:minmax(0,1fr)}
+  .f-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f-brand,.f-contact{grid-column:span 3}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px;row-gap:16px}
+  .strip>div:nth-child(3){border:0}
+  .cta .pulse{display:none}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .hrow{height:62px;gap:8px}
+  .brand{font-size:18px;gap:7px}.brand svg{width:32px;height:32px}
+  .hdr-actions .lang{display:none}
+  .hdr #acct .btn{padding:0 12px;font-size:13px}
+  .band{padding:32px 0}
+  .ph{padding:34px 0 38px}
+  .hwrap{padding:24px 16px 100px;gap:8px}
+  .hero-art{max-width:340px;order:-1;margin-bottom:-10px}
+  .hero h1{margin-top:14px}
+  .search .btn{padding:0 16px}
+  .ticks{font-size:12.5px}
+  .quick{margin-top:-64px}
+  .quick-grid{gap:12px}
+  .qcard{padding:16px 10px 14px}
+  .qcard h3{font-size:14.5px}
+  .ic{width:48px;height:48px;border-radius:14px}.ic .ico{width:24px;height:24px}
+  .sec{padding-top:48px}
+  .sec-head{margin-bottom:16px}
+  .exam{grid-template-columns:minmax(0,1fr);padding:28px 22px 112px;border-radius:22px}
+  .exam-art{display:none}
+  .exam-card{grid-template-columns:minmax(0,1fr);margin:-92px 10px 0;padding:18px 16px;gap:16px}
+  .qt{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .cd{gap:8px}.cd>div{min-width:0;flex:1}.cd b{font-size:26px}
+  .subj-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .subj{padding:12px 14px;font-size:14.5px}
+  .subj .ic{width:44px;height:44px;border-radius:12px}
+  .subj .ic .ico{width:22px;height:22px}
+  .mcq{padding:20px 16px}
+  .mcq-top{padding-right:0}
+  .bulb{display:none}
+  .mcq-opts{grid-template-columns:minmax(0,1fr)}
+  .course-grid{gap:12px}
+  .course .body{padding:12px}
+  .course h3{font-size:14.5px}
+  .course .btn{font-size:13px;padding:0 10px}
+  .mock-grid{grid-template-columns:minmax(0,1fr)}
+  .dash-in{flex-direction:column;align-items:stretch;gap:18px}
+  .ring-wrap{align-self:center}
+  .dream h3{font-size:23px}
+  .dream .dream-art{width:44%}
+  .skill-grid{gap:10px}
+  .skill{padding:18px 6px 14px;font-size:12.5px;gap:9px;border-radius:16px}
+  .skill .ico{width:36px;height:36px}
+  .arts{padding:4px 14px}
+  .art{gap:12px}
+  .art .cov,.art.feat .cov{width:58px}
+  .art.feat h3,.art h3{font-size:14.5px}
+  .refs h3{font-size:22px}
+  .upd{padding:4px 14px}
+  .upd>a,.upd>div{font-size:13.5px;flex-wrap:wrap;gap:6px 10px}
+  .upd .d{width:100%;margin-left:0;padding-left:0}
+  .upd .dot{display:none}
+  .cta{flex-direction:column;align-items:flex-start;padding:22px;margin-top:48px}
+  .cta .btn{margin-left:0}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px;padding:16px 12px;row-gap:14px}
+  .strip>div{border:0!important;justify-content:flex-start;font-size:14px;gap:10px}
+  .strip>div:last-child{grid-column:span 2}
+  .strip .ico{width:26px;height:26px}
+  .ps b{font-size:26px}
+  .pc{padding:14px;gap:12px 14px}
+  .cov{width:64px}
+  .wk{padding:0 14px}
+  #plan{padding:2px 14px 4px}
+  .two>div{padding:18px}
+  .f-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .f-brand,.f-contact{grid-column:span 2}
+}
+@media (max-width:360px){
+  .brand span{display:none}
+  .course-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 
-<style>
-header{position:relative;z-index:5;background:var(--tl2);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid #ffffff1f}
-@media(min-width:1000px){header{position:sticky;top:0}}
-.hd{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.brand{display:flex;gap:10px;align-items:center;font:700 22px/1 'Baloo 2',sans-serif;color:#fff;text-decoration:none;margin-right:auto}
-nav{display:flex;gap:2px;overflow-x:auto;order:3;width:100%;margin-inline:-8px}
-@media(min-width:1000px){nav{order:0;width:auto;margin:0}}
-nav a{flex:none;color:#fff;text-decoration:none;padding:10px 11px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px}
-nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:#0c4f58}
-.lang{display:flex;background:#ffffff1f;border-radius:999px;padding:3px}
-.acct{display:flex;align-items:center;gap:4px}
-.lang button{border:0;background:none;color:#fff;min-height:42px;padding:0 13px;border-radius:999px;font-weight:700;font-size:14px}
-.lang button[aria-pressed=true]{background:#fff;color:#0c4f58}
-</style>
-<header>
-  <div class="hd">
-    <a class="brand" href="#home" aria-label="My Nursing home">
-      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z" fill="#cc3339"/></svg>
-      <span>My Nursing</span>
-    </a>
-    <nav class="u" id="nav" aria-label="Pages">
+<!-- ============ ICONS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b59a"/><stop offset="1" stop-color="#0a6156"/></linearGradient>
+    <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12b096"/><stop offset="1" stop-color="#1fa774"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M24 2.5c6 4 12 5.2 18.5 5.2V21c0 11.2-7.8 19.4-18.5 24.5C13.3 40.4 5.5 32.2 5.5 21V7.7C12 7.7 18 6.5 24 2.5z" fill="url(#lg)"/>
+    <path d="M12.5 27.5c1.3-6.3 5.6-9.8 11.5-9.8s10.2 3.5 11.5 9.8z" fill="#fff"/>
+    <rect x="12.5" y="27.5" width="23" height="3.4" rx="1.2" fill="#fff"/>
+    <path d="M24 20.2v5.6M21.2 23h5.6" stroke="#0d8f7c" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M15 36h5l1.8-2.8 2.8 4.8 1.9-3h6.5" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 10.5M16 6h2.5A2.5 2.5 0 0 1 16 10.5"/><path d="M12 13v4M9 17h6l1 3H8z"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v5a4.5 4.5 0 0 0 9 0V3"/><path d="M9.5 12.5V15a5 5 0 0 0 10 0v-2"/><circle cx="19.5" cy="11" r="2"/><path d="M4 3h2M13 3h2"/></symbol>
+  <symbol id="i-kit" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M12 10.5v6M9 13.5h6"/></symbol>
+  <symbol id="i-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v14c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v14"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.4C20 15.3 12 20 12 20z"/><path d="M4.5 12.5h3.5l1.5-2.5 2.5 5 1.5-2.5h6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M3 16c1-6 4.5-9.5 9-9.5s8 3.5 9 9.5z"/><path d="M3 16h18v2.5H3z"/><path d="M12 9.5v4M10 11.5h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.5 6-5.5s6 2.1 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1c2.8.2 5 1.9 5 5.1"/></symbol>
+  <symbol id="i-mother" viewBox="0 0 24 24"><circle cx="10.5" cy="4.5" r="2.2"/><path d="M8.5 21v-5.2L7.5 11.6c0-2.4 1.4-3.7 3-3.7 1.4 0 2.3.8 2.8 2 2.6.4 4 2.4 3.4 4.6-.4 1.5-1.8 2.4-3.4 2.4V21"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8"/><circle cx="9.3" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="14.7" cy="11.5" r=".9" fill="currentColor" stroke="none"/><path d="M9.5 15c1.4 1.2 3.6 1.2 5 0M12 4.5c1.6 0 2 1.8.8 2.5"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4.5A2.8 2.8 0 0 0 6.2 7.3 2.9 2.9 0 0 0 4.5 12a2.9 2.9 0 0 0 1.7 4.7A2.8 2.8 0 0 0 9 19.5a2.4 2.4 0 0 0 3-1V5.6a2.4 2.4 0 0 0-3-1.1z"/><path d="M15 4.5a2.8 2.8 0 0 1 2.8 2.8 2.9 2.9 0 0 1 1.7 4.7 2.9 2.9 0 0 1-1.7 4.7 2.8 2.8 0 0 1-2.8 2.8 2.4 2.4 0 0 1-3-1V5.6a2.4 2.4 0 0 1 3-1.1z"/><path d="M8.5 9.5c.8.3 1.5 1 1.5 2M15.5 9.5c-.8.3-1.5 1-1.5 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19v-3"/><path d="M12 7v5M9.5 9.5h5"/></symbol>
+  <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.2"/><path d="M5 9l7 1.5L19 9M12 10.5v5M12 15.5l-3 6M12 15.5l3 6"/></symbol>
+  <symbol id="i-drip" viewBox="0 0 24 24"><path d="M8 3h8v8.5a4 4 0 0 1-8 0z"/><path d="M8 7h8"/><path d="M12 15.5V18a3 3 0 0 0 3 3h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></symbol>
+  <symbol id="i-ecg" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3.5 10 3-13 2.5 8H22"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 6.8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21.5c-4 0-7-2.8-7-6.6 0-3.6 2.6-5.6 4.1-8.2.6 2 1.5 3 3 3.6.1-3 1.3-5.6 3.4-7.3.5 3.6 4.5 5.8 4.5 11.8 0 3.9-3.3 6.7-8 6.7z"/><path d="M12 21.5c-1.9 0-3.2-1.3-3.2-3 0-1.9 1.6-3 2.4-4.6.9 1.3 3.9 2.4 3.9 4.7 0 1.7-1.3 2.9-3.1 2.9z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9.5L12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3.3 2.6 8.7 2.6 12 0v-4.5M22 9.5V15"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5.5 5c.3 3.5 2.5 6.4 6 7.8M10 5c-.6 3.4-2.8 6.4-6.5 7.8"/><path d="M13 21l4-9 4 9M14.4 18h5.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-5M11 20v-8M16 20v-5"/><path d="M4 10l5-4.5 4 3L20 3M15.5 3H20v4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L13 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.5 1.6a11 11 0 0 0 5.4 5.4l1.6-2.5 5 2v3.5a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 4.8-9 4.8-9-4.8z"/><path d="M3 12l9 4.8 9-4.8M3 16.4l9 4.8 9-4.8"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hrow">
+    <a class="brand" href="#home" aria-label="MyNursings home"><svg><use href="#logo"/></svg><span>MyNursings</span></a>
+    <nav class="nav u" id="nav" aria-label="Pages">
       <a href="#home" data-p="home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
       <a href="#subjects" data-p="subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a>
-      <a href="#notes" data-p="notes"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></a>
       <a href="#pdfs" data-p="pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
       <a href="#practice" data-p="practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
       <a href="#tests" data-p="tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a>
-      <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
-      <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
       <a href="#plans" data-p="plans"><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></a>
-      <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
-      <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
+      <div class="dd" id="dd">
+        <button type="button" aria-expanded="false" aria-haspopup="true"><span class="en">More</span><span class="hi" lang="hi">और</span><svg class="ico"><use href="#i-chev"/></svg></button>
+        <div class="dd-menu">
+          <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
+          <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
+          <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
+          <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
+          <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
+        </div>
+      </div>
     </nav>
-    <div id="acct" class="acct"></div>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-l="en" aria-pressed="false">EN</button>
-      <button data-l="hi" aria-pressed="false" lang="hi">हिं</button>
-      <button data-l="both" aria-pressed="true">EN+हिं</button>
+    <div class="hdr-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+        <button type="button" data-l="hi" aria-pressed="false" lang="hi">हिं</button>
+        <button type="button" data-l="both" aria-pressed="true">EN+हिं</button>
+      </div>
+      <div id="acct" class="acct"></div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="drawer u" id="drawer">
+    <div class="wrap">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+        <button type="button" data-l="hi" aria-pressed="false" lang="hi">हिं</button>
+        <button type="button" data-l="both" aria-pressed="true">EN+हिं</button>
+      </div>
+      <a href="#home" data-p="home"><span><span class="en">Home</span><span class="hi" lang="hi">होम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#subjects" data-p="subjects"><span><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#pdfs" data-p="pdfs"><span><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#practice" data-p="practice"><span><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#tests" data-p="tests"><span><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#notes" data-p="notes"><span><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#plans" data-p="plans"><span><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#study-plan" data-p="study-plan"><span><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#about" data-p="about"><span><span class="en">About</span><span class="hi" lang="hi">परिचय</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </header>
@@ -89,143 +736,394 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 <main>
 <!-- ============ HOME ============ -->
 <div data-page="home">
-<style>
-.hero{background:var(--tl2);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(70px,8vw,110px)}
-.hg{display:grid;gap:clamp(32px,4vw,60px);grid-template-columns:minmax(0,1fr);align-items:center}
-@media(min-width:860px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.by{font-weight:600;opacity:.85;margin:0 0 12px;font-size:16px}
-.hero h1{font-size:clamp(40px,5.6vw,52px)}
-.lead{font-size:clamp(17px,1.6vw,19px);max-width:32em;opacity:.95;margin:18px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.stats{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:30px}.stats b{display:block;font:800 38px/1 'Baloo 2',sans-serif}.stats span{opacity:.85;font-size:15px}
-.pic{position:relative;padding:26px 0 10px clamp(46px,9%,74px)}
-.pic::before{content:'';position:absolute;inset:0 -8% -6% 14%;border-radius:50%;background:#ffffff12}
-.steth{position:absolute;left:0;top:4%;height:94%;z-index:0}
-.board{position:relative;z-index:1;background:linear-gradient(160deg,#bb7a45,#8d5229);border-radius:22px;padding:36px 14px 14px;box-shadow:16px 20px 0 #00000030}
-.board::after{content:'';position:absolute;inset:3px;border-radius:20px;border-top:2px solid #ffffff40;pointer-events:none}
-.clip{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:120px}
-.paper{color-scheme:light;background:#fffdf8;color:#14292c;border-radius:12px;padding:clamp(16px,2.4vw,24px)}
-.qdh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.qdh strong{font:700 18px 'Baloo 2',sans-serif;color:#0c4f58}
-.qq{font-size:clamp(18px,1.9vw,21px);font-weight:600;line-height:1.4;margin:6px 0 4px}
-.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;min-height:50px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);color:var(--ink);margin-top:8px;line-height:1.4;transition:border-color .15s}
-.opt:hover:not(:disabled){border-color:var(--tx)}.opt:disabled{cursor:default}
-.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ce);font-weight:700;font-size:14px}
-.opt.sel{border-color:var(--tx);background:var(--ce)}.opt.sel .k{background:var(--tx);color:var(--bg)}
-.opt.ok{border-color:var(--ok);background:light-dark(#e2f4ec,#0f362b)}.opt.ok .k{background:var(--ok);color:#fff}
-.opt.no{border-color:var(--co);background:light-dark(#fdeceb,#3a1a1c)}.opt.no .k{background:var(--co);color:#fff}
-.fb{margin-top:12px;padding:12px 15px;border-radius:14px;background:var(--ce);font-size:16px}.fb p{margin:4px 0 0}
-.ecg{position:absolute;left:0;bottom:18px;width:100%;height:60px}
-.st{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:28px}
-.stc{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:20px;background:var(--ce);color:var(--ink);text-decoration:none;transition:transform .15s}
-.stc:hover{transform:translateY(-3px)}.stc svg{width:44px;height:44px}.stc p{margin:0;color:var(--mut);font-size:15px}
-.stc .go{margin-top:auto;font-weight:700;color:var(--co);font-size:15px}
-</style>
-<section class="hero band">
-  <div class="wrap hg">
+<section class="hero">
+  <div class="wrap hwrap">
     <div>
-      <p class="by">Harendra Goud, RN &amp; RM</p>
-      <h1>My Nursing</h1>
+      <span class="eyebrow u"><i><span class="en">FREE</span><span class="hi" lang="hi">मुफ़्त</span></i><span><span class="en">20-question tests, practice MCQs and PDF previews</span><span class="hi" lang="hi">20 प्रश्न के टेस्ट, अभ्यास MCQ और PDF प्रीव्यू</span></span></span>
+      <h1><span class="t"><span class="en">Learn Nursing.</span><span class="hi" lang="hi">नर्सिंग सीखें।</span></span><span class="t teal"><span class="en">Build Confidence.</span><span class="hi" lang="hi">आत्मविश्वास बढ़ाएँ।</span></span></h1>
       <p class="lead t"><span class="en">High-yield notes and MCQ practice for nursing students preparing for NORCET and other nursing officer and staff nurse exams.</span><span class="hi" lang="hi">NORCET और अन्य नर्सिंग ऑफ़िसर व स्टाफ़ नर्स परीक्षाओं की तैयारी कर रहे नर्सिंग छात्रों के लिए महत्वपूर्ण नोट्स और MCQ अभ्यास।</span></p>
-      <div class="cta u">
-        <a class="btn b1" href="#practice"><span class="en">Start practice</span><span class="hi" lang="hi">अभ्यास शुरू करें</span></a>
-        <a class="btn b2" href="#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
+
+      <div class="search" id="search">
+        <form role="search" autocomplete="off" id="hform">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <label class="sr" for="hq">Search</label>
+          <input id="hq" type="search" placeholder="Search topics, subjects &amp; tests…">
+          <button class="btn btn-navy u" type="submit"><span class="en">Search</span><span class="hi" lang="hi">खोजें</span></button>
+        </form>
+        <div class="sugg" id="sugg" role="listbox"></div>
       </div>
-      <div class="stats u">
-        <div><b id="stQ"></b><span><span class="en">Questions</span><span class="hi" lang="hi">प्रश्न</span></span></div>
-        <div><b id="stP"></b><span><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></span></div>
-        <div><b id="stS"></b><span><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></span></div>
-      </div>
-    </div>
-    <div class="pic">
-      <svg class="steth" viewBox="0 0 120 400" aria-hidden="true">
-        <g fill="none" stroke-linecap="round">
-          <path d="M28 18C24 64 36 92 54 104M82 18C86 64 72 92 54 104" stroke="#22353a" stroke-width="6"/>
-          <path d="M54 104C44 160 18 210 22 270C26 320 40 350 58 362" stroke="#16272b" stroke-width="9"/>
-          <path d="M50 120C40 170 20 214 23 268" stroke="#ffffff38" stroke-width="2.5"/>
-        </g>
-        <circle cx="28" cy="15" r="7" fill="#56676b"/><circle cx="82" cy="15" r="7" fill="#56676b"/>
-        <circle cx="70" cy="370" r="25" fill="#b6c3c6"/><circle cx="70" cy="370" r="25" fill="none" stroke="#86979a" stroke-width="5"/><circle cx="66" cy="366" r="13" fill="#eef3f4"/>
-      </svg>
-      <div class="board">
-        <svg class="clip" viewBox="0 0 120 44" aria-hidden="true"><rect x="40" y="2" width="40" height="22" rx="11" fill="none" stroke="#7d8b8f" stroke-width="6"/><rect x="8" y="14" width="104" height="28" rx="8" fill="#95a3a7"/><rect x="8" y="14" width="104" height="9" rx="4.5" fill="#cfd8db"/></svg>
-        <div class="paper">
-          <div class="qdh"><strong class="u"><span class="en">Question of the day</span><span class="hi" lang="hi">आज का प्रश्न</span></strong><span class="tag u" id="qdTag"></span></div>
-          <div id="qdQ"></div>
-          <div id="qdO"></div>
-          <div id="qdFb" aria-live="polite"></div>
+
+      <div class="hero-cta">
+        <a class="btn btn-teal u" href="#subjects"><span class="en">Explore Subjects</span><span class="hi" lang="hi">विषय देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="ticks u">
+          <span><svg class="ico"><use href="#i-tick"/></svg><span><b id="stQ"></b> <span class="en">questions</span><span class="hi" lang="hi">प्रश्न</span></span></span>
+          <span><svg class="ico"><use href="#i-tick"/></svg><span><b id="stP"></b> <span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></span></span>
+          <span><svg class="ico"><use href="#i-tick"/></svg><span><b id="stS"></b> <span class="en">subjects</span><span class="hi" lang="hi">विषय</span></span></span>
         </div>
       </div>
     </div>
-  </div>
-  <svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34H470l10-5 10 5h22l8 16 14-48 12 42 8-10h34l14-7 14 7H1200" fill="none" stroke="#ff8a7a" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
-</section>
-<section class="band">
-  <div class="wrap">
-    <h2 class="t"><span class="en">Start here</span><span class="hi" lang="hi">यहाँ से शुरू करें</span></h2>
-    <div class="st">
-      <a class="stc" href="#notes">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#0c4f58"/><rect x="13" y="12" width="18" height="3" rx="1.5" fill="#fff"/><rect x="13" y="19" width="18" height="3" rx="1.5" fill="#fff"/><rect x="13" y="26" width="11" height="3" rx="1.5" fill="#ff8a7a"/></svg>
-        <h3 class="t"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></h3>
-        <p class="t"><span class="en">Normal values, formulas and key points, ready to revise.</span><span class="hi" lang="hi">सामान्य मान, फ़ॉर्मूले और मुख्य बिंदु — दोहराने के लिए तैयार।</span></p>
-        <span class="go u"><span class="en">Read notes →</span><span class="hi" lang="hi">नोट्स पढ़ें →</span></span>
-      </a>
-      <a class="stc" href="#pdfs">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M9 4h19l9 9v27H9z" fill="#0c4f58"/><path d="M28 4v9h9z" fill="#86d6da"/><rect x="12" y="22" width="22" height="11" rx="2" fill="#cc3339"/><text x="23" y="30.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">PDF</text></svg>
-        <h3 class="t"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></h3>
-        <p class="t"><span class="en">Topic-wise notes and MCQ booklets for every subject.</span><span class="hi" lang="hi">हर विषय के टॉपिक-वार नोट्स और MCQ बुकलेट।</span></p>
-        <span class="go u"><span class="en">Get the PDFs →</span><span class="hi" lang="hi">PDF देखें →</span></span>
-      </a>
-      <a class="stc" href="#practice">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#0c4f58"/><path d="M14 22l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3 class="t"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></h3>
-        <p class="t"><span class="en">Answer MCQs and see the rationale straight away.</span><span class="hi" lang="hi">MCQ हल करें और तुरंत कारण देखें।</span></p>
-        <span class="go u"><span class="en">Start practice →</span><span class="hi" lang="hi">अभ्यास शुरू करें →</span></span>
-      </a>
-      <a class="stc" href="#tests">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="34" rx="4" fill="#0c4f58"/><rect x="15" y="3" width="14" height="8" rx="3" fill="#cc3339"/><path d="M13 22l3 3 6-6M13 33l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="21" width="7" height="2.5" rx="1.2" fill="#fff"/><rect x="25" y="32" width="7" height="2.5" rx="1.2" fill="#fff"/></svg>
-        <h3 class="t"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></h3>
-        <p class="t"><span class="en">Mini 20, Quick 50, Large 100 and Full 200-question tests, plus topic tests.</span><span class="hi" lang="hi">मिनी 20, क्विक 50, लार्ज 100 और फुल 200 प्रश्नों के टेस्ट, साथ में टॉपिक टेस्ट।</span></p>
-        <span class="go u"><span class="en">Take a test →</span><span class="hi" lang="hi">टेस्ट दें →</span></span>
-      </a>
-      <a class="stc" href="#study-plan">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="32" rx="5" fill="#0c4f58"/><rect x="4" y="8" width="36" height="9" rx="5" fill="#cc3339"/><rect x="11" y="4" width="4" height="9" rx="2" fill="#0c4f58"/><rect x="29" y="4" width="4" height="9" rx="2" fill="#0c4f58"/><g fill="#fff"><rect x="10" y="22" width="6" height="5" rx="1"/><rect x="19" y="22" width="6" height="5" rx="1"/><rect x="28" y="22" width="6" height="5" rx="1"/><rect x="10" y="30" width="6" height="5" rx="1"/><rect x="19" y="30" width="6" height="5" rx="1"/></g></svg>
-        <h3 class="t"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></h3>
-        <p class="t"><span class="en">An 8-week plan to cover every subject, then full tests.</span><span class="hi" lang="hi">हर विषय पूरा करने और फिर फुल टेस्ट के लिए 8 सप्ताह की योजना।</span></p>
-        <span class="go u"><span class="en">See the plan →</span><span class="hi" lang="hi">योजना देखें →</span></span>
-      </a>
-      <a class="stc" href="/calculators/">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="4" width="30" height="36" rx="5" fill="#0c4f58"/><rect x="11" y="8" width="22" height="9" rx="2" fill="#86d6da"/><circle cx="15" cy="23" r="2.6" fill="#fff"/><circle cx="22" cy="23" r="2.6" fill="#fff"/><circle cx="29" cy="23" r="2.6" fill="#cc3339"/><circle cx="15" cy="30" r="2.6" fill="#fff"/><circle cx="22" cy="30" r="2.6" fill="#fff"/><circle cx="29" cy="30" r="2.6" fill="#cc3339"/><rect x="12.4" y="34.5" width="12.2" height="3" rx="1.5" fill="#fff"/></svg>
-        <h3 class="t"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></h3>
-        <p class="t"><span class="en">IV drip rate, drug dose, GCS, EDD, BMI, I/O balance, paediatric dose and normal lab values.</span><span class="hi" lang="hi">IV ड्रिप रेट, दवा की खुराक, GCS, EDD, BMI, I/O बैलेंस, बच्चों की खुराक और सामान्य लैब मान।</span></p>
-        <span class="go u"><span class="en">Open calculators →</span><span class="hi" lang="hi">कैलकुलेटर खोलें →</span></span>
-      </a>
-      <a class="stc" href="/revision/">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="5" width="26" height="32" rx="5" fill="#cc3339" transform="rotate(9 24 21)"/><rect x="7" y="8" width="26" height="32" rx="5" fill="#0c4f58"/><rect x="12" y="17" width="16" height="3" rx="1.5" fill="#fff"/><rect x="12" y="24" width="11" height="3" rx="1.5" fill="#fff"/></svg>
-        <h3 class="t"><span class="en">Quick revision</span><span class="hi" lang="hi">क्विक रिवीज़न</span></h3>
-        <p class="t"><span class="en">Flashcards, medical terms, abbreviations, drug classes, antidotes and must-know clinical values.</span><span class="hi" lang="hi">फ़्लैशकार्ड, मेडिकल शब्द, संक्षिप्त रूप, दवाओं के वर्ग, एंटीडोट और ज़रूरी क्लिनिकल मान।</span></p>
-        <span class="go u"><span class="en">Start revising →</span><span class="hi" lang="hi">रिवीज़न शुरू करें →</span></span>
-      </a>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 560 460">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe5ff"/><stop offset="1" stop-color="#eef7ff"/></linearGradient>
+          <linearGradient id="hx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cbcf6"/><stop offset="1" stop-color="#bfe0fd"/></linearGradient>
+          <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63c9"/><stop offset="1" stop-color="#163d8c"/></linearGradient>
+          <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a92ec"/><stop offset="1" stop-color="#2166cc"/></linearGradient>
+          <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16b096"/><stop offset="1" stop-color="#0b7064"/></linearGradient>
+          <radialGradient id="metal" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9d4e2"/><stop offset="1" stop-color="#8d9db3"/></radialGradient>
+        </defs>
+        <circle cx="315" cy="235" r="195" fill="url(#hsky)"/>
+        <path d="M150 40h40v40h40v40h-40v40h-40v-40h-40V80h40z" fill="url(#hx)" opacity=".7"/>
+        <path d="M478 58h14v14h14v14h-14v14h-14V86h-14V72h14z" fill="#9fd0f5" opacity=".7"/>
+        <ellipse cx="290" cy="418" rx="215" ry="16" fill="#0c2a66" opacity=".08"/>
+        <g class="float2">
+          <rect x="398" y="118" width="120" height="66" rx="16" fill="#fff" opacity=".96"/>
+          <path d="M412 152h22l8-16 12 30 10-22 6 8h34" fill="none" stroke="#0d8f7c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="rotate(-35 70 330)" class="float">
+          <rect x="40" y="316" width="64" height="26" rx="13" fill="#ffb933"/>
+          <path d="M72 316h19a13 13 0 0 1 0 26H72z" fill="#f2f6fd"/>
+        </g>
+        <g>
+          <rect x="92" y="344" width="390" height="62" rx="12" fill="url(#b1)"/>
+          <rect x="120" y="352" width="9" height="46" fill="#f5b731"/>
+          <rect x="446" y="352" width="9" height="46" fill="#f5b731"/>
+          <rect x="190" y="361" width="190" height="28" rx="7" fill="#fff" opacity=".17"/>
+          <path d="M280 368v14M273 375h14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <g>
+          <rect x="122" y="286" width="340" height="58" rx="11" fill="url(#b2)"/>
+          <rect x="128" y="294" width="316" height="42" rx="6" fill="#f3f7ff"/>
+          <path d="M136 304h300M136 312h300M136 320h300M136 328h300" stroke="#d5e1f3" stroke-width="2"/>
+        </g>
+        <g transform="rotate(-3 265 255)">
+          <rect x="104" y="230" width="326" height="56" rx="11" fill="url(#b3)"/>
+          <rect x="126" y="238" width="8" height="40" fill="#fff" opacity=".75"/>
+          <rect x="400" y="238" width="8" height="40" fill="#fff" opacity=".75"/>
+          <rect x="180" y="246" width="160" height="24" rx="6" fill="#fff" opacity=".18"/>
+        </g>
+        <g transform="translate(0 12)"><g class="float">
+          <path d="M176 196C214 202 256 214 302 216" fill="none" stroke="#a9b8cb" stroke-width="7" stroke-linecap="round"/>
+          <path d="M206 168C240 184 270 206 302 216" fill="none" stroke="#a9b8cb" stroke-width="7" stroke-linecap="round"/>
+          <path d="M176 196C214 202 256 214 302 216M206 168C240 184 270 206 302 216" fill="none" stroke="#eef3f8" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="172" cy="195" rx="9" ry="7" fill="#243756"/>
+          <ellipse cx="203" cy="166" rx="9" ry="7" fill="#243756"/>
+          <path d="M302 216C352 218 410 210 442 230C474 250 490 274 494 302" fill="none" stroke="#1f2f4d" stroke-width="10" stroke-linecap="round"/>
+          <path d="M302 214C352 216 410 208 442 228C474 248 490 272 494 300" fill="none" stroke="#4d6990" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+          <circle cx="302" cy="216" r="8" fill="#c3cfdd" stroke="#8d9db3" stroke-width="2"/>
+          <rect x="487" y="296" width="14" height="18" rx="3" fill="#a9b8cb"/>
+          <circle cx="494" cy="340" r="29" fill="url(#metal)" stroke="#8193aa" stroke-width="3"/>
+          <circle cx="494" cy="340" r="19" fill="#eef2f7" stroke="#c3cfdd" stroke-width="2"/>
+          <circle cx="494" cy="340" r="5" fill="#9eb0c4"/>
+        </g></g>
+        <path d="M96 190l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f5b731"/>
+        <path d="M534 214l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f5b731" opacity=".8"/>
+      </svg>
     </div>
   </div>
 </section>
-<section class="band" style="background:var(--ce)">
+
+<div class="quick">
+  <div class="wrap quick-grid">
+    <a class="qcard warm" href="#tests">
+      <div class="ic c-orange"><svg class="ico"><use href="#i-trophy"/></svg></div>
+      <h3 class="t"><span class="en">NORCET Preparation</span><span class="hi" lang="hi">NORCET तैयारी</span></h3>
+      <p class="u"><span class="en">Practice • Excel</span><span class="hi" lang="hi">अभ्यास • सफलता</span></p>
+    </a>
+    <a class="qcard" href="#subject-msn">
+      <div class="ic c-blue"><svg class="ico"><use href="#i-steth"/></svg></div>
+      <h3 class="t"><span class="en">Medical-Surgical Nursing</span><span class="hi" lang="hi">मेडिकल-सर्जिकल नर्सिंग</span></h3>
+      <p class="u"><span class="en">Learn • Apply</span><span class="hi" lang="hi">सीखें • लागू करें</span></p>
+    </a>
+    <a class="qcard" href="#subject-fon">
+      <div class="ic c-sky"><svg class="ico"><use href="#i-bookopen"/></svg></div>
+      <h3 class="t"><span class="en">Fundamentals of Nursing</span><span class="hi" lang="hi">नर्सिंग के मूल सिद्धांत</span></h3>
+      <p class="u"><span class="en">Build Basics</span><span class="hi" lang="hi">बुनियाद मज़बूत करें</span></p>
+    </a>
+    <a class="qcard" href="#subject-ccn">
+      <div class="ic c-teal"><svg class="ico"><use href="#i-kit"/></svg></div>
+      <h3 class="t"><span class="en">Critical Care</span><span class="hi" lang="hi">क्रिटिकल केयर</span></h3>
+      <p class="u"><span class="en">ABG • CPR • Ventilator</span><span class="hi" lang="hi">ABG • CPR • वेंटिलेटर</span></p>
+    </a>
+  </div>
+</div>
+
+<section class="sec">
   <div class="wrap">
-    <h2 class="t"><span class="en">Browse by subject</span><span class="hi" lang="hi">विषय के अनुसार देखें</span></h2>
-    <div class="sg" id="sgHome"></div>
+    <div class="exam">
+      <div>
+        <h2><span class="en">Prepare Smarter for <em>Nursing Exams</em></span><span class="hi" lang="hi">नर्सिंग परीक्षाओं की <em>स्मार्ट तैयारी</em></span></h2>
+        <p class="exams u"><span class="en">NORCET | AIIMS | ESIC | RRB | DSSSB and more…</span><span class="hi" lang="hi">NORCET | AIIMS | ESIC | RRB | DSSSB और भी…</span></p>
+        <a class="btn btn-orange u" href="#practice"><span class="en">Start Practice</span><span class="hi" lang="hi">अभ्यास शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="exam-art" aria-hidden="true">
+        <svg viewBox="0 0 300 270">
+          <circle cx="150" cy="140" r="118" fill="#2f7be6" opacity=".25"/>
+          <rect x="38" y="34" width="170" height="214" rx="18" fill="#1b4296" stroke="#3a6fd6" stroke-width="3"/>
+          <rect x="54" y="54" width="138" height="180" rx="9" fill="#fff"/>
+          <rect x="92" y="20" width="62" height="28" rx="9" fill="#a9bff0"/>
+          <circle cx="123" cy="30" r="5" fill="#1b4296"/>
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <rect x="68" y="76" width="20" height="20" rx="5" fill="#e6efff" stroke="#1b4296" stroke-width="3"/><path d="M72 86l4 4 8-9" stroke="#16a37f" stroke-width="3.5" fill="none"/>
+            <rect x="98" y="80" width="78" height="10" rx="5" fill="#c8d7f2"/>
+            <rect x="68" y="112" width="20" height="20" rx="5" fill="#e6efff" stroke="#1b4296" stroke-width="3"/><path d="M72 122l4 4 8-9" stroke="#16a37f" stroke-width="3.5" fill="none"/>
+            <rect x="98" y="116" width="64" height="10" rx="5" fill="#c8d7f2"/>
+            <rect x="68" y="148" width="20" height="20" rx="5" fill="#e6efff" stroke="#1b4296" stroke-width="3"/><path d="M72 158l4 4 8-9" stroke="#16a37f" stroke-width="3.5" fill="none"/>
+            <rect x="98" y="152" width="72" height="10" rx="5" fill="#c8d7f2"/>
+            <rect x="68" y="184" width="20" height="20" rx="5" fill="#e6efff" stroke="#1b4296" stroke-width="3"/>
+            <rect x="98" y="188" width="54" height="10" rx="5" fill="#c8d7f2"/>
+          </g>
+          <circle cx="226" cy="196" r="54" fill="#fff" stroke="#2a63d4" stroke-width="9"/>
+          <path d="M196 140l-14-10M256 140l14-10" stroke="#2a63d4" stroke-width="8" stroke-linecap="round"/>
+          <g stroke="#9fb3d9" stroke-width="3" stroke-linecap="round"><path d="M226 152v7M226 233v7M182 196h7M263 196h7"/></g>
+          <path d="M226 196v-28M226 196l18 12" stroke="#0c2a66" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="226" cy="196" r="5" fill="#f59e0b"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="exam-card">
+      <div>
+        <div class="cd-title u"><svg class="ico"><use href="#i-cal"/></svg><span id="cdTitle"></span></div>
+        <div class="cd u">
+          <div><b id="cdD">--</b><span><span class="en">Days</span><span class="hi" lang="hi">दिन</span></span></div>
+          <div><b id="cdH">--</b><span><span class="en">Hours</span><span class="hi" lang="hi">घंटे</span></span></div>
+          <div><b id="cdM">--</b><span><span class="en">Min</span><span class="hi" lang="hi">मिनट</span></span></div>
+        </div>
+        <p class="cd-note u" id="cdNote"></p>
+      </div>
+      <div class="qt">
+        <h3 class="t"><span class="en">Take a Quick Test</span><span class="hi" lang="hi">क्विक टेस्ट दें</span></h3>
+        <p class="u"><span class="en">20 MCQs • 18 minutes • free</span><span class="hi" lang="hi">20 MCQ • 18 मिनट • मुफ़्त</span></p>
+        <a class="btn btn-navy u" href="#test-mix-20"><svg class="ico bolt"><use href="#i-bolt"/></svg><span class="en">Start MCQ</span><span class="hi" lang="hi">MCQ शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="t"><span class="en">Explore by Subject</span><span class="hi" lang="hi">विषय के अनुसार पढ़ें</span></h2>
+      <a class="more u" href="#subjects"><span class="en">View All</span><span class="hi" lang="hi">सभी देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="subj-grid" id="sgHome"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="mcq">
+      <div class="bulb" aria-hidden="true"><svg class="ico"><use href="#i-bulb"/></svg></div>
+      <div class="mcq-top">
+        <h3 class="u"><svg class="ico"><use href="#i-star"/></svg><span class="en">Question of the Day</span><span class="hi" lang="hi">आज का प्रश्न</span></h3>
+        <span class="badge u" id="qdDate"></span>
+        <span class="tag u" id="qdTag"></span>
+      </div>
+      <div id="qdQ"></div>
+      <div class="mcq-opts" id="qdO"></div>
+      <div id="qdFb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="t"><span class="en">Start Here</span><span class="hi" lang="hi">यहाँ से शुरू करें</span></h2>
+        <p class="u"><span class="en">Notes, practice, timed tests and quick revision</span><span class="hi" lang="hi">नोट्स, अभ्यास, टाइम्ड टेस्ट और क्विक रिवीज़न</span></p>
+      </div>
+      <a class="more u" href="#pdfs"><span class="en">View All</span><span class="hi" lang="hi">सभी देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="course-grid">
+      <article class="course">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" fill="#e3f6f0"/>
+          <circle cx="160" cy="112" r="78" fill="#cdeee4"/>
+          <path d="M160 92c-24-16-58-18-92-12v90c34-6 68-4 92 12z" fill="#fff" stroke="#9fd7c8" stroke-width="3"/>
+          <path d="M160 92c24-16 58-18 92-12v90c-34-6-68-4-92 12z" fill="#fff" stroke="#9fd7c8" stroke-width="3"/>
+          <g stroke="#cbe6de" stroke-width="3" stroke-linecap="round"><path d="M82 104c22-4 44-2 62 6M82 120c22-4 44-2 62 6M82 136c22-4 44-2 62 6M176 110c18-8 40-10 62-6M176 126c18-8 40-10 62-6M176 142c18-8 40-10 62-6"/></g>
+          <path d="M118 64c4-24 20-38 42-38s38 14 42 38z" fill="#fff" stroke="#9fd7c8" stroke-width="3"/>
+          <rect x="116" y="62" width="88" height="10" rx="3" fill="#0d8f7c"/>
+          <path d="M160 36v18M151 45h18" stroke="#e03a50" stroke-width="5" stroke-linecap="round"/>
+        </svg></div>
+        <div class="body">
+          <span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Free preview</span><span class="hi" lang="hi">मुफ़्त प्रीव्यू</span></span>
+          <h3 class="t"><span class="en">PDF Notes</span><span class="hi" lang="hi">PDF नोट्स</span></h3>
+          <p class="meta u" id="cP"></p>
+          <a class="btn btn-navy btn-sm u" href="#pdfs"><span class="en">Read Notes</span><span class="hi" lang="hi">नोट्स पढ़ें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="course">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" fill="#e8f1ff"/>
+          <g transform="rotate(-6 160 110)">
+            <rect x="62" y="22" width="196" height="190" rx="10" fill="#fff" stroke="#d7e3f6"/>
+            <rect x="62" y="22" width="196" height="30" rx="10" fill="#1d5fd0"/><rect x="62" y="40" width="196" height="12" fill="#1d5fd0"/>
+            <text x="78" y="43" font-family="Poppins,Arial" font-size="15" font-weight="700" fill="#fff">MCQ</text>
+            <g fill="none" stroke="#9db5dd" stroke-width="2">
+              <circle cx="132" cy="74" r="8"/><circle cx="158" cy="74" r="8"/><circle cx="184" cy="74" r="8"/><circle cx="210" cy="74" r="8"/>
+              <circle cx="132" cy="100" r="8"/><circle cx="158" cy="100" r="8"/><circle cx="184" cy="100" r="8"/><circle cx="210" cy="100" r="8"/>
+              <circle cx="132" cy="126" r="8"/><circle cx="158" cy="126" r="8"/><circle cx="184" cy="126" r="8"/><circle cx="210" cy="126" r="8"/>
+              <circle cx="132" cy="152" r="8"/><circle cx="158" cy="152" r="8"/><circle cx="184" cy="152" r="8"/><circle cx="210" cy="152" r="8"/>
+            </g>
+            <g fill="#1d5fd0"><circle cx="158" cy="74" r="8"/><circle cx="210" cy="100" r="8"/><circle cx="132" cy="126" r="8"/><circle cx="184" cy="152" r="8"/></g>
+            <g fill="#c9d7ee"><rect x="80" y="70" width="28" height="8" rx="4"/><rect x="80" y="96" width="28" height="8" rx="4"/><rect x="80" y="122" width="28" height="8" rx="4"/><rect x="80" y="148" width="28" height="8" rx="4"/></g>
+          </g>
+          <g transform="rotate(-38 250 150)"><rect x="170" y="142" width="130" height="16" rx="3" fill="#ffb933"/><rect x="170" y="142" width="18" height="16" rx="3" fill="#f07b8a"/><path d="M300 142l22 8-22 8z" fill="#f6dcb0"/><path d="M314 147l8 3-8 3z" fill="#333"/></g>
+        </svg></div>
+        <div class="body">
+          <span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Instant answers</span><span class="hi" lang="hi">तुरंत उत्तर</span></span>
+          <h3 class="t"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></h3>
+          <p class="meta u" id="cQ"></p>
+          <a class="btn btn-navy btn-sm u" href="#practice"><span class="en">Start Practice</span><span class="hi" lang="hi">अभ्यास शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="course">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" fill="#071a3a"/>
+          <g stroke="#123266" stroke-width="1"><path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/></g>
+          <path d="M0 122h60l10-8 10 8h20l8 18 14-80 14 96 10-34h30l12-10 12 10h40l8 18 14-80 14 96 10-34h44" fill="none" stroke="#22e3ae" stroke-width="10" opacity=".18" stroke-linejoin="round"/>
+          <path d="M0 122h60l10-8 10 8h20l8 18 14-80 14 96 10-34h30l12-10 12 10h40l8 18 14-80 14 96 10-34h44" fill="none" stroke="#3ff0bd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="18" y="16" width="118" height="34" rx="10" fill="#0f2b5c"/>
+          <text x="32" y="40" font-family="Poppins,Arial" font-size="18" font-weight="700" fill="#ffb933">3:00:00</text>
+        </svg></div>
+        <div class="body">
+          <span class="tag pro u"><svg class="ico"><use href="#i-clock"/></svg><span class="en">NORCET pattern</span><span class="hi" lang="hi">NORCET पैटर्न</span></span>
+          <h3 class="t"><span class="en">Timed Tests</span><span class="hi" lang="hi">टाइम्ड टेस्ट</span></h3>
+          <p class="meta u"><span class="en">20 • 50 • 100 • 200 questions, −⅓ marking</span><span class="hi" lang="hi">20 • 50 • 100 • 200 प्रश्न, −⅓ अंक</span></p>
+          <a class="btn btn-navy btn-sm u" href="#tests"><span class="en">Take a Test</span><span class="hi" lang="hi">टेस्ट दें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="course">
+        <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" fill="#f1ecff"/>
+          <circle cx="160" cy="105" r="80" fill="#e4dbff"/>
+          <g transform="rotate(8 175 105)"><rect x="100" y="45" width="150" height="104" rx="14" fill="#6a4be3"/><rect x="118" y="66" width="60" height="9" rx="4.5" fill="#fff" opacity=".7"/></g>
+          <g transform="rotate(-6 150 110)"><rect x="76" y="56" width="150" height="104" rx="14" fill="#fff" stroke="#d9cffc" stroke-width="3"/><rect x="96" y="80" width="80" height="10" rx="5" fill="#0c2a66"/><rect x="96" y="100" width="108" height="8" rx="4" fill="#d9cffc"/><rect x="96" y="116" width="92" height="8" rx="4" fill="#d9cffc"/><circle cx="200" cy="138" r="11" fill="#12b096"/><path d="M195 138l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg></div>
+        <div class="body">
+          <span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Flashcards</span><span class="hi" lang="hi">फ़्लैशकार्ड</span></span>
+          <h3 class="t"><span class="en">Quick Revision</span><span class="hi" lang="hi">क्विक रिवीज़न</span></h3>
+          <p class="meta u"><span class="en">Terms, abbreviations, drug classes, values</span><span class="hi" lang="hi">शब्द, संक्षिप्त रूप, दवा वर्ग, मान</span></p>
+          <a class="btn btn-navy btn-sm u" href="/revision/"><span class="en">Start Revising</span><span class="hi" lang="hi">रिवीज़न शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h2>
+      <a class="more u" href="#tests"><span class="en">View All</span><span class="hi" lang="hi">सभी देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="mock-grid" id="mockGrid"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap dash-row">
+    <div class="dash">
+      <h3 class="t"><span class="en">Your Study Checklist</span><span class="hi" lang="hi">आपकी स्टडी चेकलिस्ट</span></h3>
+      <p class="sub u"><span class="en">Tick each block of the 8-week plan when you finish it — saved on this device.</span><span class="hi" lang="hi">8 सप्ताह की योजना का हर भाग पूरा होने पर टिक करें — इसी डिवाइस पर सेव रहता है।</span></p>
+      <div class="dash-in">
+        <div class="ring-wrap">
+          <div class="ring">
+            <svg viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="54"/><circle class="fg" id="ringFg" cx="66" cy="66" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"/></svg>
+            <div class="pct" id="ringPct">0%</div>
+          </div>
+          <p class="ring-cap u"><span class="en">Progress</span><span class="hi" lang="hi">प्रगति</span><br><span class="en">Keep going!</span><span class="hi" lang="hi">लगे रहें!</span></p>
+        </div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </div>
+    <div class="dream">
+      <h3 class="t"><span class="en">Dream Big…<br>Be a Better Nurse!</span><span class="hi" lang="hi">बड़े सपने देखें…<br>बेहतर नर्स बनें!</span></h3>
+      <a class="btn btn-navy btn-sm u" href="#study-plan"><span class="en">See Study Plan</span><span class="hi" lang="hi">अध्ययन योजना देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <svg class="dream-art" viewBox="0 0 260 200" aria-hidden="true">
+        <path d="M0 132h46l12-22 16 40 18-64 16 70 12-24h40" fill="none" stroke="#7fb2ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M182 178s-58-34-58-78a32 32 0 0 1 58-18 32 32 0 0 1 58 18c0 44-58 78-58 78z" fill="none" stroke="#1d5fd0" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M150 60c-10-26-4-46 10-52M214 60c10-26 4-46-10-52" fill="none" stroke="#1d5fd0" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="160" cy="8" r="5" fill="#0c2a66"/><circle cx="204" cy="8" r="5" fill="#0c2a66"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="t"><span class="en">Clinical Quick Guides</span><span class="hi" lang="hi">क्लिनिकल क्विक गाइड</span></h2>
+      <a class="more u" href="/calculators/"><span class="en">All Calculators</span><span class="hi" lang="hi">सभी कैलकुलेटर</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="skill-grid">
+      <a class="skill" href="/calculators/#iv"><svg class="ico k1"><use href="#i-drip"/></svg><span class="t"><span class="en">IV Drip Rate</span><span class="hi" lang="hi">IV ड्रिप रेट</span></span></a>
+      <a class="skill" href="/calculators/#gcs"><svg class="ico k2"><use href="#i-brain"/></svg><span class="t"><span class="en">GCS</span><span class="hi" lang="hi">ग्लासगो कोमा स्केल</span></span></a>
+      <a class="skill" href="/calculators/#lab"><svg class="ico k3"><use href="#i-flask"/></svg><span class="t"><span class="en">Lab Values</span><span class="hi" lang="hi">लैब मान</span></span></a>
+      <a class="skill" href="#t-ccn-abg"><svg class="ico k4"><use href="#i-drop"/></svg><span class="t"><span class="en">ABG Interpretation</span><span class="hi" lang="hi">ABG व्याख्या</span></span></a>
+      <a class="skill" href="#t-ccn-cpr"><svg class="ico k5"><use href="#i-heart"/></svg><span class="t"><span class="en">CPR / BLS</span><span class="hi" lang="hi">CPR / BLS</span></span></a>
+      <a class="skill" href="#t-ccn-burn"><svg class="ico k6"><use href="#i-fire"/></svg><span class="t"><span class="en">Burns</span><span class="hi" lang="hi">बर्न्स</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="t"><span class="en">New PDF Notes</span><span class="hi" lang="hi">नए PDF नोट्स</span></h2>
+      <a class="more u" href="#pdfs"><span class="en">View All</span><span class="hi" lang="hi">सभी देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="art-row">
+      <div class="arts" id="arts"></div>
+      <div class="refs">
+        <svg class="ico stack" aria-hidden="true"><use href="#i-layers"/></svg>
+        <h3 class="t"><span class="en">Reference Guides</span><span class="hi" lang="hi">संदर्भ गाइड</span></h3>
+        <ul class="u">
+          <li><a href="/calculators/#lab"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Normal Lab Values</span><span class="hi" lang="hi">सामान्य लैब मान</span></a></li>
+          <li><a href="/revision/#drugs"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Drug Classes &amp; Antidotes</span><span class="hi" lang="hi">दवा वर्ग और एंटीडोट</span></a></li>
+          <li><a href="/revision/#abbr"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Abbreviations</span><span class="hi" lang="hi">संक्षिप्त रूप</span></a></li>
+          <li><a href="#study-plan"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Exam Tips</span><span class="hi" lang="hi">परीक्षा टिप्स</span></a></li>
+        </ul>
+        <a class="btn btn-dteal u" href="/revision/"><span class="en">Explore Now</span><span class="hi" lang="hi">अभी देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="t" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><svg class="ico" style="color:var(--orange)"><use href="#i-mega"/></svg><span class="en">Latest Updates</span><span class="hi" lang="hi">ताज़ा अपडेट</span></h2>
+    </div>
+    <div class="upd" id="upd"></div>
+
+    <div class="cta">
+      <svg class="pulse" viewBox="0 0 380 60" aria-hidden="true"><path d="M0 30h120l12-18 14 36 16-46 16 56 12-28h190" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="tro"><svg class="ico"><use href="#i-trophy"/></svg></div>
+      <div>
+        <h3 class="t"><span class="en">Join MyNursings Today</span><span class="hi" lang="hi">आज ही MyNursings से जुड़ें</span></h3>
+        <p class="u"><span class="en">Learn, prepare and achieve your goals!</span><span class="hi" lang="hi">सीखें, तैयारी करें और अपने लक्ष्य पाएँ!</span></p>
+      </div>
+      <a class="btn btn-white u" href="#plans"><span class="en">Get Started</span><span class="hi" lang="hi">शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="strip u">
+      <div><svg class="ico"><use href="#i-grad"/></svg><span><span class="en">Expert Content</span><span class="hi" lang="hi">विशेषज्ञ सामग्री</span></span></div>
+      <div><svg class="ico"><use href="#i-check"/></svg><span><span class="en">MCQ Practice</span><span class="hi" lang="hi">MCQ अभ्यास</span></span></div>
+      <div><svg class="ico"><use href="#i-lang"/></svg><span>English + हिंदी</span></div>
+      <div><svg class="ico"><use href="#i-chart"/></svg><span><span class="en">Exam Preparation</span><span class="hi" lang="hi">परीक्षा तैयारी</span></span></div>
+      <div><svg class="ico"><use href="#i-phone"/></svg><span><span class="en">Study Anywhere</span><span class="hi" lang="hi">कहीं भी पढ़ें</span></span></div>
+    </div>
   </div>
 </section>
 </div>
 
 <!-- ============ SUBJECTS ============ -->
 <div data-page="subjects" hidden>
-<style>
-.sg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));margin-top:28px}
-.sc{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
-.sc:hover{transform:translateY(-3px);border-color:var(--tx)}
-.ab{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font:800 16px 'Baloo 2',sans-serif;color:#fff;background:var(--tl);flex:none}
-.tp{color:var(--mut);font-size:15px;margin:0}.cnt{margin-top:auto;font-weight:700;color:var(--co);font-size:15px}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></h1>
@@ -237,14 +1135,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 
 <!-- ============ ONE SUBJECT ============ -->
 <div data-page="subject" hidden>
-<style>
-.crumb{font-size:15px;opacity:.88;margin:0 0 14px}
-.shd{display:flex;gap:18px;align-items:center}
-.shd .ab{width:68px;height:68px;font-size:20px;background:#fff;color:#0c4f58}
-.sbt{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.snav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:34px}
-.snav a{color:var(--tx);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-</style>
 <section class="ph band"><div class="wrap" id="subH"></div></section>
 <section class="band"><div class="wrap">
   <h2 class="t"><span class="en">Topics</span><span class="hi" lang="hi">टॉपिक</span></h2>
@@ -257,28 +1147,12 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 
 <!-- ============ ONE TOPIC ============ -->
 <div data-page="topic" hidden>
-<style>
-.tg2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin-top:18px}
-.tpc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1.5px solid var(--ln);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}
-.tpc:hover{border-color:var(--tx)}.tpc b{display:block;font-size:18px;line-height:1.3}.tpc .mut{font-size:15px}
-.tpi{width:46px;height:56px;border-radius:8px;background:var(--tl);color:#fff;display:grid;place-items:end center;padding-bottom:8px;font-size:12px;font-weight:800;box-shadow:4px 4px 0 var(--ce)}
-.arr{font-size:30px;color:var(--co);line-height:1}
-.pre{background:var(--ce);border-radius:12px;padding:10px 14px;font-size:15px;margin:8px 0 6px;line-height:1.45}
-</style>
 <section class="ph band"><div class="wrap" id="topH"></div></section>
 <section class="band"><div class="wrap" id="topB" style="max-width:860px;margin-inline:0"></div></section>
 </div>
 
 <!-- ============ NOTES ============ -->
 <div data-page="notes" hidden>
-<style>
-.srch{min-height:50px;font:16px Mukta,sans-serif;padding:0 18px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);width:min(100%,360px)}
-.ntop{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.ng{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));margin-top:20px;align-items:start}
-.nc{background:var(--card);border-radius:20px;padding:22px;border:1.5px solid var(--ln)}
-.nc h3{font-size:22px;margin:12px 0 10px}.nc ul{margin:0;padding-left:20px}.nc li{margin:7px 0;line-height:1.45}
-.empty{padding:30px 0;color:var(--mut)}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">High-yield notes</span><span class="hi" lang="hi">महत्वपूर्ण नोट्स</span></h1>
@@ -296,18 +1170,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 
 <!-- ============ PRACTICE ============ -->
 <div data-page="practice" hidden>
-<style>
-.pg,.mg{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media(min-width:900px){.pg,.mg{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.ps{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px}.ps b{display:block;font:800 46px/1 'Baloo 2',sans-serif}.ps span{color:var(--mut);font-size:15px}
-#psC{color:var(--ok)}#psW{color:var(--co)}
-.qc,.mc{background:var(--card);color:var(--ink);border:1.5px solid var(--ln);border-radius:24px;padding:clamp(18px,3vw,30px)}
-.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;color:var(--mut);font-size:15px}
-.bar{height:8px;background:var(--ce);border-radius:9px;margin:12px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--co);border-radius:9px;transition:width .3s}
-.nx{margin-top:16px}
-.end{text-align:center;padding:20px 0}.end p{margin:6px 0}
-.big{display:block;font:800 clamp(46px,7vw,66px)/1 'Baloo 2',sans-serif;color:var(--co);margin:12px 0}.big small{font-size:.42em;color:var(--mut)}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></h1>
@@ -330,44 +1192,9 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 </section>
 </div>
 
-<!-- shared test styles -->
-<style>
-.rules{list-style:none;padding:0;margin:0}.rules li{padding:13px 0;border-bottom:1px solid var(--ln)}.rules li:first-child{padding-top:0}
-.mc h3{font-size:24px;margin-bottom:6px}
-.lbl{font-weight:700;margin:16px 0 8px}
-.tg{display:flex;gap:12px;align-items:center;min-height:50px;margin:10px 0 18px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:#cc3339;flex:none}
-.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.tm{font:800 36px/1 'Baloo 2',sans-serif;color:var(--tx);font-variant-numeric:tabular-nums}.tm.low{color:var(--co)}
-.pal{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
-.pb{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);font-weight:700}
-.pb.a{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pb.c{outline:3px solid var(--co);outline-offset:1px}
-.pb.v{border-color:var(--co);color:var(--co);background:light-dark(#fff4f4,#2a1416)}
-.pb.m,.pb.am{background:#6c4bc4;color:#fff;border-color:#6c4bc4;border-radius:50%}.pb.am{box-shadow:inset 0 0 0 3px #6c4bc4,inset 0 0 0 6px #fff}
-.pleg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mut);margin:8px 0 0}.pleg span{display:inline-flex;align-items:center;gap:6px}.pleg i.pb{width:20px;height:20px;border-radius:6px;display:inline-block}.pleg i.pb.m,.pleg i.pb.am{border-radius:50%}.pleg i.pb.am{box-shadow:inset 0 0 0 2px #6c4bc4,inset 0 0 0 4px #fff}
-.mkb.on{background:#6c4bc4;color:#fff;border-color:#6c4bc4}.ngb{color:var(--co);font-weight:700}
-.subsum{background:var(--ce);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:15px}
-.rfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.rfil .chip:disabled{opacity:.45}
-.qimg{margin:12px 0 6px;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:8px;max-width:640px}.qimg img{display:block;width:100%;height:auto}
-.mnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mnav #mSub{margin-left:auto}
-.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:9px 0}
-.track{height:12px;background:var(--ce);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;border-radius:9px}
-.track .ok{background:var(--ok)}.track .no{background:var(--co)}.track .sk{background:var(--mut)}
-.rev{margin:18px 0}.rev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.ri{border-top:1px solid var(--ln);padding:14px 0}.ri p{margin:4px 0}.okt{color:var(--ok)}.not{color:var(--co)}b.skt{color:var(--mut)}
-</style>
 
 <!-- ============ PDF NOTES ============ -->
 <div data-page="pdfs" hidden>
-<style>
-.pg2{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr))}
-.pc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;padding:20px;border:1.5px solid var(--ln);border-radius:20px;background:var(--card)}
-.cov{width:84px;aspect-ratio:3/4;border-radius:8px;background:var(--tl);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9px;box-shadow:6px 6px 0 var(--ce);font-size:11px;line-height:1.2}
-.cov b{font:800 24px/1 'Baloo 2',sans-serif}.cov span:last-child{background:#cc3339;border-radius:4px;padding:2px 5px;align-self:flex-start;font-weight:700}
-.pc h3{font-size:21px;margin:2px 0 6px}.chs{font-size:15px;color:var(--mut);margin:0}
-.pm{font-weight:700;font-size:15px;margin:10px 0 0;color:var(--co)}
-.pgh{margin:36px 0 16px;scroll-margin-top:90px}
-.pbt{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></h1>
@@ -379,19 +1206,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 
 <!-- ============ TESTS ============ -->
 <div data-page="tests" hidden>
-<style>
-.tbox{max-width:820px}
-.tl{display:grid;gap:12px;margin-top:6px}
-.tcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px;border:1.5px solid var(--ln);border-radius:18px;background:var(--card)}
-.tcard .btn{grid-column:1/-1}
-@media(min-width:600px){.tcard{grid-template-columns:auto minmax(0,1fr) auto}.tcard .btn{grid-column:auto}}
-.tcard h3{font-size:19px}.tcard p{margin:4px 0 0}
-.ttl{font:700 19px 'Baloo 2',sans-serif;margin:0 0 10px}
-.tc2{grid-template-columns:minmax(0,1fr)!important}.tbt{display:flex;gap:8px;flex-wrap:wrap}.tbt .btn{flex:1;min-width:120px;padding:0 14px}
-@media(min-width:600px){.tc2{grid-template-columns:minmax(0,1fr) auto!important}.tbt .btn{flex:none}}
-.tgh{font-size:20px;margin:26px 0 12px}.btn:disabled{opacity:.5;cursor:default}
-.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;margin-top:6px;padding:0;font-size:15px}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></h1>
@@ -403,18 +1217,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 
 <!-- ============ STUDY PLAN ============ -->
 <div data-page="study-plan" hidden>
-<style>
-.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mut);text-align:center;margin-top:26px}
-.gr{padding:14px 0;border-bottom:1px solid var(--ln)}
-.gl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
-.gl b{font:700 19px 'Baloo 2',sans-serif}.gl a{color:var(--tx);font-weight:600;font-size:15px}
-.gt{position:relative;height:16px;border-radius:8px;margin-top:8px;background:repeating-linear-gradient(90deg,var(--ce) 0 calc(12.5% - 3px),transparent calc(12.5% - 3px) 12.5%)}
-.gt i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--tl)}.gt i.last{background:#cc3339}
-.two{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);margin-top:10px}
-@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.lst{list-style:none;padding:0;margin:14px 0 0}.lst li{padding:12px 0;border-bottom:1px solid var(--ln)}
-.lst b{color:var(--co)}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">8-week study plan</span><span class="hi" lang="hi">8 सप्ताह की अध्ययन योजना</span></h1>
@@ -454,13 +1256,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 
 <!-- ============ ABOUT ============ -->
 <div data-page="about" hidden>
-<style>
-.ag{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media(min-width:860px){.ag{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr)}}
-.av{width:clamp(120px,15vw,170px);aspect-ratio:1;border-radius:50%;background:var(--tl);color:#fff;display:grid;place-items:center;font:800 clamp(42px,5vw,58px) 'Baloo 2',sans-serif;box-shadow:10px 12px 0 var(--ce)}
-.ag h2{margin-bottom:12px}.ag p{margin:0}
-.cr{list-style:none;padding:0;margin:0}.cr li{padding:13px 0;border-bottom:1px solid var(--ln)}.cr li:first-child{padding-top:0}
-</style>
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">About the educator</span><span class="hi" lang="hi">शिक्षक के बारे में</span></h1>
@@ -483,7 +1278,6 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 </section>
 </div>
 
-<!-- ============ PDF READER ============ -->
 <!-- ============ PLANS ============ -->
 <div data-page="plans" hidden>
 <section class="ph band"><div class="wrap">
@@ -553,37 +1347,55 @@ nav a:hover{background:#ffffff1f}nav a[aria-current=page]{background:#fff;color:
 </div>
 </main>
 
-<style>
-footer{background:var(--tl2);color:#fff}
-.fg{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:800px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
-.fg p{margin:6px 0 0;opacity:.9;font-size:15px}
-.fb2{font:700 22px 'Baloo 2',sans-serif}
-.fl{display:flex;flex-wrap:wrap;gap:4px 18px}.fl a{color:#fff;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
-</style>
-<footer class="band">
-  <div class="wrap fg">
-    <div>
-      <div class="fb2">My Nursing · mynursings.in</div>
-      <p>© 2026 Harendra Goud, RN &amp; RM, Gwalior</p>
-    </div>
-    <div>
-      <div class="fl u">
-        <a href="#home"><span class="en">Home</span><span class="hi" lang="hi">होम</span></a>
-        <a href="#subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a>
-        <a href="#notes"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></a>
-        <a href="#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a>
-        <a href="/notes/"><span class="en">All topics</span><span class="hi" lang="hi">सभी टॉपिक</span></a>
-        <a href="#practice"><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></a>
-        <a href="#tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a>
-        <a href="/revision/"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
-        <a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
-        <a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
-        <a href="#about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
-        <a href="#plans"><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></a>
-        <a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/refund.html">Refund policy</a><a href="/contact.html">Contact</a>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="brand" href="#home"><svg><use href="#logo"/></svg><span>MyNursings</span></a>
+        <p class="t"><span class="en">High-yield notes, MCQ practice and timed tests for NORCET and staff nurse exams — in English and Hindi.</span><span class="hi" lang="hi">NORCET और स्टाफ़ नर्स परीक्षाओं के लिए महत्वपूर्ण नोट्स, MCQ अभ्यास और टाइम्ड टेस्ट — English और हिंदी में।</span></p>
       </div>
+      <div class="u">
+        <h4><span class="en">Study</span><span class="hi" lang="hi">पढ़ाई</span></h4>
+        <ul>
+          <li><a href="#subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a></li>
+          <li><a href="#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a></li>
+          <li><a href="#notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a></li>
+          <li><a href="/notes/"><span class="en">All topics</span><span class="hi" lang="hi">सभी टॉपिक</span></a></li>
+          <li><a href="/revision/"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a></li>
+        </ul>
+      </div>
+      <div class="u">
+        <h4><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></h4>
+        <ul>
+          <li><a href="#practice"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></a></li>
+          <li><a href="#tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a></li>
+          <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
+          <li><a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a></li>
+        </ul>
+      </div>
+      <div class="u">
+        <h4><span class="en">Help</span><span class="hi" lang="hi">सहायता</span></h4>
+        <ul>
+          <li><a href="#plans"><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></a></li>
+          <li><a href="#about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/refund.html">Refund policy</a></li>
+        </ul>
+      </div>
+      <div class="f-contact">
+        <h4 class="u"><span class="en">Contact</span><span class="hi" lang="hi">संपर्क</span></h4>
+        <ul>
+          <li><svg class="ico"><use href="#i-mail"/></svg><a href="mailto:strangegroup01@gmail.com">strangegroup01@gmail.com</a></li>
+          <li><svg class="ico"><use href="#i-call"/></svg><a href="tel:+918629931233">+91 86299 31233</a></li>
+          <li><svg class="ico"><use href="#i-pin"/></svg><span>Gwalior, Madhya Pradesh 474009, India</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
       <p class="t"><span class="en">For study and revision only. Always follow your institution’s protocols and current clinical guidelines.</span><span class="hi" lang="hi">केवल अध्ययन और दोहराव के लिए। हमेशा अपने संस्थान के प्रोटोकॉल और वर्तमान क्लिनिकल दिशानिर्देशों का पालन करें।</span></p>
+      <span>© 2026 Harendra Goud, RN &amp; RM, Gwalior · mynursings.in</span>
     </div>
   </div>
 </footer>
@@ -775,6 +1587,9 @@ const KEYS=Object.keys(S);
 const tq=id=>Q.filter(q=>q.t===id);
 const sq=k=>Q.filter(q=>q.s===k);
 const st=k=>TOPICS.filter(t=>t.s===k);
+const ICON={ana:'i-body',fon:'i-book',msn:'i-cap',obg:'i-mother',ped:'i-baby',chn:'i-users',mhn:'i-brain',phr:'i-pill',ccn:'i-heart'};
+const COL={ana:'c-red',fon:'c-teal',msn:'c-blue',obg:'c-pink',ped:'c-amber',chn:'c-sky',mhn:'c-purple',phr:'c-orange',ccn:'c-indigo'};
+const sic=(k,c)=>`<span class="ab ${c||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span>`;
 
 // ---- paid plans (paid.js) ----
 const FREE=(window.MN_CONFIG&&MN_CONFIG.FREE_TEST_SIZE)||20;
@@ -804,6 +1619,7 @@ function setLang(l){
   const r=document.documentElement;r.dataset.lang=l;r.lang=l==='hi'?'hi':'en';
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
   $('srch').placeholder=PH[l];
+  if($('hq'))$('hq').placeholder={en:'Search topics, subjects & tests…',hi:'टॉपिक, विषय व टेस्ट खोजें…',both:'Search topics / टॉपिक खोजें…'}[l];
   try{localStorage.setItem('np-lang',l)}catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
@@ -814,7 +1630,7 @@ $('stP').textContent=TOPICS.length;$('stQ').textContent=fmt(TOTQ);$('stS').textC
 
 const opts=(q,sel)=>q.o.map((o,i)=>`<button class="opt${sel===i?' sel':''}" data-i="${i}"><span class="k">${K[i]}</span><span class="t">${T(o)}</span></button>`).join('');
 function mark(wrap,a,k){wrap.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===a)b.classList.add('ok');else if(i===k)b.classList.add('no')})}
-const fbox=(right,q)=>`<div class="fb"><b class="u">${T(right?RIGHT:WRONG)}</b>${right?'':`<p class="u">${T(['Correct answer','सही उत्तर'])}: ${K[q.a]}. ${T(q.o[q.a])}</p>`}${q.r?`<p class="t">${T(q.r)}</p>`:''}</div>`;
+const fbox=(right,q)=>`<div class="fb"><b class="u ${right?'okt':'not'}">${T(right?RIGHT:WRONG)}</b>${right?'':`<p class="u">${T(['Correct answer','सही उत्तर'])}: ${K[q.a]}. ${T(q.o[q.a])}</p>`}${q.r?`<p class="t">${T(q.r)}</p>`:''}</div>`;
 const noteCard=n=>`<article class="nc"><span class="tag u">${T(S[n[0]].sh)}</span><h3 class="t">${T(n[1])}</h3><ul>${n[2].map(p=>`<li class="t">${T(p)}</li>`).join('')}</ul></article>`;
 
 // Question of the day
@@ -822,12 +1638,13 @@ const d=new Date();
 const doy=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);
 const QD=Q.filter(q=>!q.dep);
 const qd=shq(QD[(doy*37)%QD.length]);
-$('qdTag').innerHTML=qtag(qd);$('qdQ').innerHTML=qh(qd);$('qdO').innerHTML=opts(qd);
+$('qdTag').innerHTML=qtag(qd);$('qdTag').classList.add(COL[qd.s]||'c-blue');$('qdQ').innerHTML=qh(qd);$('qdO').innerHTML=opts(qd);
 $('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd)});
 
 // Subject cards
-const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}"><span class="ab">${v.ab}</span><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
-$('sg').innerHTML=cards;$('sgHome').innerHTML=cards;
+const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}">${sic(k,COL[k])}<h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
+$('sg').innerHTML=cards;
+$('sgHome').innerHTML=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="subj" href="#subject-${k}"><span class="ic ${COL[k]||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span><span><span class="t">${T(v.n)}</span><small class="u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</small></span></a>`}).join('');
 
 const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
 
@@ -835,7 +1652,7 @@ function renderSubject(k){
   if(needPaid([k],()=>{if(location.hash==='#subject-'+k)renderSubject(k)}))return renderSubject(k);
   const v=S[k],tps=st(k),nq=sq(k).length,i=KEYS.indexOf(k),prev=KEYS[(i+KEYS.length-1)%KEYS.length],next=KEYS[(i+1)%KEYS.length],notes=N.filter(x=>x[0]===k);
   $('subH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / ${T(v.sh)}</p>
-<div class="shd"><span class="ab">${v.ab}</span><div><h1 class="t">${T(v.n)}</h1></div></div>
+<div class="shd">${sic(k)}<div><h1 class="t">${T(v.n)}</h1></div></div>
 <p class="t">${T(v.t)}</p>
 <div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise ${fmt(nq)} free questions`,`${fmt(nq)} मुफ़्त प्रश्नों का अभ्यास करें`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a test','टेस्ट दें'])}</a></div>${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}`;
   $('subT').innerHTML=tps.length?tps.map(topicRow).join(''):`<p class="mut t">${T(['Topic PDFs for this subject are coming soon.','इस विषय के टॉपिक PDF जल्द आएँगे।'])}</p>`;
@@ -1157,6 +1974,133 @@ $('rdOut').onclick=()=>{const i=ZOOMS.indexOf(RD.zoom);if(i>0){RD.zoom=ZOOMS[i-1
 let rdRz=0;window.addEventListener('resize',()=>{if(!RD.doc)return;clearTimeout(rdRz);rdRz=setTimeout(()=>rdLayout(RD.cur),200)});
 document.addEventListener('keydown',e=>{if(!RD.doc||e.target.tagName==='INPUT')return;if(e.key==='Escape'&&!$('rdChP').hidden){rdChOpen(false);return}if(e.key==='Escape')location.hash=$('rdBack').getAttribute('href').slice(1);if(e.key==='ArrowRight'||e.key==='PageDown')rdGo(RD.cur+1,true);if(e.key==='ArrowLeft'||e.key==='PageUp')rdGo(RD.cur-1,true)});
 
+// ================= HOME PAGE (new design) =================
+// ---- EDIT HERE: exam countdown, latest updates, new PDF notes ----
+const EXAM={
+  date:'2027-04-10T00:00:00+05:30',   // change for the next exam (keep +05:30)
+  title:['NORCET 12 Exam In','NORCET 12 परीक्षा में शेष'],
+  note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
+};
+const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'https://www.aiimsexams.ac.in/',
+   t:['NORCET 12: Stage-I on 10 April 2027 and Stage-II on 30 April 2027 as per the AIIMS calendar — verify on aiimsexams.ac.in','NORCET 12: AIIMS कैलेंडर के अनुसार चरण-I 10 अप्रैल 2027 और चरण-II 30 अप्रैल 2027 — aiimsexams.ac.in पर पुष्टि करें']},
+  {isNew:true,date:'Dec 2026',link:'#t-ana1',
+   t:['New: Anatomy & Physiology — Chapter 1 PDF notes with 50 MCQs','नया: शरीर रचना एवं क्रिया विज्ञान — अध्याय 1 के PDF नोट्स, 50 MCQ के साथ']},
+  {isNew:true,date:'Dec 2026',link:'#pdfs',
+   t:['New volumes: OBG 4 & 5, Mental Health 3 and Fundamentals 5 — 60 case-based MCQs each','नए खंड: OBG 4 व 5, मानसिक स्वास्थ्य 3 और मूल सिद्धांत 5 — हर एक में 60 केस-आधारित MCQ']},
+  {date:'Dec 2026',link:'#tests',
+   t:['Tests now follow the NORCET style: question palette, mark for review and negative marking','टेस्ट अब NORCET शैली में: प्रश्न पैलेट, रिव्यू के लिए चिह्नित करें और नेगेटिव मार्किंग']},
+  {date:'Dec 2026',link:'/calculators/',
+   t:['Nursing calculators and Quick Revision flashcards added','नर्सिंग कैलकुलेटर और क्विक रिवीज़न फ़्लैशकार्ड जोड़े गए']}
+];
+const FEAT=['ana1','obg5','fon5'];   // topic PDFs shown under "New PDF notes"
+// ---- end of edit block ----
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+
+// header: shadow on scroll, "More" menu, phone drawer
+const hdr=$('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled',window.scrollY>8);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const dd=$('dd'),ddBtn=dd.querySelector('button');
+ddBtn.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',String(o))});
+dd.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()=>dd.classList.remove('open')));
+const drawer=$('drawer'),menuBtn=$('menuBtn');
+function closeDrawer(){drawer.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.querySelector('use').setAttribute('href','#i-menu')}
+menuBtn.addEventListener('click',()=>{const o=drawer.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o));menuBtn.querySelector('use').setAttribute('href',o?'#i-close':'#i-menu')});
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));
+
+// counts on the home page
+$('cP').innerHTML=T([`${TOPICS.length} topic PDFs • ${KEYS.length} subjects`,`${TOPICS.length} टॉपिक PDF • ${KEYS.length} विषय`]);
+$('cQ').innerHTML=T([`${fmt(TOTQ)} questions with answers`,`${fmt(TOTQ)} प्रश्न, उत्तर सहित`]);
+
+// question of the day: date badge
+{const t=new Date(),MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MHI=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+ $('qdDate').innerHTML=T([`Today · ${t.getDate()} ${MEN[t.getMonth()]}`,`आज · ${t.getDate()} ${MHI[t.getMonth()]}`]);}
+
+// mock test cards (Mini is free; bigger tests need a plan)
+function renderMockGrid(){
+  const ok=hasAll();
+  $('mockGrid').innerHTML=SIZES.filter(([n])=>n===20||n===50||n===200).map(([n,l])=>{
+    const free=n<=FREE;
+    const tag=free?`<span class="tag free u">${T(['Free','मुफ़्त'])}</span>`:ok?`<span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg>${T(['Unlocked','अनलॉक'])}</span>`:`<span class="tag pro u"><svg class="ico"><use href="#i-lock"/></svg>${T(['With plan','प्लान के साथ'])}</span>`;
+    return `<div class="mock">${tag}<h3 class="t">${T(l)}</h3><p class="meta u"><span><svg class="ico"><use href="#i-list"/></svg>${T([`${n} Questions`,`${n} प्रश्न`])}</span><span><svg class="ico"><use href="#i-clock"/></svg>${T([`${mins(n)} Min`,`${mins(n)} मिनट`])}</span></p><a class="btn btn-blue btn-sm u" href="#test-mix-${n}">${T(['Start Test','टेस्ट शुरू करें'])}<svg class="ico"><use href="#i-arrow"/></svg></a></div>`;
+  }).join('');
+}
+renderMockGrid();
+// start a mixed all-subject test straight from a link like #test-mix-20
+function startMix(n){
+  const sz=SIZES.find(s=>s[0]===n);if(!sz)return;
+  TSUB='all';
+  if(n>FREE&&!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
+  if(needPaid(KEYS,()=>{if(tests.R.st!=='run')startMix(n)}))return;
+  const p=pool();if(p.length<n){tests.R.st='idle';tests.render();return}
+  tests.start(shuffle(p).slice(0,n),mins(n),TNEG,[`${sz[1][0]} · All subjects`,`${sz[1][1]} · सभी विषय`]);
+}
+
+// study checklist, built from the 8-week plan
+{const RC=2*Math.PI*54,chk=store('mn-plan')||{};
+ $('checks').innerHTML=PLAN.map(([a,b,w,t],i)=>`<li><label><input type="checkbox" data-i="${i}"${chk[i]?' checked':''}><span><span class="t">${T(t)}</span><small class="u">${T(w)}</small></span></label></li>`).join('');
+ const boxes=[...document.querySelectorAll('#checks input')];
+ const ring=()=>{const p=Math.round(boxes.filter(b=>b.checked).length/boxes.length*100);$('ringFg').setAttribute('stroke-dashoffset',(RC*(1-p/100)).toFixed(1));$('ringPct').textContent=p+'%'};
+ boxes.forEach(b=>b.addEventListener('change',()=>{chk[b.dataset.i]=b.checked;store('mn-plan',chk);ring()}));
+ ring();}
+
+// exam countdown
+{const at=new Date(EXAM.date).getTime(),AI='<a href="https://www.aiimsexams.ac.in/" target="_blank" rel="noopener">aiimsexams.ac.in</a>',pad=n=>String(n).padStart(2,'0');
+ $('cdTitle').innerHTML=T(EXAM.title);
+ const cd=()=>{const left=at-Date.now();
+   if(isNaN(at)||left<=0){$('cdD').textContent='0';$('cdH').textContent='00';$('cdM').textContent='00';$('cdNote').innerHTML=T(['Exam date passed — check the next date on ','परीक्षा तिथि निकल चुकी है — अगली तिथि देखें: '])+AI;return}
+   const m=Math.floor(left/60000);$('cdD').textContent=Math.floor(m/1440);$('cdH').textContent=pad(Math.floor(m%1440/60));$('cdM').textContent=pad(m%60);
+   $('cdNote').innerHTML=T(EXAM.note)+AI};
+ cd();setInterval(cd,20000);}
+
+// latest updates + new PDF notes
+$('upd').innerHTML=UPDATES.map(u=>{
+  const ext=/^https?:/.test(u.link||''),tag=u.link?'a':'div',attr=u.link?` href="${esc(u.link)}"${ext?' target="_blank" rel="noopener"':''}`:'';
+  return `<${tag}${attr}>${u.isNew?'<span class="new">NEW</span>':'<span class="dot"></span>'}<span class="txt t">${T(u.t)}</span><span class="d">${esc(u.date||'')}</span></${tag}>`;
+}).join('');
+$('arts').innerHTML=FEAT.map((id,i)=>{const t=TP[id];if(!t||!S[t.s])return '';const k=t.s;
+  return `<a class="art${i===0?' feat':''}" href="#t-${id}"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><div class="cat u">${T(S[k].n)}</div><h3 class="t">${T(t.t)}</h3><p class="pts mut u">${T([`${t.pg} pages · ${nqT(id)} MCQs`,`${t.pg} पेज · ${nqT(id)} MCQ`])}</p>${i===0?`<span class="rm u">${T(['Open topic →','टॉपिक खोलें →'])}</span>`:''}</div></a>`}).join('');
+
+// home search: subjects, topic PDFs and tools
+const IDX=[
+  ...KEYS.map(k=>({l:S[k].n,h:'#subject-'+k,c:['Subject','विषय'],s:[k,...S[k].n,...S[k].sh,...[].concat(S[k].t)]})),
+  ...TOPICS.map(t=>({l:t.t,h:'#t-'+t.id,c:S[t.s]?S[t.s].sh:['Topic','टॉपिक'],s:[...[].concat(t.t),...(S[t.s]?S[t.s].n:[]),'pdf notes']})),
+  {l:['Practice MCQs','MCQ अभ्यास'],h:'#practice',c:['Page','पेज'],s:['practice mcq questions quiz अभ्यास प्रश्न']},
+  {l:['Tests','टेस्ट'],h:'#tests',c:['Page','पेज'],s:['test mock exam norcet timed टेस्ट मॉक']},
+  {l:['Plans','प्लान'],h:'#plans',c:['Page','पेज'],s:['plan price buy unlock premium प्लान']},
+  {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
+  {l:['Quick revision','क्विक रिवीज़न'],h:'/revision/',c:['Tool','टूल'],s:['revision flashcards abbreviations terms drugs antidotes रिवीज़न']},
+  {l:['8-week study plan','8 सप्ताह की अध्ययन योजना'],h:'#study-plan',c:['Page','पेज'],s:['study plan schedule tips अध्ययन योजना']}
+].map(x=>({...x,s:x.s.join(' ').toLowerCase()}));
+const hq=$('hq'),sugg=$('sugg');let hl=-1;
+function hideSugg(){sugg.classList.remove('show')}
+const findIdx=v=>{const toks=v.toLowerCase().trim().split(/\s+/).filter(Boolean);return toks.length?IDX.filter(r=>toks.every(t=>r.s.includes(t))).slice(0,7):[]};
+function showSugg(){
+  const v=hq.value.trim(),hits=findIdx(v);hl=-1;
+  if(!v){hideSugg();return}
+  sugg.innerHTML=hits.length?hits.map(r=>`<a class="u" href="${r.h}"><span>${T(r.l)}</span><small>${T(r.c)}</small></a>`).join(''):`<a class="u" href="#pdfs"><span>${T(['No match — browse all PDF notes','कोई परिणाम नहीं — सभी PDF नोट्स देखें'])}</span><small>${esc(v)}</small></a>`;
+  sugg.classList.add('show');
+}
+hq.addEventListener('input',showSugg);hq.addEventListener('focus',showSugg);
+hq.addEventListener('keydown',e=>{
+  const items=[...sugg.querySelectorAll('a')];
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&items.length){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.classList.toggle('hl',i===hl))}
+  else if(e.key==='Escape')hideSugg();
+});
+$('hform').addEventListener('submit',e=>{
+  e.preventDefault();if(!hq.value.trim()){hq.focus();return}
+  if(!sugg.classList.contains('show'))showSugg();
+  const items=[...sugg.querySelectorAll('a')],pick=items[hl>-1?hl:0];
+  if(pick)location.href=pick.getAttribute('href');
+});
+document.addEventListener('click',e=>{
+  if(!$('search').contains(e.target))hideSugg();
+  if(!dd.contains(e.target)){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')}
+});
+
 // Router
 const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account'];
 function route(){
@@ -1172,7 +2116,8 @@ function route(){
   if(page!=='reader'){closeReader();RD.prev=h}
   document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
   const navKey=page==='subject'||page==='topic'?'subjects':page;
-  document.querySelectorAll('#nav a').forEach(a=>a.dataset.p===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-p]').forEach(a=>a.dataset.p===navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('dd').classList.toggle('cur',!!$('dd').querySelector('[aria-current]'));closeDrawer();hideSugg();
   if(page==='plans'&&window.MN)MN.renderPlans($('plansBox'),arg);
   if(page==='account'&&window.MN)MN.renderAccount($('acctBox'));
   if(page==='subject')renderSubject(arg);
@@ -1183,6 +2128,7 @@ function route(){
   if(page==='tests'&&arg){
     if(tests.R.st!=='run'){
       if(arg.startsWith('sub-')){const k=arg.slice(4);if(S[k]){TSUB=k;tests.R.st='idle';tests.render()}}
+      else if(arg.startsWith('mix-'))startMix(+arg.slice(4));
       else{const m=arg.match(/^(.+)-(20|all)$/);if(m&&TP[m[1]])startTopicTest(m[1],m[2])}
     }
     try{history.replaceState(null,'','#tests')}catch(e){}
@@ -1194,7 +2140,7 @@ window.addEventListener('hashchange',route);
 if(window.MN){
   MN.init({S,TOPICS});
   MN.onChange(()=>{
-    renderPdfs();if(tests.R.st==='idle')tests.render();
+    renderPdfs();renderMockGrid();if(tests.R.st==='idle')tests.render();
     if(RD.id&&TP[RD.id]&&RD.full!==has(TP[RD.id].s)){const id=RD.id;closeReader();openReader(id)}
     const h=location.hash.slice(1);
     if(/^(subject-|t-|plans|account)/.test(h))route();
