@@ -1,0 +1,138 @@
+/* MyNursings — Nursing calendar data.
+ *
+ * ===== EDIT HERE =====
+ * EXAMS: one line per exam. Dates are 'YYYY-MM-DD'. For a two-day exam give `to`.
+ *   If only the month is known, give `month: 'YYYY-MM'` instead of `date`.
+ *   status: 'official'  = date published by the exam body (may still say "tentative")
+ *           'month'     = only the month is published
+ *           'expected'  = not announced; based on past years
+ *   Update `CHECKED` whenever you review the dates.
+ * AWAITED: recruitments with no date yet (shown in a separate list).
+ * DAYS: important health and nursing days. They repeat every year, so they never need updating.
+ *   Fixed days: d: 'MM-DD' (and `to` for a week). Moving days: rule: 'nth weekday of month'.
+ */
+window.CAL = {
+  CHECKED: '2026-12-17',
+
+  EXAMS: [
+    {id: 'hssc-sn', date: '2027-01-17', st: 'official', scope: 'Haryana',
+     t: ['HSSC Staff Nurse & Sister Tutor written exam', 'HSSC स्टाफ़ नर्स व सिस्टर ट्यूटर लिखित परीक्षा'],
+     n: ['Advt. No. 04/2026 (Group 2). Tentative date in the HSSC schedule of 1 December 2026.', 'विज्ञापन सं. 04/2026 (ग्रुप 2)। HSSC के 1 दिसंबर 2026 के कार्यक्रम में संभावित तिथि।'],
+     url: 'https://hssc.gov.in'},
+    {id: 'mpsc-sn', date: '2027-01-24', st: 'official', scope: 'Maharashtra',
+     t: ['MPSC Group-C prelims (Staff Nurse, DMER)', 'MPSC ग्रुप-C प्रारंभिक परीक्षा (स्टाफ़ नर्स, DMER)'],
+     n: ['3,911 Staff Nurse posts. Moved from 3 to 24 January by the corrigendum of 6 November 2026.', 'स्टाफ़ नर्स के 3,911 पद। 6 नवंबर 2026 के शुद्धिपत्र से 3 जनवरी से 24 जनवरी की गई।'],
+     url: 'https://mpsc.gov.in'},
+    {id: 'norcet12-1', date: '2027-04-10', st: 'official', scope: 'All India',
+     t: ['AIIMS NORCET-12 — Stage I (prelims)', 'AIIMS NORCET-12 — चरण I (प्रारंभिक)'],
+     n: ['Result 21 April. Notification and online form expected around February 2027. Also recruits for ESIC and other central hospitals.', 'परिणाम 21 अप्रैल। अधिसूचना व ऑनलाइन फ़ॉर्म लगभग फ़रवरी 2027 में अपेक्षित। ESIC व अन्य केंद्रीय अस्पतालों की भर्ती भी इसी से।'],
+     url: 'https://aiimsexams.ac.in', star: 1},
+    {id: 'norcet12-2', date: '2027-04-30', st: 'official', scope: 'All India',
+     t: ['AIIMS NORCET-12 — Stage II (mains)', 'AIIMS NORCET-12 — चरण II (मुख्य)'],
+     n: ['Result 11 May 2027.', 'परिणाम 11 मई 2027।'], url: 'https://aiimsexams.ac.in', star: 1},
+    {id: 'neet27', month: '2027-05', st: 'expected', scope: 'All India',
+     t: ['NEET UG 2027', 'NEET UG 2027'],
+     n: ['Not announced yet. Held in early May in past years; used for B.Sc Nursing admission in some states and for MNS B.Sc Nursing.', 'अभी घोषित नहीं। पिछले वर्षों में मई की शुरुआत में हुई; कुछ राज्यों में B.Sc नर्सिंग प्रवेश और MNS B.Sc नर्सिंग के लिए।'],
+     url: 'https://neet.nta.nic.in'},
+    {id: 'mpesb-no', month: '2027-05', st: 'month', scope: 'Madhya Pradesh',
+     t: ['MPESB Male Nursing Officer recruitment exam', 'MPESB पुरुष नर्सिंग ऑफ़िसर भर्ती परीक्षा'],
+     n: ['326 posts (Directorate of Public Health and Medical Education). Only the month is given in the MPESB 2027 calendar.', '326 पद (लोक स्वास्थ्य एवं चिकित्सा शिक्षा संचालनालय)। MPESB कैलेंडर 2027 में केवल महीना दिया है।'],
+     url: 'https://esb.mp.gov.in'},
+    {id: 'mh-bsc', date: '2027-05-18', to: '2027-05-19', st: 'official', scope: 'Maharashtra',
+     t: ['MH B.Sc Nursing CET', 'MH B.Sc नर्सिंग CET'],
+     n: ['Tentative dates from the State CET Cell press note of 16 November 2026. DPN/PHN CET on 18 May.', 'राज्य CET सेल की 16 नवंबर 2026 की प्रेस नोट की संभावित तिथियाँ। DPN/PHN CET 18 मई को।'],
+     url: 'https://cetcell.mahacet.org'},
+    {id: 'mh-gnm', date: '2027-05-21', to: '2027-05-22', st: 'official', scope: 'Maharashtra',
+     t: ['MH GNM CET (first separate GNM CET)', 'MH GNM CET (पहली बार अलग GNM CET)'],
+     n: ['Tentative dates from the State CET Cell.', 'राज्य CET सेल की संभावित तिथियाँ।'], url: 'https://cetcell.mahacet.org'},
+    {id: 'aiims-pb', date: '2027-05-29', st: 'official', scope: 'All India',
+     t: ['AIIMS B.Sc Nursing (Post-Basic) entrance', 'AIIMS B.Sc नर्सिंग (पोस्ट-बेसिक) प्रवेश परीक्षा'],
+     n: ['Result 4 June 2027 (tentative AIIMS calendar).', 'परिणाम 4 जून 2027 (AIIMS का संभावित कैलेंडर)।'], url: 'https://aiimsexams.ac.in'},
+    {id: 'mp-pnst', month: '2027-06', st: 'month', scope: 'Madhya Pradesh',
+     t: ['MP PNST 2027 (Pre-Nursing Selection Test)', 'MP PNST 2027 (प्री-नर्सिंग सिलेक्शन टेस्ट)'],
+     n: ['Only the month is given in the MPESB 2027 calendar.', 'MPESB कैलेंडर 2027 में केवल महीना दिया है।'], url: 'https://esb.mp.gov.in'},
+    {id: 'aiims-msc', date: '2027-06-19', st: 'official', scope: 'All India',
+     t: ['AIIMS M.Sc Nursing entrance', 'AIIMS M.Sc नर्सिंग प्रवेश परीक्षा'],
+     n: ['Result 26 June 2027 (tentative AIIMS calendar).', 'परिणाम 26 जून 2027 (AIIMS का संभावित कैलेंडर)।'], url: 'https://aiimsexams.ac.in'},
+    {id: 'aiims-bsc', date: '2027-06-27', st: 'official', scope: 'All India',
+     t: ['AIIMS B.Sc (Hons.) Nursing entrance', 'AIIMS B.Sc (ऑनर्स) नर्सिंग प्रवेश परीक्षा'],
+     n: ['Result 3 July 2027. Online form expected around March 2027.', 'परिणाम 3 जुलाई 2027। ऑनलाइन फ़ॉर्म लगभग मार्च 2027 में अपेक्षित।'], url: 'https://aiimsexams.ac.in'},
+    {id: 'norcet13-1', date: '2027-09-11', st: 'official', scope: 'All India',
+     t: ['AIIMS NORCET-13 — Stage I (prelims)', 'AIIMS NORCET-13 — चरण I (प्रारंभिक)'],
+     n: ['Result 17 September 2027.', 'परिणाम 17 सितंबर 2027।'], url: 'https://aiimsexams.ac.in', star: 1},
+    {id: 'norcet13-2', date: '2027-09-27', st: 'official', scope: 'All India',
+     t: ['AIIMS NORCET-13 — Stage II (mains)', 'AIIMS NORCET-13 — चरण II (मुख्य)'],
+     n: ['Result 8 October 2027.', 'परिणाम 8 अक्टूबर 2027।'], url: 'https://aiimsexams.ac.in', star: 1}
+  ],
+
+  AWAITED: [
+    {t: ['ESIC Nursing Officer', 'ESIC नर्सिंग ऑफ़िसर'], n: ['Recent ESIC intakes came through NORCET — watch the NORCET-12 notice.', 'हाल की ESIC भर्ती NORCET से हुई — NORCET-12 की सूचना देखें।'], url: 'https://www.esic.gov.in'},
+    {t: ['DSSSB Nursing Officer (Delhi)', 'DSSSB नर्सिंग ऑफ़िसर (दिल्ली)'], n: ['No new advertisement yet.', 'अभी नया विज्ञापन नहीं।'], url: 'https://dsssb.delhi.gov.in'},
+    {t: ['RRB Nursing Superintendent', 'RRB नर्सिंग सुपरिंटेंडेंट'], n: ['Last CBT held 23–25 November 2026; no 2027 notice yet.', 'पिछला CBT 23–25 नवंबर 2026; 2027 की सूचना अभी नहीं।'], url: 'https://indianrailways.gov.in'},
+    {t: ['JIPMER and PGIMER Nursing Officer', 'JIPMER व PGIMER नर्सिंग ऑफ़िसर'], n: ['Dates are posted on each institute website.', 'तिथियाँ संस्थान की वेबसाइट पर।'], url: 'https://jipmer.edu.in'},
+    {t: ['CHO / NHM and state staff nurse posts', 'CHO / NHM व राज्य स्टाफ़ नर्स पद'], n: ['Announced state by state on the health department and NHM websites.', 'राज्यवार स्वास्थ्य विभाग व NHM वेबसाइट पर घोषित।'], url: ''},
+    {t: ['Military Nursing Service (MNS)', 'मिलिट्री नर्सिंग सर्विस (MNS)'], n: ['B.Sc Nursing admission is through NEET UG; SSC (MNS) dates are announced separately.', 'B.Sc नर्सिंग प्रवेश NEET UG से; SSC (MNS) की तिथियाँ अलग से।'], url: 'https://joinindianarmy.nic.in'}
+  ],
+
+  /* k: 'nurse' = nursing day, 'week' = week/fortnight, otherwise health day */
+  DAYS: [
+    {d: '01-04', t: ['World Braille Day', 'विश्व ब्रेल दिवस'], n: ['Birthday of Louis Braille.', 'लुई ब्रेल का जन्मदिन।']},
+    {d: '01-30', t: ['Anti-Leprosy Day (India)', 'कुष्ठ रोग निवारण दिवस (भारत)'], n: ['Death anniversary of Mahatma Gandhi. World Leprosy Day is the last Sunday of January.', 'महात्मा गांधी की पुण्यतिथि। विश्व कुष्ठ दिवस जनवरी का अंतिम रविवार।']},
+    {d: '02-04', t: ['World Cancer Day', 'विश्व कैंसर दिवस'], n: ['Led by the Union for International Cancer Control (UICC).', 'UICC द्वारा।']},
+    {d: '02-10', t: ['National Deworming Day (India)', 'राष्ट्रीय कृमि मुक्ति दिवस (भारत)'], n: ['Albendazole for children 1–19 years; second round on 10 August.', '1–19 वर्ष के बच्चों को एल्बेंडाज़ोल; दूसरा चरण 10 अगस्त।']},
+    {d: '02-15', t: ['International Childhood Cancer Day', 'अंतरराष्ट्रीय बाल कैंसर दिवस'], n: ['', '']},
+    {d: '03-08', t: ["International Women's Day", 'अंतरराष्ट्रीय महिला दिवस'], n: ['', '']},
+    {rule: [2, 4, 3], t: ['World Kidney Day', 'विश्व किडनी दिवस'], n: ['Second Thursday of March.', 'मार्च का दूसरा गुरुवार।']},
+    {d: '03-21', t: ['World Down Syndrome Day', 'विश्व डाउन सिंड्रोम दिवस'], n: ['21/3 — three copies of chromosome 21 (trisomy 21).', '21/3 — गुणसूत्र 21 की तीन प्रतियाँ।']},
+    {d: '03-24', t: ['World TB Day', 'विश्व क्षय रोग (TB) दिवस'], n: ['Robert Koch announced the discovery of the TB bacillus on 24 March 1882.', 'रॉबर्ट कोच ने 24 मार्च 1882 को TB जीवाणु की खोज की घोषणा की।']},
+    {d: '04-02', t: ['World Autism Awareness Day', 'विश्व ऑटिज़्म जागरूकता दिवस'], n: ['', '']},
+    {d: '04-07', t: ['World Health Day', 'विश्व स्वास्थ्य दिवस'], n: ['Founding day of the World Health Organization (1948).', 'विश्व स्वास्थ्य संगठन का स्थापना दिवस (1948)।']},
+    {d: '04-11', t: ['National Safe Motherhood Day (India)', 'राष्ट्रीय सुरक्षित मातृत्व दिवस (भारत)'], n: ['Birthday of Kasturba Gandhi.', 'कस्तूरबा गांधी का जन्मदिन।']},
+    {d: '04-17', t: ['World Haemophilia Day', 'विश्व हीमोफ़ीलिया दिवस'], n: ['', '']},
+    {d: '04-24', to: '04-30', k: 'week', t: ['World Immunization Week', 'विश्व टीकाकरण सप्ताह'], n: ['Last week of April.', 'अप्रैल का अंतिम सप्ताह।']},
+    {d: '04-25', t: ['World Malaria Day', 'विश्व मलेरिया दिवस'], n: ['', '']},
+    {rule: [1, 2, 5], t: ['World Asthma Day', 'विश्व अस्थमा दिवस'], n: ['First Tuesday of May.', 'मई का पहला मंगलवार।']},
+    {d: '05-05', k: 'nurse', t: ['International Day of the Midwife', 'अंतरराष्ट्रीय मिडवाइफ़ दिवस'], n: ['Also World Hand Hygiene Day (WHO).', 'इसी दिन विश्व हाथ स्वच्छता दिवस (WHO)।']},
+    {d: '05-08', t: ['World Red Cross Day', 'विश्व रेड क्रॉस दिवस'], n: ['Birthday of Henry Dunant, founder of the Red Cross. Also World Thalassaemia Day.', 'रेड क्रॉस के संस्थापक हेनरी ड्यूनेंट का जन्मदिन। इसी दिन विश्व थैलेसीमिया दिवस।']},
+    {d: '05-12', k: 'nurse', t: ['International Nurses Day', 'अंतरराष्ट्रीय नर्स दिवस'], n: ['Birthday of Florence Nightingale (1820). National Florence Nightingale Awards are given around this day.', 'फ़्लोरेंस नाइटिंगेल का जन्मदिन (1820)। राष्ट्रीय फ़्लोरेंस नाइटिंगेल पुरस्कार इसी समय दिए जाते हैं।']},
+    {d: '05-16', t: ['National Dengue Day (India)', 'राष्ट्रीय डेंगू दिवस (भारत)'], n: ['', '']},
+    {d: '05-17', t: ['World Hypertension Day', 'विश्व उच्च रक्तचाप दिवस'], n: ['', '']},
+    {d: '05-31', t: ['World No Tobacco Day', 'विश्व तंबाकू निषेध दिवस'], n: ['', '']},
+    {d: '06-05', t: ['World Environment Day', 'विश्व पर्यावरण दिवस'], n: ['', '']},
+    {d: '06-07', t: ['World Food Safety Day', 'विश्व खाद्य सुरक्षा दिवस'], n: ['', '']},
+    {d: '06-14', t: ['World Blood Donor Day', 'विश्व रक्तदाता दिवस'], n: ['Birthday of Karl Landsteiner, who discovered the ABO blood groups.', 'ABO रक्त समूह खोजने वाले कार्ल लैंडस्टीनर का जन्मदिन।']},
+    {d: '06-21', t: ['International Day of Yoga', 'अंतरराष्ट्रीय योग दिवस'], n: ['', '']},
+    {d: '06-26', t: ['International Day against Drug Abuse', 'अंतरराष्ट्रीय नशा निषेध दिवस'], n: ['', '']},
+    {d: '07-01', t: ["National Doctors' Day (India)", 'राष्ट्रीय चिकित्सक दिवस (भारत)'], n: ['Birth and death anniversary of Dr B. C. Roy.', 'डॉ. बी. सी. रॉय की जयंती व पुण्यतिथि।']},
+    {d: '07-06', t: ['World Zoonoses Day', 'विश्व ज़ूनोसिस दिवस'], n: ['Louis Pasteur gave the first rabies vaccine on 6 July 1885.', 'लुई पाश्चर ने 6 जुलाई 1885 को पहला रेबीज़ टीका दिया।']},
+    {d: '07-11', t: ['World Population Day', 'विश्व जनसंख्या दिवस'], n: ['', '']},
+    {d: '07-28', t: ['World Hepatitis Day', 'विश्व हेपेटाइटिस दिवस'], n: ['Birthday of Baruch Blumberg, who discovered the hepatitis B virus.', 'हेपेटाइटिस B वायरस खोजने वाले बारूक ब्लमबर्ग का जन्मदिन।']},
+    {d: '07-29', t: ['World ORS Day', 'विश्व ORS दिवस'], n: ['', '']},
+    {d: '08-01', to: '08-07', k: 'week', t: ['World Breastfeeding Week', 'विश्व स्तनपान सप्ताह'], n: ['', '']},
+    {d: '08-25', to: '09-08', k: 'week', t: ['National Eye Donation Fortnight (India)', 'राष्ट्रीय नेत्रदान पखवाड़ा (भारत)'], n: ['', '']},
+    {d: '09-01', to: '09-07', k: 'week', t: ['National Nutrition Week (India)', 'राष्ट्रीय पोषण सप्ताह (भारत)'], n: ['September is also Poshan Maah (nutrition month).', 'सितंबर पोषण माह भी है।']},
+    {d: '09-10', t: ['World Suicide Prevention Day', 'विश्व आत्महत्या रोकथाम दिवस'], n: ['Tele-MANAS mental health helpline: 14416.', 'टेली-मानस मानसिक स्वास्थ्य हेल्पलाइन: 14416।']},
+    {d: '09-17', t: ['World Patient Safety Day', 'विश्व रोगी सुरक्षा दिवस'], n: ['', '']},
+    {d: '09-21', t: ["World Alzheimer's Day", 'विश्व अल्ज़ाइमर दिवस'], n: ['', '']},
+    {d: '09-28', t: ['World Rabies Day', 'विश्व रेबीज़ दिवस'], n: ['Death anniversary of Louis Pasteur.', 'लुई पाश्चर की पुण्यतिथि।']},
+    {d: '09-29', t: ['World Heart Day', 'विश्व हृदय दिवस'], n: ['', '']},
+    {d: '10-01', t: ['International Day of Older Persons', 'अंतरराष्ट्रीय वृद्धजन दिवस'], n: ['Also National Voluntary Blood Donation Day (India).', 'इसी दिन राष्ट्रीय स्वैच्छिक रक्तदान दिवस (भारत)।']},
+    {rule: [2, 4, 10], t: ['World Sight Day', 'विश्व दृष्टि दिवस'], n: ['Second Thursday of October.', 'अक्टूबर का दूसरा गुरुवार।']},
+    {d: '10-10', t: ['World Mental Health Day', 'विश्व मानसिक स्वास्थ्य दिवस'], n: ['', '']},
+    {d: '10-15', t: ['Global Handwashing Day', 'वैश्विक हाथ धुलाई दिवस'], n: ['', '']},
+    {d: '10-16', t: ['World Food Day', 'विश्व खाद्य दिवस'], n: ['Founding of the FAO (1945).', 'FAO की स्थापना (1945)।']},
+    {d: '10-20', t: ['World Osteoporosis Day', 'विश्व ऑस्टियोपोरोसिस दिवस'], n: ['', '']},
+    {d: '10-24', t: ['World Polio Day', 'विश्व पोलियो दिवस'], n: ['Birthday of Jonas Salk, who developed the first polio vaccine.', 'पहला पोलियो टीका बनाने वाले जोनास साल्क का जन्मदिन।']},
+    {d: '10-29', t: ['World Stroke Day', 'विश्व स्ट्रोक दिवस'], n: ['', '']},
+    {d: '11-07', t: ['National Cancer Awareness Day (India)', 'राष्ट्रीय कैंसर जागरूकता दिवस (भारत)'], n: ['Birthday of Marie Curie.', 'मैरी क्यूरी का जन्मदिन।']},
+    {d: '11-12', t: ['World Pneumonia Day', 'विश्व निमोनिया दिवस'], n: ['', '']},
+    {d: '11-14', t: ['World Diabetes Day', 'विश्व मधुमेह दिवस'], n: ['Birthday of Frederick Banting, co-discoverer of insulin.', 'इंसुलिन के सह-खोजकर्ता फ़्रेडरिक बैंटिंग का जन्मदिन।']},
+    {d: '11-15', to: '11-21', k: 'week', t: ['National Newborn Week (India)', 'राष्ट्रीय नवजात सप्ताह (भारत)'], n: ['', '']},
+    {d: '11-17', t: ['World Prematurity Day', 'विश्व समयपूर्व जन्म दिवस'], n: ['', '']},
+    {d: '11-18', to: '11-24', k: 'week', t: ['World AMR Awareness Week', 'विश्व AMR जागरूकता सप्ताह'], n: ['Antimicrobial resistance.', 'रोगाणुरोधी प्रतिरोध।']},
+    {d: '11-19', t: ['World Toilet Day', 'विश्व शौचालय दिवस'], n: ['', '']},
+    {d: '12-01', t: ['World AIDS Day', 'विश्व एड्स दिवस'], n: ['', '']},
+    {d: '12-03', t: ['International Day of Persons with Disabilities', 'अंतरराष्ट्रीय दिव्यांगजन दिवस'], n: ['', '']},
+    {d: '12-12', t: ['Universal Health Coverage Day', 'सार्वभौमिक स्वास्थ्य कवरेज दिवस'], n: ['', '']}
+  ]
+};
