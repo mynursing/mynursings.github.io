@@ -195,6 +195,8 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .cd span{font-size:12.5px;color:var(--muted)}
 .cd-note{text-align:center;font-size:12px;color:var(--muted);margin-top:9px}
 .cd-note a{color:var(--blue);font-weight:500}
+.cd-link{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--blue);margin-top:8px}
+.cd-link:hover{text-decoration:underline}
 .qt{border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding-left:20px}
 .qt h3{font-weight:600;color:var(--navy);font-size:17px}
 .qt p{font-size:13px;color:var(--muted);margin-top:-6px}
@@ -696,6 +698,7 @@ footer a:hover{color:#fff}
           <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
           <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
+          <a href="/calendar/" data-p="calendar"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a>
           <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
           <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
         </div>
@@ -726,6 +729,7 @@ footer a:hover{color:#fff}
       <a href="#notes" data-p="notes"><span><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#plans" data-p="plans"><span><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#study-plan" data-p="study-plan"><span><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#about" data-p="about"><span><span class="en">About</span><span class="hi" lang="hi">परिचय</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -892,6 +896,7 @@ footer a:hover{color:#fff}
           <div><b id="cdM">--</b><span><span class="en">Min</span><span class="hi" lang="hi">मिनट</span></span></div>
         </div>
         <p class="cd-note u" id="cdNote"></p>
+        <a class="cd-link u" href="/calendar/"><span class="en">All exam dates &amp; health days →</span><span class="hi" lang="hi">सभी परीक्षा तिथियाँ व स्वास्थ्य दिवस →</span></a>
       </div>
       <div class="qt">
         <h3 class="t"><span class="en">Take a Quick Test</span><span class="hi" lang="hi">क्विक टेस्ट दें</span></h3>
@@ -1370,6 +1375,7 @@ footer a:hover{color:#fff}
           <li><a href="#practice"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></a></li>
           <li><a href="#tests"><span class="en">Tests</span><span class="hi" lang="hi">टेस्ट</span></a></li>
           <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
+          <li><a href="/calendar/"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a></li>
           <li><a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a></li>
         </ul>
       </div>
@@ -1982,6 +1988,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'/calendar/',
+   t:['New: Nursing calendar — NORCET, AIIMS and state nursing exam dates with important health days','नया: नर्सिंग कैलेंडर — NORCET, AIIMS व राज्य नर्सिंग परीक्षाओं की तिथियाँ और महत्वपूर्ण स्वास्थ्य दिवस']},
   {isNew:true,date:'Dec 2026',link:'https://www.aiimsexams.ac.in/',
    t:['NORCET 12: Stage-I on 10 April 2027 and Stage-II on 30 April 2027 as per the AIIMS calendar — verify on aiimsexams.ac.in','NORCET 12: AIIMS कैलेंडर के अनुसार चरण-I 10 अप्रैल 2027 और चरण-II 30 अप्रैल 2027 — aiimsexams.ac.in पर पुष्टि करें']},
   {isNew:true,date:'Dec 2026',link:'#t-ana2',
@@ -2074,6 +2082,7 @@ const IDX=[
   {l:['Tests','टेस्ट'],h:'#tests',c:['Page','पेज'],s:['test mock exam norcet timed टेस्ट मॉक']},
   {l:['Plans','प्लान'],h:'#plans',c:['Page','पेज'],s:['plan price buy unlock premium प्लान']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
+  {l:['Nursing calendar','नर्सिंग कैलेंडर'],h:'/calendar/',c:['Tool','टूल'],s:['calendar exam date dates norcet aiims schedule health day nurses day कैलेंडर परीक्षा तिथि']},
   {l:['Quick revision','क्विक रिवीज़न'],h:'/revision/',c:['Tool','टूल'],s:['revision flashcards abbreviations terms drugs antidotes रिवीज़न']},
   {l:['8-week study plan','8 सप्ताह की अध्ययन योजना'],h:'#study-plan',c:['Page','पेज'],s:['study plan schedule tips अध्ययन योजना']}
 ].map(x=>({...x,s:x.s.join(' ').toLowerCase()}));

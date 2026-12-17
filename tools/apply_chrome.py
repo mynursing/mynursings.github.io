@@ -18,7 +18,7 @@ def B(en, hi):
 NAV = [('/#home', 'Home', 'होम'), ('/#subjects', 'Subjects', 'विषय'), ('/#pdfs', 'PDF notes', 'PDF नोट्स'),
        ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Tests', 'टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
 MORE = [('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
-        ('/revision/', 'Revision', 'रिवीज़न'), ('/calculators/', 'Calculators', 'कैलकुलेटर'),
+        ('/revision/', 'Revision', 'रिवीज़न'), ('/calculators/', 'Calculators', 'कैलकुलेटर'), ('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर'),
         ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#about', 'About', 'परिचय')]
 LANG = ('<div class="lang" role="group" aria-label="Language">'
         '<button type="button" data-l="en" aria-pressed="false">EN</button>'
@@ -60,7 +60,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
           + LI('/notes/', 'All topics', 'सभी टॉपिक') + LI('/revision/', 'Revision', 'रिवीज़न') + '</ul></div>'
           '<div class="u"><h4>' + B('Practice', 'अभ्यास') + '</h4><ul>'
           + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Tests', 'टेस्ट') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
-          + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
+          + LI('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर') + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
           '<div class="u"><h4>' + B('Help', 'सहायता') + '</h4><ul>'
           + LI('/#plans', 'Plans', 'प्लान') + LI('/#about', 'About', 'परिचय')
           + '<li><a href="/contact.html">Contact</a></li><li><a href="/terms.html">Terms</a></li>'
@@ -122,7 +122,7 @@ def patch(path, kind):
 
 def main():
     os.chdir(ROOT)
-    pages = [('calculators/index.html', 'app'), ('revision/index.html', 'app')]
+    pages = [('calculators/index.html', 'app'), ('revision/index.html', 'app'), ('calendar/index.html', 'app')]
     pages += [(p, 'simple') for p in sorted(glob.glob('notes/*/index.html'))]
     pages += [('notes/index.html', 'simple')]
     pages += [(p, 'simple') for p in ('contact.html', 'terms.html', 'privacy.html', 'refund.html')]
