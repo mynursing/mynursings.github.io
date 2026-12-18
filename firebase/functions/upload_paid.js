@@ -58,10 +58,15 @@ async function call(url, opts, what) {
       'Saving questions for ' + t.id);
     // Storage object full/<subject>/<file>.pdf
     const name = 'full/' + bank.s + '/' + t.f;
-    await call(`${GCS_API}/upload/storage/v1/b/${encodeURIComponent(bucket)}/o?uploadType=media&name=${encodeURIComponent(name)}`,
-      {method: 'POST', headers: {...auth, 'Content-Type': 'application/pdf'}, body: fs.readFileSync(path.join(dir, 'full', t.f))},
-      'Uploading ' + t.f);
+    const pdf = path.join(dir, 'full', t.f);
     done++;
+    if (!fs.existsSync(pdf)) {   // a questions-only pack: keep the PDF already in Storage
+      console.log(`[${done}/${full.length}] uploaded ${t.id} - ${bank.qs.length} questions (PDF unchanged)`);
+      continue;
+    }
+    await call(`${GCS_API}/upload/storage/v1/b/${encodeURIComponent(bucket)}/o?uploadType=media&name=${encodeURIComponent(name)}`,
+      {method: 'POST', headers: {...auth, 'Content-Type': 'application/pdf'}, body: fs.readFileSync(pdf)},
+      'Uploading ' + t.f);
     console.log(`[${done}/${full.length}] uploaded ${t.id} - ${bank.qs.length} questions, ${t.f}`);
   }
   console.log('Done. All paid content is uploaded.');

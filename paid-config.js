@@ -18,6 +18,6 @@ window.MN_CONFIG = {
   REGION: 'asia-south1',     // where the payment functions run (Mumbai)
   PRICES: { subject: 99, mcq: 799, all: 4999 },  // rupees: subject = notes of one subject; mcq = MCQs and tests of one subject; all = everything
   DAYS: { subject: 365, mcq: 365, all: 365 },    // validity of each plan
-  FREE_TEST_SIZE: 20,        // free tests have this many questions
+  FREE_TEST_SIZE: 20,        // free mixed tests have this many questions (each chapter has 10 free questions)
   CONTACT_EMAIL: 'support@mynursings.in'          // shown on plan and account pages for payment help
 };
