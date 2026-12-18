@@ -752,7 +752,7 @@ footer a:hover{color:#fff}
 <section class="hero">
   <div class="wrap hwrap">
     <div>
-      <span class="eyebrow u"><i><span class="en">FREE</span><span class="hi" lang="hi">मुफ़्त</span></i><span><span class="en">10 free MCQs in every chapter, mixed tests and PDF previews</span><span class="hi" lang="hi">हर अध्याय के 10 मुफ़्त MCQ, मिक्स्ड टेस्ट और PDF प्रीव्यू</span></span></span>
+      <span class="eyebrow u"><i><span class="en">FREE</span><span class="hi" lang="hi">मुफ़्त</span></i><span><span class="en">10 free MCQs every day and PDF previews</span><span class="hi" lang="hi">रोज़ 10 मुफ़्त MCQ और PDF प्रीव्यू</span></span></span>
       <h1><span class="t"><span class="en">Learn Nursing.</span><span class="hi" lang="hi">नर्सिंग सीखें।</span></span><span class="t teal"><span class="en">Build Confidence.</span><span class="hi" lang="hi">आत्मविश्वास बढ़ाएँ।</span></span></h1>
       <p class="lead t"><span class="en">High-yield notes and MCQ practice for nursing students preparing for NORCET and other nursing officer and staff nurse exams.</span><span class="hi" lang="hi">NORCET और अन्य नर्सिंग ऑफ़िसर व स्टाफ़ नर्स परीक्षाओं की तैयारी कर रहे नर्सिंग छात्रों के लिए महत्वपूर्ण नोट्स और MCQ अभ्यास।</span></p>
 
@@ -1296,7 +1296,7 @@ footer a:hover{color:#fff}
 <div data-page="plans" hidden>
 <section class="ph band"><div class="wrap">
   <h1 class="t"><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></h1>
-  <p class="t"><span class="en">10 practice questions in every chapter, 20-question mixed tests and the first pages of every PDF stay free. A plan unlocks the complete notes, every question and the big timed tests.</span><span class="hi" lang="hi">हर अध्याय के 10 अभ्यास प्रश्न, 20 प्रश्न के मिक्स्ड टेस्ट और हर PDF के शुरुआती पेज मुफ़्त रहेंगे। प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टाइम्ड टेस्ट खुलते हैं।</span></p>
+  <p class="t"><span class="en">10 practice questions a day and the first pages of every PDF stay free. A plan unlocks the complete notes, every question and all timed tests.</span><span class="hi" lang="hi">रोज़ 10 अभ्यास प्रश्न और हर PDF के शुरुआती पेज मुफ़्त रहेंगे। प्लान से पूरे नोट्स, सभी प्रश्न और सभी टाइम्ड टेस्ट खुलते हैं।</span></p>
 </div></section>
 <section class="band"><div class="wrap" id="plansBox"></div></section>
 </div>
@@ -1606,7 +1606,13 @@ const COL={ana:'c-red',fon:'c-teal',msn:'c-blue',obg:'c-pink',ped:'c-amber',chn:
 const sic=(k,c)=>`<span class="ab ${c||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span>`;
 
 // ---- paid plans (paid.js) ----
-const FREE=(window.MN_CONFIG&&MN_CONFIG.FREE_TEST_SIZE)||20;
+const FREE=(window.MN_CONFIG&&MN_CONFIG.FREE_TEST_SIZE)||20;   // quick-test size
+// free daily allowance: students without a plan for a subject get DAYFREE questions a day in total (practice + topic quick tests)
+const DAYFREE=(window.MN_CONFIG&&MN_CONFIG.FREE_PER_DAY)||10;
+const dKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function freeUsed(){try{const o=JSON.parse(localStorage.getItem('np-free-day')||'{}');return o.d===dKey()?(o.n|0):0}catch(e){return 0}}
+function freeUse(n){try{localStorage.setItem('np-free-day',JSON.stringify({d:dKey(),n:freeUsed()+n}))}catch(e){}}
+const freeLeft=()=>Math.max(0,DAYFREE-freeUsed());
 const has=k=>!!(window.MN&&MN.has(k));
 const hasAll=()=>!!(window.MN&&MN.hasAll());
 const hasN=k=>!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k)));
@@ -1670,7 +1676,7 @@ function renderSubject(k){
 <div class="shd">${sic(k)}<div><h1 class="t">${T(v.n)}</h1></div></div></div>
 <img class="sart" src="img/subjects/${k}.svg" width="800" height="450" alt="${v.n[0]} illustration">
 <div class="shb"><p class="t">${T(v.t)}</p>
-<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise ${fmt(nq)} free questions`,`${fmt(nq)} मुफ़्त प्रश्नों का अभ्यास करें`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a test','टेस्ट दें'])}</a></div>${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
+<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise free · ${DAYFREE} a day`,`मुफ़्त अभ्यास · रोज़ ${DAYFREE} प्रश्न`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a test','टेस्ट दें'])}</a></div>${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
   $('subT').innerHTML=tps.length?tps.map(topicRow).join(''):`<p class="mut t">${T(['Topic PDFs for this subject are coming soon.','इस विषय के टॉपिक PDF जल्द आएँगे।'])}</p>`;
   $('subNH').hidden=!notes.length;
   $('subN').innerHTML=notes.map(noteCard).join('');
@@ -1682,9 +1688,9 @@ function renderTopic(id){
   const t=TP[id],v=S[t.s],n=tq(id).length,sib=st(t.s),i=sib.indexOf(t),prev=sib[i-1],next=sib[i+1];
   $('topH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / <a href="#subject-${t.s}">${T(v.sh)}</a></p>
 <h1 class="t">${T(t.t)}</h1>
-<p class="u">${T([`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T(hasN(t.s)?[`free: ${t.fq||n} questions`,`मुफ़्त: ${t.fq||n} प्रश्न`]:[`free: first ${t.pp||5} pages + ${t.fq||n} questions`,`मुफ़्त: पहले ${t.pp||5} पेज + ${t.fq||n} प्रश्न`])}`}</p>
+<p class="u">${T([`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T(hasN(t.s)?[`free: ${DAYFREE} questions a day`,`मुफ़्त: रोज़ ${DAYFREE} प्रश्न`]:[`free: first ${t.pp||5} pages + ${DAYFREE} questions a day`,`मुफ़्त: पहले ${t.pp||5} पेज + रोज़ ${DAYFREE} प्रश्न`])}`}</p>
 <div class="sbt u"><a class="btn b1" href="#read-${id}">${T(hasN(t.s)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
-  const q20=Math.min(FREE,n),nAll=nqT(id),fullOk=has(t.s)||nAll<=q20;
+  const q20=Math.min(has(t.s)?FREE:DAYFREE,n),nAll=nqT(id),fullOk=has(t.s)||nAll<=q20;
   $('topB').innerHTML=`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick test','क्विक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic test','पूरा टॉपिक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
 <div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
 }
@@ -1717,7 +1723,7 @@ function startP(s){
   const ks=s==='all'?KEYS:TP[s]?[TP[s].s]:S[s]?[s]:KEYS;
   if(needPaid(ks,()=>startP(s))){$('qc').innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
   const pool=(s==='all'?Q:TP[s]?tq(s):sq(s)).filter(q=>!q.dep);
-  P={s,deck:shuffle(pool).map(shq),i:0,c:0,w:0,ans:null};
+  P={s,deck:shuffle(pool).map(shq),i:0,c:0,w:0,ans:null,seen:{}};
   chips('pch',TP[s]?'':s,startP,TP[s]?`<button class="chip u" data-k="${s}" aria-pressed="true">${T(TP[s].t)}</button>`:'');
   renderP();
 }
@@ -1729,8 +1735,18 @@ function renderP(){
     box.innerHTML=`<div class="end"><p class="u mut">${T(['Set complete','सेट पूरा हुआ'])}</p><span class="big">${P.c}<small> / ${n}</small></span><p class="t">${T(msg)}</p><button class="btn b1 u nx" id="pAgain">${T(['Practise again','फिर से अभ्यास करें'])}</button>${(()=>{const s=P.s,k=TP[s]?TP[s].s:s;const ok=s==='all'?hasAll():has(k);return ok?'':`<p class="t" style="margin-top:18px">${T(['These were the free questions. Unlock every question with a plan.','ये मुफ़्त प्रश्न थे। प्लान से सभी प्रश्न अनलॉक करें।'])}</p>${lockB(s==='all'?'all':k,['Unlock all questions','सभी प्रश्न अनलॉक करें'])}`})()}</div>`;
     $('pAgain').onclick=()=>startP(P.s);return;
   }
+  const lk=q=>!has(q.s);
+  if(lk(P.deck[P.i])&&!P.seen[P.i]&&!freeLeft()){
+    const j=P.deck.findIndex((q,x)=>x>P.i&&!lk(q));
+    if(j>0){const tmp=P.deck[P.i];P.deck[P.i]=P.deck[j];P.deck[j]=tmp}
+    else{const s=P.s,k=TP[s]?TP[s].s:s;
+      box.innerHTML=`<div class="end"><p class="u mut">${T(['Daily free limit reached','आज की मुफ़्त सीमा पूरी'])}</p><span class="big">${DAYFREE}<small> / ${DAYFREE}</small></span><p class="t">${T([`You have used today's ${DAYFREE} free questions. Come back tomorrow for ${DAYFREE} more, or unlock every MCQ and test with a plan.`,`आपने आज के ${DAYFREE} मुफ़्त प्रश्न पूरे कर लिए। कल ${DAYFREE} और प्रश्न मिलेंगे, या प्लान से सभी MCQ और टेस्ट अनलॉक करें।`])}</p>${lockB(s==='all'?'all':k,['Unlock all MCQs','सभी MCQ अनलॉक करें'],'day')}</div>`;
+      return}
+  }
   const q=P.deck[P.i];
-  box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${fmt(P.i+1)} of ${fmt(n)}`,`प्रश्न ${fmt(P.i+1)} / ${fmt(n)}`])}</span><span class="tag u">${qtag(q)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div>${qh(q)}<div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
+  if(lk(q)&&!P.seen[P.i]){P.seen[P.i]=1;freeUse(1)}
+  const fl=lk(q)?`<p class="u mut" style="font-size:13px;margin:-4px 0 8px">${T([`Free today: ${freeLeft()} of ${DAYFREE} left`,`आज मुफ़्त: ${DAYFREE} में से ${freeLeft()} बाकी`])}</p>`:'';
+  box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${fmt(P.i+1)} of ${fmt(n)}`,`प्रश्न ${fmt(P.i+1)} / ${fmt(n)}`])}</span><span class="tag u">${qtag(q)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div>${fl}${qh(q)}<div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
   $('pOpts').onclick=e=>{
     const b=e.target.closest('.opt');if(!b||P.ans!==null)return;
     const k=+b.dataset.i;P.ans=k;const right=k===q.a;right?P.c++:P.w++;
@@ -1817,10 +1833,10 @@ const tests=makeRunner($('tc'),box=>{
 <p class="lbl u">${T(['Questions from','प्रश्न किससे'])}</p>
 <div class="chips" id="tS">${['all',...KEYS].filter(k=>k==='all'||sq(k).length>=20).map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===TSUB}">${T(k==='all'?['All subjects','सभी विषय']:S[k].sh)}</button>`).join('')}</div>
 <label class="tg"><input type="checkbox" id="tNeg"${TNEG?' checked':''}><span class="t">${T(['Negative marking: −⅓ mark per wrong answer','नेगेटिव मार्किंग: हर गलत उत्तर पर −⅓ अंक'])}</span></label>
-<div class="tl">${SIZES.map(([n,l])=>{const ok=p>=n,lk=n>FREE&&!okMix;return `<div class="tcard"><span class="ab">${n}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${n} questions · ${mins(n)} minutes`,`${n} प्रश्न · ${mins(n)} मिनट`])}${n<=FREE&&!okMix?` · ${T(['Free','मुफ़्त'])}`:''}</p></div>${lk?lockB(TSUB==='all'?'all':TSUB):`<button class="btn b1 u" data-mix="${n}"${ok?'':' disabled'}>${T(ok?['Start','शुरू करें']:[`Only ${p} questions`,`सिर्फ़ ${p} प्रश्न`])}</button>`}</div>`}).join('')}</div>
+<div class="tl">${SIZES.map(([n,l])=>{const ok=p>=n,lk=!okMix;return `<div class="tcard"><span class="ab">${n}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${n} questions · ${mins(n)} minutes`,`${n} प्रश्न · ${mins(n)} मिनट`])}</p></div>${lk?lockB(TSUB==='all'?'all':TSUB):`<button class="btn b1 u" data-mix="${n}"${ok?'':' disabled'}>${T(ok?['Start','शुरू करें']:[`Only ${p} questions`,`सिर्फ़ ${p} प्रश्न`])}</button>`}</div>`}).join('')}</div>
 <p class="mut t" style="margin-top:14px">${T([`${fmt(p)} questions in this pool, picked at random each time. Time follows the NORCET pace of 0.9 minutes per question.`,`इस पूल में ${fmt(p)} प्रश्न, हर बार रैंडम चुने जाते हैं। समय NORCET की गति पर: हर प्रश्न के लिए 0.9 मिनट।`])}</p>
 <h2 class="t" style="margin-top:36px">${T(['Topic tests','टॉपिक टेस्ट'])}</h2>
-${PK.map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{const n=nqT(t.id),lk=!has(k)&&n>Math.min(FREE,tq(t.id).length);return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T([`${FREE} questions`,`${FREE} प्रश्न`])}</a>${lk?`<button class="btn b1" data-unlock="${k}">🔒 ${T([`All ${n}`,`सभी ${n}`])}</button>`:`<a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a>`}</div></div>`}).join('')}</div>`).join('')}`;
+${PK.map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{const n=nqT(t.id),lk=!has(k)&&n>Math.min(FREE,tq(t.id).length);return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T(has(k)?[`${FREE} questions`,`${FREE} प्रश्न`]:[`${DAYFREE} free`,`${DAYFREE} मुफ़्त`])}</a>${lk?`<button class="btn b1" data-unlock="${k}">🔒 ${T([`All ${n}`,`सभी ${n}`])}</button>`:`<a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a>`}</div></div>`}).join('')}</div>`).join('')}`;
   box.querySelector('#tS').onclick=e=>{const b=e.target.closest('button');if(b){TSUB=b.dataset.k;tests.render()}};
   box.querySelector('#tNeg').onchange=e=>{TNEG=e.target.checked};
   box.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{
@@ -1833,7 +1849,10 @@ function startTopicTest(id,size){
   const t=TP[id];
   if(size==='all'&&nqT(id)>Math.min(FREE,tq(id).length)&&!has(t.s)){if(window.MN)MN.paywall(t.s);return}
   if(needPaid([t.s],()=>startTopicTest(id,size)))return;
-  const all=tq(id),qs=size==='all'?all:shuffle(all.filter(q=>!q.dep)).slice(0,FREE);
+  const paid=has(t.s),left=freeLeft();
+  if(!paid&&size!=='all'&&!left){tests.R.st='idle';tests.render();if(window.MN)MN.paywall(t.s,'day');return}
+  const all=tq(id),qs=size==='all'?all:shuffle(all.filter(q=>!q.dep)).slice(0,paid?FREE:Math.min(DAYFREE,left));
+  if(!paid&&size!=='all')freeUse(qs.length);
   tests.start(qs,mins(qs.length),TNEG,[`${t.t[0]} · ${size==='all'?'Full test':'Quick test'}`,`${t.t[1]} · ${size==='all'?'पूरा टेस्ट':'क्विक टेस्ट'}`]);
 }
 
@@ -2085,7 +2104,7 @@ $('cQ').innerHTML=T([`${fmt(TOTQ)} questions with answers`,`${fmt(TOTQ)} प्�
 function renderMockGrid(){
   const ok=hasAll();
   $('mockGrid').innerHTML=SIZES.filter(([n])=>n===20||n===50||n===200).map(([n,l])=>{
-    const free=n<=FREE;
+    const free=false;
     const tag=free?`<span class="tag free u">${T(['Free','मुफ़्त'])}</span>`:ok?`<span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg>${T(['Unlocked','अनलॉक'])}</span>`:`<span class="tag pro u"><svg class="ico"><use href="#i-lock"/></svg>${T(['With plan','प्लान के साथ'])}</span>`;
     return `<div class="mock">${tag}<h3 class="t">${T(l)}</h3><p class="meta u"><span><svg class="ico"><use href="#i-list"/></svg>${T([`${n} Questions`,`${n} प्रश्न`])}</span><span><svg class="ico"><use href="#i-clock"/></svg>${T([`${mins(n)} Min`,`${mins(n)} मिनट`])}</span></p><a class="btn btn-blue btn-sm u" href="#test-mix-${n}">${T(['Start Test','टेस्ट शुरू करें'])}<svg class="ico"><use href="#i-arrow"/></svg></a></div>`;
   }).join('');
@@ -2095,7 +2114,7 @@ renderMockGrid();
 function startMix(n){
   const sz=SIZES.find(s=>s[0]===n);if(!sz)return;
   TSUB='all';
-  if(n>FREE&&!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
+  if(!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
   if(needPaid(KEYS,()=>{if(tests.R.st!=='run')startMix(n)}))return;
   const p=pool();if(p.length<n){tests.R.st='idle';tests.render();return}
   tests.start(shuffle(p).slice(0,n),mins(n),TNEG,[`${sz[1][0]} · All subjects`,`${sz[1][1]} · सभी विषय`]);
