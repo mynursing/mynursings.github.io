@@ -322,6 +322,11 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .cnt{margin-top:auto;font-weight:600;color:var(--blue);font-size:13.5px}
 .crumb{font-size:14px;color:#cfe0ff;margin:0 0 14px}
 .shd{display:flex;gap:16px;align-items:center}
+.shero{display:grid;gap:18px 40px;grid-template-areas:'h' 'a' 'b';align-items:center}
+.shh{grid-area:h}.shb{grid-area:b}.shb>p.t{margin-top:0}
+.sart{grid-area:a;display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:22px;background:#fff;box-shadow:0 18px 44px rgba(3,14,45,.35);border:3px solid rgba(255,255,255,.85)}
+@media(min-width:880px){.shero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:'h a' 'b a'}.sart{max-width:460px;justify-self:end}}
+.sc .scart{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;margin:-20px -20px 4px;border-radius:17px 17px 0 0;background:#f4f7fc}
 .shd .ab{width:64px;height:64px;background:#fff;color:var(--navy)}
 .shd .ab .ico{width:32px;height:32px}
 #subH>p.t,#topH>p{margin-top:12px}
@@ -1652,7 +1657,7 @@ $('qdTag').innerHTML=qtag(qd);$('qdTag').classList.add(COL[qd.s]||'c-blue');$('q
 $('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd)});
 
 // Subject cards
-const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}">${sic(k,COL[k])}<h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
+const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}"><img class="scart" src="img/subjects/${k}.svg" width="800" height="450" alt="" loading="lazy"><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
 $('sg').innerHTML=cards;
 $('sgHome').innerHTML=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="subj" href="#subject-${k}"><span class="ic ${COL[k]||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span><span><span class="t">${T(v.n)}</span><small class="u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</small></span></a>`}).join('');
 
@@ -1661,10 +1666,11 @@ const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidde
 function renderSubject(k){
   if(needPaid([k],()=>{if(location.hash==='#subject-'+k)renderSubject(k)}))return renderSubject(k);
   const v=S[k],tps=st(k),nq=sq(k).length,i=KEYS.indexOf(k),prev=KEYS[(i+KEYS.length-1)%KEYS.length],next=KEYS[(i+1)%KEYS.length],notes=N.filter(x=>x[0]===k);
-  $('subH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / ${T(v.sh)}</p>
-<div class="shd">${sic(k)}<div><h1 class="t">${T(v.n)}</h1></div></div>
-<p class="t">${T(v.t)}</p>
-<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise ${fmt(nq)} free questions`,`${fmt(nq)} मुफ़्त प्रश्नों का अभ्यास करें`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a test','टेस्ट दें'])}</a></div>${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}`;
+  $('subH').innerHTML=`<div class="shero"><div class="shh"><p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / ${T(v.sh)}</p>
+<div class="shd">${sic(k)}<div><h1 class="t">${T(v.n)}</h1></div></div></div>
+<img class="sart" src="img/subjects/${k}.svg" width="800" height="450" alt="${v.n[0]} illustration">
+<div class="shb"><p class="t">${T(v.t)}</p>
+<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise ${fmt(nq)} free questions`,`${fmt(nq)} मुफ़्त प्रश्नों का अभ्यास करें`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a test','टेस्ट दें'])}</a></div>${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
   $('subT').innerHTML=tps.length?tps.map(topicRow).join(''):`<p class="mut t">${T(['Topic PDFs for this subject are coming soon.','इस विषय के टॉपिक PDF जल्द आएँगे।'])}</p>`;
   $('subNH').hidden=!notes.length;
   $('subN').innerHTML=notes.map(noteCard).join('');
