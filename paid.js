@@ -279,16 +279,19 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
   /* ---------------- paywall, plans page, account ---------------- */
   function paywall(k, what) {
     const sub = S[k];
-    const notes = what === 'notes';
+    const notes = what === 'notes', dayUp = what === 'day';
     const why = notes
       ? ['The complete PDF notes of a subject come with the subject notes pass. The all-access pass includes the notes of every subject, every MCQ and all tests. The first pages of every PDF stay free.',
         'किसी विषय के पूरे PDF नोट्स विषय नोट्स पास में मिलते हैं। ऑल-एक्सेस पास में हर विषय के नोट्स, सभी MCQ और सभी टेस्ट शामिल हैं। हर PDF के पहले पेज मुफ़्त हैं।']
-      : ['Every MCQ of a subject, its full topic tests and 50/100/200-question tests come with the subject MCQ pass. The all-access pass includes every subject, all notes and all tests. 10 practice questions in every chapter and 20-question mixed tests stay free.',
-        'किसी विषय के सभी MCQ, पूरे टॉपिक टेस्ट और 50/100/200 प्रश्न के टेस्ट विषय MCQ पास में मिलते हैं। ऑल-एक्सेस पास में हर विषय, सभी नोट्स और सभी टेस्ट शामिल हैं। हर अध्याय के 10 अभ्यास प्रश्न और 20 प्रश्न के मिक्स्ड टेस्ट मुफ़्त रहेंगे।'];
+      : dayUp
+      ? [`You have used today's ${C.FREE_PER_DAY || 10} free questions. Come back tomorrow for more, or unlock every MCQ of a subject (with its tests) with the subject MCQ pass. The all-access pass includes every subject, all notes and all tests.`,
+        `आपने आज के ${C.FREE_PER_DAY || 10} मुफ़्त प्रश्न पूरे कर लिए। कल और प्रश्न मिलेंगे, या विषय MCQ पास से उस विषय के सभी MCQ और टेस्ट अनलॉक करें। ऑल-एक्सेस पास में हर विषय, सभी नोट्स और सभी टेस्ट शामिल हैं।`]
+      : ['Every MCQ of a subject, its topic tests and 20/50/100/200-question tests come with the subject MCQ pass. The all-access pass includes every subject, all notes and all tests. 10 practice questions a day stay free.',
+        'किसी विषय के सभी MCQ, टॉपिक टेस्ट और 20/50/100/200 प्रश्न के टेस्ट विषय MCQ पास में मिलते हैं। ऑल-एक्सेस पास में हर विषय, सभी नोट्स और सभी टेस्ट शामिल हैं। रोज़ 10 अभ्यास प्रश्न मुफ़्त रहेंगे।'];
     const subBtn = !sub ? '' : notes
       ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} notes · ₹${R(PR.subject)}/year`, `${sub.n[1]} नोट्स · ₹${R(PR.subject)}/वर्ष`])}</button>`
       : `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="mcq:${k}">${L([`${sub.n[0]} MCQs · ₹${R(PR.mcq)}/year`, `${sub.n[1]} MCQ · ₹${R(PR.mcq)}/वर्ष`])}</button>`;
-    show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : ['Unlock all MCQs and tests', 'सभी MCQ और टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
+    show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and tests', 'सभी MCQ और टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
 ${subBtn}
 <button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
 <p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans', 'प्लान की तुलना करें'])}</a></p>`)
@@ -303,19 +306,19 @@ ${subBtn}
 <div class="mnplans">
  <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
   <div class="mnprice">₹${R(PR.all)}<small> / ${L(['year', 'वर्ष'])}</small></div>
-  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['50, 100 and 200-question timed tests', '50, 100 और 200 प्रश्न के टाइम्ड टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['20, 50, 100 and 200-question timed tests', '20, 50, 100 और 200 प्रश्न के टाइम्ड टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
  <div class="mnplan"><h3 class="t">${L(['Single subject', 'एक विषय'])}</h3>
   <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
   <div class="mnchips u">${Object.keys(S).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
   ${[['sub', ['Notes pass', 'नोट्स पास'], PR.subject, [['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']], notesUntil(pickSub), hasNotes(pickSub)],
-     ['mcq', ['MCQ pass', 'MCQ पास'], PR.mcq, [['Every MCQ of this subject, chapter-wise', 'इस विषय के सभी MCQ, अध्यायवार'], ['Full topic tests and 50/100/200-question tests of this subject', 'इस विषय के पूरे टॉपिक टेस्ट और 50/100/200 प्रश्न के टेस्ट']], mcqUntil(pickSub), has(pickSub)]]
+     ['mcq', ['MCQ pass', 'MCQ पास'], PR.mcq, [['Every MCQ of this subject, chapter-wise', 'इस विषय के सभी MCQ, अध्यायवार'], ['Topic tests and 20/50/100/200-question tests of this subject', 'इस विषय के टॉपिक टेस्ट और 20/50/100/200 प्रश्न के टेस्ट']], mcqUntil(pickSub), has(pickSub)]]
     .map(([c, nm, price, items, until, ok]) => `<div class="mnopt"><h4 class="t">${L(nm)}</h4>
   <div class="mnprice">₹${R(price)}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'mcq' ? 'b1' : 'b3'} u" data-buy="${c}:${pickSub}">${L(ok ? [`Extend ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'} by 1 year`, `${S[pickSub].sh[1]} ${nm[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'}`, `${S[pickSub].sh[1]} ${nm[1]} खरीदें`])}</button>`}</div>`).join('')}</div>
 </div>
-<div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[['10 practice questions in every chapter', 'हर अध्याय में 10 अभ्यास प्रश्न'], [`${C.FREE_TEST_SIZE || 20}-question mixed tests`, `${C.FREE_TEST_SIZE || 20} प्रश्न के मिक्स्ड टेस्ट`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
+<div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
 <p class="mnsmall t">${L(['One-time payment through Razorpay (UPI, cards, net banking). Plans do not renew automatically. Prices include applicable taxes.', 'Razorpay से एक बार का भुगतान (UPI, कार्ड, नेट बैंकिंग)। प्लान अपने-आप रिन्यू नहीं होते। कीमतों में लागू कर शामिल हैं।'])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
     el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {pickSub = b.dataset.sub; renderPlans(el)});
