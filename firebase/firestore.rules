@@ -19,7 +19,7 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // full question banks: only students with a valid plan for that subject
+    // full question banks: all-access, or an older subject pass (bought before notes-only passes)
     match /banks/{topic} {
       allow read: if request.auth != null
                   && exists(/databases/$(database)/documents/users/$(request.auth.uid))

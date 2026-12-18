@@ -43,7 +43,7 @@ gcloud config set project "$PROJECT" >/dev/null 2>&1 || true
 say "1/2  Uploading the new paid notes and questions from $(basename "$ZIP")"
 node functions/upload_paid.js "$DIR" "$PROJECT" "$BUCKET"
 
-say "2/2  Updating the payment functions (new subject passes)"
+say "2/2  Updating the payment functions, prices and access rules"
 command -v firebase >/dev/null || npm install -g firebase-tools@latest --no-audit --no-fund --loglevel=error >/dev/null
 if ! firebase projects:list >/dev/null 2>&1; then
   warn "Open the link below, sign in with the SAME Google account as your Firebase project,"
@@ -51,5 +51,5 @@ if ! firebase projects:list >/dev/null 2>&1; then
   firebase login --no-localhost
 fi
 (cd functions && npm install --no-audit --no-fund --loglevel=error)
-firebase deploy --only functions --force --project "$PROJECT"
+firebase deploy --only functions,storage,firestore:rules --force --project "$PROJECT"
 ok "Done. The new notes are unlocked for students with a valid plan."
