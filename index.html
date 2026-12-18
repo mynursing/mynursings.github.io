@@ -1935,10 +1935,10 @@ async function openReader(id){
   rdMsg(T(['Loading reader…','रीडर लोड हो रहा है…']));
   try{
     const lib=await loadPdfJs();if(ld!==RD.ld)return;
-    const full=has(t.s);RD.full=full;
+    let full=has(t.s),fb=false;RD.full=full;
     const opts={standardFontDataUrl:PJS('standard_fonts/')};if(RDWK)opts.worker=RDWK;
-    if(full){rdMsg(T(['Loading full notes…','पूरे नोट्स लोड हो रहे हैं…']));opts.data=await MN.fullPdf(t);if(ld!==RD.ld)return}
-    else opts.url='preview/'+t.f;
+    if(full){rdMsg(T(['Loading full notes…','पूरे नोट्स लोड हो रहे हैं…']));try{opts.data=await MN.fullPdf(t)}catch(e){full=false;fb=true;RD.full=false}if(ld!==RD.ld)return}
+    if(!full)opts.url='preview/'+t.f;
     const task=lib.getDocument(opts);rdMsg(T(['Opening PDF…','PDF खुल रहा है…']));
     task.onProgress=e=>{if(e.total&&ld===RD.ld){const pc=Math.min(100,Math.round(e.loaded/e.total*100));$('rdProg').style.width=pc+'%';if(!RD.doc)rdMsg(T([`Loading PDF… ${pc}%`,`PDF लोड हो रहा है… ${pc}%`]))}};
     RD.task=task;const doc=await task.promise;if(ld!==RD.ld){doc.destroy();return}
@@ -1948,12 +1948,14 @@ async function openReader(id){
     RD.pages=Array.from({length:doc.numPages},(_,i)=>{const el=document.createElement('div');el.className='rdp';el.dataset.n=i+1;el.innerHTML=`<span class="rdn">${i+1}</span>`;box.appendChild(el);return {n:i+1,el,cv:null,done:false,task:null,r:0}});
     RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting){p.vis=true;rdQueue(p)}else{p.vis=false;RD.q.delete(p);rdFree(p)}}),{root:$('rdV'),rootMargin:'100% 0px'});
     RD.pages.forEach(p=>RD.io.observe(p.el));
-    if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'])}`;box.appendChild(end)}
+    if(!full&&fb){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Preview: first ${doc.numPages} of ${t.pg} pages`,`प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['The complete notes for this chapter are being added to your plan. Please check again a little later.','इस अध्याय के पूरे नोट्स आपके प्लान में जोड़े जा रहे हैं। कृपया थोड़ी देर बाद फिर देखें।'])}</p>`;box.appendChild(end)}
+    else if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'])}`;box.appendChild(end)}
     let start=1;try{start=+localStorage.getItem('np-read-'+id)||1}catch(e){}
     start=Math.min(Math.max(1,start),doc.numPages);
     rdLayout(start);rdProgress();
     doc.getDownloadInfo().then(()=>{if(ld===RD.ld)$('rdProg').style.width='0'}).catch(()=>{});
-    if(start>1)rdToast(document.documentElement.dataset.lang==='hi'?`पेज ${start} से फिर शुरू`:`Resumed at page ${start}`);
+    if(fb)rdToast(document.documentElement.dataset.lang==='hi'?'पूरे नोट्स जल्द आ रहे हैं — अभी प्रीव्यू दिख रहा है':'Full notes coming soon — showing the preview for now');
+    else if(start>1)rdToast(document.documentElement.dataset.lang==='hi'?`पेज ${start} से फिर शुरू`:`Resumed at page ${start}`);
   }catch(e){
     if(ld!==RD.ld)return;
     rdMsg(T(['Could not open this PDF. Please check your internet connection and try again.','PDF नहीं खुल सका। कृपया इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।'])+`<p><button type="button" class="btn b2" onclick="location.reload()">${T(['Try again','फिर से कोशिश करें'])}</button></p>`);
