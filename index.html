@@ -1600,10 +1600,11 @@ const sic=(k,c)=>`<span class="ab ${c||''}"><svg class="ico"><use href="#${ICON[
 const FREE=(window.MN_CONFIG&&MN_CONFIG.FREE_TEST_SIZE)||20;
 const has=k=>!!(window.MN&&MN.has(k));
 const hasAll=()=>!!(window.MN&&MN.hasAll());
+const hasN=k=>!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k)));
 const nqT=id=>Math.max(TP[id].nq||0,tq(id).length);
 const totS=k=>st(k).reduce((a,t)=>a+(t.nq||tq(t.id).length),0),TOTQ=TOPICS.reduce((a,t)=>a+(t.nq||0),0);
 const nqS=k=>st(k).reduce((a,t)=>a+nqT(t.id),0)+Q.filter(q=>q.s===k&&!q.t).length;
-const lockB=(k,l)=>`<button class="btn b1 u" data-unlock="${k}">🔒 ${T(l||['Unlock','अनलॉक करें'])}</button>`;
+const lockB=(k,l,w)=>`<button class="btn b1 u" data-unlock="${k}"${w?` data-what="${w}"`:''}>🔒 ${T(l||['Unlock','अनलॉक करें'])}</button>`;
 const PL={};
 async function loadPaid(keys){
   if(!window.MN)return;
@@ -1618,7 +1619,7 @@ function needPaid(keys,again){
   const ks=keys.filter(k=>has(k)&&!PL[k]);if(!ks.length)return false;
   ks.forEach(k=>PL[k]=1);loadPaid(ks).catch(e=>console.error(e)).finally(again);return true;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-unlock]');if(b&&window.MN){e.preventDefault();MN.paywall(b.dataset.unlock)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-unlock]');if(b&&window.MN){e.preventDefault();MN.paywall(b.dataset.unlock,b.dataset.what)}});
 
 function setLang(l){
   const r=document.documentElement;r.dataset.lang=l;r.lang=l==='hi'?'hi':'en';
@@ -1671,8 +1672,8 @@ function renderTopic(id){
   const t=TP[id],v=S[t.s],n=tq(id).length,sib=st(t.s),i=sib.indexOf(t),prev=sib[i-1],next=sib[i+1];
   $('topH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / <a href="#subject-${t.s}">${T(v.sh)}</a></p>
 <h1 class="t">${T(t.t)}</h1>
-<p class="u">${T([`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T([`free: first ${t.pp||5} pages + ${t.fq||n} questions`,`मुफ़्त: पहले ${t.pp||5} पेज + ${t.fq||n} प्रश्न`])}`}</p>
-<div class="sbt u"><a class="btn b1" href="#read-${id}">${T(has(t.s)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
+<p class="u">${T([`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T(hasN(t.s)?[`free: ${t.fq||n} questions`,`मुफ़्त: ${t.fq||n} प्रश्न`]:[`free: first ${t.pp||5} pages + ${t.fq||n} questions`,`मुफ़्त: पहले ${t.pp||5} पेज + ${t.fq||n} प्रश्न`])}`}</p>
+<div class="sbt u"><a class="btn b1" href="#read-${id}">${T(hasN(t.s)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
   const q20=Math.min(FREE,n),nAll=nqT(id),fullOk=has(t.s)||nAll<=q20;
   $('topB').innerHTML=`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick test','क्विक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic test','पूरा टॉपिक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
 <div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
@@ -1682,7 +1683,7 @@ function renderTopic(id){
 const PK=KEYS.filter(k=>st(k).length);
 $('pdfJump').innerHTML=PK.map(k=>`<button class="chip u" data-k="${k}">${T(S[k].sh)}</button>`).join('');
 $('pdfJump').onclick=e=>{const b=e.target.closest('button');if(b)$('pg-'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})};
-function renderPdfs(){$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T([`${p.pg} pages · ${nqT(p.id)} MCQs`,`${p.pg} पेज · ${nqT(p.id)} MCQ`])}${has(k)?'':` · ${T([`free preview: ${p.pp||5} pages`,`मुफ़्त प्रीव्यू: ${p.pp||5} पेज`])}`}</p></div><div class="pbt u"><a class="btn b1" href="#read-${p.id}">${T(has(k)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b3" href="#t-${p.id}">${T(['Topic page & tests','टॉपिक पेज एवं टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');}
+function renderPdfs(){$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T([`${p.pg} pages · ${nqT(p.id)} MCQs`,`${p.pg} पेज · ${nqT(p.id)} MCQ`])}${hasN(k)?'':` · ${T([`free preview: ${p.pp||5} pages`,`मुफ़्त प्रीव्यू: ${p.pp||5} पेज`])}`}</p></div><div class="pbt u"><a class="btn b1" href="#read-${p.id}">${T(hasN(k)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b3" href="#t-${p.id}">${T(['Topic page & tests','टॉपिक पेज एवं टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');}
 renderPdfs();
 
 // Web notes
@@ -1935,7 +1936,7 @@ async function openReader(id){
   rdMsg(T(['Loading reader…','रीडर लोड हो रहा है…']));
   try{
     const lib=await loadPdfJs();if(ld!==RD.ld)return;
-    let full=has(t.s),fb=false;RD.full=full;
+    let full=hasN(t.s),fb=false;RD.full=full;
     const opts={standardFontDataUrl:PJS('standard_fonts/')};if(RDWK)opts.worker=RDWK;
     if(full){rdMsg(T(['Loading full notes…','पूरे नोट्स लोड हो रहे हैं…']));try{opts.data=await MN.fullPdf(t)}catch(e){full=false;fb=true;RD.full=false}if(ld!==RD.ld)return}
     if(!full)opts.url='preview/'+t.f;
@@ -1949,7 +1950,7 @@ async function openReader(id){
     RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting){p.vis=true;rdQueue(p)}else{p.vis=false;RD.q.delete(p);rdFree(p)}}),{root:$('rdV'),rootMargin:'100% 0px'});
     RD.pages.forEach(p=>RD.io.observe(p.el));
     if(!full&&fb){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Preview: first ${doc.numPages} of ${t.pg} pages`,`प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['The complete notes for this chapter are being added to your plan. Please check again a little later.','इस अध्याय के पूरे नोट्स आपके प्लान में जोड़े जा रहे हैं। कृपया थोड़ी देर बाद फिर देखें।'])}</p>`;box.appendChild(end)}
-    else if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'])}`;box.appendChild(end)}
+    else if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'],'notes')}`;box.appendChild(end)}
     let start=1;try{start=+localStorage.getItem('np-read-'+id)||1}catch(e){}
     start=Math.min(Math.max(1,start),doc.numPages);
     rdLayout(start);rdProgress();
@@ -1973,7 +1974,7 @@ $('rdV').addEventListener('scroll',()=>{if(!rdRaf)rdRaf=requestAnimationFrame(()
 $('rdPg').addEventListener('change',e=>rdGo(+e.target.value,true));
 $('rdCh').onclick=()=>rdChOpen($('rdChP').hidden);$('rdChX').onclick=()=>rdChOpen(false);$('rdScrim').onclick=()=>rdChOpen(false);
 $('rdChL').onclick=e=>{const b=e.target.closest('button');if(!b||!RD.doc)return;const p=+b.dataset.p;
-  if(p>RD.doc.numPages){rdChOpen(false);const t=TP[RD.id];rdToast(document.documentElement.dataset.lang==='hi'?'यह अध्याय पूरे नोट्स में है':'This chapter is in the full notes');if(t&&window.MN)setTimeout(()=>MN.paywall(t.s),700);return}
+  if(p>RD.doc.numPages){rdChOpen(false);const t=TP[RD.id];rdToast(document.documentElement.dataset.lang==='hi'?'यह अध्याय पूरे नोट्स में है':'This chapter is in the full notes');if(t&&window.MN)setTimeout(()=>MN.paywall(t.s,'notes'),700);return}
   rdChOpen(false);rdGo(p,false)};
 $('rdPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();rdGo(+e.target.value,true)}});
 $('rdIn').onclick=()=>{const i=ZOOMS.indexOf(RD.zoom);if(i<ZOOMS.length-1){RD.zoom=ZOOMS[i+1];rdLayout(RD.cur)}};
@@ -2193,7 +2194,7 @@ if(window.MN){
   MN.init({S,TOPICS});
   MN.onChange(()=>{
     renderPdfs();renderMockGrid();if(tests.R.st==='idle')tests.render();
-    if(RD.id&&TP[RD.id]&&RD.full!==has(TP[RD.id].s)){const id=RD.id;closeReader();openReader(id)}
+    if(RD.id&&TP[RD.id]&&RD.full!==hasN(TP[RD.id].s)){const id=RD.id;closeReader();openReader(id)}
     const h=location.hash.slice(1);
     if(/^(subject-|t-|plans|account)/.test(h))route();
     else if(h.startsWith('practice')||(!h&&P.i===0))startP(P.s);

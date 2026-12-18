@@ -5,19 +5,24 @@
   const C = window.MN_CONFIG || {};
   const DEMO = !(C.FIREBASE && C.FIREBASE.apiKey);
   const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
-  const PR = C.PRICES || {subject: 99, all: 799};
+  const PR = C.PRICES || {subject: 99, all: 4999};
+  const R = n => Number(n).toLocaleString('en-IN');
   const L = a => typeof a === 'string' ? a : a[0] === a[1] ? a[0] : `<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const day = ms => new Date(ms).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
   const ls = {get(k) {try {return localStorage.getItem(k)} catch (e) {return null}}, set(k, v) {try {localStorage.setItem(k, v)} catch (e) {}}, del(k) {try {localStorage.removeItem(k)} catch (e) {}}};
 
-  let S = {}, TOPICS = [], user = null, plans = {all: 0, subjects: {}}, fb = null, watching = false, after = null;
+  let S = {}, TOPICS = [], user = null, plans = {all: 0, subjects: {}, notes: {}}, fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
   let readyDone;
   const ready = new Promise(r => readyDone = r);
 
+  // has(k): MCQs and tests of subject k (all-access, or an older subject pass that included MCQs)
+  // hasNotes(k): complete PDF notes of subject k (also the new notes-only subject pass)
   const has = k => plans.all > Date.now() || (plans.subjects[k] || 0) > Date.now();
+  const hasNotes = k => has(k) || ((plans.notes || {})[k] || 0) > Date.now();
   const hasAll = () => plans.all > Date.now();
+  const subUntil = k => Math.max(plans.subjects[k] || 0, (plans.notes || {})[k] || 0);
   function notify() {renderHeader(); listeners.forEach(f => {try {f()} catch (e) {console.error(e)}})}
 
   /* ---------------- Firebase ---------------- */
@@ -31,13 +36,14 @@
     return fb;
   }
   async function loadPlans() {
-    if (!user) {plans = {all: 0, subjects: {}}; return}
-    if (DEMO) {plans = JSON.parse(ls.get('mn-demo-plans') || '{"all":0,"subjects":{}}'); return}
+    if (!user) {plans = {all: 0, subjects: {}, notes: {}}; return}
+    if (DEMO) {plans = Object.assign({all: 0, subjects: {}, notes: {}}, JSON.parse(ls.get('mn-demo-plans') || '{}')); return}
     const f = await firebase();
     const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'users', user.uid));
     const d = snap.exists() ? snap.data() : {};
     const ms = t => t && t.toMillis ? t.toMillis() : 0;
-    plans = {all: ms(d.all), subjects: Object.fromEntries(Object.entries(d.subjects || {}).map(([k, v]) => [k, ms(v)]))};
+    const map = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, ms(v)]));
+    plans = {all: ms(d.all), subjects: map(d.subjects), notes: map(d.notes)};
   }
   async function watchAuth() {
     if (watching) return ready;
@@ -259,19 +265,23 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
     } catch (e) {console.error(e); msg([e.message || 'Could not start the payment. Please try again.', 'भुगतान शुरू नहीं हो सका। फिर कोशिश करें।'], 'mnerr')}
   }
   function paid(code) {
-    const until = code === 'all' ? plans.all : plans.subjects[code.slice(4)];
+    const until = code === 'all' ? plans.all : subUntil(code.slice(4));
     show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L([`${planName(code)[0]} is active until ${day(until)}.`, `${planName(code)[1]} ${day(until)} तक सक्रिय है।`])}</p>
 <button class="btn b1 u" style="width:100%" onclick="this.closest('dialog').close()">${L(['Continue', 'आगे बढ़ें'])}</button>`);
   }
 
   /* ---------------- paywall, plans page, account ---------------- */
-  function paywall(k) {
+  function paywall(k, what) {
     const sub = S[k];
-    const why = ['Full topic tests, 50/100/200-question tests, every question and the complete PDF notes are part of a plan. 20-question tests and the first pages of every PDF stay free.',
-      'पूरे टॉपिक टेस्ट, 50/100/200 प्रश्न के टेस्ट, सभी प्रश्न और पूरे PDF नोट्स प्लान में हैं। 20 प्रश्न के टेस्ट और हर PDF के पहले पेज मुफ़्त हैं।'];
-    show(`<h2 class="t">${L(['Unlock with a plan', 'प्लान से अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
-${sub ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} · ₹${PR.subject}/year`, `${sub.n[1]} · ₹${PR.subject}/वर्ष`])}</button>` : ''}
-<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All subjects · ₹${PR.all}/year`, `सभी विषय · ₹${PR.all}/वर्ष`])}</button>
+    const notes = what === 'notes';
+    const why = notes
+      ? ['The complete PDF notes of a subject come with the subject pass. Every MCQ, full topic tests and 50/100/200-question tests come with the all-access pass, which also includes all the notes. The first pages of every PDF stay free.',
+        'किसी विषय के पूरे PDF नोट्स विषय पास में मिलते हैं। सभी MCQ, पूरे टॉपिक टेस्ट और 50/100/200 प्रश्न के टेस्ट ऑल-एक्सेस पास में मिलते हैं, जिसमें सभी नोट्स भी शामिल हैं। हर PDF के पहले पेज मुफ़्त हैं।']
+      : ['Every MCQ, full topic tests and 50/100/200-question tests come with the all-access pass, which also includes the complete PDF notes of every subject. 20-question tests and the free practice questions stay free.',
+        'सभी MCQ, पूरे टॉपिक टेस्ट और 50/100/200 प्रश्न के टेस्ट ऑल-एक्सेस पास में मिलते हैं, जिसमें हर विषय के पूरे PDF नोट्स भी शामिल हैं। 20 प्रश्न के टेस्ट और मुफ़्त अभ्यास प्रश्न मुफ़्त रहेंगे।'];
+    show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : ['Unlock all MCQs and tests', 'सभी MCQ और टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
+${notes && sub ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} notes · ₹${R(PR.subject)}/year`, `${sub.n[1]} नोट्स · ₹${R(PR.subject)}/वर्ष`])}</button>` : ''}
+<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
 <p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans', 'प्लान की तुलना करें'])}</a></p>`)
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
@@ -280,19 +290,20 @@ ${sub ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="s
     if (k && S[k]) pickSub = k;
     if (!pickSub) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S)[0];
     const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
-    const subOk = has(pickSub) && !hasAll();
+    const subOk = hasNotes(pickSub) && !hasAll();
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
 <div class="mnplans">
- <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
-  <div class="mnprice">₹${PR.all}<small> / ${L(['year', 'वर्ष'])}</small></div>
-  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers', 'उत्तर सहित सभी MCQ'], ['50, 100 and 200-question timed tests', '50, 100 और 200 प्रश्न के टाइम्ड टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+ <div class="mnplan best"><span class="mnbadge u">${L(['Everything included', 'सब कुछ शामिल'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
+  <div class="mnprice">₹${R(PR.all)}<small> / ${L(['year', 'वर्ष'])}</small></div>
+  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['50, 100 and 200-question timed tests', '50, 100 और 200 प्रश्न के टाइम्ड टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
- <div class="mnplan"><h3 class="t">${L(['Subject pass', 'विषय पास'])}</h3>
-  <div class="mnprice">₹${PR.subject}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
+ <div class="mnplan"><h3 class="t">${L(['Subject notes pass', 'विषय नोट्स पास'])}</h3>
+  <div class="mnprice">₹${R(PR.subject)}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
   <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
   <div class="mnchips u">${Object.keys(S).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
-  <ul class="t">${[['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every MCQ of this subject', 'इस विषय के सभी MCQ'], ['Big tests and full topic tests of this subject', 'इस विषय के बड़े व पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
-  ${active(hasAll() ? 0 : plans.subjects[pickSub] || 0)}${hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `<button class="btn b3 u" data-buy="sub:${pickSub}">${L(subOk ? [`Extend ${S[pickSub].sh[0]} by 1 year`, `${S[pickSub].sh[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} pass`, `${S[pickSub].sh[1]} पास खरीदें`])}</button>`}</div>
+  <ul class="t">${[['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+  <p class="mnsmall t">${L(['MCQs and tests are in the all-access pass.', 'MCQ और टेस्ट ऑल-एक्सेस पास में हैं।'])}</p>
+  ${active(hasAll() ? 0 : subUntil(pickSub))}${hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `<button class="btn b3 u" data-buy="sub:${pickSub}">${L(subOk ? [`Extend ${S[pickSub].sh[0]} by 1 year`, `${S[pickSub].sh[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} notes pass`, `${S[pickSub].sh[1]} नोट्स पास खरीदें`])}</button>`}</div>
 </div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_TEST_SIZE || 20}-question tests (topic and mixed)`, `${C.FREE_TEST_SIZE || 20} प्रश्न के टेस्ट (टॉपिक और मिक्स्ड)`], ['Free practice questions in every topic', 'हर टॉपिक में मुफ़्त अभ्यास प्रश्न'], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
 <p class="mnsmall t">${L(['One-time payment through Razorpay (UPI, cards, net banking). Plans do not renew automatically. Prices include applicable taxes.', 'Razorpay से एक बार का भुगतान (UPI, कार्ड, नेट बैंकिंग)। प्लान अपने-आप रिन्यू नहीं होते। कीमतों में लागू कर शामिल हैं।'])}
@@ -308,7 +319,8 @@ ${sub ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="s
     }
     const rows = [];
     if (plans.all) rows.push([['All-access pass', 'ऑल-एक्सेस पास'], plans.all]);
-    Object.entries(plans.subjects).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} pass`, `${S[k].n[1]} पास`], v])});
+    Object.entries(plans.subjects).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} pass (notes + MCQs)`, `${S[k].n[1]} पास (नोट्स + MCQ)`], v])});
+    Object.entries(plans.notes || {}).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} notes pass`, `${S[k].n[1]} नोट्स पास`], v])});
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE</p>' : ''}<p class="t">${L(['Logged in as', 'लॉग इन खाता'])}</p><p style="margin-top:0"><b>${esc(user.label)}</b></p>
 <h3 class="t" style="margin-top:18px">${L(['Your plans', 'आपके प्लान'])}</h3>
 ${rows.length ? rows.map(([n, ms]) => `<div class="mnrow"><span class="t">${L(n)}</span><b class="${ms > Date.now() ? 'mnok' : 'mnerr'}">${ms > Date.now() ? L(['Active until ' + day(ms), day(ms) + ' तक सक्रिय']) : L(['Expired ' + day(ms), day(ms) + ' को समाप्त'])}</b></div>`).join('') : `<p class="mut t">${L(['No plan yet.', 'अभी कोई प्लान नहीं।'])}</p>`}
@@ -359,7 +371,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   }
 
   window.MN = {
-    DEMO, ready, has, hasAll, ensure, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
+    DEMO, ready, has, hasNotes, hasAll, ensure, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
     login: openLogin, get user() {return user},
     onChange(fn) {listeners.push(fn)},
     init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}

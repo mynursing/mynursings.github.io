@@ -11,7 +11,7 @@ This adds login, plans and locked content. It went live on `main` on 15 December
 | First 5 pages of every PDF (`preview/` folder) | Complete PDF notes |
 | Web notes, study plan, notes pages | |
 
-Plans: **Subject pass ₹99/year** or **All-access ₹799/year** (one-time payment, no auto-renewal).
+Plans: **Subject notes pass ₹99/year** (complete PDF notes of one subject) or **All-access ₹4,999/year** (all notes, every MCQ and all tests). One-time payment, no auto-renewal. Subject passes bought before December 2026 also include that subject's MCQs until they expire.
 Change prices in **two** places: `paid-config.js` (shown on the site) and
 `firebase/functions/index.js` (amount actually charged).
 
