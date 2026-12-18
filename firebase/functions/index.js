@@ -28,18 +28,20 @@ const KEY_SECRET = defineSecret('RAZORPAY_KEY_SECRET');
 const WEBHOOK_SECRET = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 
 const SUBJECTS = ['ana', 'fon', 'msn', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
-const PRICES = {subject: 99, all: 4999};         // rupees
-// Subject pass = complete PDF notes of one subject (stored in users/<uid>.notes).
+const PRICES = {subject: 99, mcq: 799, all: 4999};   // rupees
+// Subject notes pass = complete PDF notes of one subject (users/<uid>.notes).
+// Subject MCQ pass = all MCQs and tests of one subject (users/<uid>.mcq).
 // All-access = all notes + all MCQs and tests (users/<uid>.all).
 // Older subject passes in users/<uid>.subjects also include that subject's MCQs until they expire.
-const DAYS = {subject: 365, all: 365};           // validity
+const DAYS = {subject: 365, mcq: 365, all: 365};  // validity
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 function plan(code) {
   if (code === 'all') return {kind: 'all', amount: PRICES.all * 100, label: 'All-access pass - 1 year'};
-  const m = /^sub:([a-z]+)$/.exec(code || '');
-  if (m && SUBJECTS.includes(m[1])) {
-    return {kind: 'subject', s: m[1], amount: PRICES.subject * 100, label: 'Subject notes pass (' + m[1].toUpperCase() + ') - 1 year'};
+  const m = /^(sub|mcq):([a-z]+)$/.exec(code || '');
+  if (m && SUBJECTS.includes(m[2])) {
+    if (m[1] === 'mcq') return {kind: 'mcq', s: m[2], amount: PRICES.mcq * 100, label: 'Subject MCQ pass (' + m[2].toUpperCase() + ') - 1 year'};
+    return {kind: 'subject', s: m[2], amount: PRICES.subject * 100, label: 'Subject notes pass (' + m[2].toUpperCase() + ') - 1 year'};
   }
   throw new HttpsError('invalid-argument', 'Unknown plan.');
 }
@@ -80,6 +82,7 @@ async function grant(uid, code, paymentId, orderId, amount) {
       Math.max(Date.now(), ...cur.map(ms)) + DAYS[p.kind] * DAY_MS);
     const update = {updated: admin.firestore.FieldValue.serverTimestamp()};
     if (p.kind === 'all') update.all = extend(d.all);
+    else if (p.kind === 'mcq') update.mcq = {[p.s]: extend(d.mcq && d.mcq[p.s], d.subjects && d.subjects[p.s])};
     else update.notes = {[p.s]: extend(d.notes && d.notes[p.s], d.subjects && d.subjects[p.s])};
     tx.set(userRef, update, {merge: true});
     tx.set(payRef, {uid, plan: code, paymentId, orderId, amount,
