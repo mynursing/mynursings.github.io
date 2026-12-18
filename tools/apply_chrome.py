@@ -122,7 +122,8 @@ def patch(path, kind):
 def main():
     os.chdir(ROOT)
     pages = [('calculators/index.html', 'app'), ('revision/index.html', 'app'), ('calendar/index.html', 'app')]
-    pages += [(p, 'simple') for p in sorted(glob.glob('notes/*/index.html'))]
+    pages += [(p, 'simple') for p in sorted(glob.glob('notes/*/index.html'))
+              if 'http-equiv="refresh"' not in open(p, encoding='utf-8').read()]  # skip redirect stubs of retired notes
     pages += [('notes/index.html', 'simple')]
     pages += [(p, 'simple') for p in ('contact.html', 'terms.html', 'privacy.html', 'refund.html')]
     for p, k in pages:
