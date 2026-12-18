@@ -5,6 +5,11 @@
  *   verifyPayment  (callable)  after Razorpay Checkout succeeds -> check signature, unlock plan
  *   razorpayWebhook (https)    Razorpay calls this on "order.paid" -> unlocks even if the
  *                              student closed the page before verifyPayment ran
+ *   checkCoupon    (callable)  shows the price after a coupon, without using it
+ *
+ * Coupons live in Firestore coupons/<CODE> {pct, off, max, used, plans, active, expires}
+ * (managed with firebase/coupon.sh). A coupon can be used once per student; a 100% coupon
+ * unlocks the plan straight away without Razorpay.
  *
  * Secrets (set once with the Firebase CLI, never put them in the website):
  *   firebase functions:secrets:set RAZORPAY_KEY_ID
@@ -66,17 +71,60 @@ function safeEqual(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
+const COUPON_RE = /^[A-Z0-9_-]{3,24}$/;
+function couponErr(msg) { return new HttpsError('failed-precondition', msg); }
+
+/** Check a coupon for this plan and student. Returns null when no code was given. */
+async function couponFor(raw, code, uid) {
+  if (!raw) return null;
+  const c0 = String(raw).trim().toUpperCase();
+  if (!COUPON_RE.test(c0)) throw couponErr('This coupon code is not valid.');
+  const db = admin.firestore();
+  const snap = await db.doc('coupons/' + c0).get();
+  if (!snap.exists) throw couponErr('This coupon code is not valid.');
+  const c = snap.data();
+  if (c.active === false) throw couponErr('This coupon is no longer active.');
+  if (c.expires && c.expires.toMillis && c.expires.toMillis() < Date.now()) throw couponErr('This coupon has expired.');
+  if (c.max && (c.used || 0) >= c.max) throw couponErr('This coupon has already been used the maximum number of times.');
+  const kind = plan(code).kind;
+  if (Array.isArray(c.plans) && c.plans.length && !c.plans.includes(kind)) throw couponErr('This coupon does not apply to this plan.');
+  if (uid && c.once !== false && (await db.doc('coupons/' + c0 + '/uses/' + uid).get()).exists) {
+    throw couponErr('You have already used this coupon.');
+  }
+  return {code: c0, pct: Math.min(100, Math.max(0, Number(c.pct) || 0)), off: Math.max(0, Number(c.off) || 0)};
+}
+
+/** Price in paise after a coupon. Razorpay needs at least Rs 1, so anything between 0 and 1 becomes Rs 1. */
+function discounted(amount, cp) {
+  if (!cp) return amount;
+  let a = Math.round(amount * (100 - cp.pct) / 100) - cp.off * 100;
+  a = Math.max(0, a);
+  return a > 0 && a < 100 ? 100 : a;
+}
+
 /** Unlock a plan once per payment (safe to call twice: from verifyPayment and the webhook). */
-async function grant(uid, code, paymentId, orderId, amount) {
+async function grant(uid, code, paymentId, orderId, amount, coupon, free) {
   const p = plan(code);
   const db = admin.firestore();
   const payRef = db.doc('payments/' + paymentId);
   const userRef = db.doc('users/' + uid);
+  const cRef = coupon ? db.doc('coupons/' + coupon) : null;
+  const useRef = coupon ? db.doc('coupons/' + coupon + '/uses/' + uid) : null;
   await db.runTransaction(async (tx) => {
     const done = await tx.get(payRef);
     if (done.exists) return;
     const u = await tx.get(userRef);
     const d = u.exists ? u.data() : {};
+    if (cRef) {
+      const [cs, us] = await Promise.all([tx.get(cRef), tx.get(useRef)]);
+      const c = cs.exists ? cs.data() : {};
+      // a free (100%) coupon is checked again here, so two students can't take the last use at once
+      if (free && (!cs.exists || c.active === false || (c.max && (c.used || 0) >= c.max) || (c.once !== false && us.exists))) {
+        throw couponErr('This coupon has just been used up. Please try another code.');
+      }
+      tx.set(cRef, {used: admin.firestore.FieldValue.increment(1)}, {merge: true});
+      tx.set(useRef, {plan: code, paymentId, amount, at: admin.firestore.FieldValue.serverTimestamp()});
+    }
     const ms = (t) => t && t.toMillis ? t.toMillis() : 0;
     const extend = (...cur) => admin.firestore.Timestamp.fromMillis(
       Math.max(Date.now(), ...cur.map(ms)) + DAYS[p.kind] * DAY_MS);
@@ -85,7 +133,7 @@ async function grant(uid, code, paymentId, orderId, amount) {
     else if (p.kind === 'mcq') update.mcq = {[p.s]: extend(d.mcq && d.mcq[p.s], d.subjects && d.subjects[p.s])};
     else update.notes = {[p.s]: extend(d.notes && d.notes[p.s], d.subjects && d.subjects[p.s])};
     tx.set(userRef, update, {merge: true});
-    tx.set(payRef, {uid, plan: code, paymentId, orderId, amount,
+    tx.set(payRef, {uid, plan: code, paymentId, orderId, amount, coupon: coupon || null,
       at: admin.firestore.FieldValue.serverTimestamp()});
   });
 }
@@ -94,13 +142,30 @@ exports.createOrder = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
   if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
   const code = req.data && req.data.plan;
   const p = plan(code);
+  const cp = await couponFor(req.data && req.data.coupon, code, req.auth.uid);
+  const amount = discounted(p.amount, cp);
+  if (amount === 0) {
+    // 100% coupon: no payment needed
+    const id = ('free_' + cp.code + '_' + req.auth.uid + '_' + Date.now()).slice(0, 120);
+    await grant(req.auth.uid, code, id, id, 0, cp.code, true);
+    return {free: true, label: p.label};
+  }
   const order = await razorpay('/orders', 'POST', {
-    amount: p.amount,
+    amount,
     currency: 'INR',
     receipt: ('mn_' + Date.now()).slice(0, 40),
-    notes: {uid: req.auth.uid, plan: code},
+    notes: {uid: req.auth.uid, plan: code, coupon: cp ? cp.code : ''},
   });
   return {orderId: order.id, amount: order.amount, currency: order.currency, keyId: KEY_ID.value(), label: p.label};
+});
+
+exports.checkCoupon = onCall(async (req) => {
+  if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
+  const code = req.data && req.data.plan;
+  const p = plan(code);
+  const cp = await couponFor(req.data && req.data.coupon, code, req.auth.uid);
+  if (!cp) throw couponErr('Please enter a coupon code.');
+  return {code: cp.code, amount: discounted(p.amount, cp) / 100, full: p.amount / 100};
 });
 
 exports.verifyPayment = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
@@ -117,7 +182,7 @@ exports.verifyPayment = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
     pay = await razorpay('/payments/' + paymentId + '/capture', 'POST', {amount: pay.amount, currency: pay.currency});
   }
   if (pay.status !== 'captured') throw new HttpsError('failed-precondition', 'Payment is not complete yet. If money was deducted, it will be confirmed automatically.');
-  await grant(req.auth.uid, order.notes.plan, paymentId, orderId, pay.amount);
+  await grant(req.auth.uid, order.notes.plan, paymentId, orderId, pay.amount, order.notes.coupon || null, false);
   return {ok: true};
 });
 
@@ -143,7 +208,7 @@ exports.razorpayWebhook = onRequest({secrets: [KEY_ID, KEY_SECRET, WEBHOOK_SECRE
         ]);
         if (order.status === 'paid' && pay.status === 'captured' && pay.order_id === order.id &&
             order.notes && order.notes.uid && order.notes.plan) {
-          await grant(order.notes.uid, order.notes.plan, pay.id, order.id, pay.amount);
+          await grant(order.notes.uid, order.notes.plan, pay.id, order.id, pay.amount, order.notes.coupon || null, false);
         }
       }
     }

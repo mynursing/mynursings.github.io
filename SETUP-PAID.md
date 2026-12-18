@@ -125,3 +125,19 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
 3. Run `python3 tools/sync_site.py` - it creates the new `/notes/` pages, updates every count, the
    `/notes/` index, "More notes" cards and `sitemap.xml`.
 4. Upload the paid part (full PDFs + question banks) with an add-on pack: `bash firebase/add-notes.sh`.
+
+## Coupon codes
+
+Coupons are stored in Firestore `coupons/<CODE>` and checked by the payment functions, never in the website.
+Manage them from Google Cloud Shell:
+
+```
+rm -rf ~/mn && git clone --depth 1 https://github.com/mynursing/mynursings.github.io ~/mn
+bash ~/mn/firebase/coupon.sh add HARD100 100 5      # 100% off, 5 uses in total, any plan
+bash ~/mn/firebase/coupon.sh flat SAVE200 200 50     # Rs 200 off, 50 uses
+bash ~/mn/firebase/coupon.sh add NOTES50 50 20 subject   # only for subject notes passes
+bash ~/mn/firebase/coupon.sh list
+bash ~/mn/firebase/coupon.sh off HARD100
+```
+
+Each student can use a coupon once. A 100% coupon unlocks the plan straight away without Razorpay.

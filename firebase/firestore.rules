@@ -31,5 +31,10 @@ service cloud.firestore {
     match /payments/{id} {
       allow read, write: if false;
     }
+
+    // coupons and who used them: only the payment functions
+    match /coupons/{rest=**} {
+      allow read, write: if false;
+    }
   }
 }

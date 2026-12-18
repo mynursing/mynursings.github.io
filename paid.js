@@ -14,6 +14,7 @@
 
   let S = {}, TOPICS = [], user = null, plans = {all: 0, subjects: {}, notes: {}, mcq: {}}, fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
+  let coupon = '';   // coupon code entered on the plans page (checked again by the server)
   let readyDone;
   const ready = new Promise(r => readyDone = r);
 
@@ -230,8 +231,8 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
   function loadScript(src) {
     return new Promise((res, rej) => {const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s)});
   }
-  async function buy(code) {
-    if (!user) {openLogin(() => buy(code)); return}
+  async function buy(code, noCoupon) {
+    if (!user) {openLogin(() => buy(code, noCoupon)); return}
     const price = code === 'all' ? PR.all : code.startsWith('mcq:') ? PR.mcq : PR.subject;
     if (DEMO) {
       show(`<h2 class="t">${L(planName(code))}<span class="mndemo">DEMO</span></h2><p class="t">${L([`Demo payment of ₹${price}. No money is charged.`, `₹${price} का डेमो भुगतान। कोई पैसा नहीं कटेगा।`])}</p><button class="btn b1 u" id="mnPay" style="width:100%">${L(['Complete demo payment', 'डेमो भुगतान पूरा करें'])}</button>`);
@@ -245,10 +246,45 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       };
       return;
     }
+    if (coupon && !noCoupon) {
+      msg(['Checking your coupon…', 'आपका कूपन जाँचा जा रहा है…']);
+      let c;
+      try {
+        const f = await firebase();
+        c = (await f.Fn.httpsCallable(f.fn, 'checkCoupon')({plan: code, coupon})).data;
+      } catch (e) {
+        const d = show(`<h2 class="t">${L(['Coupon not applied', 'कूपन लागू नहीं हुआ'])}</h2><p class="mnerr t">${esc(e.message || '')}</p>
+<button class="btn b1 u" style="width:100%" id="mnNoC">${L([`Continue at ₹${R(price)}`, `₹${R(price)} पर आगे बढ़ें`])}</button>`);
+        d.querySelector('#mnNoC').onclick = () => buy(code, true);
+        return;
+      }
+      if (c.amount === 0) {
+        const d = show(`<h2 class="t">${L(planName(code))}</h2><p class="mnok t">${L([`Coupon ${esc(c.code)} makes this plan free.`, `कूपन ${esc(c.code)} से यह प्लान मुफ़्त है।`])}</p>
+<button class="btn b1 u" style="width:100%" id="mnFree">${L(['Unlock now', 'अभी अनलॉक करें'])}</button>`);
+        d.querySelector('#mnFree').onclick = async () => {
+          msg(['Unlocking…', 'अनलॉक हो रहा है…']);
+          try {
+            const f = await firebase();
+            await f.Fn.httpsCallable(f.fn, 'createOrder')({plan: code, coupon});
+            coupon = '';
+            await loadPlans(); notify(); paid(code);
+          } catch (e) {console.error(e); msg([esc(e.message || 'Could not apply the coupon. Please try again.'), 'कूपन लागू नहीं हो सका। फिर कोशिश करें।'], 'mnerr')}
+        };
+        return;
+      }
+      const d = show(`<h2 class="t">${L(planName(code))}</h2><p class="mnok t">${L([`Coupon ${esc(c.code)} applied: ₹${R(c.amount)} instead of ₹${R(c.full)}.`, `कूपन ${esc(c.code)} लागू: ₹${R(c.full)} के बजाय ₹${R(c.amount)}।`])}</p>
+<button class="btn b1 u" style="width:100%" id="mnPayC">${L([`Pay ₹${R(c.amount)}`, `₹${R(c.amount)} भुगतान करें`])}</button>`);
+      d.querySelector('#mnPayC').onclick = () => pay(code, coupon);
+      return;
+    }
+    pay(code, noCoupon ? '' : coupon);
+  }
+  async function pay(code, cp) {
     msg(['Starting secure payment…', 'सुरक्षित भुगतान शुरू हो रहा है…']);
     try {
       const f = await firebase();
-      const [{data: o}] = await Promise.all([f.Fn.httpsCallable(f.fn, 'createOrder')({plan: code}), loadScript('https://checkout.razorpay.com/v1/checkout.js')]);
+      const [{data: o}] = await Promise.all([f.Fn.httpsCallable(f.fn, 'createOrder')(cp ? {plan: code, coupon: cp} : {plan: code}), loadScript('https://checkout.razorpay.com/v1/checkout.js')]);
+      if (o.free) {coupon = ''; await loadPlans(); notify(); paid(code); return}
       close();
       const rz = new window.Razorpay({
         key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId,
@@ -259,6 +295,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
           msg(['Payment received. Confirming…', 'भुगतान मिला। पुष्टि हो रही है…']);
           try {
             await f.Fn.httpsCallable(f.fn, 'verifyPayment')({orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature});
+            coupon = '';
             await loadPlans(); notify(); paid(code);
           } catch (e) {
             console.error(e);
@@ -294,7 +331,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
     show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and tests', 'सभी MCQ और टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
 ${subBtn}
 <button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
-<p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans', 'प्लान की तुलना करें'])}</a></p>`)
+<p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans · use a coupon', 'प्लान की तुलना · कूपन लगाएँ'])}</a></p>`)
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
   let pickSub = null;
@@ -318,10 +355,35 @@ ${subBtn}
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'mcq' ? 'b1' : 'b3'} u" data-buy="${c}:${pickSub}">${L(ok ? [`Extend ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'} by 1 year`, `${S[pickSub].sh[1]} ${nm[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'}`, `${S[pickSub].sh[1]} ${nm[1]} खरीदें`])}</button>`}</div>`).join('')}</div>
 </div>
+<div class="mncoupon"><h3 class="t">${L(['Have a coupon code?', 'कूपन कोड है?'])}</h3>
+<div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
+<p class="mnsmall t" id="mnCpM">${coupon ? L([`Coupon ${esc(coupon)} will be applied when you choose a plan.`, `प्लान चुनने पर कूपन ${esc(coupon)} लागू होगा।`]) : ''}</p></div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
 <p class="mnsmall t">${L(['One-time payment through Razorpay (UPI, cards, net banking). Plans do not renew automatically. Prices include applicable taxes.', 'Razorpay से एक बार का भुगतान (UPI, कार्ड, नेट बैंकिंग)। प्लान अपने-आप रिन्यू नहीं होते। कीमतों में लागू कर शामिल हैं।'])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
     el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {pickSub = b.dataset.sub; renderPlans(el)});
+    const cpIn = el.querySelector('#mnCp'), cpM = el.querySelector('#mnCpM');
+    const say = (h, cls) => {cpM.className = 'mnsmall t ' + (cls || ''); cpM.innerHTML = L(h)};
+    const apply = async () => {
+      const c = cpIn.value.trim().toUpperCase();
+      if (!c) {coupon = ''; say(['', '']); return}
+      if (!user) {coupon = c; openLogin(); return}   // after login the page shows the saved code; it is checked at checkout
+      if (DEMO) {coupon = c; say([`DEMO: coupon ${esc(c)} saved (not checked in demo mode).`, `DEMO: कूपन ${esc(c)} सहेजा गया।`]); return}
+      say(['Checking…', 'जाँच हो रही है…']);
+      try {
+        const f = await firebase();
+        const r = (await f.Fn.httpsCallable(f.fn, 'checkCoupon')({plan: 'all', coupon: c})).data;
+        coupon = r.code;
+        say(r.amount === 0 ? [`Coupon ${esc(r.code)} applied - your plan will be free. Choose a plan above.`, `कूपन ${esc(r.code)} लागू - आपका प्लान मुफ़्त होगा। ऊपर प्लान चुनें।`]
+          : [`Coupon ${esc(r.code)} applied - for example All-access ₹${R(r.amount)} instead of ₹${R(r.full)}. Choose a plan above.`, `कूपन ${esc(r.code)} लागू - जैसे ऑल-एक्सेस ₹${R(r.full)} के बजाय ₹${R(r.amount)}। ऊपर प्लान चुनें।`], 'mnok');
+      } catch (e) {
+        const m = e.message || '';
+        if (/does not apply/.test(m)) {coupon = c; say([`Coupon ${esc(c)} saved - it will be checked when you choose a plan.`, `कूपन ${esc(c)} सहेजा गया - प्लान चुनने पर जाँचा जाएगा।`])}
+        else {coupon = ''; say([esc(m || 'Could not check the coupon. Please try again.'), 'कूपन जाँचा नहीं जा सका।'], 'mnerr')}
+      }
+    };
+    el.querySelector('#mnCpB').onclick = apply;
+    cpIn.onkeydown = e => {if (e.key === 'Enter') {e.preventDefault(); apply()}};
     el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
   function renderAccount(el) {
