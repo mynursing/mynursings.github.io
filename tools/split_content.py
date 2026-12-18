@@ -14,7 +14,7 @@ What it writes inside the repo (safe to publish):
 import json, os, re, sys, shutil
 import pikepdf
 
-FREE_PER_TOPIC = 20      # free questions per topic (the free 20-question test)
+FREE_PER_TOPIC = 10      # free questions per topic (chapter)
 PREVIEW_PAGES = 5        # free preview pages per PDF
 
 src, export = sys.argv[1], sys.argv[2]
