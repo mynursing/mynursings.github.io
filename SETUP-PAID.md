@@ -115,7 +115,8 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
   It uploads only the new full PDFs and questions and redeploys the payment functions (needed when a
   new subject is added). Keep every add-on zip with your private paid content.
 - **Subjects:** the subject list is in `index.html` (`const S`) and in `firebase/functions/index.js`
-  (`SUBJECTS`). Keep the two in step. Anatomy & Physiology (`ana`) was added on 16 December 2026.
+  (`SUBJECTS`). Keep the two in step. Anatomy & Physiology (`ana`) was added on 16 December 2026 and
+  Microbiology (`mic`) on 19 December 2026.
 
 ## After adding new topics
 
@@ -125,6 +126,12 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
 3. Run `python3 tools/sync_site.py` - it creates the new `/notes/` pages, updates every count, the
    `/notes/` index, "More notes" cards and `sitemap.xml`.
 4. Upload the paid part (full PDFs + question banks) with an add-on pack: `bash firebase/add-notes.sh`.
+
+## Google tag (Google Ads)
+
+`tools/apply_chrome.py` puts the Google tag for Google Ads account `AW-677803768` straight after `<head>` on every
+page, including `index.html` (between `<!--mn:gtag-->` markers). To change the account, edit `GTAG_ID` there and run
+`python3 tools/apply_chrome.py`. New `/notes/` pages copy it from their template.
 
 ## Coupon codes
 

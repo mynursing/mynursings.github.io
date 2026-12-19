@@ -1,7 +1,7 @@
 """Give the pages outside the main app the same header, footer and colours as the main site.
 
 Usage (from the repository root):  python3 tools/apply_chrome.py
-Safe to run again: the header, footer and icons sit between <!--mn:...--> markers and are replaced each time.
+Safe to run again: the header, footer, icons and Google tag sit between <!--mn:...--> markers and are replaced each time.
 Run it after adding a new page under notes/ so the new page gets the current header and footer.
 """
 import glob
@@ -78,6 +78,18 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 HEADLINK = '<!--mn:head-->' + FONT + '<link rel="stylesheet" href="/assets/site.css"><!--/mn:head-->'
 SCRIPT = '<!--mn:js--><script src="/assets/site.js" defer></script><!--/mn:js-->'
 
+# Google tag (Google Ads, account AW-677803768): Google asks for it right after <head> on every page.
+GTAG_ID = 'AW-677803768'
+GTAG = ('<!--mn:gtag--><script async src="https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID + '"></script>'
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "gtag('js',new Date());gtag('config','" + GTAG_ID + "');</script><!--/mn:gtag-->")
+
+
+def add_gtag(s):
+    """Put the Google tag straight after <head>, once (replaces an older copy)."""
+    s = re.sub(r'<!--mn:gtag-->.*?<!--/mn:gtag-->\n?', '', s, flags=re.S)
+    return re.sub(r'(<head\b[^>]*>)\n?', lambda m: m.group(1) + '\n' + GTAG + '\n', s, count=1)
+
 
 def swap(s, tag, new):
     """Replace a marked block, or else the first <tag ...>...</tag> element."""
@@ -91,6 +103,7 @@ def swap(s, tag, new):
 
 def patch(path, kind):
     s = open(path, encoding='utf-8').read()
+    s = add_gtag(s)
     s = swap(s, 'header', HEADER)
     s = swap(s, 'footer', FOOTER)
     # icons right after <body>
@@ -128,7 +141,11 @@ def main():
     pages += [(p, 'simple') for p in ('contact.html', 'terms.html', 'privacy.html', 'refund.html')]
     for p, k in pages:
         patch(p, k)
-    print('updated', len(pages), 'pages')
+    # the main app has its own header and footer: it only gets the Google tag
+    for p in ('index.html',):
+        s = open(p, encoding='utf-8').read()
+        open(p, 'w', encoding='utf-8').write(add_gtag(s))
+    print('updated', len(pages) + 1, 'pages')
 
 
 if __name__ == '__main__':
