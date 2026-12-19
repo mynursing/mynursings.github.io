@@ -127,10 +127,11 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
    `/notes/` index, "More notes" cards and `sitemap.xml`.
 4. Upload the paid part (full PDFs + question banks) with an add-on pack: `bash firebase/add-notes.sh`.
 
-## Google tag (Google Ads)
+## Google tag (Google Ads + Google Analytics)
 
-`tools/apply_chrome.py` puts the Google tag for Google Ads account `AW-677803768` straight after `<head>` on every
-page, including `index.html` (between `<!--mn:gtag-->` markers). To change the account, edit `GTAG_ID` there and run
+`tools/apply_chrome.py` puts the Google tag for Google Ads account `AW-677803768` and Google Analytics `G-VMDVCGZ56K`
+straight after `<head>` on every page, including `index.html` (between `<!--mn:gtag-->` markers). To change an
+account, edit `GTAG_ID` / `GA4_ID` there and run
 `python3 tools/apply_chrome.py`. New `/notes/` pages copy it from their template.
 
 ## Coupon codes

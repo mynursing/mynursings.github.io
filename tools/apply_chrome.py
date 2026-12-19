@@ -78,11 +78,12 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 HEADLINK = '<!--mn:head-->' + FONT + '<link rel="stylesheet" href="/assets/site.css"><!--/mn:head-->'
 SCRIPT = '<!--mn:js--><script src="/assets/site.js" defer></script><!--/mn:js-->'
 
-# Google tag (Google Ads, account AW-677803768): Google asks for it right after <head> on every page.
+# Google tag (Google Ads AW-677803768 + Google Analytics G-VMDVCGZ56K): Google asks for it right after <head> on every page.
 GTAG_ID = 'AW-677803768'
+GA4_ID = 'G-VMDVCGZ56K'
 GTAG = ('<!--mn:gtag--><script async src="https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID + '"></script>'
         "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-        "gtag('js',new Date());gtag('config','" + GTAG_ID + "');</script><!--/mn:gtag-->")
+        "gtag('js',new Date());gtag('config','" + GTAG_ID + "');gtag('config','" + GA4_ID + "');</script><!--/mn:gtag-->")
 
 
 def add_gtag(s):
