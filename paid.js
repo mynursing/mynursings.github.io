@@ -341,7 +341,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
     const subBtn = !sub ? '' : notes
       ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} notes · ₹${R(PR.subject)}/year`, `${sub.n[1]} नोट्स · ₹${R(PR.subject)}/वर्ष`])}</button>`
       : `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="mcq:${k}">${L([`${sub.n[0]} MCQs · ₹${R(PR.mcq)}/year`, `${sub.n[1]} MCQ · ₹${R(PR.mcq)}/वर्ष`])}</button>`;
-    show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and tests', 'सभी MCQ और टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
+    show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and mock tests', 'सभी MCQ और मॉक टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
 ${subBtn}
 <button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
 <p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans · use a coupon', 'प्लान की तुलना · कूपन लगाएँ'])}</a></p>`)
@@ -356,13 +356,13 @@ ${subBtn}
 <div class="mnplans">
  <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
   <div class="mnprice">₹${R(PR.all)}<small> / ${L(['year', 'वर्ष'])}</small></div>
-  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['20, 50, 100 and 200-question timed tests', '20, 50, 100 और 200 प्रश्न के टाइम्ड टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['20, 50, 100 and 200-question timed mock tests', '20, 50, 100 और 200 प्रश्न के टाइम्ड मॉक टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
  <div class="mnplan"><h3 class="t">${L(['Single subject', 'एक विषय'])}</h3>
   <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
   <div class="mnchips u">${Object.keys(S).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
   ${[['sub', ['Notes pass', 'नोट्स पास'], PR.subject, [['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']], notesUntil(pickSub), hasNotes(pickSub)],
-     ['mcq', ['MCQ pass', 'MCQ पास'], PR.mcq, [['Every MCQ of this subject, chapter-wise', 'इस विषय के सभी MCQ, अध्यायवार'], ['Topic tests and 20/50/100/200-question tests of this subject', 'इस विषय के टॉपिक टेस्ट और 20/50/100/200 प्रश्न के टेस्ट']], mcqUntil(pickSub), has(pickSub)]]
+     ['mcq', ['MCQ pass', 'MCQ पास'], PR.mcq, [['Every MCQ of this subject, chapter-wise', 'इस विषय के सभी MCQ, अध्यायवार'], ['Topic mock tests and 20/50/100/200-question mock tests of this subject', 'इस विषय के टॉपिक मॉक टेस्ट और 20/50/100/200 प्रश्न के मॉक टेस्ट']], mcqUntil(pickSub), has(pickSub)]]
     .map(([c, nm, price, items, until, ok]) => `<div class="mnopt"><h4 class="t">${L(nm)}</h4>
   <div class="mnprice">₹${R(price)}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
