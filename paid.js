@@ -449,6 +449,28 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
     }));
     return out;
   }
+  // a whole paper stored as one bank (e.g. the NORCET 12 expected papers); all-access only. Returns its rows or null
+  const papers = {};
+  async function paper(id) {
+    await ready;
+    if (!hasAll()) return null;
+    if (papers[id]) return papers[id];
+    try {
+      let rows;
+      if (DEMO) rows = (await (await fetch('_local_paid/banks/' + id + '.json')).json()).qs;
+      else {
+        const f = await firebase();
+        const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'banks', id));
+        if (!snap.exists()) return null;
+        rows = JSON.parse(snap.data().data);
+      }
+      papers[id] = rows;
+      return rows;
+    } catch (e) {
+      console.warn('Paper not available: ' + id, e);
+      return null;
+    }
+  }
   async function fullPdf(t) {
     if (DEMO) {
       const r = await fetch('_local_paid/full/' + t.f);
@@ -460,7 +482,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   }
 
   window.MN = {
-    DEMO, ready, has, hasNotes, hasAll, ensure, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
+    DEMO, ready, has, hasNotes, hasAll, ensure, paper, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
     login: openLogin, get user() {return user},
     onChange(fn) {listeners.push(fn)},
     init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}

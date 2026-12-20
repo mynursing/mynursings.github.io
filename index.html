@@ -1237,7 +1237,7 @@ footer a:hover{color:#fff}
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">Five NORCET 12 expected papers, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">पाँच NORCET 12 संभावित पेपर, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -1609,7 +1609,7 @@ const QMK=/^\{img:([^|}]+)\|([^|}]*)\|(\d+)\|(\d+)\}\s*/;   // picture stored wi
 const qh=q=>{const pk=typeof q.pre==='string'&&q.pre.match(QMK);const m=pk?{src:pk[1],alt:pk[2],w:pk[3],h:pk[4]}:qimg(q);
   const pre=pk?q.pre.slice(pk[0].length):m&&m.np?'':(m&&m.cp&&q.pre?q.pre.replace(new RegExp(m.cp,'s'),'').trim():q.pre);
   return `${pre?`<p class="pre">${pre}</p>`:''}${m?`<figure class="qimg"><img src="${m.src}" alt="${m.alt}" width="${m.w||640}" height="${m.h||360}" loading="lazy" decoding="async"></figure>`:''}<p class="qq t">${T(pk?q.q:qcut(q.q,m))}</p>`};
-const qtag=q=>q.t&&TP[q.t]?T(TP[q.t].t):T(S[q.s].sh);
+const qtag=q=>q.lb?T(q.lb):q.t&&TP[q.t]?T(TP[q.t].t):T(S[q.s].sh);
 const PH={en:'Search notes',hi:'नोट्स खोजें',both:'Search notes / नोट्स खोजें'};
 const RIGHT=['Correct!','सही!'],WRONG=['Not quite.','सही नहीं।'];
 const KEYS=Object.keys(S);
@@ -1844,7 +1844,11 @@ const tests=makeRunner($('tc'),box=>{
   const okMix=TSUB==='all'?hasAll():has(TSUB);
   if(needPaid(TSUB==='all'?KEYS:[TSUB],()=>{if(tests.R.st==='idle')tests.render()})){box.innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
   const p=pool().length;
-  box.innerHTML=`<h2 class="t">${T(['Mixed mock tests','मिक्स्ड मॉक टेस्ट'])}</h2>
+  box.innerHTML=`<h2 class="t">${T(['NORCET 12 expected papers','NORCET 12 संभावित पेपर'])}</h2>
+<p class="mut t" style="margin-top:6px">${T(['Five full papers in the NORCET Stage-I pattern: 100 questions (80 nursing + 20 general knowledge and aptitude), 90 minutes, −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-I पैटर्न के पाँच पूरे पेपर: 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 90 मिनट, हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
+<div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">P${i}</span><div><h3 class="t">${T([`NORCET 12 Expected Paper ${i}`,`NORCET 12 संभावित पेपर ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes','100 प्रश्न · 90 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
+${N12MSG?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
+<h2 class="t" style="margin-top:36px">${T(['Mixed mock tests','मिक्स्ड मॉक टेस्ट'])}</h2>
 <p class="lbl u">${T(['Questions from','प्रश्न किससे'])}</p>
 <div class="chips" id="tS">${['all',...KEYS].filter(k=>k==='all'||sq(k).length>=20).map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===TSUB}">${T(k==='all'?['All subjects','सभी विषय']:S[k].sh)}</button>`).join('')}</div>
 <label class="tg"><input type="checkbox" id="tNeg"${TNEG?' checked':''}><span class="t">${T(['Negative marking: −⅓ mark per wrong answer','नेगेटिव मार्किंग: हर गलत उत्तर पर −⅓ अंक'])}</span></label>
@@ -1860,6 +1864,24 @@ ${PK.map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{
     box.scrollIntoView({block:'start'});
   });
 },['All mock tests','सभी मॉक टेस्ट']);
+// NORCET 12 expected papers: each paper is one bank (all-access only), loaded when started
+const N12=[1,2,3,4,5].map(i=>[`n12-${i}`,i]);
+const N12LB={gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति']};
+let N12MSG=null;
+async function startN12(id){
+  const p=N12.find(x=>x[0]===id);if(!p)return;
+  N12MSG=null;
+  if(window.MN&&MN.ready)await MN.ready;
+  if(tests.R.st==='run')return;
+  if(!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
+  tests.R.st='idle';$('tc').innerHTML=`<p class="u mut">${T(['Loading the paper…','पेपर लोड हो रहा है…'])}</p>`;
+  const rows=window.MN&&MN.paper?await MN.paper(id):null;
+  if(tests.R.st==='run')return;
+  if(!rows||!rows.length){N12MSG=['This paper isn\'t available right now. Please try again in a little while.','यह पेपर अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];tests.render();return}
+  const qs=rows.map(([k,q,o,a,r])=>({s:S[k]?k:'fon',lb:N12LB[k]||null,q,o,a,r}));
+  tests.start(qs,90,TNEG,[`NORCET 12 Expected Paper ${p[1]} · 100 questions`,`NORCET 12 संभावित पेपर ${p[1]} · 100 प्रश्न`]);
+  $('tc').scrollIntoView({block:'start'});
+}
 function startTopicTest(id,size){
   const t=TP[id];
   if(size==='all'&&nqT(id)>Math.min(FREE,tq(id).length)&&!has(t.s)){if(window.MN)MN.paywall(t.s);return}
@@ -2034,6 +2056,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#tests',
+   t:['New: 5 NORCET 12 expected papers on the Mock Tests page — 100 questions each (80 nursing + 20 GK and aptitude), 90 minutes, with explanations','नया: मॉक टेस्ट पेज पर 5 NORCET 12 संभावित पेपर — हर पेपर में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 90 मिनट, व्याख्या सहित']},
   {isNew:true,date:'Dec 2026',link:'#t-mic1',
    t:['New subject: Microbiology — Chapter 1, Introduction to microbiology: 34-page PDF notes, 11 diagrams and 50 MCQs','नया विषय: सूक्ष्मजीव विज्ञान — अध्याय 1, सूक्ष्मजीव विज्ञान का परिचय: 34 पेज के PDF नोट्स, 11 चित्र और 50 MCQ']},
   {isNew:true,date:'Dec 2026',link:'/calendar/',
@@ -2238,6 +2262,7 @@ function route(){
     if(tests.R.st!=='run'){
       if(arg.startsWith('sub-')){const k=arg.slice(4);if(S[k]){TSUB=k;tests.R.st='idle';tests.render()}}
       else if(arg.startsWith('mix-'))startMix(+arg.slice(4));
+      else if(arg.startsWith('n12-'))startN12(arg);
       else{const m=arg.match(/^(.+)-(20|all)$/);if(m&&TP[m[1]])startTopicTest(m[1],m[2])}
     }
     try{history.replaceState(null,'','#tests')}catch(e){}
