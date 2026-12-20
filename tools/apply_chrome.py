@@ -16,7 +16,7 @@ def B(en, hi):
 
 
 NAV = [('/#home', 'Home', 'होम'), ('/#subjects', 'Subjects', 'विषय'), ('/#pdfs', 'PDF notes', 'PDF नोट्स'),
-       ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Tests', 'टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
+       ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Mock Tests', 'मॉक टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
 MORE = [('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
         ('/revision/', 'Revision', 'रिवीज़न'), ('/calculators/', 'Calculators', 'कैलकुलेटर'), ('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर'),
         ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#about', 'About', 'परिचय')]
@@ -59,7 +59,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
           + LI('/#subjects', 'Subjects', 'विषय') + LI('/#pdfs', 'PDF notes', 'PDF नोट्स') + LI('/#notes', 'Quick notes', 'त्वरित नोट्स')
           + LI('/notes/', 'All topics', 'सभी टॉपिक') + LI('/revision/', 'Revision', 'रिवीज़न') + '</ul></div>'
           '<div class="u"><h4>' + B('Practice', 'अभ्यास') + '</h4><ul>'
-          + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Tests', 'टेस्ट') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
+          + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Mock Tests', 'मॉक टेस्ट') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
           + LI('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर') + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
           '<div class="u"><h4>' + B('Help', 'सहायता') + '</h4><ul>'
           + LI('/#plans', 'Plans', 'प्लान') + LI('/#about', 'About', 'परिचय')

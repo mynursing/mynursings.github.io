@@ -95,7 +95,7 @@ BAR_JS = ("<script>(function(){var b=document.querySelector('.sbar'),t=document.
 
 def bar_html(tid):
     return (f'<nav class="sbar" aria-label="Quick actions"><a class="b1" href="/#read-{tid}">Read the notes</a>'
-            f'<a href="/#practice-{tid}">Practise MCQs</a><a href="/#test-{tid}-20">Take a test</a></nav>')
+            f'<a href="/#practice-{tid}">Practise MCQs</a><a href="/#test-{tid}-20">Take a mock test</a></nav>')
 
 
 # pictures stored with a question ({img:src|alt|w|h} at the start of its case text)
@@ -161,7 +161,7 @@ def make_page(t, info):
             f'<h1>{html.escape(t["t"][0])}</h1><p class="hi" lang="hi">{html.escape(t["t"][1])}</p>'
             f'<p class="meta">{html.escape(sn_en)} · {t["pg"]} pages · {t["nq"]} MCQs with answers · free preview online</p>'
             f'<div class="btns"><a class="btn b1" href="/#read-{t["id"]}">Read the notes</a><a class="btn b2" href="/#practice-{t["id"]}">Practise MCQs</a>'
-            f'<a class="btn b2" href="/#t-{t["id"]}">Take a test</a></div>'
+            f'<a class="btn b2" href="/#t-{t["id"]}">Take a mock test</a></div>'
             + (f'<p>{html.escape(info["intro"])}</p>' if info.get('intro') else '')
             + (f'<h2>What these notes cover</h2><ul class="toc">{toc}</ul>' if toc else '')
             + f'<h2>Sample questions</h2>{sample}<p><a class="btn b2" href="/#practice-{t["id"]}">Practise free questions →</a></p>'
