@@ -279,6 +279,18 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
     }
     pay(code, noCoupon ? '' : coupon);
   }
+  // Google Ads conversion: counted once per successful Razorpay payment, with the real amount paid.
+  function adsConversion(o, r) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-677803768/bnoyCPP_8c8dEPjtmcMC',
+        value: (Number(o.amount) || 0) / 100,
+        currency: o.currency || 'INR',
+        transaction_id: r.razorpay_payment_id || o.orderId || ''
+      });
+    } catch (e) {console.error(e)}
+  }
   async function pay(code, cp) {
     msg(['Starting secure payment…', 'सुरक्षित भुगतान शुरू हो रहा है…']);
     try {
@@ -292,6 +304,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
         prefill: user.phone ? {contact: user.phone} : user.email ? {email: user.email} : {},
         theme: {color: '#0c4f58'},
         handler: async r => {
+          adsConversion(o, r);
           msg(['Payment received. Confirming…', 'भुगतान मिला। पुष्टि हो रही है…']);
           try {
             await f.Fn.httpsCallable(f.fn, 'verifyPayment')({orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature});
