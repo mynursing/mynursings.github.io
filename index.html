@@ -651,6 +651,10 @@ footer a:hover{color:#fff}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.pgcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}.pgc{background:var(--ce);border-radius:14px;padding:14px 12px;text-align:center}.pgc b{display:block;font-size:26px;color:var(--navy)}.pgc span{font-size:13.5px}
+@media(max-width:640px){.pgcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgbars .row{grid-template-columns:8.5em minmax(0,1fr) 3em}.pgbars .track .sk{background:var(--orange)}.pgbars .track .no{background:var(--co)}
+.bmb{margin:10px 0 4px}.bmb[aria-pressed="true"]{border-color:var(--orange);color:#9a5b00}.pgempty .mnav{margin-top:14px}
 </style>
 </head>
 <body>
@@ -732,6 +736,7 @@ footer a:hover{color:#fff}
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
           <a href="/calendar/" data-p="calendar"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a>
           <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
+          <a href="#progress" data-p="progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a>
           <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
         </div>
       </div>
@@ -764,6 +769,7 @@ footer a:hover{color:#fff}
       <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#plans" data-p="plans"><span><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#study-plan" data-p="study-plan"><span><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#progress" data-p="progress"><span><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#about" data-p="about"><span><span class="en">About</span><span class="hi" lang="hi">परिचय</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -1252,6 +1258,17 @@ footer a:hover{color:#fff}
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
 </div>
 
+<!-- ============ MY PROGRESS ============ -->
+<div data-page="progress" hidden>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></h1>
+    <p class="t"><span class="en">Your mock test scores, accuracy by subject, the topics to work on and the questions you saved for revision.</span><span class="hi" lang="hi">आपके मॉक टेस्ट स्कोर, विषय अनुसार सटीकता, जिन टॉपिक पर मेहनत करनी है और रिवीज़न के लिए सेव किए गए प्रश्न।</span></p>
+  </div>
+</section>
+<section class="band"><div class="wrap"><div class="mc tbox" id="pgBox"></div></div></section>
+</div>
+
 <!-- ============ STUDY PLAN ============ -->
 <div data-page="study-plan" hidden>
 <section class="ph band">
@@ -1406,6 +1423,7 @@ footer a:hover{color:#fff}
         <ul>
           <li><a href="#practice"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></a></li>
           <li><a href="#tests"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></a></li>
+          <li><a href="#progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a></li>
           <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
           <li><a href="/calendar/"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a></li>
           <li><a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a></li>
@@ -1774,9 +1792,10 @@ function renderP(){
   box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${fmt(P.i+1)} of ${fmt(n)}`,`प्रश्न ${fmt(P.i+1)} / ${fmt(n)}`])}</span><span class="tag u">${qtag(q)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div>${fl}${qh(q)}<div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
   $('pOpts').onclick=e=>{
     const b=e.target.closest('.opt');if(!b||P.ans!==null)return;
-    const k=+b.dataset.i;P.ans=k;const right=k===q.a;right?P.c++:P.w++;
+    const k=+b.dataset.i;P.ans=k;const right=k===q.a;right?P.c++:P.w++;try{logAns(q,right)}catch(e){}
     mark($('pOpts'),q.a,k);
-    $('pFb').innerHTML=fbox(right,q)+`<button class="btn b1 u nx" id="pNext">${T(P.i+1<n?['Next question','अगला प्रश्न']:['See result','परिणाम देखें'])}</button>`;
+    $('pFb').innerHTML=fbox(right,q)+bmBtn(q,'id="pBm"')+`<button class="btn b1 u nx" id="pNext">${T(P.i+1<n?['Next question','अगला प्रश्न']:['See result','परिणाम देखें'])}</button>`;
+    $('pBm').onclick=e=>bmFlip(e.currentTarget,q);
     $('pNext').onclick=()=>{P.i++;P.ans=null;renderP()};
     updScore();$('pNext').focus({preventScroll:true});
   };
@@ -1803,7 +1822,7 @@ function makeRunner(box,idle,againLabel){
     clearInterval(tick);tick=setInterval(time,1000);render();
   }
   function nextSec(auto){R.si++;const [lo]=rng();R.cur=lo;R.vis.add(lo);R.end=Date.now()+R.secs[R.si].min*60000;R.conf=R.qconf=false;R.auto=!!auto;render();box.scrollIntoView({block:'start'})}
-  function finish(){clearInterval(tick);R.st='done';render()}
+  function finish(){clearInterval(tick);R.st='done';try{saveAttempt(R)}catch(e){}render()}
   const go=i=>{R.cur=i;R.vis.add(i);R.conf=R.qconf=false;R.auto=false};
   function render(){
     if(R.st==='idle'){idle(box,start);return}
@@ -1836,7 +1855,7 @@ ${R.conf?`<p class="u subsum">${T([`Answered ${done} · Marked for review ${nm} 
 <div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
 ${secT}<p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
 <div class="rfil u" role="group" aria-label="Review">${[['all',['Review all','सभी देखें'],n],['wrong',['Incorrect only','केवल गलत'],w],['skip',['Skipped','छोड़े गए'],sk],['mark',['Marked for review','रिव्यू वाले'],R.mk.filter(Boolean).length]].map(([k,l,v])=>`<button class="chip" data-rf="${k}" aria-pressed="${R.rf===k}"${v?'':' disabled'}>${T(l)} (${v})</button>`).join('')}</div>
-${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&!(a!==null&&a!==q.a))return '';if(R.rf==='skip'&&a!==null)return '';if(R.rf==='mark'&&!R.mk[i])return '';const s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${R.mk[i]?` · ${T(['marked','चिह्नित'])}`:''}${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}</div>`}).join('')}</div>`:''}
+${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&!(a!==null&&a!==q.a))return '';if(R.rf==='skip'&&a!==null)return '';if(R.rf==='mark'&&!R.mk[i])return '';const s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${R.mk[i]?` · ${T(['marked','चिह्नित'])}`:''}${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}${bmBtn(q,`data-bm="${i}"`)}</div>`}).join('')}</div>`:''}
 <button class="btn b1 u" data-act="again">${T(againLabel)}</button>`;
   }
   box.addEventListener('click',e=>{
@@ -1855,10 +1874,72 @@ ${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&
       else if(a==='quit'){if(R.qconf){clearInterval(tick);R.st='idle';render()}else{R.qconf=true;R.conf=false;render()}}
       return;
     }
+    if(b.dataset.bm!=null){bmFlip(b,R.qs[+b.dataset.bm]);return}
     if(b.dataset.rf){R.rf=R.rf===b.dataset.rf?null:b.dataset.rf;render();const r=box.querySelector('.rfil');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}
     if(b.dataset.act==='again'){R.st='idle';render()}
   });
   return {render,start,R};
+}
+
+// ---- My progress: scores, accuracy by subject and topic, and saved questions. Kept on this device (localStorage). ----
+const PGK='np-prog',BMK='np-bm';
+const pgLoad=()=>{try{const o=JSON.parse(localStorage.getItem(PGK)||'null');if(o&&o.v===1)return o}catch(e){}return {v:1,tests:[],top:{},sub:{}}};
+const pgSave=o=>{try{localStorage.setItem(PGK,JSON.stringify(o))}catch(e){}};
+const pgTally=(o,q,right)=>{const k=q.t&&TP[q.t]?q.t:null;if(k){const x=o.top[k]||(o.top[k]=[0,0]);x[1]++;if(right)x[0]++}if(S[q.s]){const y=o.sub[q.s]||(o.sub[q.s]=[0,0]);y[1]++;if(right)y[0]++}};
+function logAns(q,right){const o=pgLoad();pgTally(o,q,right);pgSave(o)}
+function saveAttempt(R){
+  if(!R||!R.qs||!R.qs.length)return;
+  const o=pgLoad();let c=0,w=0;
+  R.qs.forEach((q,i)=>{const a=R.ans[i];if(a===null)return;const ok=a===q.a;ok?c++:w++;pgTally(o,q,ok)});
+  const n=R.qs.length,sc=Math.round((R.neg?c-w/3:c)*100)/100;
+  const ti=Array.isArray(R.title)?R.title:[String(R.title||'Mock test'),String(R.title||'मॉक टेस्ट')];
+  o.tests.unshift({d:Date.now(),ti,n,c,w,sc});o.tests=o.tests.slice(0,60);pgSave(o);
+}
+const bmLoad=()=>{try{const a=JSON.parse(localStorage.getItem(BMK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const bmId=q=>JSON.stringify(Array.isArray(q.q)?q.q[0]:q.q).slice(0,300);
+const bmHas=q=>bmLoad().some(x=>bmId(x)===bmId(q));
+function bmToggle(q){
+  let a=bmLoad();const id=bmId(q);
+  if(a.some(x=>bmId(x)===id))a=a.filter(x=>bmId(x)!==id);
+  else{a.unshift({s:q.s,t:q.t,pre:q.pre,q:q.q,o:q.o,a:q.a,r:q.r,lb:q.lb});a=a.slice(0,500)}
+  try{localStorage.setItem(BMK,JSON.stringify(a))}catch(e){}
+  return a.some(x=>bmId(x)===id);
+}
+const bmBtn=(q,attr)=>{const on=bmHas(q);return `<button type="button" class="chip u bmb" ${attr} aria-pressed="${on}">${T(on?['★ Saved','★ सेव किया']:['☆ Save for revision','☆ रिवीज़न के लिए सेव करें'])}</button>`};
+const bmFlip=(b,q)=>{const on=bmToggle(q);b.setAttribute('aria-pressed',on);b.innerHTML=T(on?['★ Saved','★ सेव किया']:['☆ Save for revision','☆ रिवीज़न के लिए सेव करें'])};
+let PGBM=false,PGRST=false;
+function renderProgress(){
+  const box=$('pgBox');if(!box)return;
+  const o=pgLoad(),bm=bmLoad();
+  const tot=Object.values(o.sub).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);
+  const pct=x=>x[1]?Math.round(x[0]/x[1]*100):0;
+  const avg=o.tests.length?Math.round(o.tests.reduce((a,t)=>a+Math.max(0,t.sc)/t.n,0)/o.tests.length*100):0;
+  const card=(v,l)=>`<div class="pgc"><b>${v}</b><span class="u mut">${T(l)}</span></div>`;
+  const subs=Object.keys(o.sub).filter(k=>S[k]&&o.sub[k][1]).sort((a,b)=>pct(o.sub[a])-pct(o.sub[b]));
+  const weak=Object.keys(o.top).filter(k=>TP[k]&&o.top[k][1]>=5&&pct(o.top[k])<70).sort((a,b)=>pct(o.top[a])-pct(o.top[b])).slice(0,6);
+  const cl=p=>p>=70?'ok':p>=50?'sk':'no';
+  const dt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  let h='';
+  if(!tot[1]&&!bm.length){
+    h=`<div class="pgempty"><p class="t">${T(['Your scores will show here after you answer practice questions or finish a mock test.','अभ्यास प्रश्नों के उत्तर देने या मॉक टेस्ट पूरा करने के बाद आपके स्कोर यहाँ दिखेंगे।'])}</p><div class="mnav"><a class="btn b1 u" href="#practice">${T(['Start practice','अभ्यास शुरू करें'])}</a><a class="btn b3 u" href="#tests">${T(['Take a mock test','मॉक टेस्ट दें'])}</a></div></div>`;
+  }else{
+    h+=`<div class="pgcs">${card(fmt(o.tests.length),['Mock tests taken','दिए गए मॉक टेस्ट'])}${card(fmt(tot[1]),['Questions answered','उत्तर दिए गए प्रश्न'])}${card(pct(tot)+'%',['Overall accuracy','कुल सटीकता'])}${card(o.tests.length?avg+'%':'–',['Average mock test score','औसत मॉक टेस्ट स्कोर'])}</div>`;
+    if(weak.length)h+=`<h2 class="t">${T(['Topics to work on','जिन टॉपिक पर मेहनत करनी है'])}</h2><p class="mut t">${T(['Your lowest-scoring topics with at least 5 answers. Read the notes, then practise again.','कम से कम 5 उत्तरों वाले आपके सबसे कम स्कोर वाले टॉपिक। नोट्स पढ़ें, फिर दोबारा अभ्यास करें।'])}</p><div class="tl">${weak.map(k=>{const x=o.top[k];return `<div class="tcard tc2"><div><h3 class="t">${T(TP[k].t)}</h3><p class="u mut">${T([`${pct(x)}% correct · ${x[0]} of ${x[1]}`,`${pct(x)}% सही · ${x[1]} में से ${x[0]}`])}</p></div><div class="tbt u"><a class="btn b3" href="#t-${k}">${T(['Read notes','नोट्स पढ़ें'])}</a><a class="btn b1" href="#practice-${k}">${T(['Practise','अभ्यास करें'])}</a></div></div>`}).join('')}</div>`;
+    if(subs.length)h+=`<h2 class="t" style="margin-top:32px">${T(['Accuracy by subject','विषय अनुसार सटीकता'])}</h2><div class="pgbars">${subs.map(k=>{const x=o.sub[k],p=pct(x);return `<div class="row"><span class="u">${T(S[k].sh)}</span><div class="track"><i class="${cl(p)}" style="width:${p}%"></i></div><b>${p}%</b></div>`}).join('')}</div><p class="mut u" style="font-size:14px">${T(['Green is 70% or more, orange 50 to 69%, red below 50%.','हरा 70% या अधिक, नारंगी 50 से 69%, लाल 50% से कम।'])}</p>`;
+    if(o.tests.length)h+=`<h2 class="t" style="margin-top:32px">${T(['Recent mock tests','हाल के मॉक टेस्ट'])}</h2><table class="sect u"><thead><tr><th>${T(['Date','तारीख'])}</th><th>${T(['Mock test','मॉक टेस्ट'])}</th><th>${T(['Score','स्कोर'])}</th></tr></thead><tbody>${o.tests.slice(0,12).map(t=>`<tr><td>${dt(t.d)}</td><td>${T(t.ti)}</td><td>${t.sc} / ${t.n}</td></tr>`).join('')}</tbody></table>`;
+  }
+  h+=`<h2 class="t" style="margin-top:32px">${T(['Saved questions','सेव किए गए प्रश्न'])} (${bm.length})</h2>`;
+  if(!bm.length)h+=`<p class="mut t">${T(['Tap “Save for revision” on any question in practice or in your mock test review, and it will be kept here.','अभ्यास में या मॉक टेस्ट रिव्यू में किसी भी प्रश्न पर “रिवीज़न के लिए सेव करें” टैप करें, वह यहाँ रहेगा।'])}</p>`;
+  else{
+    h+=`<div class="mnav">${bm.length>=5?`<button class="btn b1 u" id="pgBmT">${T([`Mock test from saved questions (${Math.min(bm.length,100)})`,`सेव किए प्रश्नों से मॉक टेस्ट (${Math.min(bm.length,100)})`])}</button>`:''}<button class="btn b3 u" id="pgBmS">${T(PGBM?['Hide saved questions','सेव किए प्रश्न छिपाएँ']:['Show saved questions with answers','सेव किए प्रश्न उत्तर सहित देखें'])}</button></div>`;
+    if(PGBM)h+=`<div class="rev">${bm.map((q,i)=>`<div class="ri"><p class="u mut">${qtag(q)}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}<button type="button" class="chip u" data-bmx="${i}">${T(['Remove','हटाएँ'])}</button></div>`).join('')}</div>`;
+  }
+  if(tot[1]||bm.length)h+=`<p class="mut u" style="margin-top:28px;font-size:14px">${T(['Your progress is kept in this browser on this device. Clearing browser data removes it.','आपकी प्रगति इसी डिवाइस के इस ब्राउज़र में रहती है। ब्राउज़र डेटा मिटाने पर यह हट जाती है।'])} <button type="button" class="lnk u" id="pgRst">${T(PGRST?['Tap again to clear scores (saved questions stay)','स्कोर मिटाने के लिए फिर टैप करें (सेव किए प्रश्न रहेंगे)']:['Clear my scores','मेरे स्कोर मिटाएँ'])}</button></p>`;
+  box.innerHTML=h;
+  const bt=$('pgBmT');if(bt)bt.onclick=()=>{const qs=shuffle(bmLoad()).slice(0,100);location.hash='#tests';tests.start(qs,mins(qs.length),false,['Mock test · saved questions','मॉक टेस्ट · सेव किए प्रश्न']);};
+  const bs=$('pgBmS');if(bs)bs.onclick=()=>{PGBM=!PGBM;renderProgress()};
+  box.querySelectorAll('[data-bmx]').forEach(b=>b.onclick=()=>{const q=bmLoad()[+b.dataset.bmx];if(q){bmToggle(q);renderProgress()}});
+  const rs=$('pgRst');if(rs)rs.onclick=()=>{if(!PGRST){PGRST=true;renderProgress();return}PGRST=false;try{localStorage.removeItem(PGK)}catch(e){}renderProgress()};
 }
 
 // Tests page
@@ -2083,6 +2164,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#progress',
+   t:['New: My progress — see your mock test scores, accuracy by subject and the topics to work on, and save any question for revision','नया: मेरी प्रगति — अपने मॉक टेस्ट स्कोर, विषय अनुसार सटीकता और जिन टॉपिक पर मेहनत करनी है, देखें, और कोई भी प्रश्न रिवीज़न के लिए सेव करें']},
   {isNew:true,date:'Dec 2026',link:'#subject-onc',
    t:['New subject: Oncology Nursing — 19 chapters of PDF notes with original diagrams and 1,000+ MCQs, from cancer biology and chemotherapy to emergencies, palliative care and a NORCET review','नया विषय: ऑन्कोलॉजी नर्सिंग — 19 अध्यायों के PDF नोट्स, मूल चित्र और 1,000+ MCQ: कैंसर जीवविज्ञान और कीमोथेरेपी से लेकर आपात स्थितियाँ, प्रशामक देखभाल और NORCET रिवीज़न तक']},
   {isNew:true,date:'Dec 2026',link:'#tests',
@@ -2264,7 +2347,7 @@ document.addEventListener('click',e=>{
 });
 
 // Router
-const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account'];
+const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account','progress'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'home';let page=h,arg=null;
   if(h==='mock')page='tests';
@@ -2282,6 +2365,7 @@ function route(){
   $('dd').classList.toggle('cur',!!$('dd').querySelector('[aria-current]'));closeDrawer();hideSugg();
   if(page==='plans'&&window.MN)MN.renderPlans($('plansBox'),arg);
   if(page==='account'&&window.MN)MN.renderAccount($('acctBox'));
+  if(page==='progress'){PGRST=false;renderProgress()}
   if(page==='subject')renderSubject(arg);
   if(page==='topic')renderTopic(arg);
   if(page==='topic'||page==='pdfs')warmReader();
