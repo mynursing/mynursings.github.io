@@ -19,7 +19,7 @@ NAV = [('/#home', 'Home', 'होम'), ('/#subjects', 'Subjects', 'विषय
        ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Mock Tests', 'मॉक टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
 MORE = [('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
         ('/revision/', 'Revision', 'रिवीज़न'), ('/calculators/', 'Calculators', 'कैलकुलेटर'), ('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर'),
-        ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#about', 'About', 'परिचय')]
+        ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#progress', 'My progress', 'मेरी प्रगति'), ('/#about', 'About', 'परिचय')]
 LANG = ('<div class="lang" role="group" aria-label="Language">'
         '<button type="button" data-l="en" aria-pressed="false">EN</button>'
         '<button type="button" data-l="hi" aria-pressed="false" lang="hi">हिं</button>'
@@ -59,7 +59,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
           + LI('/#subjects', 'Subjects', 'विषय') + LI('/#pdfs', 'PDF notes', 'PDF नोट्स') + LI('/#notes', 'Quick notes', 'त्वरित नोट्स')
           + LI('/notes/', 'All topics', 'सभी टॉपिक') + LI('/revision/', 'Revision', 'रिवीज़न') + '</ul></div>'
           '<div class="u"><h4>' + B('Practice', 'अभ्यास') + '</h4><ul>'
-          + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Mock Tests', 'मॉक टेस्ट') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
+          + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Mock Tests', 'मॉक टेस्ट') + LI('/#progress', 'My progress', 'मेरी प्रगति') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
           + LI('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर') + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
           '<div class="u"><h4>' + B('Help', 'सहायता') + '</h4><ul>'
           + LI('/#plans', 'Plans', 'प्लान') + LI('/#about', 'About', 'परिचय')
