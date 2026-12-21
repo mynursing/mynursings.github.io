@@ -32,7 +32,7 @@ const KEY_ID = defineSecret('RAZORPAY_KEY_ID');
 const KEY_SECRET = defineSecret('RAZORPAY_KEY_SECRET');
 const WEBHOOK_SECRET = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 
-const SUBJECTS = ['ana', 'mic', 'fon', 'msn', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
+const SUBJECTS = ['ana', 'mic', 'fon', 'msn', 'onc', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
 const PRICES = {subject: 99, mcq: 799, all: 4999};   // rupees
 // Subject notes pass = complete PDF notes of one subject (users/<uid>.notes).
 // Subject MCQ pass = all MCQs and tests of one subject (users/<uid>.mcq).

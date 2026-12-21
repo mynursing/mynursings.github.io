@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fde7ee"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="400" cy="235" r="190" fill="#fde7ee"/><circle cx="400" cy="235" r="150" fill="#fff" opacity=".7"/>
+<path d="M60 70h20M70 60v20" stroke="#be185d" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+<path d="M722 60h16M730 52v16" stroke="#be185d" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+<path d="M709 390h22M720 379v22" stroke="#be185d" stroke-width="5.5" stroke-linecap="round" opacity=".28"/>
+<path d="M81 380h18M90 371v18" stroke="#be185d" stroke-width="4.5" stroke-linecap="round" opacity=".28"/>
+<circle cx="250" cy="60" r="7" fill="#be185d" opacity=".22"/><circle cx="560" cy="410" r="9" fill="#be185d" opacity=".22"/>
+<circle cx="40" cy="250" r="6" fill="#be185d" opacity=".22"/><circle cx="770" cy="230" r="7" fill="#be185d" opacity=".22"/>
+<!-- IV pole and infusion bag -->
+<path d="M330 70V385" stroke="#0c2a66" stroke-width="6" stroke-linecap="round"/>
+<path d="M300 385h60" stroke="#0c2a66" stroke-width="6" stroke-linecap="round"/>
+<path d="M330 78h46" stroke="#0c2a66" stroke-width="5" stroke-linecap="round"/>
+<rect x="352" y="88" width="62" height="92" rx="14" fill="#fff" stroke="#0c2a66" stroke-width="5"/>
+<rect x="360" y="118" width="46" height="54" rx="8" fill="#fbcfe8" stroke="#0c2a66" stroke-width="3"/>
+<rect x="364" y="98" width="38" height="12" rx="3" fill="#ffd166" stroke="#0c2a66" stroke-width="3"/>
+<path d="M383 180v20" stroke="#0c2a66" stroke-width="5"/><rect x="375" y="200" width="16" height="26" rx="4" fill="#c9d3e6" stroke="#0c2a66" stroke-width="4"/>
+<path d="M383 226 C383 300 430 300 455 318" fill="none" stroke="#0c2a66" stroke-width="4" stroke-linecap="round"/>
+<!-- awareness ribbon -->
+<path d="M520 120 C480 160 485 205 520 245 C555 205 560 160 520 120 Z" fill="none" stroke="#0c2a66" stroke-width="5" stroke-linejoin="round"/>
+<path d="M520 120 C495 150 497 190 520 245 L470 330 L452 312 L503 226" fill="#be185d" stroke="#0c2a66" stroke-width="5" stroke-linejoin="round"/>
+<path d="M520 120 C545 150 543 190 520 245 L570 330 L588 312 L537 226" fill="#e11d74" stroke="#0c2a66" stroke-width="5" stroke-linejoin="round"/>
+<!-- dividing cells -->
+<circle cx="200" cy="180" r="44" fill="#fbcfe8" stroke="#0c2a66" stroke-width="5"/><circle cx="200" cy="180" r="16" fill="#be185d" stroke="#0c2a66" stroke-width="4"/>
+<circle cx="170" cy="290" r="30" fill="#fde68a" stroke="#0c2a66" stroke-width="5"/><circle cx="170" cy="290" r="11" fill="#c98a00" stroke="#0c2a66" stroke-width="3"/>
+<circle cx="230" cy="300" r="26" fill="#fde68a" stroke="#0c2a66" stroke-width="5"/><circle cx="230" cy="300" r="9" fill="#c98a00" stroke="#0c2a66" stroke-width="3"/>
+<!-- clipboard -->
+<rect x="610" y="150" width="96" height="128" rx="10" fill="#fff" stroke="#0c2a66" stroke-width="5"/>
+<rect x="636" y="140" width="44" height="20" rx="6" fill="#c9d3e6" stroke="#0c2a66" stroke-width="4"/>
+<path d="M628 190h60M628 214h60M628 238h40" stroke="#0c2a66" stroke-width="5" stroke-linecap="round"/>
+<path d="M664 254l10 10 22-26" fill="none" stroke="#be185d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
