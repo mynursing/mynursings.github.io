@@ -116,7 +116,8 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
   new subject is added). Keep every add-on zip with your private paid content.
 - **Subjects:** the subject list is in `index.html` (`const S`) and in `firebase/functions/index.js`
   (`SUBJECTS`). Keep the two in step. Anatomy & Physiology (`ana`) was added on 16 December 2026 and
-  Microbiology (`mic`) on 19 December 2026.
+  Microbiology (`mic`) on 19 December 2026, and
+  Oncology Nursing (`onc`, 19 chapters) on 21 December 2026.
 
 ## After adding new topics
 
