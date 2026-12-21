@@ -443,6 +443,13 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .rfil{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
 .rfil .chip:disabled{opacity:.45}
 .mnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.secs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sec{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);background:#fff}
+.sec.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.sec.dn{background:var(--ce);color:var(--navy)}
+.sect{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px}
+.sect th,.sect td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sect th{color:var(--muted);font-weight:600}
 .row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}
 .track{height:12px;background:var(--ce);border-radius:9px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:9px}
@@ -1237,7 +1244,7 @@ footer a:hover{color:#fff}
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">Five NORCET 12 expected papers, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">पाँच NORCET 12 संभावित पेपर, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">Ten NORCET 12 prelims practice sets, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">दस NORCET 12 प्रीलिम्स प्रैक्टिस सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -1775,42 +1782,56 @@ function renderP(){
 // Timed test engine
 const mmss=s=>`${s>=3600?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function makeRunner(box,idle,againLabel){
+  // NORCET-style runner. Picking an option only selects it; the student moves on with Save & Next,
+  // Mark for Review & Next, Previous or the palette. Optional timed sections (secs): each section has its own
+  // timer, shows only its own questions, and moves on when its time ends or the student submits it.
   const R={st:'idle'};let tick=null;
+  const rng=()=>{if(!R.secs)return [0,R.qs.length];let lo=0;for(let i=0;i<R.si;i++)lo+=R.secs[i].n;return [lo,lo+R.secs[R.si].n]};
   const time=()=>{
     if(R.st!=='run')return;
     const left=Math.max(0,R.end-Date.now()),s=Math.ceil(left/1000),el=box.querySelector('.tm');
     if(el){el.textContent=mmss(s);el.classList.toggle('low',s<=60)}
-    if(left<=0)finish();
+    if(left<=0){if(R.secs&&R.si<R.secs.length-1)nextSec(true);else finish()}
   };
-  function start(qs,m,neg,title){
-    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),mk:Array(qs.length).fill(false),vis:new Set([0]),cur:0,conf:false,qconf:false,rf:null,end:Date.now()+m*60000,neg,title});
+  function start(qs,m,neg,title,secs){
+    const ok=secs&&secs.reduce((a,x)=>a+x.n,0)===qs.length;
+    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),mk:Array(qs.length).fill(false),vis:new Set([0]),cur:0,conf:false,qconf:false,rf:null,neg,title,secs:ok?secs:null,si:0,auto:false});
+    R.end=Date.now()+(R.secs?R.secs[0].min:m)*60000;
     clearInterval(tick);tick=setInterval(time,1000);render();
   }
+  function nextSec(auto){R.si++;const [lo]=rng();R.cur=lo;R.vis.add(lo);R.end=Date.now()+R.secs[R.si].min*60000;R.conf=R.qconf=false;R.auto=!!auto;render();box.scrollIntoView({block:'start'})}
   function finish(){clearInterval(tick);R.st='done';render()}
+  const go=i=>{R.cur=i;R.vis.add(i);R.conf=R.qconf=false;R.auto=false};
   function render(){
     if(R.st==='idle'){idle(box,start);return}
     const n=R.qs.length,head=R.title?`<p class="ttl t">${T(R.title)}</p>`:'';
     if(R.st==='run'){
-      const q=R.qs[R.cur],done=R.ans.filter(a=>a!==null).length,nm=R.mk.filter(Boolean).length,cnt={a:0,v:0,m:0,am:0,n:0};
+      const [lo,hi]=rng(),last=!R.secs||R.si===R.secs.length-1;
+      const q=R.qs[R.cur],ids=[...Array(hi-lo).keys()].map(i=>lo+i),done=ids.filter(i=>R.ans[i]!==null).length,nm=ids.filter(i=>R.mk[i]).length,cnt={a:0,v:0,m:0,am:0,n:0};
       const pcls=i=>{const a=R.ans[i]!==null,m=R.mk[i];return m&&a?' am':m?' m':a?' a':R.vis.has(i)?' v':''};
-      R.qs.forEach((_,i)=>{cnt[pcls(i).trim()||'n']++});
-      box.innerHTML=`${head}<div class="mtop"><span class="tm" role="timer">--:--</span><span class="u mut">${T([`Answered ${done} of ${n}`,`उत्तर दिए: ${done} / ${n}`])}</span></div>
+      ids.forEach(i=>{cnt[pcls(i).trim()||'n']++});
+      const sec=R.secs?R.secs[R.si]:null;
+      const tabs=R.secs?`<div class="secs u" role="list">${R.secs.map((x,i)=>`<span role="listitem" class="sec${i===R.si?' on':i<R.si?' dn':''}">${T(x.l)}${i<R.si?' ✓':''}</span>`).join('')}</div>`:'';
+      const subL=R.conf?(last?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Tap again to go to the next section','अगले सेक्शन में जाने के लिए फिर टैप करें']):(last?['Submit mock test','मॉक टेस्ट जमा करें']:['Submit section','सेक्शन जमा करें']);
+      box.innerHTML=`${head}${tabs}${R.auto?`<p class="u subsum">${T(['Time for the last section ended, so this section has started.','पिछले सेक्शन का समय समाप्त हो गया, इसलिए यह सेक्शन शुरू हो गया है।'])}</p>`:''}<div class="mtop"><span class="tm" role="timer">--:--</span><span class="u mut">${sec?T([`Section ${R.si+1} of ${R.secs.length} · ${sec.min} minutes`,`सेक्शन ${R.si+1} / ${R.secs.length} · ${sec.min} मिनट`])+'<br>':''}${T([`Answered ${done} of ${ids.length}`,`उत्तर दिए: ${done} / ${ids.length}`])}</span></div>
 <p class="u mut" style="margin:10px 0 0">${T([`Question ${R.cur+1} of ${n}`,`प्रश्न ${R.cur+1} / ${n}`])} · ${qtag(q)}${R.neg?` · <span class="ngb">${T(['−⅓ for wrong','गलत पर −⅓'])}</span>`:''}</p>
 ${qh(q)}<div>${opts(q,R.ans[R.cur])}</div>
-<div class="mnav"><button class="btn b3 u" data-act="prev"${R.cur===0?' disabled':''}>${T(['Previous','पिछला'])}</button><button class="btn b3 u" data-act="next"${R.cur===n-1?' disabled':''}>${T(['Next','अगला'])}</button><button class="btn b3 u mkb${R.mk[R.cur]?' on':''}" data-act="mark" aria-pressed="${R.mk[R.cur]}">${T(R.mk[R.cur]?['Unmark review','रिव्यू हटाएँ']:['Mark for review','रिव्यू के लिए चिह्नित करें'])}</button>${R.ans[R.cur]!==null?`<button class="lnk u" data-act="clear">${T(['Clear response','उत्तर हटाएँ'])}</button>`:''}</div>
-${R.conf?`<p class="u subsum">${T([`Answered ${done} · Marked for review ${nm} · Not answered ${n-done}. Tap Submit again to finish.`,`उत्तर दिए ${done} · रिव्यू के लिए चिह्नित ${nm} · बिना उत्तर ${n-done}। समाप्त करने के लिए फिर से जमा करें।`])}</p>`:''}
-<div class="mnav" style="margin-top:12px"><button class="btn b1 u msub" data-act="sub">${T(R.conf?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Submit mock test','मॉक टेस्ट जमा करें'])}</button></div>
-<p class="u mut" style="margin:18px 0 0;font-size:15px">${T(['Question palette','प्रश्न पैलेट'])}</p>
+<div class="mnav"><button class="btn b1 u" data-act="save">${T(['Save & Next','सेव करें और आगे'])}</button><button class="btn b3 u mkb${R.mk[R.cur]?' on':''}" data-act="mark">${T(['Mark for Review & Next','रिव्यू के लिए चिह्नित करें और आगे'])}</button><button class="btn b3 u" data-act="clear"${R.ans[R.cur]===null?' disabled':''}>${T(['Clear Response','उत्तर हटाएँ'])}</button><button class="btn b3 u" data-act="prev"${R.cur===lo?' disabled':''}>${T(['Previous','पिछला'])}</button></div>
+${R.conf?`<p class="u subsum">${T([`Answered ${done} · Marked for review ${nm} · Not answered ${ids.length-done}.${last?'':' You cannot come back to this section after you move on.'}`,`उत्तर दिए ${done} · रिव्यू के लिए चिह्नित ${nm} · बिना उत्तर ${ids.length-done}।${last?'':' आगे बढ़ने के बाद आप इस सेक्शन में वापस नहीं आ सकते।'}`])}</p>`:''}
+<div class="mnav" style="margin-top:12px"><button class="btn b1 u msub" data-act="sub">${T(subL)}</button></div>
+<p class="u mut" style="margin:18px 0 0;font-size:15px">${T(R.secs?['Question palette · this section','प्रश्न पैलेट · यह सेक्शन']:['Question palette','प्रश्न पैलेट'])}</p>
 <div class="pleg u"><span><i class="pb a"></i>${T(['Answered','उत्तर दिया'])} ${cnt.a}</span><span><i class="pb v"></i>${T(['Not answered','उत्तर नहीं'])} ${cnt.v}</span><span><i class="pb m"></i>${T(['Marked for review','रिव्यू के लिए'])} ${cnt.m}</span><span><i class="pb am"></i>${T(['Answered & marked','उत्तर व चिह्नित'])} ${cnt.am}</span><span><i class="pb"></i>${T(['Not visited','नहीं देखा'])} ${cnt.n}</span></div>
-<div class="pal">${R.qs.map((_,i)=>`<button class="pb${pcls(i)}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
+<div class="pal">${ids.map(i=>`<button class="pb${pcls(i)}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
 <button class="lnk u" data-act="quit">${T(R.qconf?['Tap again to quit without a result','बिना परिणाम छोड़ने के लिए फिर टैप करें']:['Quit mock test','मॉक टेस्ट छोड़ें'])}</button>`;
       time();return;
     }
     let c=0,w=0;R.qs.forEach((q,i)=>{if(R.ans[i]!==null)R.ans[i]===q.a?c++:w++});
     const sk=n-c-w,sc=Math.round((R.neg?c-w/3:c)*100)/100;
+    let secT='';
+    if(R.secs){let lo=0;secT=`<table class="sect u"><thead><tr><th>${T(['Section','सेक्शन'])}</th><th>${T(['Correct','सही'])}</th><th>${T(['Wrong','गलत'])}</th><th>${T(['Skipped','छोड़े'])}</th><th>${T(['Score','स्कोर'])}</th></tr></thead><tbody>${R.secs.map(x=>{let a=0,b=0;for(let i=lo;i<lo+x.n;i++){if(R.ans[i]!==null)R.ans[i]===R.qs[i].a?a++:b++}const r=`<tr><td>${T(x.l)}</td><td>${a}</td><td>${b}</td><td>${x.n-a-b}</td><td>${Math.round((R.neg?a-b/3:a)*100)/100} / ${x.n}</td></tr>`;lo+=x.n;return r}).join('')}</tbody></table>`}
     box.innerHTML=`${head}<h3 class="t">${T(['Your result','आपका परिणाम'])}</h3><span class="big">${sc}<small> / ${n}</small></span>
 <div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
-<p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
+${secT}<p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
 <div class="rfil u" role="group" aria-label="Review">${[['all',['Review all','सभी देखें'],n],['wrong',['Incorrect only','केवल गलत'],w],['skip',['Skipped','छोड़े गए'],sk],['mark',['Marked for review','रिव्यू वाले'],R.mk.filter(Boolean).length]].map(([k,l,v])=>`<button class="chip" data-rf="${k}" aria-pressed="${R.rf===k}"${v?'':' disabled'}>${T(l)} (${v})</button>`).join('')}</div>
 ${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&!(a!==null&&a!==q.a))return '';if(R.rf==='skip'&&a!==null)return '';if(R.rf==='mark'&&!R.mk[i])return '';const s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${R.mk[i]?` · ${T(['marked','चिह्नित'])}`:''}${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}</div>`}).join('')}</div>`:''}
 <button class="btn b1 u" data-act="again">${T(againLabel)}</button>`;
@@ -1819,14 +1840,15 @@ ${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&
     if(R.st==='idle')return;
     const b=e.target.closest('button');if(!b||!box.contains(b))return;
     if(R.st==='run'){
-      if(b.classList.contains('opt')){const i=+b.dataset.i;R.ans[R.cur]=R.ans[R.cur]===i?null:i;R.conf=R.qconf=false;render();return}
-      if(b.dataset.go!=null){R.cur=+b.dataset.go;R.vis.add(R.cur);R.conf=R.qconf=false;render();box.scrollIntoView({block:'start'});return}
+      const [lo,hi]=rng(),nx=()=>R.cur<hi-1?R.cur+1:lo;
+      if(b.classList.contains('opt')){R.ans[R.cur]=+b.dataset.i;R.conf=R.qconf=false;R.auto=false;render();return}
+      if(b.dataset.go!=null){const i=+b.dataset.go;if(i>=lo&&i<hi){go(i);render();box.scrollIntoView({block:'start'})}return}
       const a=b.dataset.act;
-      if(a==='prev'&&R.cur>0){R.cur--;R.vis.add(R.cur);R.conf=R.qconf=false;render()}
-      else if(a==='next'&&R.cur<R.qs.length-1){R.cur++;R.vis.add(R.cur);R.conf=R.qconf=false;render()}
-      else if(a==='mark'){R.mk[R.cur]=!R.mk[R.cur];R.conf=R.qconf=false;if(R.mk[R.cur]&&R.cur<R.qs.length-1){R.cur++;R.vis.add(R.cur)}render()}
+      if(a==='prev'&&R.cur>lo){go(R.cur-1);render()}
+      else if(a==='save'){R.mk[R.cur]=false;go(nx());render()}
+      else if(a==='mark'){R.mk[R.cur]=true;go(nx());render()}
       else if(a==='clear'){R.ans[R.cur]=null;R.conf=R.qconf=false;render()}
-      else if(a==='sub'){if(R.conf)finish();else{R.conf=true;R.qconf=false;render()}}
+      else if(a==='sub'){if(!R.conf){R.conf=true;R.qconf=false;render()}else if(R.secs&&R.si<R.secs.length-1)nextSec(false);else finish()}
       else if(a==='quit'){if(R.qconf){clearInterval(tick);R.st='idle';render()}else{R.qconf=true;R.conf=false;render()}}
       return;
     }
@@ -1844,9 +1866,9 @@ const tests=makeRunner($('tc'),box=>{
   const okMix=TSUB==='all'?hasAll():has(TSUB);
   if(needPaid(TSUB==='all'?KEYS:[TSUB],()=>{if(tests.R.st==='idle')tests.render()})){box.innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
   const p=pool().length;
-  box.innerHTML=`<h2 class="t">${T(['NORCET 12 expected papers','NORCET 12 संभावित पेपर'])}</h2>
-<p class="mut t" style="margin-top:6px">${T(['Five full papers in the NORCET Stage-I pattern: 100 questions (80 nursing + 20 general knowledge and aptitude), 90 minutes, −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-I पैटर्न के पाँच पूरे पेपर: 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 90 मिनट, हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
-<div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">P${i}</span><div><h3 class="t">${T([`NORCET 12 Expected Paper ${i}`,`NORCET 12 संभावित पेपर ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes','100 प्रश्न · 90 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
+  box.innerHTML=`<h2 class="t">${T(['NORCET 12 Prelims practice sets','NORCET 12 प्रीलिम्स प्रैक्टिस सेट'])}</h2>
+<p class="mut t" style="margin-top:6px">${T(['Ten full sets in the NORCET Stage-I (prelims) pattern: 100 questions (80 nursing + 20 general knowledge and aptitude) in 90 minutes, split into 5 sections of 20 questions with 18 minutes each. Each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-I (प्रीलिम्स) पैटर्न के दस पूरे सेट: 90 मिनट में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 20-20 प्रश्नों के 5 सेक्शन, हर सेक्शन 18 मिनट का। हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
+<div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Prelims Practice Set ${i}`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes · 5 sections × 18 min','100 प्रश्न · 90 मिनट · 5 सेक्शन × 18 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
 ${N12MSG?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 <h2 class="t" style="margin-top:36px">${T(['Mixed mock tests','मिक्स्ड मॉक टेस्ट'])}</h2>
 <p class="lbl u">${T(['Questions from','प्रश्न किससे'])}</p>
@@ -1864,8 +1886,10 @@ ${PK.map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{
     box.scrollIntoView({block:'start'});
   });
 },['All mock tests','सभी मॉक टेस्ट']);
-// NORCET 12 expected papers: each paper is one bank (all-access only), loaded when started
-const N12=[1,2,3,4,5].map(i=>[`n12-${i}`,i]);
+// NORCET 12 prelims practice sets: each set is one bank (all-access only), loaded when started.
+// A set is 100 questions in 5 timed sections of 20 (18 minutes each): sections 1-4 nursing, section 5 GK and aptitude.
+const N12=[1,2,3,4,5,6,7,8,9,10].map(i=>[`n12-${i}`,i]);
+const N12SEC=[1,2,3,4,5].map(i=>({n:20,min:18,l:i<5?[`Section ${i} · Nursing`,`सेक्शन ${i} · नर्सिंग`]:['Section 5 · GK & aptitude','सेक्शन 5 · सामान्य ज्ञान व अभिरुचि']}));
 const N12LB={gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति']};
 let N12MSG=null;
 async function startN12(id){
@@ -1874,12 +1898,12 @@ async function startN12(id){
   if(window.MN&&MN.ready)await MN.ready;
   if(tests.R.st==='run')return;
   if(!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
-  tests.R.st='idle';$('tc').innerHTML=`<p class="u mut">${T(['Loading the paper…','पेपर लोड हो रहा है…'])}</p>`;
+  tests.R.st='idle';$('tc').innerHTML=`<p class="u mut">${T(['Loading the set…','सेट लोड हो रहा है…'])}</p>`;
   const rows=window.MN&&MN.paper?await MN.paper(id):null;
   if(tests.R.st==='run')return;
-  if(!rows||!rows.length){N12MSG=['This paper isn\'t available right now. Please try again in a little while.','यह पेपर अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];tests.render();return}
+  if(!rows||!rows.length){N12MSG=['This set isn\'t available right now. Please try again in a little while.','यह सेट अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];tests.render();return}
   const qs=rows.map(([k,q,o,a,r])=>({s:S[k]?k:'fon',lb:N12LB[k]||null,q,o,a,r}));
-  tests.start(qs,90,TNEG,[`NORCET 12 Expected Paper ${p[1]} · 100 questions`,`NORCET 12 संभावित पेपर ${p[1]} · 100 प्रश्न`]);
+  tests.start(qs,90,TNEG,[`NORCET 12 Prelims Practice Set ${p[1]} · 100 questions`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${p[1]} · 100 प्रश्न`],qs.length===100?N12SEC:null);
   $('tc').scrollIntoView({block:'start'});
 }
 function startTopicTest(id,size){
@@ -2057,7 +2081,7 @@ const EXAM={
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
   {isNew:true,date:'Dec 2026',link:'#tests',
-   t:['New: 5 NORCET 12 expected papers on the Mock Tests page — 100 questions each (80 nursing + 20 GK and aptitude), 90 minutes, with explanations','नया: मॉक टेस्ट पेज पर 5 NORCET 12 संभावित पेपर — हर पेपर में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 90 मिनट, व्याख्या सहित']},
+   t:['New: 10 NORCET 12 Prelims practice sets on the Mock Tests page — 100 questions each (80 nursing + 20 GK and aptitude), 5 timed sections of 18 minutes, with explanations','नया: मॉक टेस्ट पेज पर 10 NORCET 12 प्रीलिम्स प्रैक्टिस सेट — हर सेट में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 18 मिनट के 5 सेक्शन, व्याख्या सहित']},
   {isNew:true,date:'Dec 2026',link:'#t-mic1',
    t:['New subject: Microbiology — Chapter 1, Introduction to microbiology: 34-page PDF notes, 11 diagrams and 50 MCQs','नया विषय: सूक्ष्मजीव विज्ञान — अध्याय 1, सूक्ष्मजीव विज्ञान का परिचय: 34 पेज के PDF नोट्स, 11 चित्र और 50 MCQ']},
   {isNew:true,date:'Dec 2026',link:'/calendar/',
