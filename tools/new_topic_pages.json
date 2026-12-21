@@ -698,5 +698,280 @@
    ]
   ],
   "intro": "Fundamentals of nursing as NORCET asks it now: priority and delegation rules, infection control and biomedical waste, medication safety and calculations, IV therapy and transfusion, oxygen and tubes, pressure injury, positions, documentation and consent, with 60 clinical-scenario MCQs."
+ },
+ "mic2": {
+  "toc": [
+   [
+    "2.1 Bacteria: an overview",
+    4,
+    1
+   ],
+   [
+    "2.2 Size of bacteria",
+    5,
+    1
+   ],
+   [
+    "2.3 Shape and arrangement of bacteria",
+    5,
+    1
+   ],
+   [
+    "2.3.1 Shapes of bacteria",
+    5,
+    2
+   ],
+   [
+    "2.3.2 Arrangement of cocci",
+    6,
+    2
+   ],
+   [
+    "2.3.3 Arrangement of bacilli",
+    6,
+    2
+   ],
+   [
+    "2.3.4 Pleomorphism and involution forms",
+    7,
+    2
+   ],
+   [
+    "2.4 Structure of the bacterial cell",
+    7,
+    1
+   ],
+   [
+    "2.5 The cell wall",
+    8,
+    1
+   ],
+   [
+    "2.5.1 Functions of the cell wall",
+    9,
+    2
+   ],
+   [
+    "2.5.2 Peptidoglycan (murein, mucopeptide)",
+    9,
+    2
+   ],
+   [
+    "2.5.3 Gram-positive cell wall",
+    10,
+    2
+   ],
+   [
+    "2.5.4 Gram-negative cell wall",
+    10,
+    2
+   ],
+   [
+    "2.5.5 Gram-positive versus Gram-negative: comparison",
+    11,
+    2
+   ],
+   [
+    "2.5.6 Acid-fast cell wall",
+    12,
+    2
+   ],
+   [
+    "2.5.7 Cell wall–deficient forms",
+    12,
+    2
+   ],
+   [
+    "2.6 Cytoplasmic (cell) membrane",
+    12,
+    1
+   ],
+   [
+    "2.7 Cytoplasm and internal structures",
+    13,
+    1
+   ],
+   [
+    "2.7.1 Ribosomes",
+    13,
+    2
+   ],
+   [
+    "2.7.2 Nucleoid (nuclear body)",
+    13,
+    2
+   ],
+   [
+    "2.7.3 Plasmids",
+    13,
+    2
+   ],
+   [
+    "2.7.4 Inclusion (storage) granules",
+    14,
+    2
+   ],
+   [
+    "2.8 Capsule and slime layer",
+    14,
+    1
+   ],
+   [
+    "2.9 Flagella and bacterial motility",
+    15,
+    1
+   ],
+   [
+    "2.9.1 Structure of a flagellum",
+    15,
+    2
+   ],
+   [
+    "2.9.2 Arrangement of flagella",
+    16,
+    2
+   ],
+   [
+    "2.9.3 Types of motility",
+    17,
+    2
+   ],
+   [
+    "2.9.4 Demonstration of motility",
+    17,
+    2
+   ],
+   [
+    "2.10 Fimbriae and pili",
+    17,
+    1
+   ],
+   [
+    "2.11 Bacterial spores (endospores)",
+    18,
+    1
+   ],
+   [
+    "2.11.1 Sporulation and germination",
+    18,
+    2
+   ],
+   [
+    "2.11.2 Structure of a spore",
+    19,
+    2
+   ],
+   [
+    "2.11.3 Why spores are so resistant",
+    19,
+    2
+   ],
+   [
+    "2.11.4 Shape and position of spores",
+    20,
+    2
+   ],
+   [
+    "2.12 Bacterial nutrition",
+    21,
+    1
+   ],
+   [
+    "2.13 Bacterial growth and reproduction",
+    21,
+    1
+   ],
+   [
+    "2.13.1 Generation time",
+    22,
+    2
+   ],
+   [
+    "2.13.2 The bacterial growth curve",
+    22,
+    2
+   ],
+   [
+    "2.13.3 Measuring bacterial growth",
+    23,
+    2
+   ],
+   [
+    "2.14 Factors affecting bacterial growth",
+    23,
+    1
+   ],
+   [
+    "2.14.1 Oxygen",
+    23,
+    2
+   ],
+   [
+    "2.14.2 Temperature",
+    25,
+    2
+   ],
+   [
+    "2.14.3 pH, moisture and other factors",
+    25,
+    2
+   ],
+   [
+    "2.15 Bacterial metabolism in brief",
+    26,
+    1
+   ],
+   [
+    "2.16 Bacterial genetics in brief",
+    26,
+    1
+   ],
+   [
+    "2.16.1 Mutation",
+    26,
+    2
+   ],
+   [
+    "2.16.2 Gene transfer",
+    27,
+    2
+   ],
+   [
+    "2.17 Applying it in nursing practice",
+    28,
+    1
+   ],
+   [
+    "2.18 Rapid revision",
+    28,
+    1
+   ],
+   [
+    "2.19 Glossary",
+    29,
+    1
+   ],
+   [
+    "2.20 Multiple choice questions",
+    30,
+    1
+   ],
+   [
+    "2.21 Short answer questions",
+    36,
+    1
+   ],
+   [
+    "2.22 Long answer questions",
+    37,
+    1
+   ],
+   [
+    "Bibliography",
+    37,
+    1
+   ]
+  ],
+  "intro": "Bacterial morphology and physiology for B.Sc. Nursing and NORCET: size, shapes and arrangements, the cell wall (Gram-positive, Gram-negative and acid-fast), membrane, ribosomes, plasmids, capsule, flagella and motility, pili, spores, nutrition, the growth curve, oxygen and temperature needs, and gene transfer, with 14 labelled diagrams and 50 MCQs."
  }
 }
