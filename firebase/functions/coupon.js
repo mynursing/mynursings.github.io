@@ -7,7 +7,7 @@
  *   bash ~/mn/firebase/coupon.sh off  CODE                           switch a coupon off
  *   bash ~/mn/firebase/coupon.sh list                                 show all coupons
  *
- * plans (optional, comma-separated): all, subject, mcq   (default: every plan)
+ * plans (optional, comma-separated): all, subject, mcq   (default: every yearly plan; monthly plans and the trial take no coupons)
  * Each student can use a coupon once. Uses already made are kept when a coupon is changed.
  * Signs in with `gcloud auth print-access-token` (or ACCESS_TOKEN). Node 18+, no npm packages.
  */

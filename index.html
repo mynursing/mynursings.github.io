@@ -1664,7 +1664,7 @@ function freeUsed(){try{const o=JSON.parse(localStorage.getItem('np-free-day')||
 function freeUse(n){try{localStorage.setItem('np-free-day',JSON.stringify({d:dKey(),n:freeUsed()+n}))}catch(e){}}
 const freeLeft=()=>Math.max(0,DAYFREE-freeUsed());
 const has=k=>!!(window.MN&&MN.has(k));
-const hasAll=()=>!!(window.MN&&MN.hasAll());
+const hasAll=()=>!!(window.MN&&(MN.hasMcqAll?MN.hasMcqAll():MN.hasAll()));  // every MCQ, mixed mock test and paper (all-access or monthly all-MCQs)
 const hasN=k=>!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k)));
 const nqT=id=>Math.max(TP[id].nq||0,tq(id).length);
 const totS=k=>st(k).reduce((a,t)=>a+(t.nq||tq(t.id).length),0),TOTQ=TOPICS.reduce((a,t)=>a+(t.nq||0),0);

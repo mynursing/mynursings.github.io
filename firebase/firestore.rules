@@ -10,6 +10,7 @@ service cloud.firestore {
     function hasSubject(s) {
       let p = plans();
       return (p.get('all', null) != null && p.all > request.time)
+          || (p.get('allMcq', null) != null && p.allMcq > request.time)
           || (p.get('subjects', {}).get(s, null) != null && p.subjects[s] > request.time)
           || (p.get('mcq', {}).get(s, null) != null && p.mcq[s] > request.time);
     }
@@ -20,7 +21,7 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // full question banks: all-access, a subject MCQ pass, or an older subject pass
+    // full question banks: all-access, monthly all-MCQs, a subject MCQ pass, or an older subject pass
     match /banks/{topic} {
       allow read: if request.auth != null
                   && exists(/databases/$(database)/documents/users/$(request.auth.uid))
