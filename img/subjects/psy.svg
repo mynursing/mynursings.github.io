@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e0f5f7"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="400" cy="235" r="190" fill="#e0f5f7"/><circle cx="400" cy="235" r="150" fill="#fff" opacity=".7"/>
+<path d="M60 70h20M70 60v20" stroke="#0e7490" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+<path d="M722 60h16M730 52v16" stroke="#0e7490" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+<path d="M709 390h22M720 379v22" stroke="#0e7490" stroke-width="5.5" stroke-linecap="round" opacity=".28"/>
+<circle cx="250" cy="60" r="7" fill="#0e7490" opacity=".22"/><circle cx="560" cy="410" r="9" fill="#0e7490" opacity=".22"/><circle cx="40" cy="250" r="6" fill="#0e7490" opacity=".22"/>
+<!-- head profile -->
+<path d="M330 380v-60c-26-14-40-40-34-60l-22-30 24-10c0-70 50-120 120-120 74 0 124 52 124 120 0 50-26 84-60 100v60" fill="#fff" stroke="#0c2a66" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- bulb -->
+<circle cx="425" cy="190" r="48" fill="#ffd166" stroke="#0c2a66" stroke-width="5"/>
+<path d="M408 238v20h34v-20" fill="#f1f8f8" stroke="#0c2a66" stroke-width="5" stroke-linejoin="round"/>
+<path d="M412 268h26" stroke="#0c2a66" stroke-width="5" stroke-linecap="round"/>
+<path d="M410 196l10 14 10-22 10 18" fill="none" stroke="#0c2a66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#ef6c1a" stroke-width="5" stroke-linecap="round"><path d="M425 118v-20"/><path d="M482 140l14-14"/><path d="M368 140l-14-14"/><path d="M500 192h20"/><path d="M350 192h-20"/></g>
+<!-- connected dots -->
+<g fill="#0e7490"><circle cx="560" cy="160" r="9"/><circle cx="610" cy="210" r="9"/><circle cx="590" cy="280" r="9"/></g>
+<path d="M560 160L610 210L590 280" fill="none" stroke="#0e7490" stroke-width="3" opacity=".6"/>
+</svg>

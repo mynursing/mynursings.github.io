@@ -2413,5 +2413,450 @@
    ]
   ],
   "intro": "The ABCD of assessment, anthropometry and clinical signs, diet surveys, food poisoning, milk hygiene, adulteration and natural toxins, and cooking methods."
+ },
+ "psy1": {
+  "toc": [
+   [
+    "1.1 Meaning and nature of psychology",
+    3,
+    1
+   ],
+   [
+    "1.2 Schools of psychology",
+    3,
+    1
+   ],
+   [
+    "1.3 Branches of psychology",
+    4,
+    1
+   ],
+   [
+    "1.4 Methods of studying behaviour",
+    5,
+    1
+   ],
+   [
+    "1.5 Psychology in nursing",
+    5,
+    1
+   ],
+   [
+    "1.6 The nervous system and behaviour",
+    6,
+    1
+   ],
+   [
+    "1.7 Endocrine glands and behaviour",
+    7,
+    1
+   ],
+   [
+    "1.8 Heredity and environment",
+    7,
+    1
+   ],
+   [
+    "1.9 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "1.10 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "1.11 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Meaning and schools of psychology, its branches and methods, psychology in nursing, the brain and neurotransmitters, endocrine glands and heredity, with 50 MCQs."
+ },
+ "psy2": {
+  "toc": [
+   [
+    "2.1 Mental health",
+    3,
+    1
+   ],
+   [
+    "2.2 Mental hygiene",
+    4,
+    1
+   ],
+   [
+    "2.3 Frustration and conflict",
+    4,
+    1
+   ],
+   [
+    "2.4 Defence mechanisms",
+    4,
+    1
+   ],
+   [
+    "2.5 Stress",
+    6,
+    1
+   ],
+   [
+    "2.6 Coping",
+    7,
+    1
+   ],
+   [
+    "2.7 Crisis and crisis intervention",
+    7,
+    1
+   ],
+   [
+    "2.8 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "2.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "2.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Mental health and mental hygiene, frustration and conflict, defence mechanisms with examples, stress and Selye's GAS, coping and crisis intervention, with 50 MCQs."
+ },
+ "psy3": {
+  "toc": [
+   [
+    "3.1 Growth, development and maturation",
+    3,
+    1
+   ],
+   [
+    "3.2 Principles of development",
+    3,
+    1
+   ],
+   [
+    "3.3 Freud's psychosexual theory",
+    4,
+    1
+   ],
+   [
+    "3.4 Erikson's psychosocial theory",
+    4,
+    1
+   ],
+   [
+    "3.5 Piaget's cognitive development",
+    5,
+    1
+   ],
+   [
+    "3.6 Kohlberg's moral development",
+    6,
+    1
+   ],
+   [
+    "3.7 Developmental tasks across the life span",
+    7,
+    1
+   ],
+   [
+    "3.8 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "3.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "3.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Principles of growth and development, Freud, Erikson, Piaget and Kohlberg, and developmental tasks from infancy to old age, with 50 MCQs."
+ },
+ "psy4": {
+  "toc": [
+   [
+    "4.1 Meaning of personality",
+    3,
+    1
+   ],
+   [
+    "4.2 Type theories",
+    3,
+    1
+   ],
+   [
+    "4.3 Trait theories",
+    4,
+    1
+   ],
+   [
+    "4.4 Psychoanalytic and neo-Freudian theories",
+    5,
+    1
+   ],
+   [
+    "4.5 Humanistic and social learning theories",
+    5,
+    1
+   ],
+   [
+    "4.6 Personality and health",
+    6,
+    1
+   ],
+   [
+    "4.7 Assessment of personality",
+    6,
+    1
+   ],
+   [
+    "4.8 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "4.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "4.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Determinants, type and trait theories, the Big Five, psychoanalytic, humanistic and social learning views, Type A and B, and personality tests, with 50 MCQs."
+ },
+ "psy5": {
+  "toc": [
+   [
+    "5.1 Attention",
+    3,
+    1
+   ],
+   [
+    "5.2 Sensation and perception",
+    3,
+    1
+   ],
+   [
+    "5.3 Learning",
+    4,
+    1
+   ],
+   [
+    "Classical conditioning (Ivan Pavlov)",
+    4,
+    2
+   ],
+   [
+    "Operant conditioning (B.F. Skinner)",
+    5,
+    2
+   ],
+   [
+    "Other theories",
+    6,
+    2
+   ],
+   [
+    "5.4 Transfer of learning and the learning curve",
+    6,
+    1
+   ],
+   [
+    "5.5 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "5.6 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "5.7 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Attention, perception and Gestalt laws, illusions and hallucinations, classical and operant conditioning, insight and observational learning, with 50 MCQs."
+ },
+ "psy6": {
+  "toc": [
+   [
+    "6.1 Memory",
+    3,
+    1
+   ],
+   [
+    "6.2 Forgetting",
+    4,
+    1
+   ],
+   [
+    "6.3 Thinking, reasoning and problem-solving",
+    5,
+    1
+   ],
+   [
+    "6.4 Intelligence",
+    5,
+    1
+   ],
+   [
+    "6.5 Intelligence quotient and tests",
+    6,
+    1
+   ],
+   [
+    "6.6 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "6.7 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "6.8 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Stages and types of memory, forgetting and amnesia, reasoning and problem-solving, theories of intelligence, IQ and intelligence tests, with 50 MCQs."
+ },
+ "psy7": {
+  "toc": [
+   [
+    "7.1 Motivation",
+    3,
+    1
+   ],
+   [
+    "7.2 Theories of motivation",
+    4,
+    1
+   ],
+   [
+    "7.3 Emotion",
+    5,
+    1
+   ],
+   [
+    "7.4 Attitudes",
+    6,
+    1
+   ],
+   [
+    "7.5 Multiple choice questions",
+    7,
+    1
+   ],
+   [
+    "7.6 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "7.7 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Motivation cycle, Maslow and other theories, emotions and their theories, Yerkes-Dodson law, stages of grief, attitudes and stigma, with 50 MCQs."
+ },
+ "psy8": {
+  "toc": [
+   [
+    "8.1 Psychological assessment and tests",
+    3,
+    1
+   ],
+   [
+    "8.2 Characteristics of a good test",
+    4,
+    1
+   ],
+   [
+    "8.3 Soft skills",
+    5,
+    1
+   ],
+   [
+    "8.4 Self-empowerment",
+    6,
+    1
+   ],
+   [
+    "8.5 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "8.6 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "8.7 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Types and qualities of psychological tests, ethics, communication and assertiveness, time management, Johari window, life skills and SMART goals, with 50 MCQs."
  }
 }
