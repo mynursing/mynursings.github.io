@@ -140,7 +140,7 @@ def card_label(x):
 def make_free_page(t, info):
     """/notes/<id>/ page for a free notes-only topic (no MCQs, whole PDF open to everyone)."""
     tpl = open('notes/obg1/index.html', encoding='utf-8').read()
-    head = tpl.split('<body>')[0]
+    head = re.split(r'<body[\s>]', tpl)[0]   # template may have <body class=...>
     sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
     title = f"{t['t'][0]} – {sn_en} Notes | My Nursing".replace('&amp;amp;', '&amp;')
     desc = (f"Free {sn_en} notes for B.Sc. Nursing (INC syllabus): {t['t'][0]}. "
@@ -173,7 +173,7 @@ def make_page(t, info):
     if not t.get('nq'):
         return make_free_page(t, info)
     tpl = open('notes/obg1/index.html', encoding='utf-8').read()
-    head = tpl.split('<body>')[0]
+    head = re.split(r'<body[\s>]', tpl)[0]   # template may have <body class=...>
     sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
     title = f"{t['t'][0]} – {sn_en} Notes &amp; MCQs | My Nursing".replace('&amp;amp;', '&amp;')
     desc = (f"Free {sn_en} notes for NORCET, ESIC, RRB and staff nurse exams: {t['t'][0]}. "
