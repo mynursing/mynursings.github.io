@@ -7,7 +7,7 @@
  *   bash ~/mn/firebase/coupon.sh off  CODE                           switch a coupon off
  *   bash ~/mn/firebase/coupon.sh list                                 show all coupons
  *
- * plans (optional, comma-separated): all, subject, mcq   (default: every plan)
+ * plans (optional, comma-separated): all, subject, mcq, mall, mnotes, mmcq   (default: every plan except the trial)
  * Each student can use a coupon once. Uses already made are kept when a coupon is changed.
  * Signs in with `gcloud auth print-access-token` (or ACCESS_TOKEN). Node 18+, no npm packages.
  */
@@ -44,7 +44,7 @@ const num = (n) => ({integerValue: String(n)});
     if (cmd === 'add' && v > 100) die('Percent must be 1 to 100.');
     if (!(m > 0)) die('Give the maximum number of uses, e.g. add HARD100 100 5');
     const pl = (plans || '').split(',').map((x) => x.trim()).filter(Boolean);
-    if (pl.some((x) => !['all', 'subject', 'mcq'].includes(x))) die('plans can be: all, subject, mcq');
+    if (pl.some((x) => !['all', 'subject', 'mcq', 'mall', 'mnotes', 'mmcq'].includes(x))) die('plans can be: all, subject, mcq, mall, mnotes, mmcq (monthly plans)');
     await save({
       pct: num(cmd === 'add' ? v : 0), off: num(cmd === 'flat' ? v : 0), max: num(m),
       active: {booleanValue: true}, once: {booleanValue: true},

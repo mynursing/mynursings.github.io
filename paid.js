@@ -5,14 +5,18 @@
   const C = window.MN_CONFIG || {};
   const DEMO = !(C.FIREBASE && C.FIREBASE.apiKey);
   const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
-  const PR = Object.assign({subject: 99, mcq: 799, all: 4999}, C.PRICES || {});
+  const PR = Object.assign({subject: 99, mcq: 799, all: 4999, mall: 499, mnotes: 199, mmcq: 299, trial: 29}, C.PRICES || {});
+  const DY = Object.assign({subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2}, C.DAYS || {});
+  // plan code -> price key: all, m:all, m:notes, m:mcq, trial, sub:<k>, mcq:<k>
+  const KEY = code => ({'all': 'all', 'm:all': 'mall', 'm:notes': 'mnotes', 'm:mcq': 'mmcq', 'trial': 'trial'})[code] || (code.startsWith('mcq:') ? 'mcq' : 'subject');
   const R = n => Number(n).toLocaleString('en-IN');
   const L = a => typeof a === 'string' ? a : a[0] === a[1] ? a[0] : `<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const day = ms => new Date(ms).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
   const ls = {get(k) {try {return localStorage.getItem(k)} catch (e) {return null}}, set(k, v) {try {localStorage.setItem(k, v)} catch (e) {}}, del(k) {try {localStorage.removeItem(k)} catch (e) {}}};
 
-  let S = {}, TOPICS = [], user = null, plans = {all: 0, subjects: {}, notes: {}, mcq: {}}, fb = null, watching = false, after = null;
+  const EMPTY = () => ({all: 0, allNotes: 0, allMcq: 0, trial: 0, subjects: {}, notes: {}, mcq: {}});
+  let S = {}, TOPICS = [], user = null, plans = EMPTY(), fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
   let coupon = '';   // coupon code entered on the plans page (checked again by the server)
   let readyDone;
@@ -20,10 +24,13 @@
 
   // Plans: all = everything; notes[k] = PDF notes of subject k; mcq[k] = MCQs and tests of subject k;
   // subjects[k] = older subject pass (bought before Dec 2026) with both notes and MCQs.
+  // allNotes = monthly notes of every subject; allMcq = monthly every MCQ and test; trial = when the 2-day trial was used.
   const live = (m, k) => ((plans[m] || {})[k] || 0) > Date.now();
   const hasAll = () => plans.all > Date.now();
-  const has = k => hasAll() || live('subjects', k) || live('mcq', k);          // MCQs and tests
-  const hasNotes = k => hasAll() || live('subjects', k) || live('notes', k);   // complete PDF notes
+  const hasMcqAll = () => hasAll() || (plans.allMcq || 0) > Date.now();     // every MCQ, mock test and paper
+  const hasNotesAll = () => hasAll() || (plans.allNotes || 0) > Date.now(); // notes of every subject
+  const has = k => hasMcqAll() || live('subjects', k) || live('mcq', k);          // MCQs and tests
+  const hasNotes = k => hasNotesAll() || live('subjects', k) || live('notes', k);   // complete PDF notes
   const notesUntil = k => Math.max((plans.subjects || {})[k] || 0, (plans.notes || {})[k] || 0);
   const mcqUntil = k => Math.max((plans.subjects || {})[k] || 0, (plans.mcq || {})[k] || 0);
   function notify() {renderHeader(); listeners.forEach(f => {try {f()} catch (e) {console.error(e)}})}
@@ -39,14 +46,14 @@
     return fb;
   }
   async function loadPlans() {
-    if (!user) {plans = {all: 0, subjects: {}, notes: {}, mcq: {}}; return}
-    if (DEMO) {plans = Object.assign({all: 0, subjects: {}, notes: {}, mcq: {}}, JSON.parse(ls.get('mn-demo-plans') || '{}')); return}
+    if (!user) {plans = EMPTY(); return}
+    if (DEMO) {plans = Object.assign(EMPTY(), JSON.parse(ls.get('mn-demo-plans') || '{}')); return}
     const f = await firebase();
     const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'users', user.uid));
     const d = snap.exists() ? snap.data() : {};
     const ms = t => t && t.toMillis ? t.toMillis() : 0;
     const map = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, ms(v)]));
-    plans = {all: ms(d.all), subjects: map(d.subjects), notes: map(d.notes), mcq: map(d.mcq)};
+    plans = {all: ms(d.all), allNotes: ms(d.allNotes), allMcq: ms(d.allMcq), trial: ms(d.trial), subjects: map(d.subjects), notes: map(d.notes), mcq: map(d.mcq)};
   }
   async function watchAuth() {
     if (watching) return ready;
@@ -95,7 +102,10 @@
 .mnfree{margin-top:22px;border:1.5px dashed var(--ln,#cde2e1);border-radius:18px;padding:16px 18px}
 .mnchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.mnchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln,#cde2e1);background:none;font-weight:600;font-size:15px}
 .mnchips button[aria-pressed=true]{background:var(--tl,#0c4f58);color:#fff;border-color:var(--tl,#0c4f58)}
-.mnrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ln,#cde2e1);padding:10px 0}`;
+.mnrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ln,#cde2e1);padding:10px 0}
+.mnplans.mnm{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.mnhd{margin:26px 0 4px}.mnhd:first-child{margin-top:4px}
+.mntrial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:2px dashed #cc3339;border-radius:22px;padding:16px 20px;margin-bottom:8px}
+.mntrial h3{margin:0}.mntrial p{margin:4px 0 0}`;
   function dlg() {
     let d = document.getElementById('mnDlg');
     if (!d) {
@@ -225,6 +235,10 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
   /* ---------------- buying ---------------- */
   const planName = code => {
     if (code === 'all') return ['All-access pass', 'ऑल-एक्सेस पास'];
+    if (code === 'm:all') return ['Monthly all-access', 'मासिक ऑल-एक्सेस'];
+    if (code === 'm:notes') return ['Monthly all subjects notes', 'मासिक सभी विषय नोट्स'];
+    if (code === 'm:mcq') return ['Monthly all MCQs', 'मासिक सभी MCQ'];
+    if (code === 'trial') return ['2-day trial', '2 दिन का ट्रायल'];
     const s = S[code.slice(4)], n = s ? s.n : [code, code], m = code.startsWith('mcq:');
     return m ? [`${n[0]} MCQ pass`, `${n[1]} MCQ पास`] : [`${n[0]} notes pass`, `${n[1]} नोट्स पास`];
   };
@@ -233,20 +247,24 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
   }
   async function buy(code, noCoupon) {
     if (!user) {openLogin(() => buy(code, noCoupon)); return}
-    const price = code === 'all' ? PR.all : code.startsWith('mcq:') ? PR.mcq : PR.subject;
+    const price = PR[KEY(code)];
+    if (code === 'trial' && plans.trial) {msg(['You have already used your 2-day trial. Please choose a plan.', 'आप अपना 2 दिन का ट्रायल ले चुके हैं। कृपया कोई प्लान चुनें।'], 'mnerr'); return}
     if (DEMO) {
       show(`<h2 class="t">${L(planName(code))}<span class="mndemo">DEMO</span></h2><p class="t">${L([`Demo payment of ₹${price}. No money is charged.`, `₹${price} का डेमो भुगतान। कोई पैसा नहीं कटेगा।`])}</p><button class="btn b1 u" id="mnPay" style="width:100%">${L(['Complete demo payment', 'डेमो भुगतान पूरा करें'])}</button>`);
       document.getElementById('mnPay').onclick = () => {
-        const p = Object.assign({all: 0, subjects: {}, notes: {}, mcq: {}}, JSON.parse(ls.get('mn-demo-plans') || '{}')), now = Date.now();
-        const days = 365 * 864e5, k = code.slice(4), m = code.startsWith('mcq:') ? 'mcq' : 'notes';
-        if (code === 'all') p.all = Math.max(now, p.all || 0) + days;
+        const p = Object.assign(EMPTY(), JSON.parse(ls.get('mn-demo-plans') || '{}')), now = Date.now();
+        const days = DY[KEY(code)] * 864e5, k = code.slice(4), m = code.startsWith('mcq:') ? 'mcq' : 'notes';
+        if (code === 'all' || code === 'm:all' || code === 'trial') p.all = Math.max(now, p.all || 0) + days;
+        else if (code === 'm:notes') p.allNotes = Math.max(now, p.allNotes || 0) + days;
+        else if (code === 'm:mcq') p.allMcq = Math.max(now, p.allMcq || 0) + days;
         else p[m][k] = Math.max(now, p[m][k] || 0, p.subjects[k] || 0) + days;
+        if (code === 'trial') p.trial = now;
         ls.set('mn-demo-plans', JSON.stringify(p));
         loadPlans().then(() => {notify(); paid(code)});
       };
       return;
     }
-    if (coupon && !noCoupon) {
+    if (coupon && !noCoupon && code !== 'trial') {
       msg(['Checking your coupon…', 'आपका कूपन जाँचा जा रहा है…']);
       let c;
       try {
@@ -277,7 +295,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       d.querySelector('#mnPayC').onclick = () => pay(code, coupon);
       return;
     }
-    pay(code, noCoupon ? '' : coupon);
+    pay(code, noCoupon || code === 'trial' ? '' : coupon);
   }
   // Google Ads conversion: counted once per successful Razorpay payment, with the real amount paid.
   function adsConversion(o, r) {
@@ -318,10 +336,15 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       });
       rz.on('payment.failed', r => msg([`Payment failed: ${esc(r.error && r.error.description)}. No plan was activated.`, `भुगतान विफल: ${esc(r.error && r.error.description)}। कोई प्लान सक्रिय नहीं हुआ।`], 'mnerr'));
       rz.open();
-    } catch (e) {console.error(e); msg([e.message || 'Could not start the payment. Please try again.', 'भुगतान शुरू नहीं हो सका। फिर कोशिश करें।'], 'mnerr')}
+    } catch (e) {
+      console.error(e);
+      if (/Unknown plan/.test(e.message || '')) {msg(['This plan is being set up. Please try again in a little while.', 'यह प्लान अभी तैयार हो रहा है। थोड़ी देर बाद फिर कोशिश करें।'], 'mnerr'); return}
+      msg([e.message || 'Could not start the payment. Please try again.', 'भुगतान शुरू नहीं हो सका। फिर कोशिश करें।'], 'mnerr');
+    }
   }
   function paid(code) {
-    const until = code === 'all' ? plans.all : code.startsWith('mcq:') ? mcqUntil(code.slice(4)) : notesUntil(code.slice(4));
+    const until = code === 'all' || code === 'm:all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : code === 'm:mcq' ? plans.allMcq
+      : code.startsWith('mcq:') ? mcqUntil(code.slice(4)) : notesUntil(code.slice(4));
     show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L([`${planName(code)[0]} is active until ${day(until)}.`, `${planName(code)[1]} ${day(until)} तक सक्रिय है।`])}</p>
 <button class="btn b1 u" style="width:100%" onclick="this.closest('dialog').close()">${L(['Continue', 'आगे बढ़ें'])}</button>`);
   }
@@ -343,7 +366,9 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       : `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="mcq:${k}">${L([`${sub.n[0]} MCQs · ₹${R(PR.mcq)}/year`, `${sub.n[1]} MCQ · ₹${R(PR.mcq)}/वर्ष`])}</button>`;
     show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and mock tests', 'सभी MCQ और मॉक टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
 ${subBtn}
+<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="${notes ? 'm:notes' : 'm:mcq'}">${L(notes ? [`All subjects notes · ₹${R(PR.mnotes)}/month`, `सभी विषय नोट्स · ₹${R(PR.mnotes)}/माह`] : [`All MCQs and tests · ₹${R(PR.mmcq)}/month`, `सभी MCQ और टेस्ट · ₹${R(PR.mmcq)}/माह`])}</button>
 <button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
+${plans.trial ? '' : `<button class="mnlink u" style="display:block;margin:10px auto 0" data-buy="trial">${L([`Try everything for 2 days · ₹${R(PR.trial)}`, `2 दिन सब कुछ आज़माएँ · ₹${R(PR.trial)}`])}</button>`}
 <p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans · use a coupon', 'प्लान की तुलना · कूपन लगाएँ'])}</a></p>`)
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
@@ -352,7 +377,22 @@ ${subBtn}
     if (k && S[k]) pickSub = k;
     if (!pickSub) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S)[0];
     const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
+    const monthly = [
+      ['m:all', ['All-access', 'ऑल-एक्सेस'], PR.mall, [['Everything: all notes, every MCQ and all tests', 'सब कुछ: सभी नोट्स, सभी MCQ और सभी टेस्ट'], ['NORCET practice sets and timed mock tests', 'NORCET प्रैक्टिस सेट और टाइम्ड मॉक टेस्ट']], plans.all, hasAll()],
+      ['m:notes', ['All subjects notes', 'सभी विषय नोट्स'], PR.mnotes, [['Complete PDF notes of every subject', 'हर विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']], plans.allNotes, (plans.allNotes || 0) > Date.now()],
+      ['m:mcq', ['All MCQs', 'सभी MCQ'], PR.mmcq, [['Every MCQ of every subject, with answers', 'हर विषय के सभी MCQ, उत्तर सहित'], ['All mock tests and NORCET practice sets', 'सभी मॉक टेस्ट और NORCET प्रैक्टिस सेट']], plans.allMcq, (plans.allMcq || 0) > Date.now()]];
+    const trialBox = plans.trial || hasAll() ? '' : `<div class="mntrial"><div><h3 class="t">${L(['Try everything for 2 days', '2 दिन सब कुछ आज़माएँ'])}</h3>
+  <p class="t">${L([`All notes, every MCQ and all tests for 2 days at ₹${R(PR.trial)}. One trial per account.`, `सभी नोट्स, सभी MCQ और सभी टेस्ट 2 दिन के लिए ₹${R(PR.trial)} में। हर खाते के लिए एक बार।`])}</p></div>
+  <button class="btn b1 u" data-buy="trial">${L([`Start trial · ₹${R(PR.trial)}`, `ट्रायल शुरू करें · ₹${R(PR.trial)}`])}</button></div>`;
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
+${trialBox}
+<h2 class="mnhd t">${L(['Monthly plans', 'मासिक प्लान'])}</h2>
+<p class="mnsmall t">${L(['30 days from the day you pay. Buy again to add 30 more days.', 'भुगतान के दिन से 30 दिन। 30 दिन और जोड़ने के लिए फिर खरीदें।'])}</p>
+<div class="mnplans mnm">${monthly.map(([c, nm, price, items, until, ok]) => `<div class="mnplan"><h3 class="t">${L(nm)}</h3>
+  <div class="mnprice">₹${R(price)}<small> / ${L(['month', 'माह'])}</small></div>
+  <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
+  ${c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'm:all' ? 'b1' : 'b3'} u" data-buy="${c}">${L(ok ? ['Add 30 days', '30 दिन जोड़ें'] : [`Buy for ₹${R(price)}`, `₹${R(price)} में खरीदें`])}</button>`}</div>`).join('')}</div>
+<h2 class="mnhd t">${L(['Yearly plans', 'वार्षिक प्लान'])}</h2>
 <div class="mnplans">
  <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
   <div class="mnprice">₹${R(PR.all)}<small> / ${L(['year', 'वर्ष'])}</small></div>
@@ -366,7 +406,7 @@ ${subBtn}
     .map(([c, nm, price, items, until, ok]) => `<div class="mnopt"><h4 class="t">${L(nm)}</h4>
   <div class="mnprice">₹${R(price)}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
-  ${hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'mcq' ? 'b1' : 'b3'} u" data-buy="${c}:${pickSub}">${L(ok ? [`Extend ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'} by 1 year`, `${S[pickSub].sh[1]} ${nm[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'}`, `${S[pickSub].sh[1]} ${nm[1]} खरीदें`])}</button>`}</div>`).join('')}</div>
+  ${(c === 'mcq' ? hasMcqAll() : hasNotesAll()) ? `<p class="mnact t">${L(['Included in your plan', 'आपके प्लान में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'mcq' ? 'b1' : 'b3'} u" data-buy="${c}:${pickSub}">${L(ok ? [`Extend ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'} by 1 year`, `${S[pickSub].sh[1]} ${nm[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'}`, `${S[pickSub].sh[1]} ${nm[1]} खरीदें`])}</button>`}</div>`).join('')}</div>
 </div>
 <div class="mncoupon"><h3 class="t">${L(['Have a coupon code?', 'कूपन कोड है?'])}</h3>
 <div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
@@ -407,6 +447,8 @@ ${subBtn}
     }
     const rows = [];
     if (plans.all) rows.push([['All-access pass', 'ऑल-एक्सेस पास'], plans.all]);
+    if (plans.allNotes) rows.push([['Monthly all subjects notes', 'मासिक सभी विषय नोट्स'], plans.allNotes]);
+    if (plans.allMcq) rows.push([['Monthly all MCQs and tests', 'मासिक सभी MCQ और टेस्ट'], plans.allMcq]);
     Object.entries(plans.subjects).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} pass (notes + MCQs)`, `${S[k].n[1]} पास (नोट्स + MCQ)`], v])});
     Object.entries(plans.notes || {}).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} notes pass`, `${S[k].n[1]} नोट्स पास`], v])});
     Object.entries(plans.mcq || {}).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} MCQ pass`, `${S[k].n[1]} MCQ पास`], v])});
@@ -453,7 +495,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   const papers = {};
   async function paper(id) {
     await ready;
-    if (!hasAll()) return null;
+    if (!hasMcqAll()) return null;
     if (papers[id]) return papers[id];
     try {
       let rows;
@@ -482,7 +524,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   }
 
   window.MN = {
-    DEMO, ready, has, hasNotes, hasAll, ensure, paper, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
+    DEMO, ready, has, hasNotes, hasAll, hasMcqAll, hasNotesAll, ensure, paper, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
     login: openLogin, get user() {return user},
     onChange(fn) {listeners.push(fn)},
     init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}

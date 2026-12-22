@@ -33,16 +33,25 @@ const KEY_SECRET = defineSecret('RAZORPAY_KEY_SECRET');
 const WEBHOOK_SECRET = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 
 const SUBJECTS = ['ana', 'mic', 'nut', 'psy', 'soc', 'bio', 'fon', 'msn', 'onc', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
-const PRICES = {subject: 99, mcq: 799, all: 4999};   // rupees
+const PRICES = {subject: 99, mcq: 799, all: 4999, mall: 499, mnotes: 199, mmcq: 299, trial: 29};   // rupees
 // Subject notes pass = complete PDF notes of one subject (users/<uid>.notes).
 // Subject MCQ pass = all MCQs and tests of one subject (users/<uid>.mcq).
 // All-access = all notes + all MCQs and tests (users/<uid>.all).
 // Older subject passes in users/<uid>.subjects also include that subject's MCQs until they expire.
-const DAYS = {subject: 365, mcq: 365, all: 365};  // validity
+// Monthly plans (30 days, renewed by buying again - nothing is charged automatically):
+//   m:all   = everything, adds 30 days to users/<uid>.all
+//   m:notes = PDF notes of every subject (users/<uid>.allNotes)
+//   m:mcq   = every MCQ and every test, NORCET papers included (users/<uid>.allMcq)
+// trial = everything for 2 days, once per account (users/<uid>.trial records that it was used).
+const DAYS = {subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2};  // validity
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 function plan(code) {
   if (code === 'all') return {kind: 'all', amount: PRICES.all * 100, label: 'All-access pass - 1 year'};
+  if (code === 'm:all') return {kind: 'mall', amount: PRICES.mall * 100, label: 'Monthly all-access - 30 days'};
+  if (code === 'm:notes') return {kind: 'mnotes', amount: PRICES.mnotes * 100, label: 'Monthly all subjects notes - 30 days'};
+  if (code === 'm:mcq') return {kind: 'mmcq', amount: PRICES.mmcq * 100, label: 'Monthly all MCQs and tests - 30 days'};
+  if (code === 'trial') return {kind: 'trial', amount: PRICES.trial * 100, label: '2-day trial - everything'};
   const m = /^(sub|mcq):([a-z]+)$/.exec(code || '');
   if (m && SUBJECTS.includes(m[2])) {
     if (m[1] === 'mcq') return {kind: 'mcq', s: m[2], amount: PRICES.mcq * 100, label: 'Subject MCQ pass (' + m[2].toUpperCase() + ') - 1 year'};
@@ -87,6 +96,7 @@ async function couponFor(raw, code, uid) {
   if (c.expires && c.expires.toMillis && c.expires.toMillis() < Date.now()) throw couponErr('This coupon has expired.');
   if (c.max && (c.used || 0) >= c.max) throw couponErr('This coupon has already been used the maximum number of times.');
   const kind = plan(code).kind;
+  if (kind === 'trial') throw couponErr('Coupons cannot be used on the 2-day trial.');
   if (Array.isArray(c.plans) && c.plans.length && !c.plans.includes(kind)) throw couponErr('This coupon does not apply to this plan.');
   if (uid && c.once !== false && (await db.doc('coupons/' + c0 + '/uses/' + uid).get()).exists) {
     throw couponErr('You have already used this coupon.');
@@ -129,9 +139,12 @@ async function grant(uid, code, paymentId, orderId, amount, coupon, free) {
     const extend = (...cur) => admin.firestore.Timestamp.fromMillis(
       Math.max(Date.now(), ...cur.map(ms)) + DAYS[p.kind] * DAY_MS);
     const update = {updated: admin.firestore.FieldValue.serverTimestamp()};
-    if (p.kind === 'all') update.all = extend(d.all);
+    if (p.kind === 'all' || p.kind === 'mall' || p.kind === 'trial') update.all = extend(d.all);
+    else if (p.kind === 'mnotes') update.allNotes = extend(d.allNotes);
+    else if (p.kind === 'mmcq') update.allMcq = extend(d.allMcq);
     else if (p.kind === 'mcq') update.mcq = {[p.s]: extend(d.mcq && d.mcq[p.s], d.subjects && d.subjects[p.s])};
     else update.notes = {[p.s]: extend(d.notes && d.notes[p.s], d.subjects && d.subjects[p.s])};
+    if (p.kind === 'trial' && !d.trial) update.trial = admin.firestore.FieldValue.serverTimestamp();
     tx.set(userRef, update, {merge: true});
     tx.set(payRef, {uid, plan: code, paymentId, orderId, amount, coupon: coupon || null,
       at: admin.firestore.FieldValue.serverTimestamp()});
@@ -142,6 +155,11 @@ exports.createOrder = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
   if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
   const code = req.data && req.data.plan;
   const p = plan(code);
+  if (p.kind === 'trial') {
+    // one trial per account: refuse once a trial has been unlocked for this login
+    const u = await admin.firestore().doc('users/' + req.auth.uid).get();
+    if (u.exists && u.data().trial) throw new HttpsError('failed-precondition', 'You have already used your 2-day trial. Please choose a plan.');
+  }
   const cp = await couponFor(req.data && req.data.coupon, code, req.auth.uid);
   const amount = discounted(p.amount, cp);
   if (amount === 0) {
