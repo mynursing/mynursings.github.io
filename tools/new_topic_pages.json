@@ -10798,5 +10798,4950 @@
    ]
   ],
   "intro": "First aid principles, rules and scope, and the first aid management of wounds, bleeding and shock, fractures, transport of the injured, respiratory emergencies and basic CPR (AHA 2025), unconsciousness, foreign bodies, burns, poisoning, bites and stings, heat and cold injuries, and community emergencies."
+ },
+ "abi1": {
+  "toc": [
+   [
+    "1.1 Classification of carbohydrates",
+    3,
+    1
+   ],
+   [
+    "1.2 Digestion and absorption of carbohydrates",
+    4,
+    1
+   ],
+   [
+    "Absorption",
+    5,
+    2
+   ],
+   [
+    "1.3 Metabolism of carbohydrates",
+    6,
+    1
+   ],
+   [
+    "1.4 Disorders of carbohydrate metabolism",
+    7,
+    1
+   ],
+   [
+    "1.5 Regulation of blood glucose",
+    8,
+    1
+   ],
+   [
+    "1.6 Diabetes mellitus",
+    9,
+    1
+   ],
+   [
+    "Types of diabetes",
+    10,
+    2
+   ],
+   [
+    "Symptoms",
+    10,
+    2
+   ],
+   [
+    "Complications",
+    10,
+    2
+   ],
+   [
+    "Management in brief",
+    11,
+    2
+   ],
+   [
+    "1.7 Investigations of diabetes mellitus",
+    11,
+    1
+   ],
+   [
+    "Oral glucose tolerance test (OGTT)",
+    12,
+    2
+   ],
+   [
+    "Procedure of OGTT (WHO method)",
+    12,
+    2
+   ],
+   [
+    "Interpretation and types of GTT curve",
+    12,
+    2
+   ],
+   [
+    "Other glucose tolerance tests",
+    13,
+    2
+   ],
+   [
+    "HbA1c (glycated haemoglobin)",
+    14,
+    2
+   ],
+   [
+    "1.8 Hypoglycaemia",
+    14,
+    1
+   ],
+   [
+    "1.9 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "1.10 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "1.11 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Digestion, absorption and metabolism of carbohydrates and related disorders, regulation of blood glucose, diabetes mellitus, OGTT and other glucose tolerance tests, HbA1c, hypoglycaemia and nursing applications."
+ },
+ "abi2": {
+  "toc": [
+   [
+    "2.1 Fatty acids: definition and classification",
+    3,
+    1
+   ],
+   [
+    "2.2 MUFA, PUFA, essential and trans fatty acids",
+    4,
+    1
+   ],
+   [
+    "Monounsaturated fatty acids (MUFA)",
+    4,
+    2
+   ],
+   [
+    "Polyunsaturated fatty acids (PUFA)",
+    4,
+    2
+   ],
+   [
+    "Essential fatty acids (EFA)",
+    5,
+    2
+   ],
+   [
+    "Trans fatty acids (TFA)",
+    5,
+    2
+   ],
+   [
+    "2.3 Digestion and absorption of lipids",
+    6,
+    1
+   ],
+   [
+    "Absorption",
+    7,
+    2
+   ],
+   [
+    "2.4 Metabolism of lipids",
+    7,
+    1
+   ],
+   [
+    "Disorders related to lipid metabolism",
+    8,
+    2
+   ],
+   [
+    "2.5 Compounds formed from cholesterol",
+    9,
+    1
+   ],
+   [
+    "2.6 Ketone bodies",
+    10,
+    1
+   ],
+   [
+    "Significance of ketone bodies",
+    10,
+    2
+   ],
+   [
+    "2.7 Lipoproteins: types and functions",
+    10,
+    1
+   ],
+   [
+    "2.8 Lipid profile",
+    12,
+    1
+   ],
+   [
+    "2.9 Atherosclerosis (in brief)",
+    12,
+    1
+   ],
+   [
+    "Formation of the plaque",
+    13,
+    2
+   ],
+   [
+    "2.10 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "2.11 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "2.12 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Fatty acids and their classification, MUFA, PUFA, essential and trans fatty acids, digestion, absorption and metabolism of lipids and related disorders, compounds formed from cholesterol, ketone bodies, lipoproteins, lipid profile, atherosclerosis and nursing applications."
+ },
+ "abi3": {
+  "toc": [
+   [
+    "3.1 Amino acids and their classification",
+    3,
+    1
+   ],
+   [
+    "Based on nutritional requirement",
+    4,
+    2
+   ],
+   [
+    "Based on metabolic fate (metabolic rate of the carbon skeleton)",
+    4,
+    2
+   ],
+   [
+    "3.2 Digestion and absorption of proteins",
+    4,
+    1
+   ],
+   [
+    "Absorption",
+    5,
+    2
+   ],
+   [
+    "Disorders related to protein digestion and absorption",
+    5,
+    2
+   ],
+   [
+    "3.3 Metabolism of proteins and amino acids",
+    6,
+    1
+   ],
+   [
+    "Urea cycle",
+    7,
+    2
+   ],
+   [
+    "Disorders related to protein metabolism",
+    8,
+    2
+   ],
+   [
+    "3.4 Biologically important compounds made from amino acids",
+    8,
+    1
+   ],
+   [
+    "3.5 Inborn errors of aromatic amino acid metabolism (in brief)",
+    9,
+    1
+   ],
+   [
+    "3.6 Plasma proteins: types, functions and normal values",
+    10,
+    1
+   ],
+   [
+    "Functions of plasma proteins",
+    11,
+    2
+   ],
+   [
+    "3.7 Proteinuria, hypoproteinaemia and hypergammaglobulinaemia",
+    11,
+    1
+   ],
+   [
+    "Proteinuria",
+    11,
+    2
+   ],
+   [
+    "Hypoproteinaemia",
+    12,
+    2
+   ],
+   [
+    "Hypergammaglobulinaemia",
+    12,
+    2
+   ],
+   [
+    "3.8 Electrophoresis: principle and patterns (in brief)",
+    13,
+    1
+   ],
+   [
+    "3.9 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "3.10 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "3.11 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Classification of amino acids, digestion, absorption and metabolism of proteins and related disorders, compounds made from amino acids, inborn errors of aromatic amino acids, plasma proteins, proteinuria, hypoproteinaemia, hypergammaglobulinaemia, electrophoresis and nursing applications."
+ },
+ "abi4": {
+  "toc": [
+   [
+    "4.1 Basis of clinical enzymology",
+    3,
+    1
+   ],
+   [
+    "4.2 Isoenzymes: definition and properties",
+    4,
+    1
+   ],
+   [
+    "Properties of isoenzymes",
+    4,
+    2
+   ],
+   [
+    "4.3 Enzymes of diagnostic importance in liver diseases",
+    5,
+    1
+   ],
+   [
+    "4.4 Enzymes and markers in myocardial infarction",
+    6,
+    1
+   ],
+   [
+    "4.5 Enzymes in muscle diseases",
+    8,
+    1
+   ],
+   [
+    "4.6 Enzymes in bone diseases",
+    8,
+    1
+   ],
+   [
+    "4.7 Enzymes in prostate cancer",
+    9,
+    1
+   ],
+   [
+    "Prostate-specific antigen (PSA)",
+    9,
+    2
+   ],
+   [
+    "Acid phosphatase (ACP)",
+    9,
+    2
+   ],
+   [
+    "4.8 Summary: enzymes of diagnostic importance",
+    10,
+    1
+   ],
+   [
+    "4.9 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "4.10 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "4.11 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Isoenzymes (definition and properties) and enzymes of diagnostic importance in liver diseases, myocardial infarction, muscle diseases, bone diseases and prostate cancer, with normal values and nursing applications."
+ },
+ "abi5": {
+  "toc": [
+   [
+    "5.1 pH: definition and normal value",
+    3,
+    1
+   ],
+   [
+    "Sources of acid in the body",
+    4,
+    2
+   ],
+   [
+    "5.2 Regulation of blood pH",
+    4,
+    1
+   ],
+   [
+    "1. Blood buffers",
+    4,
+    2
+   ],
+   [
+    "The bicarbonate buffer and the Henderson–Hasselbalch equation",
+    5,
+    2
+   ],
+   [
+    "Haemoglobin and the chloride shift",
+    5,
+    2
+   ],
+   [
+    "2. Respiratory regulation",
+    6,
+    2
+   ],
+   [
+    "3. Renal regulation",
+    6,
+    2
+   ],
+   [
+    "5.3 Arterial blood gas (ABG): normal values",
+    7,
+    1
+   ],
+   [
+    "5.4 Acid-base disorders: types, definitions and causes",
+    8,
+    1
+   ],
+   [
+    "Metabolic acidosis",
+    9,
+    2
+   ],
+   [
+    "Metabolic alkalosis",
+    9,
+    2
+   ],
+   [
+    "Respiratory acidosis",
+    9,
+    2
+   ],
+   [
+    "Respiratory alkalosis",
+    10,
+    2
+   ],
+   [
+    "5.5 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "Collecting an arterial blood gas sample",
+    11,
+    2
+   ],
+   [
+    "5.6 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "5.7 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "How the body keeps blood pH between 7.35 and 7.45: pH, blood buffers, respiratory and renal regulation, normal ABG values and the types and causes of acid-base disorders, with nursing applications."
+ },
+ "abi6": {
+  "toc": [
+   [
+    "6.1 Heme and its source",
+    3,
+    1
+   ],
+   [
+    "6.2 Heme degradation pathway",
+    3,
+    1
+   ],
+   [
+    "Step 1: in the macrophage",
+    3,
+    2
+   ],
+   [
+    "Step 2: transport in blood",
+    4,
+    2
+   ],
+   [
+    "Step 3: in the liver",
+    4,
+    2
+   ],
+   [
+    "Step 4: in the intestine",
+    4,
+    2
+   ],
+   [
+    "6.3 Jaundice: definition and types",
+    5,
+    1
+   ],
+   [
+    "6.4 Investigations of jaundice: blood, urine and stool",
+    6,
+    1
+   ],
+   [
+    "The van den Bergh test",
+    7,
+    2
+   ],
+   [
+    "Urine tests in jaundice",
+    7,
+    2
+   ],
+   [
+    "6.5 Jaundice in the newborn",
+    8,
+    1
+   ],
+   [
+    "6.6 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "6.7 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "6.8 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "How haemoglobin from old red cells is broken down to bilirubin and excreted, the types and causes of jaundice, and the blood and urine tests (including the van den Bergh test) used to tell them apart, with nursing applications."
+ },
+ "abi7": {
+  "toc": [
+   [
+    "7.1 Introduction to organ function tests",
+    3,
+    1
+   ],
+   [
+    "7.2 Renal function tests (RFT)",
+    3,
+    1
+   ],
+   [
+    "Blood (serum) parameters",
+    4,
+    2
+   ],
+   [
+    "Tests of glomerular filtration rate",
+    4,
+    2
+   ],
+   [
+    "Urine parameters and tubular function tests",
+    4,
+    2
+   ],
+   [
+    "7.3 Liver function tests (LFT)",
+    5,
+    1
+   ],
+   [
+    "Patterns of abnormal liver tests",
+    6,
+    2
+   ],
+   [
+    "7.4 Thyroid function tests (TFT)",
+    7,
+    1
+   ],
+   [
+    "7.5 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "7.6 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "7.7 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "The biochemical tests used to assess the kidneys, liver and thyroid gland, with their normal adult values, simple patterns of abnormal results and the nurse's role in collecting samples."
+ },
+ "abi8": {
+  "toc": [
+   [
+    "8.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "8.2 Structure of immunoglobulin",
+    3,
+    1
+   ],
+   [
+    "Fragments formed by enzymes",
+    5,
+    2
+   ],
+   [
+    "8.3 Classes and functions of immunoglobulins",
+    5,
+    1
+   ],
+   [
+    "Functions of antibodies",
+    6,
+    2
+   ],
+   [
+    "Primary and secondary immune response",
+    6,
+    2
+   ],
+   [
+    "Abnormal immunoglobulins (in brief)",
+    7,
+    2
+   ],
+   [
+    "8.4 Investigations: ELISA",
+    7,
+    1
+   ],
+   [
+    "Principle and components",
+    7,
+    2
+   ],
+   [
+    "Types of ELISA",
+    8,
+    2
+   ],
+   [
+    "Steps of an indirect ELISA",
+    8,
+    2
+   ],
+   [
+    "Interpretation",
+    9,
+    2
+   ],
+   [
+    "8.5 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "8.6 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "8.7 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "The structure, classes and functions of immunoglobulins (antibodies), the primary and secondary immune response, and the principle, types, steps and interpretation of ELISA, with nursing applications."
+ },
+ "anu1": {
+  "toc": [
+   [
+    "1.1 Concepts of nutrition and health",
+    3,
+    1
+   ],
+   [
+    "Nutrition and health: the link",
+    3,
+    2
+   ],
+   [
+    "1.2 Malnutrition: undernutrition and overnutrition",
+    4,
+    1
+   ],
+   [
+    "Indicators of undernutrition in children",
+    4,
+    2
+   ],
+   [
+    "1.3 Role of nutrition in maintaining health",
+    5,
+    1
+   ],
+   [
+    "1.4 Factors affecting food and nutrition",
+    6,
+    1
+   ],
+   [
+    "1.5 Nutrients and their classification",
+    7,
+    1
+   ],
+   [
+    "Macronutrients and micronutrients",
+    7,
+    2
+   ],
+   [
+    "Organic and inorganic nutrients",
+    7,
+    2
+   ],
+   [
+    "Energy-yielding and non-energy-yielding nutrients",
+    7,
+    2
+   ],
+   [
+    "1.6 Food and its classification",
+    8,
+    1
+   ],
+   [
+    "Classification by origin",
+    8,
+    2
+   ],
+   [
+    "Other ways of classifying foods",
+    9,
+    2
+   ],
+   [
+    "1.7 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "1.8 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "1.9 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Concepts of nutrition and health, undernutrition and overnutrition, the role of nutrition in health, factors affecting food and nutrition, and the classification of nutrients and foods."
+ },
+ "anu2": {
+  "toc": [
+   [
+    "2.1 Composition and classification of carbohydrates",
+    3,
+    1
+   ],
+   [
+    "Sugars (simple carbohydrates)",
+    3,
+    2
+   ],
+   [
+    "Starches (complex carbohydrates)",
+    4,
+    2
+   ],
+   [
+    "Cellulose and dietary fibre",
+    4,
+    2
+   ],
+   [
+    "2.2 Recommended daily allowance (RDA)",
+    5,
+    1
+   ],
+   [
+    "2.3 Dietary sources of carbohydrates",
+    5,
+    1
+   ],
+   [
+    "Glycaemic index",
+    6,
+    2
+   ],
+   [
+    "2.4 Functions of carbohydrates",
+    6,
+    1
+   ],
+   [
+    "2.5 Energy",
+    7,
+    1
+   ],
+   [
+    "Unit of energy: the kilocalorie",
+    7,
+    2
+   ],
+   [
+    "Energy needs of the body",
+    7,
+    2
+   ],
+   [
+    "2.6 Basal metabolic rate (BMR)",
+    8,
+    1
+   ],
+   [
+    "Measurement of BMR",
+    8,
+    2
+   ],
+   [
+    "Factors affecting BMR",
+    8,
+    2
+   ],
+   [
+    "2.7 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "2.8 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "2.9 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Composition and classification of carbohydrates (starches, sugars and cellulose), RDA, dietary sources, functions, glycaemic index, units of energy, basal metabolic rate and the factors affecting it."
+ },
+ "anu3": {
+  "toc": [
+   [
+    "3.1 Composition of proteins",
+    3,
+    1
+   ],
+   [
+    "Classification of proteins",
+    4,
+    2
+   ],
+   [
+    "3.2 The eight essential amino acids",
+    4,
+    1
+   ],
+   [
+    "Protein quality",
+    5,
+    2
+   ],
+   [
+    "Supplementary value of proteins",
+    5,
+    2
+   ],
+   [
+    "3.3 Functions of proteins",
+    6,
+    1
+   ],
+   [
+    "3.4 Dietary sources of protein",
+    7,
+    1
+   ],
+   [
+    "3.5 Protein requirements (RDA)",
+    8,
+    1
+   ],
+   [
+    "3.6 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "3.7 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "3.8 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Composition and classification of proteins, the eight essential amino acids, protein quality and supplementary value, functions, dietary sources and protein requirements (RDA) for Indians."
+ },
+ "anu4": {
+  "toc": [
+   [
+    "4.1 Introduction and composition",
+    3,
+    1
+   ],
+   [
+    "4.2 Classification of fats",
+    4,
+    1
+   ],
+   [
+    "Saturated and unsaturated fatty acids",
+    4,
+    2
+   ],
+   [
+    "Essential fatty acids (EFA)",
+    5,
+    2
+   ],
+   [
+    "4.3 Calorie value of fat",
+    6,
+    1
+   ],
+   [
+    "4.4 Functions of fats",
+    6,
+    1
+   ],
+   [
+    "Lipoproteins and blood lipids",
+    7,
+    2
+   ],
+   [
+    "4.5 Dietary sources of fats and fatty acids",
+    7,
+    1
+   ],
+   [
+    "4.6 Fat requirements (RDA)",
+    8,
+    1
+   ],
+   [
+    "4.7 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "4.8 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "4.9 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Classification of fats (saturated and unsaturated fatty acids, essential fatty acids, trans fats), calorie value, functions, dietary sources of fats and fatty acids, and fat requirements for Indians."
+ },
+ "anu5": {
+  "toc": [
+   [
+    "5.1 Classification of vitamins",
+    3,
+    1
+   ],
+   [
+    "5.2 Fat-soluble vitamins",
+    4,
+    1
+   ],
+   [
+    "Vitamin A (retinol)",
+    4,
+    2
+   ],
+   [
+    "Vitamin D (calciferol)",
+    5,
+    2
+   ],
+   [
+    "Vitamin E (tocopherol)",
+    6,
+    2
+   ],
+   [
+    "Vitamin K (phylloquinone)",
+    6,
+    2
+   ],
+   [
+    "5.3 Water-soluble vitamins",
+    7,
+    1
+   ],
+   [
+    "Thiamine (vitamin B1)",
+    7,
+    2
+   ],
+   [
+    "Riboflavin (vitamin B2)",
+    7,
+    2
+   ],
+   [
+    "Niacin (nicotinic acid and nicotinamide)",
+    8,
+    2
+   ],
+   [
+    "Pyridoxine (vitamin B6)",
+    8,
+    2
+   ],
+   [
+    "Pantothenic acid (vitamin B5)",
+    8,
+    2
+   ],
+   [
+    "Folic acid (folate, vitamin B9)",
+    8,
+    2
+   ],
+   [
+    "Vitamin B12 (cobalamin)",
+    9,
+    2
+   ],
+   [
+    "Vitamin C (ascorbic acid)",
+    9,
+    2
+   ],
+   [
+    "5.4 Requirements: RDA of vitamins at a glance",
+    10,
+    1
+   ],
+   [
+    "5.5 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "5.6 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "5.7 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Classification of vitamins into fat-soluble (A, D, E, K) and water-soluble (B group and C), with the functions, dietary sources, deficiency, toxicity and RDA of every vitamin."
+ },
+ "anu6": {
+  "toc": [
+   [
+    "6.1 General functions and classification",
+    3,
+    1
+   ],
+   [
+    "General functions of minerals",
+    3,
+    2
+   ],
+   [
+    "6.2 Calcium",
+    4,
+    1
+   ],
+   [
+    "Functions",
+    4,
+    2
+   ],
+   [
+    "Absorption",
+    4,
+    2
+   ],
+   [
+    "Sources, requirements and deficiency",
+    5,
+    2
+   ],
+   [
+    "6.3 Phosphorus",
+    5,
+    1
+   ],
+   [
+    "6.4 Magnesium",
+    6,
+    1
+   ],
+   [
+    "6.5 Sodium and chloride",
+    6,
+    1
+   ],
+   [
+    "6.6 Potassium",
+    7,
+    1
+   ],
+   [
+    "6.7 Iron",
+    8,
+    1
+   ],
+   [
+    "6.8 Iodine",
+    8,
+    1
+   ],
+   [
+    "6.9 Zinc, fluoride and other trace elements",
+    9,
+    1
+   ],
+   [
+    "Zinc",
+    9,
+    2
+   ],
+   [
+    "Fluoride",
+    9,
+    2
+   ],
+   [
+    "Other trace elements",
+    9,
+    2
+   ],
+   [
+    "6.10 Food sources and requirements at a glance",
+    10,
+    1
+   ],
+   [
+    "6.11 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "6.12 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "6.13 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Classification of minerals into major minerals and trace elements, with the functions, dietary sources, ICMR-NIN 2020 requirements, deficiency and excess of calcium, phosphorus, magnesium, sodium, potassium, iron, iodine, zinc, fluoride and other trace elements, and their use in nursing."
+ },
+ "anu7": {
+  "toc": [
+   [
+    "7.1 Balanced diet",
+    3,
+    1
+   ],
+   [
+    "Principles of a balanced diet",
+    3,
+    2
+   ],
+   [
+    "Steps in planning a balanced diet",
+    3,
+    2
+   ],
+   [
+    "7.2 Food guides",
+    4,
+    1
+   ],
+   [
+    "7.3 Recommended Dietary Allowance (RDA)",
+    5,
+    1
+   ],
+   [
+    "7.4 Food exchange system",
+    5,
+    1
+   ],
+   [
+    "7.5 Calculation of nutritive value of foods",
+    6,
+    1
+   ],
+   [
+    "7.6 Dietary fibre",
+    7,
+    1
+   ],
+   [
+    "7.7 Nutrition across the life cycle and meal planning",
+    7,
+    1
+   ],
+   [
+    "Principles of meal planning",
+    8,
+    2
+   ],
+   [
+    "7.8 Infant and Young Child Feeding (IYCF) guidelines",
+    9,
+    1
+   ],
+   [
+    "Breastfeeding",
+    9,
+    2
+   ],
+   [
+    "Infant foods and complementary feeding",
+    9,
+    2
+   ],
+   [
+    "7.9 Diet plans for children, adolescents and the elderly",
+    10,
+    1
+   ],
+   [
+    "Daily food groups for different age groups (DGI 2024)",
+    11,
+    2
+   ],
+   [
+    "Sample menus",
+    11,
+    2
+   ],
+   [
+    "7.10 Diet in pregnancy",
+    12,
+    1
+   ],
+   [
+    "Balanced diet plan and sample menu for a pregnant woman",
+    12,
+    2
+   ],
+   [
+    "7.11 Anaemia in pregnancy",
+    13,
+    1
+   ],
+   [
+    "7.12 Nutrition in lactation",
+    14,
+    1
+   ],
+   [
+    "Complementary feeding (weaning)",
+    14,
+    2
+   ],
+   [
+    "7.13 Low-cost nutritious dishes",
+    14,
+    1
+   ],
+   [
+    "7.14 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "7.15 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "7.16 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Balanced diet, food groups and My Plate for the Day, RDA, food exchange system, calculation of nutritive value, dietary fibre, meal planning, IYCF guidelines, diet plans and sample menus for children, adolescents, the elderly, pregnancy (with anaemia) and lactation."
+ },
+ "anu8": {
+  "toc": [
+   [
+    "8.1 Protein energy malnutrition (PEM)",
+    3,
+    1
+   ],
+   [
+    "Magnitude of the problem",
+    3,
+    2
+   ],
+   [
+    "Causes",
+    3,
+    2
+   ],
+   [
+    "Classification",
+    4,
+    2
+   ],
+   [
+    "Signs and symptoms",
+    4,
+    2
+   ],
+   [
+    "8.2 Severe acute malnutrition (SAM)",
+    4,
+    1
+   ],
+   [
+    "Management: the WHO ten steps",
+    5,
+    2
+   ],
+   [
+    "Prevention of PEM",
+    6,
+    2
+   ],
+   [
+    "8.3 Childhood obesity",
+    7,
+    1
+   ],
+   [
+    "8.4 Vitamin A deficiency",
+    7,
+    1
+   ],
+   [
+    "8.5 Vitamin B complex deficiency disorders",
+    8,
+    1
+   ],
+   [
+    "8.6 Vitamin C deficiency (scurvy)",
+    9,
+    1
+   ],
+   [
+    "8.7 Vitamin D deficiency (rickets and osteomalacia)",
+    10,
+    1
+   ],
+   [
+    "8.8 Iron deficiency anaemia",
+    10,
+    1
+   ],
+   [
+    "Prevention: Anaemia Mukt Bharat (6 × 6 × 6 strategy)",
+    11,
+    2
+   ],
+   [
+    "8.9 Iodine deficiency disorders (IDD)",
+    11,
+    1
+   ],
+   [
+    "8.10 Calcium deficiency",
+    12,
+    1
+   ],
+   [
+    "8.11 Nurse's role in deficiency disorders",
+    12,
+    1
+   ],
+   [
+    "8.12 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "8.13 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Protein energy malnutrition and severe acute malnutrition, childhood obesity, deficiency disorders of vitamins A, B, C and D, and iron, iodine and calcium deficiency: causes, signs, management, prevention and the nurse's role, with Indian programmes."
+ },
+ "anu9": {
+  "toc": [
+   [
+    "9.1 Therapeutic diet: definition, objectives and principles",
+    3,
+    1
+   ],
+   [
+    "Objectives",
+    3,
+    2
+   ],
+   [
+    "Principles",
+    3,
+    2
+   ],
+   [
+    "9.2 Modifications of the normal diet",
+    4,
+    1
+   ],
+   [
+    "Modification of consistency",
+    4,
+    2
+   ],
+   [
+    "Modification of nutrients and feeding pattern",
+    4,
+    2
+   ],
+   [
+    "9.3 Feeding techniques",
+    5,
+    1
+   ],
+   [
+    "Oral and assisted feeding",
+    5,
+    2
+   ],
+   [
+    "Enteral (tube) feeding",
+    5,
+    2
+   ],
+   [
+    "Parenteral nutrition",
+    6,
+    2
+   ],
+   [
+    "9.4 Diet in obesity and underweight",
+    6,
+    1
+   ],
+   [
+    "Obesity",
+    6,
+    2
+   ],
+   [
+    "Underweight",
+    6,
+    2
+   ],
+   [
+    "9.5 Diet in diabetes mellitus",
+    7,
+    1
+   ],
+   [
+    "9.6 Diet in cardiovascular disease",
+    8,
+    1
+   ],
+   [
+    "9.7 Diet in renal diseases",
+    8,
+    1
+   ],
+   [
+    "9.8 Diet in hepatic disorders",
+    9,
+    1
+   ],
+   [
+    "9.9 Diet in constipation and diarrhoea",
+    9,
+    1
+   ],
+   [
+    "Constipation",
+    9,
+    2
+   ],
+   [
+    "Diarrhoea",
+    9,
+    2
+   ],
+   [
+    "9.10 Diet in the pre-operative and post-operative period",
+    10,
+    1
+   ],
+   [
+    "9.11 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "9.12 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "9.13 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Definition, objectives and principles of therapeutic diets, modifications of consistency and nutrients, feeding techniques (oral, tube and parenteral), and diets in obesity, diabetes, heart disease, underweight, kidney and liver disease, constipation, diarrhoea and before and after surgery."
+ },
+ "anu10": {
+  "toc": [
+   [
+    "10.1 Cooking: purposes and basic rules",
+    3,
+    1
+   ],
+   [
+    "Rules of good cookery",
+    3,
+    2
+   ],
+   [
+    "10.2 Methods of cooking",
+    3,
+    1
+   ],
+   [
+    "Moist heat methods",
+    4,
+    2
+   ],
+   [
+    "Dry heat methods",
+    4,
+    2
+   ],
+   [
+    "Frying",
+    5,
+    2
+   ],
+   [
+    "Combined and modern methods",
+    5,
+    2
+   ],
+   [
+    "10.3 Preservation of nutrients during cooking",
+    5,
+    1
+   ],
+   [
+    "Measures to prevent loss of nutrients during preparation",
+    6,
+    2
+   ],
+   [
+    "10.4 Safe food handling and storage of foods",
+    7,
+    1
+   ],
+   [
+    "10.5 Food preservation",
+    7,
+    1
+   ],
+   [
+    "10.6 Food additives and food adulteration",
+    9,
+    1
+   ],
+   [
+    "10.7 Prevention of Food Adulteration Act and food standards",
+    10,
+    1
+   ],
+   [
+    "Prevention of Food Adulteration Act, 1954 (PFA Act)",
+    10,
+    2
+   ],
+   [
+    "Food standards in India today",
+    10,
+    2
+   ],
+   [
+    "10.8 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "10.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "10.10 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Methods of cooking with their advantages and disadvantages, how to prevent loss of nutrients, safe food handling and storage, food preservation, food additives and adulteration, the PFA Act and today's food standards."
+ },
+ "anu11": {
+  "toc": [
+   [
+    "11.1 Nutritional assessment: meaning and objectives",
+    3,
+    1
+   ],
+   [
+    "Objectives",
+    3,
+    2
+   ],
+   [
+    "11.2 Clinical examination",
+    4,
+    1
+   ],
+   [
+    "11.3 Anthropometry",
+    5,
+    1
+   ],
+   [
+    "Body mass index and other indices in adults",
+    5,
+    2
+   ],
+   [
+    "Anthropometry in children",
+    6,
+    2
+   ],
+   [
+    "11.4 Laboratory and biochemical assessment",
+    7,
+    1
+   ],
+   [
+    "11.5 Assessment of dietary intake",
+    7,
+    1
+   ],
+   [
+    "Food frequency questionnaire (FFQ) method",
+    8,
+    2
+   ],
+   [
+    "11.6 Writing a nutritional assessment report",
+    9,
+    1
+   ],
+   [
+    "11.7 Nutrition education",
+    9,
+    1
+   ],
+   [
+    "Purposes",
+    9,
+    2
+   ],
+   [
+    "Principles",
+    10,
+    2
+   ],
+   [
+    "Methods",
+    10,
+    2
+   ],
+   [
+    "11.8 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "11.9 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "11.10 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Objectives and methods of nutritional assessment (clinical examination, anthropometry, laboratory tests and dietary intake including the food frequency questionnaire), writing an assessment report, and the purposes, principles and methods of nutrition education."
+ },
+ "anu12": {
+  "toc": [
+   [
+    "12.1 Nutritional problems in India",
+    3,
+    1
+   ],
+   [
+    "12.2 National Nutrition Policy",
+    4,
+    1
+   ],
+   [
+    "12.3 Vitamin A supplementation programme",
+    4,
+    1
+   ],
+   [
+    "12.4 Anaemia Mukt Bharat (AMB)",
+    5,
+    1
+   ],
+   [
+    "12.5 Integrated Child Development Services (ICDS)",
+    7,
+    1
+   ],
+   [
+    "12.6 Mid-day Meal Scheme (PM POSHAN)",
+    8,
+    1
+   ],
+   [
+    "12.7 National Iodine Deficiency Disorders Control Programme (NIDDCP)",
+    9,
+    1
+   ],
+   [
+    "12.8 Weekly Iron and Folic Acid Supplementation (WIFS)",
+    9,
+    1
+   ],
+   [
+    "12.9 Other nutrition programmes",
+    10,
+    1
+   ],
+   [
+    "12.10 Role of the nurse in national nutrition programmes",
+    10,
+    1
+   ],
+   [
+    "12.11 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "12.12 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Nutritional problems in India, the National Nutrition Policy, and national programmes such as vitamin A supplementation, Anaemia Mukt Bharat, ICDS, the mid-day meal (PM POSHAN), NIDDCP, WIFS and POSHAN Abhiyaan, with the role of the nurse in each."
+ },
+ "anu13": {
+  "toc": [
+   [
+    "13.1 Definitions",
+    3,
+    1
+   ],
+   [
+    "13.2 Food safety considerations and measures",
+    3,
+    1
+   ],
+   [
+    "Food safety measures",
+    4,
+    2
+   ],
+   [
+    "13.3 Food safety regulatory measures in India",
+    4,
+    1
+   ],
+   [
+    "Food Safety and Standards Act, 2006",
+    4,
+    2
+   ],
+   [
+    "Other relevant Acts",
+    5,
+    2
+   ],
+   [
+    "13.4 Five keys to safer food",
+    6,
+    1
+   ],
+   [
+    "13.5 Food storage, food handling and cooking",
+    7,
+    1
+   ],
+   [
+    "General principles of food storage",
+    7,
+    2
+   ],
+   [
+    "13.6 Role of food handlers in food-borne diseases",
+    8,
+    1
+   ],
+   [
+    "13.7 Essential steps in safe cooking practices",
+    9,
+    1
+   ],
+   [
+    "13.8 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "13.9 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "13.10 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Definition of food safety, food hazards and safety measures, food safety laws in India (FSS Act 2006 and FSSAI), the WHO five keys to safer food, storage, handling and cooking of food, and the role of food handlers in food-borne diseases."
+ },
+ "nfb1": {
+  "toc": [
+   [
+    "1.1 Introduction to health assessment",
+    4,
+    1
+   ],
+   [
+    "Purposes of health assessment",
+    4,
+    2
+   ],
+   [
+    "Types of health assessment",
+    4,
+    2
+   ],
+   [
+    "1.2 Interview techniques",
+    5,
+    1
+   ],
+   [
+    "Phases of the interview",
+    5,
+    2
+   ],
+   [
+    "Types of questions",
+    5,
+    2
+   ],
+   [
+    "Therapeutic communication techniques used in the interview",
+    6,
+    2
+   ],
+   [
+    "1.3 Observation techniques",
+    6,
+    1
+   ],
+   [
+    "1.4 Process of health assessment: the health history",
+    7,
+    1
+   ],
+   [
+    "Gordon's functional health patterns",
+    7,
+    2
+   ],
+   [
+    "1.5 Physical examination: methods",
+    8,
+    1
+   ],
+   [
+    "Inspection",
+    8,
+    2
+   ],
+   [
+    "Palpation",
+    8,
+    2
+   ],
+   [
+    "Percussion",
+    9,
+    2
+   ],
+   [
+    "Auscultation",
+    9,
+    2
+   ],
+   [
+    "Olfaction",
+    10,
+    2
+   ],
+   [
+    "1.6 Preparation for examination: patient and unit",
+    10,
+    1
+   ],
+   [
+    "Preparation of the unit and environment",
+    10,
+    2
+   ],
+   [
+    "Equipment for physical examination",
+    10,
+    2
+   ],
+   [
+    "Preparation of the patient",
+    11,
+    2
+   ],
+   [
+    "1.7 General assessment (general survey)",
+    12,
+    1
+   ],
+   [
+    "1.8 Assessment of each body system",
+    13,
+    1
+   ],
+   [
+    "Skin, hair and nails (integumentary system)",
+    13,
+    2
+   ],
+   [
+    "Head, eyes, ears, nose, mouth and neck",
+    13,
+    2
+   ],
+   [
+    "Chest and lungs (respiratory system)",
+    14,
+    2
+   ],
+   [
+    "Heart and peripheral circulation (cardiovascular system)",
+    15,
+    2
+   ],
+   [
+    "Breasts and axillae",
+    15,
+    2
+   ],
+   [
+    "Abdomen (gastrointestinal system)",
+    16,
+    2
+   ],
+   [
+    "Musculoskeletal system",
+    16,
+    2
+   ],
+   [
+    "Neurological system",
+    16,
+    2
+   ],
+   [
+    "Genitourinary and reproductive system",
+    17,
+    2
+   ],
+   [
+    "1.9 Documenting health assessment findings",
+    17,
+    1
+   ],
+   [
+    "1.10 Application and implications in nursing",
+    18,
+    1
+   ],
+   [
+    "1.11 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "1.12 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    19,
+    1
+   ]
+  ],
+  "intro": "Purposes and process of health assessment: interview and observation techniques, health history, the five methods of physical examination, preparation of patient and unit, general assessment, system-wise examination and documentation of findings."
+ },
+ "nfb2": {
+  "toc": [
+   [
+    "2.1 Critical thinking in nursing",
+    4,
+    1
+   ],
+   [
+    "Critical thinking competencies",
+    4,
+    2
+   ],
+   [
+    "Attitudes for critical thinking",
+    4,
+    2
+   ],
+   [
+    "Levels of critical thinking in nursing",
+    5,
+    2
+   ],
+   [
+    "2.2 Nursing process: overview",
+    5,
+    1
+   ],
+   [
+    "2.3 Assessment",
+    6,
+    1
+   ],
+   [
+    "Collection of data: types, sources and methods",
+    7,
+    2
+   ],
+   [
+    "Organising data",
+    7,
+    2
+   ],
+   [
+    "Validating data",
+    7,
+    2
+   ],
+   [
+    "Documenting data",
+    8,
+    2
+   ],
+   [
+    "2.4 Nursing diagnosis",
+    8,
+    1
+   ],
+   [
+    "Identification of client problems, risks and strengths",
+    8,
+    2
+   ],
+   [
+    "Parts of a nursing diagnosis statement",
+    8,
+    2
+   ],
+   [
+    "Types of nursing diagnosis",
+    9,
+    2
+   ],
+   [
+    "Guidelines for formulating nursing diagnoses",
+    9,
+    2
+   ],
+   [
+    "NANDA-I approved diagnoses",
+    9,
+    2
+   ],
+   [
+    "Difference between medical and nursing diagnosis",
+    10,
+    2
+   ],
+   [
+    "2.5 Planning",
+    10,
+    1
+   ],
+   [
+    "Types of planning",
+    10,
+    2
+   ],
+   [
+    "Establishing priorities",
+    11,
+    2
+   ],
+   [
+    "Establishing goals and expected outcomes",
+    11,
+    2
+   ],
+   [
+    "Types of nursing interventions",
+    12,
+    2
+   ],
+   [
+    "Selecting interventions: protocols and standing orders",
+    12,
+    2
+   ],
+   [
+    "Introduction to NIC and NOC",
+    13,
+    2
+   ],
+   [
+    "Guidelines for writing a nursing care plan",
+    13,
+    2
+   ],
+   [
+    "2.6 Implementation",
+    14,
+    1
+   ],
+   [
+    "Process of implementing the plan of care",
+    14,
+    2
+   ],
+   [
+    "Types of care: direct and indirect",
+    14,
+    2
+   ],
+   [
+    "2.7 Evaluation",
+    14,
+    1
+   ],
+   [
+    "Evaluation process",
+    14,
+    2
+   ],
+   [
+    "Documentation and reporting",
+    15,
+    2
+   ],
+   [
+    "2.8 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "2.9 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "2.10 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Critical thinking competencies, attitudes and levels, and the five steps of the nursing process: assessment, nursing diagnosis (NANDA-I), planning with goals, NIC and NOC, implementation and evaluation, with a sample care plan."
+ },
+ "nfb3": {
+  "toc": [
+   [
+    "3.1 Importance of nutrition",
+    3,
+    1
+   ],
+   [
+    "3.2 Factors affecting nutritional needs",
+    3,
+    1
+   ],
+   [
+    "3.3 Assessment of nutritional status",
+    4,
+    1
+   ],
+   [
+    "A: Anthropometric measurements",
+    4,
+    2
+   ],
+   [
+    "B: Biochemical (laboratory) tests",
+    4,
+    2
+   ],
+   [
+    "C: Clinical signs of malnutrition",
+    5,
+    2
+   ],
+   [
+    "D: Dietary assessment",
+    5,
+    2
+   ],
+   [
+    "3.4 Review: special diets and therapeutic diets",
+    6,
+    1
+   ],
+   [
+    "3.5 Care of patients with dysphagia, anorexia, nausea and vomiting",
+    7,
+    1
+   ],
+   [
+    "Dysphagia",
+    7,
+    2
+   ],
+   [
+    "Anorexia (loss of appetite)",
+    8,
+    2
+   ],
+   [
+    "Nausea and vomiting",
+    8,
+    2
+   ],
+   [
+    "3.6 Meeting nutritional needs: oral feeding",
+    8,
+    1
+   ],
+   [
+    "Principles",
+    8,
+    2
+   ],
+   [
+    "Procedure: assisting a patient to eat",
+    9,
+    2
+   ],
+   [
+    "3.7 Enteral feeding: nasogastric and orogastric tube",
+    9,
+    1
+   ],
+   [
+    "Equipment for insertion",
+    9,
+    2
+   ],
+   [
+    "Procedure: inserting a nasogastric tube",
+    10,
+    2
+   ],
+   [
+    "Procedure: giving a nasogastric (tube) feed",
+    11,
+    2
+   ],
+   [
+    "3.8 Other enteral feeds: gastrostomy and jejunostomy",
+    13,
+    1
+   ],
+   [
+    "3.9 Parenteral nutrition: total parenteral nutrition (TPN)",
+    14,
+    1
+   ],
+   [
+    "Nursing responsibilities in TPN",
+    14,
+    2
+   ],
+   [
+    "3.10 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "3.11 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "3.12 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Importance of nutrition, factors affecting nutritional needs, assessment of nutritional status, special and therapeutic diets, care of patients with dysphagia, anorexia, nausea and vomiting, and meeting nutritional needs by oral, nasogastric, gastrostomy, jejunostomy and total parenteral feeding."
+ },
+ "nfb4": {
+  "toc": [
+   [
+    "4.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "4.2 Factors influencing hygienic practice",
+    3,
+    1
+   ],
+   [
+    "4.3 Hygienic care: indications, purposes and effects of neglected care",
+    4,
+    1
+   ],
+   [
+    "Indications",
+    4,
+    2
+   ],
+   [
+    "Purposes",
+    4,
+    2
+   ],
+   [
+    "Effects of neglected hygienic care",
+    4,
+    2
+   ],
+   [
+    "4.4 Care of the skin: bath",
+    5,
+    1
+   ],
+   [
+    "Principles of bathing",
+    5,
+    2
+   ],
+   [
+    "Equipment for a bed bath",
+    5,
+    2
+   ],
+   [
+    "Procedure: complete bed bath",
+    6,
+    2
+   ],
+   [
+    "Back care and back rub",
+    7,
+    2
+   ],
+   [
+    "Care of the feet and nails",
+    7,
+    2
+   ],
+   [
+    "Hair care",
+    7,
+    2
+   ],
+   [
+    "Pediculosis (lice infestation)",
+    7,
+    2
+   ],
+   [
+    "4.5 Care of pressure points",
+    8,
+    1
+   ],
+   [
+    "4.6 Assessment of pressure ulcers using the Braden and Norton scales",
+    9,
+    1
+   ],
+   [
+    "4.7 Pressure ulcers: causes, stages, manifestations, care and prevention",
+    10,
+    1
+   ],
+   [
+    "Causes and risk factors",
+    10,
+    2
+   ],
+   [
+    "Stages and manifestations",
+    10,
+    2
+   ],
+   [
+    "Prevention",
+    11,
+    2
+   ],
+   [
+    "Care of a patient with a pressure ulcer",
+    11,
+    2
+   ],
+   [
+    "4.8 Perineal care and meatal care",
+    12,
+    1
+   ],
+   [
+    "4.9 Oral care",
+    13,
+    1
+   ],
+   [
+    "Oral care for a conscious patient",
+    13,
+    2
+   ],
+   [
+    "Oral care for an unconscious or dependent patient",
+    13,
+    2
+   ],
+   [
+    "4.10 Care of the eyes, ears and nose, including assistive devices",
+    14,
+    1
+   ],
+   [
+    "Eye care",
+    14,
+    2
+   ],
+   [
+    "Ear care",
+    15,
+    2
+   ],
+   [
+    "Nose care",
+    15,
+    2
+   ],
+   [
+    "4.11 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "4.12 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "4.13 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Factors influencing hygiene, purposes and effects of neglected care, bed bath, foot, nail and hair care, care of pressure points, Braden and Norton scales, pressure ulcer stages and prevention, perineal and meatal care, and oral, eye, ear and nose care including dentures, glasses, contact lenses and hearing aids."
+ },
+ "nfb5": {
+  "toc": [
+   [
+    "5.1 Urinary elimination: review of physiology",
+    3,
+    1
+   ],
+   [
+    "Composition and characteristics of normal urine",
+    3,
+    2
+   ],
+   [
+    "5.2 Factors influencing urination",
+    4,
+    1
+   ],
+   [
+    "5.3 Alterations in urinary elimination",
+    5,
+    1
+   ],
+   [
+    "Urinary retention",
+    5,
+    2
+   ],
+   [
+    "Urinary incontinence",
+    5,
+    2
+   ],
+   [
+    "5.4 Facilitating urinary elimination",
+    6,
+    1
+   ],
+   [
+    "Types of help and equipment",
+    6,
+    2
+   ],
+   [
+    "Providing a bedpan or urinal",
+    6,
+    2
+   ],
+   [
+    "5.5 Condom (external) catheter drainage",
+    7,
+    1
+   ],
+   [
+    "5.6 Urinary catheterisation",
+    7,
+    1
+   ],
+   [
+    "Procedure: inserting an indwelling catheter",
+    8,
+    2
+   ],
+   [
+    "Intermittent catheterisation",
+    9,
+    2
+   ],
+   [
+    "Care of an indwelling catheter and drainage system",
+    9,
+    2
+   ],
+   [
+    "5.7 Urinary diversions and bladder irrigation",
+    10,
+    1
+   ],
+   [
+    "Bladder irrigation",
+    10,
+    2
+   ],
+   [
+    "5.8 Bowel elimination: review of physiology",
+    11,
+    1
+   ],
+   [
+    "Composition and characteristics of faeces",
+    11,
+    2
+   ],
+   [
+    "5.9 Factors affecting bowel elimination",
+    12,
+    1
+   ],
+   [
+    "5.10 Alterations in bowel elimination",
+    12,
+    1
+   ],
+   [
+    "5.11 Facilitating bowel elimination",
+    13,
+    1
+   ],
+   [
+    "Enemas",
+    13,
+    2
+   ],
+   [
+    "Procedure: giving a cleansing enema",
+    14,
+    2
+   ],
+   [
+    "Rectal suppository",
+    15,
+    2
+   ],
+   [
+    "Bowel wash (colonic irrigation)",
+    15,
+    2
+   ],
+   [
+    "Digital evacuation of impacted faeces",
+    15,
+    2
+   ],
+   [
+    "5.12 Care of patients with ostomies (bowel diversion)",
+    16,
+    1
+   ],
+   [
+    "Procedure: changing a stoma pouch",
+    16,
+    2
+   ],
+   [
+    "5.13 Application and implications in nursing",
+    17,
+    1
+   ],
+   [
+    "5.14 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "5.15 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Urinary and bowel elimination: normal physiology, urine and stool characteristics, factors and alterations, bedpan and urinal, condom drainage, intermittent and indwelling catheterisation, urinary diversions, bladder irrigation, enemas, suppositories, bowel wash, digital evacuation and ostomy care."
+ },
+ "nfb6": {
+  "toc": [
+   [
+    "6.1 Phases of diagnostic testing",
+    3,
+    1
+   ],
+   [
+    "Collecting a venous blood specimen: key points",
+    3,
+    2
+   ],
+   [
+    "6.2 Complete blood count (CBC)",
+    4,
+    1
+   ],
+   [
+    "6.3 Serum electrolytes",
+    5,
+    1
+   ],
+   [
+    "6.4 Liver function tests (LFT)",
+    5,
+    1
+   ],
+   [
+    "6.5 Lipid and lipoprotein profile",
+    6,
+    1
+   ],
+   [
+    "6.6 Blood glucose: AC, PC and HbA1c",
+    6,
+    1
+   ],
+   [
+    "Monitoring capillary blood glucose (glucometer, GRBS)",
+    6,
+    2
+   ],
+   [
+    "6.7 Stool routine examination",
+    7,
+    1
+   ],
+   [
+    "6.8 Urine testing",
+    7,
+    1
+   ],
+   [
+    "Routine urine specimen",
+    7,
+    2
+   ],
+   [
+    "Bedside urine tests",
+    8,
+    2
+   ],
+   [
+    "Urine culture (clean-catch midstream specimen)",
+    8,
+    2
+   ],
+   [
+    "Timed urine specimen",
+    8,
+    2
+   ],
+   [
+    "6.9 Sputum culture",
+    9,
+    1
+   ],
+   [
+    "6.10 Overview of radiologic and endoscopic procedures",
+    9,
+    1
+   ],
+   [
+    "6.11 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "6.12 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "6.13 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Pre-test, intra-test and post-test phases of common investigations with normal values and nursing implications: CBC, electrolytes, LFT, lipid profile, blood glucose and HbA1c, GRBS, stool and urine tests, cultures, timed urine, sputum, and radiologic and endoscopic procedures."
+ },
+ "nfb7": {
+  "toc": [
+   [
+    "7.1 Review of cardiovascular and respiratory physiology",
+    3,
+    1
+   ],
+   [
+    "Respiration",
+    3,
+    2
+   ],
+   [
+    "Cardiovascular physiology",
+    4,
+    2
+   ],
+   [
+    "7.2 Factors affecting respiratory functioning",
+    4,
+    1
+   ],
+   [
+    "7.3 Alterations in respiratory functioning",
+    4,
+    1
+   ],
+   [
+    "Alterations in oxygenation",
+    5,
+    2
+   ],
+   [
+    "7.4 Nursing assessment of oxygenation",
+    6,
+    1
+   ],
+   [
+    "7.5 Maintenance of a patent airway",
+    6,
+    1
+   ],
+   [
+    "7.6 Oxygen administration",
+    6,
+    1
+   ],
+   [
+    "Procedure: giving oxygen by nasal cannula or face mask",
+    7,
+    2
+   ],
+   [
+    "7.7 Suctioning: oral and tracheal",
+    8,
+    1
+   ],
+   [
+    "Procedure: tracheal suctioning (open method)",
+    8,
+    2
+   ],
+   [
+    "7.8 Chest physiotherapy",
+    9,
+    1
+   ],
+   [
+    "7.9 Care of chest drainage",
+    10,
+    1
+   ],
+   [
+    "7.10 Pulse oximetry",
+    11,
+    1
+   ],
+   [
+    "7.11 Restorative and continuing care",
+    13,
+    1
+   ],
+   [
+    "Procedure: incentive spirometry",
+    13,
+    2
+   ],
+   [
+    "7.12 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "7.13 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "7.14 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Review of heart and lung physiology, factors and alterations in breathing and oxygenation, airway care, oxygen therapy, suctioning, chest physiotherapy and postural drainage, chest drain care, pulse oximetry, and restorative care with breathing exercises and incentive spirometry."
+ },
+ "nfb8": {
+  "toc": [
+   [
+    "8.1 Review of physiological regulation",
+    3,
+    1
+   ],
+   [
+    "Body fluids and their compartments",
+    3,
+    2
+   ],
+   [
+    "Movement of fluids and electrolytes",
+    3,
+    2
+   ],
+   [
+    "Regulation of fluid balance",
+    4,
+    2
+   ],
+   [
+    "Electrolytes",
+    4,
+    2
+   ],
+   [
+    "Regulation of acid-base balance",
+    4,
+    2
+   ],
+   [
+    "8.2 Factors affecting fluid, electrolyte and acid-base balance",
+    5,
+    1
+   ],
+   [
+    "8.3 Disturbances in fluid volume",
+    5,
+    1
+   ],
+   [
+    "Fluid volume deficit: hypovolaemia and dehydration",
+    5,
+    2
+   ],
+   [
+    "Fluid volume excess: fluid overload and oedema",
+    6,
+    2
+   ],
+   [
+    "8.4 Electrolyte imbalances",
+    6,
+    1
+   ],
+   [
+    "8.5 Acid-base imbalances",
+    7,
+    1
+   ],
+   [
+    "8.6 Intravenous therapy",
+    8,
+    1
+   ],
+   [
+    "Peripheral venipuncture sites",
+    8,
+    2
+   ],
+   [
+    "Procedure: inserting a peripheral IV cannula (outline)",
+    9,
+    2
+   ],
+   [
+    "Types of IV fluids",
+    10,
+    2
+   ],
+   [
+    "Calculation for making an IV fluid plan",
+    10,
+    2
+   ],
+   [
+    "Complications of IV fluid therapy",
+    11,
+    2
+   ],
+   [
+    "8.7 Measuring fluid intake and output",
+    12,
+    1
+   ],
+   [
+    "8.8 Administering blood and blood components",
+    12,
+    1
+   ],
+   [
+    "Procedure and nursing responsibilities",
+    12,
+    2
+   ],
+   [
+    "8.9 Restricting and enhancing fluid intake",
+    13,
+    1
+   ],
+   [
+    "Restricting fluid intake",
+    13,
+    2
+   ],
+   [
+    "Enhancing fluid intake",
+    14,
+    2
+   ],
+   [
+    "8.10 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "8.11 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "8.12 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Regulation of body fluids, electrolytes and acid-base balance, fluid volume deficit and excess, oedema, electrolyte and acid-base imbalances with ABG interpretation, and IV therapy: venipuncture sites, IV fluids, drip-rate calculations, complications, intake and output, blood transfusion and fluid restriction."
+ },
+ "nfb9": {
+  "toc": [
+   [
+    "9.1 Introduction to medications",
+    3,
+    1
+   ],
+   [
+    "Drug nomenclature",
+    3,
+    2
+   ],
+   [
+    "Effects of drugs",
+    3,
+    2
+   ],
+   [
+    "Forms of medications",
+    4,
+    2
+   ],
+   [
+    "Pharmacodynamics and pharmacokinetics",
+    4,
+    2
+   ],
+   [
+    "9.2 Factors influencing medication action",
+    5,
+    1
+   ],
+   [
+    "9.3 Medication orders and prescriptions",
+    6,
+    1
+   ],
+   [
+    "9.4 Systems of measurement and dose calculation",
+    7,
+    1
+   ],
+   [
+    "Basic formulas",
+    7,
+    2
+   ],
+   [
+    "9.5 Principles and 10 rights of medication administration",
+    8,
+    1
+   ],
+   [
+    "Errors in medication administration",
+    9,
+    2
+   ],
+   [
+    "9.6 Routes of administration",
+    10,
+    1
+   ],
+   [
+    "9.7 Storage and maintenance of drugs and nurse's responsibility",
+    10,
+    1
+   ],
+   [
+    "9.8 Terminologies and abbreviations used in prescriptions",
+    11,
+    1
+   ],
+   [
+    "9.9 Developmental considerations",
+    11,
+    1
+   ],
+   [
+    "9.10 Oral, sublingual and buccal routes",
+    12,
+    1
+   ],
+   [
+    "Sublingual and buccal routes",
+    12,
+    2
+   ],
+   [
+    "9.11 Introduction to parenteral administration: equipment",
+    13,
+    1
+   ],
+   [
+    "Vials and ampoules",
+    14,
+    2
+   ],
+   [
+    "9.12 Parenteral routes: ID, SC, IM and IV",
+    15,
+    1
+   ],
+   [
+    "General procedure for injections",
+    16,
+    2
+   ],
+   [
+    "Special points for each route",
+    16,
+    2
+   ],
+   [
+    "Intravenous route: basics",
+    17,
+    2
+   ],
+   [
+    "9.13 Care of equipment and prevention of needle-stick injuries",
+    18,
+    1
+   ],
+   [
+    "9.14 Topical administration",
+    18,
+    1
+   ],
+   [
+    "Instillations",
+    19,
+    2
+   ],
+   [
+    "Irrigations",
+    19,
+    2
+   ],
+   [
+    "9.15 Inhalation",
+    20,
+    1
+   ],
+   [
+    "9.16 Other parenteral routes",
+    20,
+    1
+   ],
+   [
+    "9.17 Application and implications in nursing",
+    21,
+    1
+   ],
+   [
+    "9.18 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "9.19 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "Drug nomenclature, effects and forms, pharmacokinetics, medication orders, measurement and dose calculation, the 10 rights, errors, storage, and oral, parenteral, topical, inhalation and other routes with equipment, sites and procedures."
+ },
+ "nfb10": {
+  "toc": [
+   [
+    "10.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "10.2 Components of sensory experience: reception, perception and reaction",
+    4,
+    1
+   ],
+   [
+    "10.3 Arousal mechanism",
+    4,
+    1
+   ],
+   [
+    "10.4 Factors affecting sensory function",
+    5,
+    1
+   ],
+   [
+    "10.5 Assessment of sensory alterations",
+    5,
+    1
+   ],
+   [
+    "Nursing assessment",
+    6,
+    2
+   ],
+   [
+    "10.6 Management of sensory alterations",
+    7,
+    1
+   ],
+   [
+    "Health promotion and prevention",
+    7,
+    2
+   ],
+   [
+    "Adjusting the environment",
+    7,
+    2
+   ],
+   [
+    "Safety measures",
+    7,
+    2
+   ],
+   [
+    "10.7 Promoting meaningful communication",
+    8,
+    1
+   ],
+   [
+    "10.8 Care of unconscious patients",
+    8,
+    1
+   ],
+   [
+    "Causes and risk factors",
+    8,
+    2
+   ],
+   [
+    "Pathophysiology",
+    9,
+    2
+   ],
+   [
+    "Stages (levels) of unconsciousness",
+    9,
+    2
+   ],
+   [
+    "Clinical manifestations",
+    10,
+    2
+   ],
+   [
+    "10.9 Assessment of the unconscious patient",
+    10,
+    1
+   ],
+   [
+    "10.10 Nursing management of the unconscious patient",
+    11,
+    1
+   ],
+   [
+    "Complications of unconsciousness and their prevention",
+    12,
+    2
+   ],
+   [
+    "10.11 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "10.12 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "10.13 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Components of sensory experience, the arousal mechanism, factors affecting sensory function, sensory deficit, deprivation, overload and poverty, communication with patients with aphasia, artificial airways and visual or hearing impairment, and care of the unconscious patient."
+ },
+ "nfb11": {
+  "toc": [
+   [
+    "11.1 Loss: types",
+    3,
+    1
+   ],
+   [
+    "11.2 Grief, bereavement and mourning",
+    4,
+    1
+   ],
+   [
+    "Types of grief responses",
+    4,
+    2
+   ],
+   [
+    "Manifestations of grief",
+    4,
+    2
+   ],
+   [
+    "Factors influencing loss and grief responses",
+    4,
+    2
+   ],
+   [
+    "11.3 Theories of grief and loss",
+    5,
+    1
+   ],
+   [
+    "Kubler-Ross: five stages of dying",
+    5,
+    2
+   ],
+   [
+    "Rando's \"R\" process model of mourning",
+    6,
+    2
+   ],
+   [
+    "11.4 Death: definition, meaning and types",
+    6,
+    1
+   ],
+   [
+    "11.5 Signs of impending death",
+    7,
+    1
+   ],
+   [
+    "11.6 Dying patient's bill of rights",
+    7,
+    1
+   ],
+   [
+    "11.7 Care of the dying patient",
+    8,
+    1
+   ],
+   [
+    "Communication and breaking bad news",
+    8,
+    2
+   ],
+   [
+    "11.8 Physiological changes after death",
+    9,
+    1
+   ],
+   [
+    "11.9 Death declaration and certification",
+    9,
+    1
+   ],
+   [
+    "11.10 Autopsy and embalming",
+    10,
+    1
+   ],
+   [
+    "11.11 Last office (death care)",
+    10,
+    1
+   ],
+   [
+    "11.12 Counselling and supporting grieving relatives",
+    11,
+    1
+   ],
+   [
+    "11.13 Placing the body in and releasing it from the mortuary",
+    12,
+    1
+   ],
+   [
+    "11.14 Medico-legal and ethical issues at the end of life",
+    12,
+    1
+   ],
+   [
+    "Medico-legal cases (MLC)",
+    12,
+    2
+   ],
+   [
+    "Advance directives",
+    13,
+    2
+   ],
+   [
+    "DNR and DNI orders",
+    13,
+    2
+   ],
+   [
+    "Organ donation",
+    13,
+    2
+   ],
+   [
+    "Euthanasia",
+    13,
+    2
+   ],
+   [
+    "11.15 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "11.16 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "11.17 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Loss, grief, bereavement and mourning, the Kubler-Ross and Rando models, types and signs of death, care of the dying patient, changes after death, certification, autopsy, embalming, last office, mortuary procedures, and an overview of medico-legal cases, advance directives, DNR, organ donation and euthanasia."
+ },
+ "nfb12": {
+  "toc": [
+   [
+    "12.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "Features of self-concept",
+    3,
+    2
+   ],
+   [
+    "Development of self-concept",
+    3,
+    2
+   ],
+   [
+    "12.2 Components of self-concept",
+    4,
+    1
+   ],
+   [
+    "1. Personal identity",
+    5,
+    2
+   ],
+   [
+    "2. Body image",
+    5,
+    2
+   ],
+   [
+    "3. Role performance",
+    6,
+    2
+   ],
+   [
+    "4. Self-esteem",
+    6,
+    2
+   ],
+   [
+    "12.3 Factors affecting self-concept",
+    7,
+    1
+   ],
+   [
+    "12.4 Nursing management",
+    8,
+    1
+   ],
+   [
+    "Assessment",
+    8,
+    2
+   ],
+   [
+    "Nursing diagnoses (NANDA-I examples)",
+    8,
+    2
+   ],
+   [
+    "Planning",
+    9,
+    2
+   ],
+   [
+    "Implementation",
+    9,
+    2
+   ],
+   [
+    "Evaluation",
+    9,
+    2
+   ],
+   [
+    "12.5 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "12.6 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Self-concept as a psychosocial need: its meaning and development, the four components (personal identity, body image, role performance, self-esteem), the factors and stressors that affect it, and nursing management using the nursing process."
+ },
+ "nfb13": {
+  "toc": [
+   [
+    "13.1 Introduction: basic terms",
+    3,
+    1
+   ],
+   [
+    "13.2 Sexual development throughout life",
+    4,
+    1
+   ],
+   [
+    "13.3 Sexual health",
+    5,
+    1
+   ],
+   [
+    "Talking with patients about sexuality",
+    5,
+    2
+   ],
+   [
+    "13.4 Sexual orientation and gender identity",
+    6,
+    1
+   ],
+   [
+    "13.5 Factors affecting sexuality",
+    7,
+    1
+   ],
+   [
+    "13.6 Prevention of STIs, unwanted pregnancy, sexual harassment and abuse",
+    7,
+    1
+   ],
+   [
+    "Sexually transmitted infections (STIs)",
+    7,
+    2
+   ],
+   [
+    "Unwanted pregnancy",
+    8,
+    2
+   ],
+   [
+    "Avoiding sexual harassment and abuse",
+    8,
+    2
+   ],
+   [
+    "13.7 Dealing with inappropriate sexual behaviour",
+    9,
+    1
+   ],
+   [
+    "13.8 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "13.9 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "13.10 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Sexuality as a psychosocial need: sexual development throughout life, sexual health, sexual orientation, factors affecting sexuality, prevention of STIs, unwanted pregnancy, sexual harassment and abuse, and dealing with inappropriate sexual behaviour in clinical settings."
+ },
+ "nfb14": {
+  "toc": [
+   [
+    "14.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "Sources of stress",
+    3,
+    2
+   ],
+   [
+    "Types of stress",
+    3,
+    2
+   ],
+   [
+    "Types of stressors",
+    4,
+    2
+   ],
+   [
+    "Effects of stress",
+    4,
+    2
+   ],
+   [
+    "14.2 Stress adaptation: GAS and LAS",
+    4,
+    1
+   ],
+   [
+    "Local Adaptation Syndrome (LAS)",
+    5,
+    2
+   ],
+   [
+    "14.3 Manifestations (indicators) of stress",
+    6,
+    1
+   ],
+   [
+    "Anxiety: the common emotional response to stress",
+    6,
+    2
+   ],
+   [
+    "14.4 Coping strategies and mechanisms",
+    6,
+    1
+   ],
+   [
+    "Defence (ego) mechanisms",
+    7,
+    2
+   ],
+   [
+    "14.5 Stress management",
+    8,
+    1
+   ],
+   [
+    "Assisting with coping and adaptation",
+    8,
+    2
+   ],
+   [
+    "Creating a therapeutic environment",
+    8,
+    2
+   ],
+   [
+    "Recreational and diversion therapies",
+    9,
+    2
+   ],
+   [
+    "14.6 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "14.7 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "14.8 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Introductory concepts of stress and adaptation: sources, effects, indicators and types of stress and stressors, Selye's General and Local Adaptation Syndromes, physical and psychological manifestations, coping mechanisms, stress management, a therapeutic environment, and recreational and diversion therapies."
+ },
+ "nfb15": {
+  "toc": [
+   [
+    "15.1 Cultural diversity: basic concepts",
+    3,
+    1
+   ],
+   [
+    "Characteristics of culture",
+    4,
+    2
+   ],
+   [
+    "Related terms",
+    4,
+    2
+   ],
+   [
+    "15.2 Transcultural nursing",
+    5,
+    1
+   ],
+   [
+    "Cultural assessment",
+    6,
+    2
+   ],
+   [
+    "15.3 Cultural competence",
+    7,
+    1
+   ],
+   [
+    "15.4 Providing culturally responsive care",
+    8,
+    1
+   ],
+   [
+    "15.5 Spirituality: concepts",
+    9,
+    1
+   ],
+   [
+    "Factors affecting spirituality",
+    9,
+    2
+   ],
+   [
+    "15.6 Spiritual problems in illness and near-death experience",
+    10,
+    1
+   ],
+   [
+    "15.7 Dealing with spiritual distress and problems",
+    10,
+    1
+   ],
+   [
+    "Nursing process in spiritual care",
+    11,
+    2
+   ],
+   [
+    "15.8 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "15.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "15.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Cultural concepts (culture, subculture, multicultural, diversity, race, acculturation, assimilation), transcultural nursing, cultural competence and culturally responsive care, and spirituality: faith, hope, religion, spiritual well-being, spiritual problems in illness and near-death experience, and dealing with spiritual distress."
+ },
+ "nfb16": {
+  "toc": [
+   [
+    "16.1 Meaning and definition",
+    3,
+    1
+   ],
+   [
+    "Components of a theory",
+    3,
+    2
+   ],
+   [
+    "Metaparadigm of nursing",
+    3,
+    2
+   ],
+   [
+    "Characteristics of a good theory",
+    4,
+    2
+   ],
+   [
+    "How theories are developed",
+    4,
+    2
+   ],
+   [
+    "16.2 Purposes of nursing theories",
+    4,
+    1
+   ],
+   [
+    "16.3 Types of nursing theories with examples",
+    5,
+    1
+   ],
+   [
+    "A. According to scope (level of abstraction)",
+    5,
+    2
+   ],
+   [
+    "B. According to purpose (Dickoff, James and Wiedenbach, 1968)",
+    5,
+    2
+   ],
+   [
+    "C. According to focus (schools of thought, after Meleis)",
+    6,
+    2
+   ],
+   [
+    "Other theorists: quick review",
+    6,
+    2
+   ],
+   [
+    "16.4 Overview of selected theories: Florence Nightingale",
+    7,
+    1
+   ],
+   [
+    "16.5 Overview of selected theories: Dorothea Orem",
+    8,
+    1
+   ],
+   [
+    "16.6 Overview of selected theories: Callista Roy",
+    9,
+    1
+   ],
+   [
+    "Roy's nursing process (six steps)",
+    10,
+    2
+   ],
+   [
+    "16.7 Use of theories in nursing practice",
+    11,
+    1
+   ],
+   [
+    "16.8 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "16.9 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Introduction to nursing theories: meaning and definition, components and metaparadigm, purposes, types of theories with examples, an overview of the theories of Nightingale, Orem and Roy, and how theories are used in nursing practice."
+ },
+ "hni1": {
+  "toc": [
+   [
+    "1.1 Introduction: basic terms",
+    3,
+    1
+   ],
+   [
+    "Characteristics of a computer",
+    3,
+    2
+   ],
+   [
+    "Generations of computers",
+    4,
+    2
+   ],
+   [
+    "Types of computers",
+    4,
+    2
+   ],
+   [
+    "1.2 Hardware and software",
+    4,
+    1
+   ],
+   [
+    "Central processing unit (CPU)",
+    5,
+    2
+   ],
+   [
+    "Memory and storage",
+    5,
+    2
+   ],
+   [
+    "Input and output devices used in hospitals",
+    6,
+    2
+   ],
+   [
+    "Software",
+    6,
+    2
+   ],
+   [
+    "Computer networks",
+    6,
+    2
+   ],
+   [
+    "1.3 Computer applications in patient care delivery and nursing practice",
+    6,
+    1
+   ],
+   [
+    "Advantages and limitations",
+    7,
+    2
+   ],
+   [
+    "1.4 Use of computers in teaching, learning, research and nursing practice",
+    8,
+    1
+   ],
+   [
+    "1.5 Windows operating system",
+    8,
+    1
+   ],
+   [
+    "Useful keyboard shortcuts",
+    9,
+    2
+   ],
+   [
+    "1.6 MS Office: Word, Excel and PowerPoint",
+    9,
+    1
+   ],
+   [
+    "MS Word (word processor)",
+    9,
+    2
+   ],
+   [
+    "MS Excel (spreadsheet)",
+    10,
+    2
+   ],
+   [
+    "MS PowerPoint (presentations)",
+    10,
+    2
+   ],
+   [
+    "1.7 Internet",
+    11,
+    1
+   ],
+   [
+    "Judging a health website: the CRAAP test",
+    11,
+    2
+   ],
+   [
+    "1.8 Literature search",
+    12,
+    1
+   ],
+   [
+    "Common databases",
+    12,
+    2
+   ],
+   [
+    "Search techniques",
+    13,
+    2
+   ],
+   [
+    "1.9 Statistical packages",
+    13,
+    1
+   ],
+   [
+    "1.10 Hospital management information system (HMIS)",
+    14,
+    1
+   ],
+   [
+    "Main modules",
+    15,
+    2
+   ],
+   [
+    "HMIS in India",
+    15,
+    2
+   ],
+   [
+    "1.11 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "1.12 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "1.13 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Computer basics, hardware and software, computer use in patient care, teaching, research and nursing practice, Windows and MS Office (Word, Excel, PowerPoint), the internet, literature search, statistical packages and the hospital management information system."
+ },
+ "hni2": {
+  "toc": [
+   [
+    "2.1 Introduction: basic terms",
+    3,
+    1
+   ],
+   [
+    "Milestones",
+    4,
+    2
+   ],
+   [
+    "2.2 Needs of health informatics",
+    5,
+    1
+   ],
+   [
+    "2.3 Objectives of health informatics",
+    5,
+    1
+   ],
+   [
+    "2.4 Principles of health informatics",
+    5,
+    1
+   ],
+   [
+    "2.5 Limitations and challenges of health informatics",
+    6,
+    1
+   ],
+   [
+    "2.6 Data, information, knowledge and wisdom",
+    7,
+    1
+   ],
+   [
+    "Types of data",
+    8,
+    2
+   ],
+   [
+    "Qualities of good data",
+    8,
+    2
+   ],
+   [
+    "2.7 Using data, information and knowledge for better health care and better health",
+    8,
+    1
+   ],
+   [
+    "Uses at each level",
+    9,
+    2
+   ],
+   [
+    "Common indicators calculated from nursing and hospital data",
+    9,
+    2
+   ],
+   [
+    "Knowledge for better decisions",
+    10,
+    2
+   ],
+   [
+    "2.8 The health informatics team and the role of nurses",
+    10,
+    1
+   ],
+   [
+    "Levels of nursing informatics skill",
+    11,
+    2
+   ],
+   [
+    "2.9 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "2.10 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "2.11 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Meaning and branches of health and nursing informatics, its needs, objectives, principles and limitations, the data-information-knowledge-wisdom model, data quality, and how nurses use data and information for better care and better health."
+ },
+ "hni3": {
+  "toc": [
+   [
+    "3.1 Introduction: basic terms",
+    3,
+    1
+   ],
+   [
+    "Characteristics of a system",
+    3,
+    2
+   ],
+   [
+    "3.2 Components of an information system",
+    4,
+    1
+   ],
+   [
+    "3.3 Role of information systems in modern health care",
+    4,
+    1
+   ],
+   [
+    "3.4 Types of health information systems",
+    5,
+    1
+   ],
+   [
+    "Types by level of decision",
+    5,
+    2
+   ],
+   [
+    "3.5 Architecture of health information systems",
+    6,
+    1
+   ],
+   [
+    "Layers (tiers)",
+    6,
+    2
+   ],
+   [
+    "Other architectural choices",
+    6,
+    2
+   ],
+   [
+    "Database basics",
+    7,
+    2
+   ],
+   [
+    "Integration and interoperability",
+    7,
+    2
+   ],
+   [
+    "Security architecture",
+    7,
+    2
+   ],
+   [
+    "3.6 Clinical information system (CIS)",
+    7,
+    1
+   ],
+   [
+    "3.7 Hospital information system (HIS)",
+    9,
+    1
+   ],
+   [
+    "Characteristics of a good HIS",
+    9,
+    2
+   ],
+   [
+    "Comparison of CIS and HIS",
+    9,
+    2
+   ],
+   [
+    "3.8 Bringing an information system into a hospital",
+    9,
+    1
+   ],
+   [
+    "Go-live (conversion) methods",
+    10,
+    2
+   ],
+   [
+    "Acceptance and success of a system",
+    10,
+    2
+   ],
+   [
+    "3.9 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "3.10 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "3.11 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Meaning, components and role of information systems in modern health care, types of health information systems, their architecture (tiers, client-server, cloud, integration), the clinical information system (CIS) and hospital information system (HIS), and how a system is brought into a hospital."
+ },
+ "hni4": {
+  "toc": [
+   [
+    "4.1 Shared care",
+    3,
+    1
+   ],
+   [
+    "Requirements of shared care",
+    4,
+    2
+   ],
+   [
+    "4.2 Electronic records: EMR, EHR and PHR",
+    4,
+    1
+   ],
+   [
+    "4.3 Functions and contents of an EHR",
+    5,
+    1
+   ],
+   [
+    "Nursing parts of the EHR",
+    5,
+    2
+   ],
+   [
+    "4.4 Advantages and disadvantages of EHRs",
+    5,
+    1
+   ],
+   [
+    "4.5 Challenges of capturing rich patient histories in a computable form",
+    6,
+    1
+   ],
+   [
+    "Ways to overcome these challenges",
+    7,
+    2
+   ],
+   [
+    "4.6 Interoperability and health data standards",
+    7,
+    1
+   ],
+   [
+    "4.7 Latest global developments for lifelong, integrated EHRs",
+    8,
+    1
+   ],
+   [
+    "4.8 Current EHR standards in the Indian setting",
+    9,
+    1
+   ],
+   [
+    "EHR Standards for India, 2016",
+    9,
+    2
+   ],
+   [
+    "Ayushman Bharat Digital Mission (ABDM)",
+    10,
+    2
+   ],
+   [
+    "4.9 Role of the nurse in EHR and shared care",
+    11,
+    1
+   ],
+   [
+    "4.10 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "4.11 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "4.12 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Shared care, EMR, EHR and PHR, the functions, advantages and problems of EHRs, the challenges of capturing rich patient histories in computable form, global and Indian EHR standards for interoperability (HL7 FHIR, SNOMED CT, EHR Standards 2016, ABDM and ABHA) and the nurse's role."
+ },
+ "hni5": {
+  "toc": [
+   [
+    "5.1 Patient safety: basic concepts",
+    3,
+    1
+   ],
+   [
+    "Why errors happen: the systems approach",
+    3,
+    2
+   ],
+   [
+    "5.2 Relationship between patient safety and informatics",
+    4,
+    1
+   ],
+   [
+    "5.3 Advantages and limitations of health informatics for patient safety",
+    6,
+    1
+   ],
+   [
+    "Advantages",
+    6,
+    2
+   ],
+   [
+    "Limitations and new risks",
+    6,
+    2
+   ],
+   [
+    "5.4 Clinical risk management",
+    7,
+    1
+   ],
+   [
+    "Functions of risk management",
+    7,
+    2
+   ],
+   [
+    "Steps of the risk management process",
+    7,
+    2
+   ],
+   [
+    "Analysing risk: the risk matrix",
+    8,
+    2
+   ],
+   [
+    "Treating risk: four options",
+    9,
+    2
+   ],
+   [
+    "5.5 Application of the risk management process",
+    9,
+    1
+   ],
+   [
+    "Incident reporting",
+    9,
+    2
+   ],
+   [
+    "Root cause analysis (RCA): a reactive tool",
+    10,
+    2
+   ],
+   [
+    "Failure mode and effects analysis (FMEA): a proactive tool",
+    10,
+    2
+   ],
+   [
+    "Other national reporting systems in India",
+    11,
+    2
+   ],
+   [
+    "5.6 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "5.7 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "5.8 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Patient safety concepts, how informatics tools such as CPOE, CDSS, BCMA and eMAR prevent errors, the advantages and limitations of health IT for safety, and the clinical risk management process with incident reporting, RCA, FMEA and the risk matrix."
+ },
+ "hni6": {
+  "toc": [
+   [
+    "6.1 Data, information, knowledge and wisdom",
+    3,
+    1
+   ],
+   [
+    "Types of knowledge",
+    4,
+    2
+   ],
+   [
+    "6.2 Knowledge management",
+    4,
+    1
+   ],
+   [
+    "Knowledge management tools",
+    5,
+    2
+   ],
+   [
+    "Role of knowledge management in clinical decision making",
+    5,
+    2
+   ],
+   [
+    "6.3 Clinical decision making and decision support",
+    5,
+    1
+   ],
+   [
+    "6.4 Knowledge management in the policy context",
+    6,
+    1
+   ],
+   [
+    "6.5 Standardized languages in health informatics",
+    7,
+    1
+   ],
+   [
+    "SNOMED CT",
+    7,
+    2
+   ],
+   [
+    "ICD-10, ICD-10-CM and the SNOMED CT to ICD-10-CM map",
+    8,
+    2
+   ],
+   [
+    "Standardized nursing terminologies",
+    8,
+    2
+   ],
+   [
+    "The Omaha System",
+    9,
+    2
+   ],
+   [
+    "6.6 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "6.7 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "6.8 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Data, information, knowledge and wisdom, knowledge management for clinical and policy decisions, clinical decision support systems, and standardized languages: SNOMED CT, the SNOMED CT to ICD-10-CM map, NANDA-I, NIC, NOC and the Omaha System."
+ },
+ "hni7": {
+  "toc": [
+   [
+    "7.1 eHealth and related terms",
+    3,
+    1
+   ],
+   [
+    "7.2 Use of ICT to improve or enable personal health care",
+    4,
+    1
+   ],
+   [
+    "Telemedicine in India",
+    5,
+    2
+   ],
+   [
+    "Ayushman Bharat Digital Mission (ABDM)",
+    5,
+    2
+   ],
+   [
+    "Patients and the internet: benefits and problems",
+    6,
+    2
+   ],
+   [
+    "Helping patients judge online health information",
+    6,
+    2
+   ],
+   [
+    "7.3 Use of ICT to improve public health care",
+    7,
+    1
+   ],
+   [
+    "7.4 Introduction to public health informatics",
+    7,
+    1
+   ],
+   [
+    "Functions of public health informatics",
+    8,
+    2
+   ],
+   [
+    "Disease surveillance: an example of public health informatics",
+    8,
+    2
+   ],
+   [
+    "7.5 Role of nurses in eHealth and public health informatics",
+    8,
+    1
+   ],
+   [
+    "7.6 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "7.7 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "7.8 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "eHealth, mHealth, telemedicine and telenursing, how patients use the internet and digital tools such as ABHA, eSanjeevani and Tele-MANAS, judging online health information, and public health informatics with the role of nurses."
+ },
+ "hni8": {
+  "toc": [
+   [
+    "8.1 Nursing information system (NIS)",
+    3,
+    1
+   ],
+   [
+    "Purposes of an NIS",
+    3,
+    2
+   ],
+   [
+    "8.2 Components of a nursing information system",
+    3,
+    1
+   ],
+   [
+    "Functional components",
+    4,
+    2
+   ],
+   [
+    "System components",
+    4,
+    2
+   ],
+   [
+    "8.3 Health care data for management",
+    5,
+    1
+   ],
+   [
+    "Sources of data",
+    5,
+    2
+   ],
+   [
+    "Types of data",
+    5,
+    2
+   ],
+   [
+    "Common hospital and nursing indicators",
+    5,
+    2
+   ],
+   [
+    "8.4 Evaluation and analysis of health care data",
+    6,
+    1
+   ],
+   [
+    "Steps",
+    6,
+    2
+   ],
+   [
+    "Simple analysis tools",
+    7,
+    2
+   ],
+   [
+    "8.5 Presentation of health care data",
+    7,
+    1
+   ],
+   [
+    "8.6 Using data to inform management decisions",
+    9,
+    1
+   ],
+   [
+    "8.7 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "8.8 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "8.9 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Nursing information system (NIS): purposes, components and functions, and how health care data are evaluated, analysed and presented (hospital statistics, run charts, Pareto charts, dashboards) to guide management decisions."
  }
 }
