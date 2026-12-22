@@ -121,6 +121,7 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
   Nutrition (`nut`, 8 chapters) on 22 December 2026.
   Psychology (`psy`, 8 chapters) on 22 December 2026.
   Sociology (`soc`, 6 chapters) on 22 December 2026.
+  Biochemistry (`bio`, 6 chapters) on 22 December 2026.
 
 ## After adding new topics
 
