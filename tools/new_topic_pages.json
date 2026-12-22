@@ -15743,5 +15743,4200 @@
    ]
   ],
   "intro": "Nursing information system (NIS): purposes, components and functions, and how health care data are evaluated, analysed and presented (hospital statistics, run charts, Pareto charts, dashboards) to guide management decisions."
+ },
+ "amc1": {
+  "toc": [
+   [
+    "1.1 What is microbiology?",
+    3,
+    1
+   ],
+   [
+    "Main groups of microorganisms",
+    3,
+    2
+   ],
+   [
+    "Branches of microbiology",
+    4,
+    2
+   ],
+   [
+    "1.2 Importance and relevance of microbiology to nursing",
+    4,
+    1
+   ],
+   [
+    "1.3 Historical perspective",
+    5,
+    1
+   ],
+   [
+    "Spontaneous generation and biogenesis",
+    6,
+    2
+   ],
+   [
+    "Germ theory of disease",
+    6,
+    2
+   ],
+   [
+    "Koch's postulates",
+    7,
+    2
+   ],
+   [
+    "Milestones in India",
+    7,
+    2
+   ],
+   [
+    "1.4 Concepts and terminology",
+    8,
+    1
+   ],
+   [
+    "Types of infection",
+    9,
+    2
+   ],
+   [
+    "Exotoxin and endotoxin",
+    10,
+    2
+   ],
+   [
+    "1.5 Principles of microbiology",
+    10,
+    1
+   ],
+   [
+    "The chain of infection",
+    11,
+    2
+   ],
+   [
+    "Normal flora of the body",
+    12,
+    2
+   ],
+   [
+    "1.6 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "1.7 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "1.8 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "What microbiology is, why it matters in nursing, its history from Leeuwenhoek to Fleming (with Indian milestones), the key terms used in infection, the basic principles of microbiology and the chain of infection."
+ },
+ "amc2": {
+  "toc": [
+   [
+    "2.1 Structure and classification of microbes",
+    3,
+    1
+   ],
+   [
+    "Classification of microorganisms",
+    3,
+    2
+   ],
+   [
+    "2.2 Structure of the bacterial cell",
+    4,
+    1
+   ],
+   [
+    "Gram-positive and Gram-negative cell walls",
+    5,
+    2
+   ],
+   [
+    "Spores",
+    6,
+    2
+   ],
+   [
+    "2.3 Morphological types, size and form of bacteria",
+    6,
+    1
+   ],
+   [
+    "Size and form",
+    7,
+    2
+   ],
+   [
+    "2.4 Motility",
+    7,
+    1
+   ],
+   [
+    "How motility is tested",
+    7,
+    2
+   ],
+   [
+    "2.5 Colonisation",
+    8,
+    1
+   ],
+   [
+    "Biofilm",
+    8,
+    2
+   ],
+   [
+    "2.6 Growth and nutrition of microbes",
+    9,
+    1
+   ],
+   [
+    "Bacterial growth curve",
+    9,
+    2
+   ],
+   [
+    "Nutrition",
+    9,
+    2
+   ],
+   [
+    "Factors affecting growth",
+    9,
+    2
+   ],
+   [
+    "2.7 Laboratory methods for identification of microorganisms",
+    10,
+    1
+   ],
+   [
+    "2.8 Types of staining",
+    11,
+    1
+   ],
+   [
+    "Simple staining",
+    11,
+    2
+   ],
+   [
+    "Gram staining (Christian Gram, 1884)",
+    11,
+    2
+   ],
+   [
+    "Acid-fast (AFB) staining: Ziehl–Neelsen (ZN) method",
+    12,
+    2
+   ],
+   [
+    "Special stains",
+    12,
+    2
+   ],
+   [
+    "2.9 Culture and media preparation",
+    13,
+    1
+   ],
+   [
+    "Solid and liquid media",
+    13,
+    2
+   ],
+   [
+    "Types of media",
+    13,
+    2
+   ],
+   [
+    "Preparation of culture media (outline)",
+    14,
+    2
+   ],
+   [
+    "2.10 Pure culture techniques",
+    15,
+    1
+   ],
+   [
+    "2.11 Anaerobic cultivation of bacteria",
+    16,
+    1
+   ],
+   [
+    "2.12 Application and implications in nursing",
+    17,
+    1
+   ],
+   [
+    "2.13 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "2.14 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Structure and classification of microbes, shapes, size and motility of bacteria, colonisation, growth and nutrition, and the laboratory methods used to identify them: staining (Gram, AFB, capsule, spore, LPCB, KOH), culture media, pure culture techniques and anaerobic culture."
+ },
+ "amc3": {
+  "toc": [
+   [
+    "3.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "3.2 Gram-positive cocci",
+    4,
+    1
+   ],
+   [
+    "3.3 Gram-negative cocci",
+    4,
+    1
+   ],
+   [
+    "3.4 Gram-positive bacilli",
+    5,
+    1
+   ],
+   [
+    "3.5 Gram-negative bacilli",
+    6,
+    1
+   ],
+   [
+    "3.6 Viruses",
+    7,
+    1
+   ],
+   [
+    "3.7 Fungi: superficial and deep mycoses",
+    9,
+    1
+   ],
+   [
+    "3.8 Parasites",
+    10,
+    1
+   ],
+   [
+    "3.9 Rodents and vectors",
+    11,
+    1
+   ],
+   [
+    "3.10 Identification of disease-producing organisms: the specimen",
+    12,
+    1
+   ],
+   [
+    "3.11 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "3.12 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "3.13 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "The disease-producing microorganisms: Gram-positive and Gram-negative cocci and bacilli, viruses, superficial and deep fungal infections, parasites, and rodents and vectors, with their characteristics, source, portal of entry, transmission and laboratory identification."
+ },
+ "amc4": {
+  "toc": [
+   [
+    "4.1 Immunity: meaning and types",
+    3,
+    1
+   ],
+   [
+    "Innate (natural, non-specific) immunity",
+    3,
+    2
+   ],
+   [
+    "Acquired (adaptive, specific) immunity",
+    4,
+    2
+   ],
+   [
+    "4.2 Immunoglobulins: structure, types and properties",
+    5,
+    1
+   ],
+   [
+    "Functions of antibodies",
+    5,
+    2
+   ],
+   [
+    "Primary and secondary response",
+    6,
+    2
+   ],
+   [
+    "4.3 Antigen-antibody reactions and serological tests",
+    6,
+    1
+   ],
+   [
+    "4.4 Hypersensitivity reactions",
+    7,
+    1
+   ],
+   [
+    "4.5 Vaccines: types and classification",
+    8,
+    1
+   ],
+   [
+    "Routes and sites",
+    8,
+    2
+   ],
+   [
+    "4.6 Storage, handling and the cold chain",
+    9,
+    1
+   ],
+   [
+    "4.7 Immunisation for various diseases and the national schedule",
+    10,
+    1
+   ],
+   [
+    "Adverse events following immunisation (AEFI)",
+    11,
+    2
+   ],
+   [
+    "4.8 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "4.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "4.10 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Types and classification of immunity, antigen-antibody reactions, hypersensitivity reactions, serological tests, immunoglobulins, and vaccines with their types, storage, cold chain and the current national immunisation schedule of India."
+ },
+ "amc5": {
+  "toc": [
+   [
+    "5.1 Hospital acquired infection",
+    3,
+    1
+   ],
+   [
+    "Sources and risk factors",
+    4,
+    2
+   ],
+   [
+    "5.2 Bundle approach",
+    5,
+    1
+   ],
+   [
+    "5.3 Prevention of urinary tract infection (CAUTI)",
+    5,
+    1
+   ],
+   [
+    "5.4 Prevention of surgical site infection (SSI)",
+    6,
+    1
+   ],
+   [
+    "5.5 Prevention of ventilator associated events (VAE)",
+    7,
+    1
+   ],
+   [
+    "5.6 Prevention of central line associated blood stream infection (CLABSI)",
+    7,
+    1
+   ],
+   [
+    "5.7 Surveillance of HAI",
+    8,
+    1
+   ],
+   [
+    "Infection control team and infection control committee",
+    9,
+    2
+   ],
+   [
+    "5.8 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "5.9 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "5.10 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Hospital acquired infections, the bundle approach to preventing CAUTI, SSI, ventilator-associated events and CLABSI, and surveillance of HAI with the infection control team and committee."
+ },
+ "amc6": {
+  "toc": [
+   [
+    "6.1 Types of isolation system",
+    3,
+    1
+   ],
+   [
+    "6.2 Standard precautions",
+    4,
+    1
+   ],
+   [
+    "6.3 Transmission-based precautions",
+    4,
+    1
+   ],
+   [
+    "Procedure: caring for a patient in isolation",
+    6,
+    2
+   ],
+   [
+    "6.4 Epidemiology and infection prevention: CDC guidelines",
+    7,
+    1
+   ],
+   [
+    "Key recommendations of the CDC isolation guideline (2007)",
+    7,
+    2
+   ],
+   [
+    "6.5 Effective use of PPE",
+    7,
+    1
+   ],
+   [
+    "Choosing PPE by risk assessment",
+    8,
+    2
+   ],
+   [
+    "6.6 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "6.7 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "6.8 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Types of isolation systems, standard precautions and transmission-based (contact, droplet and airborne) precautions, epidemiology and CDC guidelines for infection prevention, and the effective selection and use of personal protective equipment."
+ },
+ "amc7": {
+  "toc": [
+   [
+    "7.1 Hand hygiene and hand flora",
+    3,
+    1
+   ],
+   [
+    "7.2 Types of hand hygiene",
+    4,
+    1
+   ],
+   [
+    "7.3 Hand washing and use of alcohol hand rub",
+    4,
+    1
+   ],
+   [
+    "Preparation (for all methods)",
+    4,
+    2
+   ],
+   [
+    "Hand washing with soap and water (40 to 60 seconds)",
+    4,
+    2
+   ],
+   [
+    "Hand rub with alcohol-based hand rub (20 to 30 seconds)",
+    5,
+    2
+   ],
+   [
+    "Surgical hand antisepsis",
+    5,
+    2
+   ],
+   [
+    "7.4 Moments of hand hygiene",
+    6,
+    1
+   ],
+   [
+    "7.5 WHO hand hygiene promotion",
+    7,
+    1
+   ],
+   [
+    "Monitoring compliance",
+    7,
+    2
+   ],
+   [
+    "7.6 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "7.7 Short answer questions",
+    8,
+    1
+   ],
+   [
+    "7.8 Long answer questions",
+    8,
+    1
+   ],
+   [
+    "Bibliography",
+    8,
+    1
+   ]
+  ],
+  "intro": "Types of hand hygiene, hand washing and alcohol hand rub with their steps, the WHO five moments for hand hygiene, and WHO hand hygiene promotion with compliance monitoring."
+ },
+ "amc8": {
+  "toc": [
+   [
+    "8.1 Definitions",
+    3,
+    1
+   ],
+   [
+    "8.2 Types of disinfection and sterilisation",
+    4,
+    1
+   ],
+   [
+    "Physical methods",
+    4,
+    2
+   ],
+   [
+    "Chemical methods",
+    5,
+    2
+   ],
+   [
+    "Monitoring sterilisation",
+    5,
+    2
+   ],
+   [
+    "8.3 Environment cleaning",
+    6,
+    1
+   ],
+   [
+    "Principles",
+    6,
+    2
+   ],
+   [
+    "8.4 Equipment cleaning",
+    7,
+    1
+   ],
+   [
+    "8.5 Guides on use of disinfectants",
+    7,
+    1
+   ],
+   [
+    "8.6 Spaulding's principle",
+    8,
+    1
+   ],
+   [
+    "8.7 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "8.8 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "8.9 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Definitions, physical and chemical methods of disinfection and sterilisation with their monitoring, environmental and equipment cleaning, guidance on the safe use of disinfectants, and Spaulding's classification."
+ },
+ "amc9": {
+  "toc": [
+   [
+    "9.1 Principles of specimen collection",
+    3,
+    1
+   ],
+   [
+    "9.2 Types of specimens",
+    4,
+    1
+   ],
+   [
+    "9.3 Collection techniques and special considerations",
+    4,
+    1
+   ],
+   [
+    "Blood culture",
+    4,
+    2
+   ],
+   [
+    "Urine",
+    4,
+    2
+   ],
+   [
+    "Respiratory specimens",
+    5,
+    2
+   ],
+   [
+    "Other specimens",
+    5,
+    2
+   ],
+   [
+    "9.4 Appropriate containers",
+    5,
+    1
+   ],
+   [
+    "9.5 Transportation of the sample",
+    6,
+    1
+   ],
+   [
+    "9.6 Staff precautions in handling specimens",
+    7,
+    1
+   ],
+   [
+    "9.7 Application and implications in nursing",
+    7,
+    1
+   ],
+   [
+    "9.8 Short answer questions",
+    8,
+    1
+   ],
+   [
+    "9.9 Long answer questions",
+    8,
+    1
+   ],
+   [
+    "Bibliography",
+    8,
+    1
+   ]
+  ],
+  "intro": "Principles of specimen collection, types of specimens, collection techniques and special considerations, appropriate containers, transport of samples and staff precautions in handling specimens."
+ },
+ "amc10": {
+  "toc": [
+   [
+    "10.1 Bio-medical waste management (BMW)",
+    3,
+    1
+   ],
+   [
+    "10.2 Waste management process and infection prevention",
+    4,
+    1
+   ],
+   [
+    "10.3 Country ordinance: BMW Rules 2016 and national guidelines",
+    4,
+    1
+   ],
+   [
+    "Segregation of wastes and colour-coded waste containers",
+    5,
+    2
+   ],
+   [
+    "Waste collection and storage",
+    6,
+    2
+   ],
+   [
+    "Packaging and labelling",
+    6,
+    2
+   ],
+   [
+    "Transportation",
+    6,
+    2
+   ],
+   [
+    "10.4 Staff precautions",
+    6,
+    1
+   ],
+   [
+    "10.5 Laundry management",
+    7,
+    1
+   ],
+   [
+    "Laundry management process and infection control",
+    7,
+    2
+   ],
+   [
+    "10.6 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "10.7 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "10.8 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Biomedical waste management under the BMW Rules 2016 (as amended) and national guidelines: segregation, colour-coded containers, collection, storage, packaging, labelling and transport, staff precautions, and the laundry management process for infection prevention."
+ },
+ "amc11": {
+  "toc": [
+   [
+    "11.1 Antibiotic stewardship",
+    3,
+    1
+   ],
+   [
+    "Importance of antibiotic stewardship",
+    3,
+    2
+   ],
+   [
+    "Core elements of a stewardship programme",
+    3,
+    2
+   ],
+   [
+    "The stewardship team (ICMR AMSP model)",
+    4,
+    2
+   ],
+   [
+    "11.2 Stewardship strategies in practice",
+    4,
+    1
+   ],
+   [
+    "WHO AWaRe classification",
+    5,
+    2
+   ],
+   [
+    "11.3 Antimicrobial resistance (AMR)",
+    6,
+    1
+   ],
+   [
+    "Causes and contributing factors",
+    6,
+    2
+   ],
+   [
+    "Mechanisms and spread of resistance",
+    7,
+    2
+   ],
+   [
+    "Important resistant organisms",
+    7,
+    2
+   ],
+   [
+    "Impact of AMR",
+    8,
+    2
+   ],
+   [
+    "India's response to AMR",
+    8,
+    2
+   ],
+   [
+    "11.4 Prevention of MRSA and MDRO in the health care setting",
+    8,
+    1
+   ],
+   [
+    "MRSA",
+    8,
+    2
+   ],
+   [
+    "Other MDROs",
+    8,
+    2
+   ],
+   [
+    "11.5 Role of the nurse and application in nursing",
+    10,
+    1
+   ],
+   [
+    "11.6 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "11.7 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Antibiotic stewardship and why it matters, antimicrobial resistance (causes, mechanisms, priority organisms and India's response), and the prevention of MRSA and other multidrug-resistant organisms in hospitals, with the nurse's role."
+ },
+ "amc12": {
+  "toc": [
+   [
+    "12.1 Patient safety and safety indicators",
+    3,
+    1
+   ],
+   [
+    "12.2 Safety practices behind the indicators",
+    4,
+    1
+   ],
+   [
+    "Care of vulnerable patients and prevention of iatrogenic injury",
+    4,
+    2
+   ],
+   [
+    "Care of lines, drains and tubes",
+    4,
+    2
+   ],
+   [
+    "Restraint policy and care: physical and chemical",
+    5,
+    2
+   ],
+   [
+    "Blood and blood transfusion policy",
+    5,
+    2
+   ],
+   [
+    "Prevention of IV complications",
+    5,
+    2
+   ],
+   [
+    "Prevention of falls",
+    6,
+    2
+   ],
+   [
+    "Prevention of DVT",
+    6,
+    2
+   ],
+   [
+    "Shifting and transporting of patients",
+    6,
+    2
+   ],
+   [
+    "Surgical safety",
+    6,
+    2
+   ],
+   [
+    "Care coordination: medication reconciliation and administration",
+    7,
+    2
+   ],
+   [
+    "Prevention of communication errors",
+    7,
+    2
+   ],
+   [
+    "Prevention of HAI and documentation",
+    7,
+    2
+   ],
+   [
+    "12.3 Incidents and adverse events",
+    7,
+    1
+   ],
+   [
+    "Capturing of incidents",
+    7,
+    2
+   ],
+   [
+    "Root cause analysis (RCA)",
+    8,
+    2
+   ],
+   [
+    "CAPA (Corrective and Preventive Action)",
+    9,
+    2
+   ],
+   [
+    "Report writing",
+    9,
+    2
+   ],
+   [
+    "12.4 Role of the nurse in the patient safety audit process",
+    9,
+    1
+   ],
+   [
+    "12.5 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "12.6 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Patient safety indicators and the safety practices behind them: vulnerable patients, lines and tubes, restraints, transfusion, IV care, falls, DVT, transfer, surgical safety, medication reconciliation, communication, HAI and documentation, then incident reporting, RCA, CAPA and report writing."
+ },
+ "amc13": {
+  "toc": [
+   [
+    "13.1 Introduction to IPSG",
+    3,
+    1
+   ],
+   [
+    "13.2 Goal 1: Identify patients correctly",
+    4,
+    1
+   ],
+   [
+    "13.3 Goal 2: Improve effective communication",
+    4,
+    1
+   ],
+   [
+    "13.4 Goal 3: Improve the safety of high-alert medications",
+    5,
+    1
+   ],
+   [
+    "13.5 Goal 4: Ensure safe surgery",
+    6,
+    1
+   ],
+   [
+    "13.6 Goal 5: Reduce the risk of health care associated infection",
+    7,
+    1
+   ],
+   [
+    "13.7 Goal 6: Reduce the risk of patient harm resulting from falls",
+    7,
+    1
+   ],
+   [
+    "13.8 Goal 7: Reduce the harm associated with clinical alarm systems",
+    7,
+    1
+   ],
+   [
+    "13.9 Role of the nurse and application in nursing",
+    8,
+    1
+   ],
+   [
+    "13.10 Short answer questions",
+    8,
+    1
+   ],
+   [
+    "13.11 Long answer questions",
+    8,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "The International Patient Safety Goals and how nurses apply them: correct patient identification, effective communication, safety of high-alert medicines, safe surgery, reducing health care associated infection, preventing falls and reducing harm from clinical alarms."
+ },
+ "amc14": {
+  "toc": [
+   [
+    "14.1 5S: Sort, Set in order, Shine, Standardise, Sustain",
+    3,
+    1
+   ],
+   [
+    "14.2 Radiation safety",
+    4,
+    1
+   ],
+   [
+    "14.3 Laser safety",
+    4,
+    1
+   ],
+   [
+    "14.4 Fire safety",
+    5,
+    1
+   ],
+   [
+    "Types and classification of fire",
+    5,
+    2
+   ],
+   [
+    "Fire alarms and fire-fighting equipment",
+    6,
+    2
+   ],
+   [
+    "14.5 HAZMAT (hazardous materials) safety",
+    6,
+    1
+   ],
+   [
+    "Types of spill",
+    6,
+    2
+   ],
+   [
+    "Spillage management",
+    7,
+    2
+   ],
+   [
+    "MSDS (Material Safety Data Sheets)",
+    7,
+    2
+   ],
+   [
+    "14.6 Environmental safety",
+    7,
+    1
+   ],
+   [
+    "Risk assessment",
+    7,
+    2
+   ],
+   [
+    "Aspect-impact analysis",
+    8,
+    2
+   ],
+   [
+    "Maintenance of temperature and humidity (department wise)",
+    8,
+    2
+   ],
+   [
+    "Audits",
+    9,
+    2
+   ],
+   [
+    "14.7 Emergency codes",
+    9,
+    1
+   ],
+   [
+    "14.8 Role of the nurse in times of disaster",
+    9,
+    1
+   ],
+   [
+    "14.9 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "14.10 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Hospital safety protocols: 5S, radiation and laser safety, fire safety, hazardous material spills and MSDS, environmental safety (risk assessment, aspect-impact analysis, temperature and humidity, audits), emergency codes and the nurse's role in disasters."
+ },
+ "amc15": {
+  "toc": [
+   [
+    "15.1 Occupational hazards and employee safety indicators",
+    3,
+    1
+   ],
+   [
+    "15.2 Vaccination: health care worker immunisation programme",
+    4,
+    1
+   ],
+   [
+    "15.3 Needle-stick injuries (NSI) and their prevention",
+    5,
+    1
+   ],
+   [
+    "15.4 Management of occupational exposure and post-exposure prophylaxis",
+    6,
+    1
+   ],
+   [
+    "Other occupational exposures",
+    7,
+    2
+   ],
+   [
+    "15.5 Fall prevention, radiation safety and annual health check",
+    7,
+    1
+   ],
+   [
+    "Annual health check",
+    7,
+    2
+   ],
+   [
+    "15.6 Occupational health ordinance and laws in India",
+    7,
+    1
+   ],
+   [
+    "15.7 Role of the nurse and application in nursing",
+    8,
+    1
+   ],
+   [
+    "15.8 Short answer questions",
+    8,
+    1
+   ],
+   [
+    "15.9 Long answer questions",
+    8,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Employee safety indicators and staff health: vaccination of health care workers, needle-stick injury prevention and post-exposure prophylaxis, fall prevention, radiation safety, annual health checks and the laws that protect health workers in India."
+ },
+ "pha1": {
+  "toc": [
+   [
+    "1.1 Definitions and branches of pharmacology",
+    3,
+    1
+   ],
+   [
+    "1.2 Nature and sources of drugs",
+    4,
+    1
+   ],
+   [
+    "1.3 Dosage forms and routes of administration",
+    4,
+    1
+   ],
+   [
+    "Dosage forms",
+    4,
+    2
+   ],
+   [
+    "Routes of drug administration",
+    5,
+    2
+   ],
+   [
+    "1.4 Terminology used in pharmacology",
+    5,
+    1
+   ],
+   [
+    "1.5 Classification, abbreviations and prescription",
+    6,
+    1
+   ],
+   [
+    "Classification of drugs",
+    6,
+    2
+   ],
+   [
+    "Common abbreviations",
+    6,
+    2
+   ],
+   [
+    "Prescription",
+    6,
+    2
+   ],
+   [
+    "1.6 Weights, measures and drug calculation",
+    7,
+    1
+   ],
+   [
+    "1.7 Pharmacodynamics",
+    8,
+    1
+   ],
+   [
+    "Mechanisms of drug action",
+    8,
+    2
+   ],
+   [
+    "Receptors",
+    8,
+    2
+   ],
+   [
+    "Drug antagonism and synergism",
+    8,
+    2
+   ],
+   [
+    "Tolerance and related terms",
+    9,
+    2
+   ],
+   [
+    "Therapeutic, adverse and toxic effects",
+    9,
+    2
+   ],
+   [
+    "Pharmacovigilance",
+    10,
+    2
+   ],
+   [
+    "1.8 Pharmacokinetics",
+    10,
+    1
+   ],
+   [
+    "Absorption",
+    10,
+    2
+   ],
+   [
+    "Bioavailability",
+    10,
+    2
+   ],
+   [
+    "Distribution",
+    11,
+    2
+   ],
+   [
+    "Metabolism (biotransformation)",
+    11,
+    2
+   ],
+   [
+    "Excretion",
+    11,
+    2
+   ],
+   [
+    "Drug interactions",
+    12,
+    2
+   ],
+   [
+    "1.9 Principles of drug administration and individualisation of treatment",
+    12,
+    1
+   ],
+   [
+    "Factors affecting dose, route and response",
+    12,
+    2
+   ],
+   [
+    "1.10 Indian Pharmacopoeia, drug laws and schedule drugs",
+    13,
+    1
+   ],
+   [
+    "1.11 Rational use of drugs and principles of therapeutics",
+    14,
+    1
+   ],
+   [
+    "Principles of therapeutics",
+    15,
+    2
+   ],
+   [
+    "1.12 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "1.13 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "1.14 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Definitions and branches, sources and dosage forms of drugs, routes, terminology, prescription and drug calculation, pharmacodynamics, pharmacokinetics, factors affecting dose, drug laws and schedules, rational use of drugs and principles of therapeutics."
+ },
+ "pha2": {
+  "toc": [
+   [
+    "2.1 Definitions and basic principles",
+    3,
+    1
+   ],
+   [
+    "How they act (mechanism)",
+    4,
+    2
+   ],
+   [
+    "Levels of disinfection and the Spaulding classification",
+    4,
+    2
+   ],
+   [
+    "2.2 Classification of antiseptics and disinfectants",
+    5,
+    1
+   ],
+   [
+    "2.3 Phenols and phenol derivatives",
+    5,
+    1
+   ],
+   [
+    "2.4 Halogens: chlorine and iodine compounds",
+    5,
+    1
+   ],
+   [
+    "Chlorine compounds",
+    5,
+    2
+   ],
+   [
+    "Iodine compounds",
+    6,
+    2
+   ],
+   [
+    "2.5 Alcohols and biguanides",
+    7,
+    1
+   ],
+   [
+    "2.6 Aldehydes and gaseous agents",
+    7,
+    1
+   ],
+   [
+    "2.7 Oxidising agents, surface-active agents, dyes, metals and acids",
+    8,
+    1
+   ],
+   [
+    "2.8 Drug interactions, adverse effects and toxicity: summary",
+    9,
+    1
+   ],
+   [
+    "2.9 Insecticides",
+    9,
+    1
+   ],
+   [
+    "2.10 Role of the nurse",
+    10,
+    1
+   ],
+   [
+    "2.11 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "2.12 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Commonly used antiseptics and disinfectants: definitions, Spaulding classification, chemical groups with composition, action, strength, uses, contraindications, interactions, adverse effects and toxicity, hypochlorite dilution, insecticides and the role of the nurse."
+ },
+ "pha3": {
+  "toc": [
+   [
+    "3.1 Emetics",
+    3,
+    1
+   ],
+   [
+    "3.2 Antiemetics",
+    3,
+    1
+   ],
+   [
+    "3.3 Laxatives and purgatives",
+    5,
+    1
+   ],
+   [
+    "3.4 Antacids and antipeptic ulcer drugs",
+    7,
+    1
+   ],
+   [
+    "Antacids",
+    7,
+    2
+   ],
+   [
+    "Drugs that reduce acid secretion",
+    8,
+    2
+   ],
+   [
+    "Ulcer protectives and prostaglandin analogues",
+    8,
+    2
+   ],
+   [
+    "Treatment of H. pylori infection",
+    8,
+    2
+   ],
+   [
+    "3.5 Antidiarrhoeals: fluid and electrolyte therapy",
+    9,
+    1
+   ],
+   [
+    "3.6 Antidiarrhoeal drugs, furazolidone and dicyclomine",
+    10,
+    1
+   ],
+   [
+    "Furazolidone",
+    10,
+    2
+   ],
+   [
+    "Dicyclomine (dicycloverine)",
+    11,
+    2
+   ],
+   [
+    "3.7 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "3.8 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "3.9 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Emetics and antiemetics, laxatives and purgatives, antacids and antipeptic ulcer drugs, and antidiarrhoeals including ORS, zinc and fluid therapy, furazolidone and dicyclomine, with action, dose, uses, adverse effects and the role of the nurse."
+ },
+ "pha4": {
+  "toc": [
+   [
+    "4.1 Asthma and the classification of antiasthmatic drugs",
+    3,
+    1
+   ],
+   [
+    "4.2 Beta-2 agonists: salbutamol inhalers",
+    4,
+    1
+   ],
+   [
+    "Salbutamol: drug profile",
+    4,
+    2
+   ],
+   [
+    "Inhalation devices",
+    4,
+    2
+   ],
+   [
+    "4.3 Methylxanthines and anticholinergics",
+    5,
+    1
+   ],
+   [
+    "4.4 Anti-inflammatory controllers and stepwise treatment",
+    6,
+    1
+   ],
+   [
+    "Stepwise long-term treatment",
+    6,
+    2
+   ],
+   [
+    "Management of acute severe asthma",
+    7,
+    2
+   ],
+   [
+    "4.5 Decongestants",
+    8,
+    1
+   ],
+   [
+    "4.6 Expectorants, antitussives and mucolytics",
+    8,
+    1
+   ],
+   [
+    "4.7 Bronchoconstrictors and antihistamines",
+    10,
+    1
+   ],
+   [
+    "Bronchoconstrictors",
+    10,
+    2
+   ],
+   [
+    "Antihistamines (H1 receptor blockers)",
+    10,
+    2
+   ],
+   [
+    "4.8 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "4.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "4.10 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Antiasthmatics and bronchodilators (salbutamol inhalers, theophylline, anticholinergics, inhaled steroids, montelukast), decongestants, expectorants, antitussives, mucolytics, bronchoconstrictors and antihistamines, with doses, adverse effects, inhaler technique and the role of the nurse."
+ },
+ "pha5": {
+  "toc": [
+   [
+    "5.1 Haematinics and treatment of anaemia",
+    3,
+    1
+   ],
+   [
+    "Iron",
+    3,
+    2
+   ],
+   [
+    "Folic acid, vitamin B12 and erythropoietin",
+    3,
+    2
+   ],
+   [
+    "5.2 Autonomic receptors and antiadrenergic drugs",
+    4,
+    1
+   ],
+   [
+    "5.3 Cholinergic and anticholinergic drugs",
+    6,
+    1
+   ],
+   [
+    "Cholinergic (parasympathomimetic) drugs",
+    6,
+    2
+   ],
+   [
+    "Anticholinergic (antimuscarinic) drugs",
+    6,
+    2
+   ],
+   [
+    "5.4 Adrenergic (sympathomimetic) drugs",
+    7,
+    1
+   ],
+   [
+    "5.5 Drugs for congestive heart failure and vasodilators",
+    7,
+    1
+   ],
+   [
+    "Digoxin (cardiac glycoside)",
+    8,
+    2
+   ],
+   [
+    "5.6 Antianginal drugs",
+    9,
+    1
+   ],
+   [
+    "5.7 Antiarrhythmic drugs",
+    10,
+    1
+   ],
+   [
+    "5.8 Antihypertensive drugs",
+    11,
+    1
+   ],
+   [
+    "5.9 Coagulants and anticoagulants",
+    13,
+    1
+   ],
+   [
+    "Coagulants and haemostatics (drugs that help clotting)",
+    13,
+    2
+   ],
+   [
+    "Anticoagulants (drugs that prevent clotting)",
+    13,
+    2
+   ],
+   [
+    "5.10 Antiplatelet drugs and thrombolytics",
+    14,
+    1
+   ],
+   [
+    "Thrombolytics (fibrinolytics)",
+    14,
+    2
+   ],
+   [
+    "5.11 Hypolipidaemic (lipid-lowering) drugs",
+    15,
+    1
+   ],
+   [
+    "5.12 Plasma expanders and treatment of shock",
+    16,
+    1
+   ],
+   [
+    "5.13 Drugs used to treat other blood disorders",
+    17,
+    1
+   ],
+   [
+    "5.14 Application and implications in nursing",
+    17,
+    1
+   ],
+   [
+    "5.15 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "5.16 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Haematinics and anaemia treatment, adrenergic, antiadrenergic, cholinergic and anticholinergic drugs, drugs for heart failure, angina, arrhythmias and hypertension, anticoagulants, antiplatelets, thrombolytics, lipid-lowering drugs, plasma expanders and shock, with the nurse's role for each group."
+ },
+ "pha6": {
+  "toc": [
+   [
+    "6.1 Insulin",
+    3,
+    1
+   ],
+   [
+    "6.2 Oral and other non-insulin antidiabetic drugs",
+    5,
+    1
+   ],
+   [
+    "Hypoglycaemia",
+    6,
+    2
+   ],
+   [
+    "6.3 Thyroid and antithyroid drugs",
+    6,
+    1
+   ],
+   [
+    "Thyroid hormone replacement",
+    7,
+    2
+   ],
+   [
+    "Antithyroid drugs",
+    7,
+    2
+   ],
+   [
+    "6.4 Corticosteroids",
+    8,
+    1
+   ],
+   [
+    "Anabolic steroids",
+    10,
+    2
+   ],
+   [
+    "6.5 Calcitonin, parathormone, vitamin D3 and calcium metabolism",
+    11,
+    1
+   ],
+   [
+    "Calcium salts",
+    11,
+    2
+   ],
+   [
+    "6.6 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "6.7 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "6.8 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Insulin and oral and injectable antidiabetic drugs, hypoglycaemia, thyroid and antithyroid drugs, corticosteroids and anabolic steroids, and calcitonin, parathormone, vitamin D and calcium salts, with the nurse's role for each group."
+ },
+ "pha7": {
+  "toc": [
+   [
+    "7.1 Principles of topical therapy",
+    3,
+    1
+   ],
+   [
+    "7.2 Antihistaminics and antipruritics",
+    4,
+    1
+   ],
+   [
+    "Antipruritics (drugs that relieve itching)",
+    5,
+    2
+   ],
+   [
+    "7.3 Scabicides and pediculicides",
+    6,
+    1
+   ],
+   [
+    "7.4 Antifungal agents for the skin",
+    7,
+    1
+   ],
+   [
+    "7.5 Silver sulphadiazine and other topical agents for burns",
+    8,
+    1
+   ],
+   [
+    "7.6 Topical corticosteroids and other skin drugs",
+    9,
+    1
+   ],
+   [
+    "7.7 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "7.8 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "7.9 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Topical dosage forms and how drugs pass through skin, antihistamines and antipruritics, scabicides (benzyl benzoate, gamma BHC, permethrin), antifungals (clotrimazole, miconazole), silver sulphadiazine for burns, topical steroids and other skin drugs, with the nurse's role."
+ },
+ "pha8": {
+  "toc": [
+   [
+    "8.1 General principles for use of antimicrobials",
+    3,
+    1
+   ],
+   [
+    "8.2 Penicillins",
+    5,
+    1
+   ],
+   [
+    "8.3 Cephalosporins and other β-lactams",
+    6,
+    1
+   ],
+   [
+    "8.4 Aminoglycosides",
+    7,
+    1
+   ],
+   [
+    "8.5 Macrolides and broad-spectrum antibiotics",
+    7,
+    1
+   ],
+   [
+    "8.6 Sulfonamides and co-trimoxazole",
+    8,
+    1
+   ],
+   [
+    "8.7 Quinolones (fluoroquinolones)",
+    8,
+    1
+   ],
+   [
+    "8.8 Miscellaneous antimicrobials",
+    9,
+    1
+   ],
+   [
+    "8.9 Drugs for anaerobic infections",
+    9,
+    1
+   ],
+   [
+    "8.10 Antitubercular drugs",
+    10,
+    1
+   ],
+   [
+    "8.11 Antileprosy drugs",
+    11,
+    1
+   ],
+   [
+    "8.12 Antimalarials",
+    12,
+    1
+   ],
+   [
+    "8.13 Antiretroviral drugs",
+    13,
+    1
+   ],
+   [
+    "8.14 Antiviral agents",
+    14,
+    1
+   ],
+   [
+    "8.15 Anthelmintics and antiscabies agents",
+    15,
+    1
+   ],
+   [
+    "8.16 Antifungal agents",
+    16,
+    1
+   ],
+   [
+    "8.17 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "8.18 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "8.19 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Principles of antimicrobial use, penicillins, cephalosporins, aminoglycosides, macrolides, tetracyclines, sulfonamides, quinolones and other antibiotics, drugs for anaerobes, antitubercular, antileprosy, antimalarial, antiretroviral, antiviral, anthelmintic, antiscabies and antifungal drugs, with current Indian programme regimens and the nurse's role."
+ },
+ "pat1": {
+  "toc": [
+   [
+    "1.1 Importance of the study of pathology",
+    3,
+    1
+   ],
+   [
+    "1.2 Definition of terms in pathology",
+    4,
+    1
+   ],
+   [
+    "1.3 Cell injury",
+    4,
+    1
+   ],
+   [
+    "Aetiology (causes) of cell injury",
+    4,
+    2
+   ],
+   [
+    "Pathogenesis: how cells are injured",
+    5,
+    2
+   ],
+   [
+    "Necrosis",
+    5,
+    2
+   ],
+   [
+    "Gangrene",
+    6,
+    2
+   ],
+   [
+    "1.4 Cellular adaptations and apoptosis",
+    6,
+    1
+   ],
+   [
+    "Apoptosis",
+    7,
+    2
+   ],
+   [
+    "1.5 Inflammation",
+    8,
+    1
+   ],
+   [
+    "Acute inflammation: vascular events",
+    8,
+    2
+   ],
+   [
+    "Acute inflammation: cellular events",
+    8,
+    2
+   ],
+   [
+    "Systemic effects of acute inflammation",
+    9,
+    2
+   ],
+   [
+    "Chronic inflammation",
+    9,
+    2
+   ],
+   [
+    "Granulomatous inflammation",
+    9,
+    2
+   ],
+   [
+    "1.6 Wound healing",
+    10,
+    1
+   ],
+   [
+    "Phases of wound healing",
+    10,
+    2
+   ],
+   [
+    "1.7 Neoplasia",
+    12,
+    1
+   ],
+   [
+    "Nomenclature",
+    12,
+    2
+   ],
+   [
+    "Normal cell and cancer cell",
+    12,
+    2
+   ],
+   [
+    "Benign and malignant tumours",
+    12,
+    2
+   ],
+   [
+    "Carcinoma in situ",
+    13,
+    2
+   ],
+   [
+    "Tumour metastasis",
+    13,
+    2
+   ],
+   [
+    "1.8 Circulatory disturbances",
+    14,
+    1
+   ],
+   [
+    "Thrombosis",
+    14,
+    2
+   ],
+   [
+    "Embolism",
+    15,
+    2
+   ],
+   [
+    "Shock",
+    15,
+    2
+   ],
+   [
+    "1.9 Disturbances of body fluids and electrolytes",
+    16,
+    1
+   ],
+   [
+    "Oedema",
+    16,
+    2
+   ],
+   [
+    "Transudates and exudates",
+    16,
+    2
+   ],
+   [
+    "1.10 Application and implications in nursing",
+    17,
+    1
+   ],
+   [
+    "1.11 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "1.12 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Importance and terms of pathology, cell injury, necrosis and gangrene, cellular adaptations and apoptosis, acute and chronic inflammation, wound healing, neoplasia and metastasis, thrombosis, embolism, shock, oedema, and transudates and exudates."
+ },
+ "pat2": {
+  "toc": [
+   [
+    "2.1 Respiratory system",
+    4,
+    1
+   ],
+   [
+    "Pneumonia",
+    4,
+    2
+   ],
+   [
+    "Lung abscess",
+    5,
+    2
+   ],
+   [
+    "Pulmonary tuberculosis",
+    5,
+    2
+   ],
+   [
+    "Chronic obstructive pulmonary disease (COPD) and related obstructive diseases",
+    6,
+    2
+   ],
+   [
+    "Tumours of the lungs",
+    6,
+    2
+   ],
+   [
+    "2.2 Cardiovascular system",
+    7,
+    1
+   ],
+   [
+    "Atherosclerosis",
+    7,
+    2
+   ],
+   [
+    "Ischaemia and infarction",
+    7,
+    2
+   ],
+   [
+    "Rheumatic heart disease",
+    8,
+    2
+   ],
+   [
+    "Infective endocarditis",
+    8,
+    2
+   ],
+   [
+    "2.3 Gastrointestinal tract",
+    9,
+    1
+   ],
+   [
+    "Peptic ulcer disease (gastric and duodenal ulcer)",
+    9,
+    2
+   ],
+   [
+    "Gastritis and H. pylori infection",
+    9,
+    2
+   ],
+   [
+    "Oral mucosa: oral leukoplakia and squamous cell carcinoma",
+    9,
+    2
+   ],
+   [
+    "Oesophageal cancer and gastric cancer",
+    10,
+    2
+   ],
+   [
+    "Intestine: typhoid ulcer, inflammatory bowel disease and colorectal cancer",
+    10,
+    2
+   ],
+   [
+    "2.4 Liver, gall bladder and pancreas",
+    11,
+    1
+   ],
+   [
+    "Hepatitis",
+    11,
+    2
+   ],
+   [
+    "Amoebic liver abscess",
+    11,
+    2
+   ],
+   [
+    "Cirrhosis of liver",
+    12,
+    2
+   ],
+   [
+    "Gall bladder: cholecystitis",
+    12,
+    2
+   ],
+   [
+    "Pancreas: pancreatitis",
+    12,
+    2
+   ],
+   [
+    "Tumours of liver, gall bladder and pancreas",
+    12,
+    2
+   ],
+   [
+    "2.5 Skeletal system",
+    13,
+    1
+   ],
+   [
+    "Bone healing",
+    13,
+    2
+   ],
+   [
+    "Osteoporosis and osteomyelitis",
+    13,
+    2
+   ],
+   [
+    "Bone tumours",
+    14,
+    2
+   ],
+   [
+    "Joints: rheumatoid arthritis and osteoarthritis",
+    14,
+    2
+   ],
+   [
+    "2.6 Endocrine system",
+    14,
+    1
+   ],
+   [
+    "Diabetes mellitus",
+    14,
+    2
+   ],
+   [
+    "Goitre",
+    15,
+    2
+   ],
+   [
+    "Carcinoma of the thyroid",
+    15,
+    2
+   ],
+   [
+    "2.7 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "2.8 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "2.9 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Pathological changes in selected diseases of the respiratory, cardiovascular, gastrointestinal, hepatobiliary and pancreatic, skeletal and endocrine systems, with their nursing implications."
+ },
+ "pat3": {
+  "toc": [
+   [
+    "3.1 Collection of blood samples",
+    3,
+    1
+   ],
+   [
+    "3.2 Blood tests: haemoglobin, cell counts, PCV and ESR",
+    4,
+    1
+   ],
+   [
+    "Haemoglobin (Hb)",
+    4,
+    2
+   ],
+   [
+    "Red cell count, indices and reticulocytes",
+    4,
+    2
+   ],
+   [
+    "White cell count: total and differential",
+    5,
+    2
+   ],
+   [
+    "Platelet count",
+    5,
+    2
+   ],
+   [
+    "Packed cell volume (PCV, haematocrit)",
+    5,
+    2
+   ],
+   [
+    "Erythrocyte sedimentation rate (ESR)",
+    6,
+    2
+   ],
+   [
+    "3.3 Coagulation tests",
+    6,
+    1
+   ],
+   [
+    "3.4 Blood chemistry",
+    8,
+    1
+   ],
+   [
+    "3.5 Blood bank",
+    9,
+    1
+   ],
+   [
+    "Blood grouping",
+    9,
+    2
+   ],
+   [
+    "Cross matching (compatibility testing)",
+    10,
+    2
+   ],
+   [
+    "Blood components",
+    10,
+    2
+   ],
+   [
+    "Plasmapheresis",
+    11,
+    2
+   ],
+   [
+    "Transfusion reactions",
+    11,
+    2
+   ],
+   [
+    "3.6 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "3.7 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "3.8 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Blood tests (haemoglobin, white cell and platelet counts, PCV, ESR), coagulation tests (BT, PT, INR, APTT), blood chemistry, and blood bank: grouping and cross matching, blood components, plasmapheresis and transfusion reactions."
+ },
+ "ahn1": {
+  "toc": [
+   [
+    "1.1 Evolution and trends of medical surgical nursing",
+    3,
+    1
+   ],
+   [
+    "Current trends",
+    4,
+    2
+   ],
+   [
+    "1.2 International Classification of Diseases (ICD)",
+    4,
+    1
+   ],
+   [
+    "1.3 Roles and responsibilities of the nurse in medical surgical settings",
+    5,
+    1
+   ],
+   [
+    "Outpatient department (OPD)",
+    5,
+    2
+   ],
+   [
+    "In-patient unit (ward)",
+    5,
+    2
+   ],
+   [
+    "Intensive care unit (ICU)",
+    6,
+    2
+   ],
+   [
+    "1.4 Medical and surgical asepsis",
+    6,
+    1
+   ],
+   [
+    "1.5 Inflammation",
+    7,
+    1
+   ],
+   [
+    "1.6 Infection",
+    8,
+    1
+   ],
+   [
+    "Surgical site infection (SSI)",
+    8,
+    2
+   ],
+   [
+    "1.7 Wound healing",
+    9,
+    1
+   ],
+   [
+    "Stages of wound healing",
+    9,
+    2
+   ],
+   [
+    "Factors influencing wound healing",
+    10,
+    2
+   ],
+   [
+    "Complications of wounds",
+    10,
+    2
+   ],
+   [
+    "1.8 Wound care and dressing technique",
+    11,
+    1
+   ],
+   [
+    "Wound assessment",
+    11,
+    2
+   ],
+   [
+    "Types of dressings",
+    11,
+    2
+   ],
+   [
+    "Procedure: surgical (aseptic) dressing",
+    12,
+    2
+   ],
+   [
+    "1.9 Care of the surgical patient: pre-operative care",
+    13,
+    1
+   ],
+   [
+    "Pre-operative assessment",
+    13,
+    2
+   ],
+   [
+    "Informed consent",
+    14,
+    2
+   ],
+   [
+    "Physical preparation",
+    14,
+    2
+   ],
+   [
+    "Immediate pre-operative care (day of surgery)",
+    15,
+    2
+   ],
+   [
+    "1.10 Post-operative care",
+    15,
+    1
+   ],
+   [
+    "Immediate care in the post-anaesthesia care unit (PACU or recovery room)",
+    15,
+    2
+   ],
+   [
+    "Care in the ward",
+    16,
+    2
+   ],
+   [
+    "Common post-operative complications",
+    16,
+    2
+   ],
+   [
+    "1.11 Alternative therapies in medical surgical care",
+    17,
+    1
+   ],
+   [
+    "1.12 Application and implications in nursing",
+    18,
+    1
+   ],
+   [
+    "1.13 Short answer questions",
+    19,
+    1
+   ],
+   [
+    "1.14 Long answer questions",
+    19,
+    1
+   ],
+   [
+    "Bibliography",
+    19,
+    1
+   ]
+  ],
+  "intro": "Evolution and trends of medical surgical nursing, the International Classification of Diseases, the nurse's role in OPD, wards and ICU, asepsis, inflammation and infection, wound healing and dressing, pre- and post-operative care, and alternative therapies."
+ },
+ "ahn2": {
+  "toc": [
+   [
+    "2.1 Organisation and physical set-up of the operation theatre",
+    3,
+    1
+   ],
+   [
+    "Classification of operation theatres",
+    3,
+    2
+   ],
+   [
+    "OT design",
+    3,
+    2
+   ],
+   [
+    "Staffing and members of the OT team",
+    4,
+    2
+   ],
+   [
+    "Duties and responsibilities of the nurse in the OT",
+    5,
+    2
+   ],
+   [
+    "2.2 Position and draping for common surgical procedures",
+    5,
+    1
+   ],
+   [
+    "Skin preparation and draping",
+    6,
+    2
+   ],
+   [
+    "2.3 Instruments, sutures and equipment",
+    7,
+    1
+   ],
+   [
+    "Surgical instruments",
+    7,
+    2
+   ],
+   [
+    "Sutures and suture materials",
+    7,
+    2
+   ],
+   [
+    "Equipment for common surgical procedures",
+    8,
+    2
+   ],
+   [
+    "2.4 Disinfection and sterilisation of equipment",
+    8,
+    1
+   ],
+   [
+    "Monitoring sterilisation",
+    9,
+    2
+   ],
+   [
+    "Disinfectants used for instruments and in the OT",
+    9,
+    2
+   ],
+   [
+    "2.5 Preparation of sets for common surgical procedures",
+    10,
+    1
+   ],
+   [
+    "2.6 Scrubbing procedures: gowning, masking and gloving",
+    10,
+    1
+   ],
+   [
+    "Gowning and gloving",
+    11,
+    2
+   ],
+   [
+    "2.7 Monitoring the patient during the procedure",
+    11,
+    1
+   ],
+   [
+    "WHO Surgical Safety Checklist",
+    12,
+    2
+   ],
+   [
+    "2.8 Maintenance of the therapeutic environment in the OT",
+    12,
+    1
+   ],
+   [
+    "2.9 Assisting in major and minor operations and handling specimens",
+    13,
+    1
+   ],
+   [
+    "Assisting the surgeon",
+    13,
+    2
+   ],
+   [
+    "Handling specimens",
+    13,
+    2
+   ],
+   [
+    "2.10 Prevention of accidents and hazards in the OT",
+    13,
+    1
+   ],
+   [
+    "2.11 Anaesthesia",
+    14,
+    1
+   ],
+   [
+    "Effects and stages of anaesthesia",
+    14,
+    2
+   ],
+   [
+    "Equipment of anaesthesia",
+    15,
+    2
+   ],
+   [
+    "Drugs used in anaesthesia",
+    15,
+    2
+   ],
+   [
+    "2.12 Legal aspects of OT nursing",
+    16,
+    1
+   ],
+   [
+    "2.13 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "2.14 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Organisation and design of the operation theatre, the OT team and the scrub and circulating nurse, positioning and draping, instruments and sutures, sterilisation, scrubbing and gowning, the WHO surgical safety checklist, OT hazards, anaesthesia and legal aspects."
+ },
+ "ahn3": {
+  "toc": [
+   [
+    "3.1 Review of fluid and electrolyte balance",
+    3,
+    1
+   ],
+   [
+    "3.2 Fluid imbalances",
+    4,
+    1
+   ],
+   [
+    "3.3 Electrolyte imbalances",
+    5,
+    1
+   ],
+   [
+    "Sodium imbalances",
+    5,
+    2
+   ],
+   [
+    "Potassium imbalances",
+    5,
+    2
+   ],
+   [
+    "Calcium and magnesium imbalances",
+    6,
+    2
+   ],
+   [
+    "Acid-base balance in brief",
+    7,
+    2
+   ],
+   [
+    "3.4 Intravenous fluid therapy",
+    7,
+    1
+   ],
+   [
+    "3.5 Shock",
+    8,
+    1
+   ],
+   [
+    "Classification of shock",
+    8,
+    2
+   ],
+   [
+    "Pathophysiology and stages",
+    9,
+    2
+   ],
+   [
+    "Clinical features and investigations",
+    9,
+    2
+   ],
+   [
+    "Management of shock",
+    10,
+    2
+   ],
+   [
+    "3.6 Pain",
+    11,
+    1
+   ],
+   [
+    "Types of pain",
+    11,
+    2
+   ],
+   [
+    "Pain assessment",
+    11,
+    2
+   ],
+   [
+    "Pharmacological management",
+    12,
+    2
+   ],
+   [
+    "Non-pharmacological management",
+    13,
+    2
+   ],
+   [
+    "3.7 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "3.8 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "3.9 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Nursing care of patients with fluid and electrolyte imbalance (fluid deficit and excess, sodium, potassium, calcium and magnesium disorders, IV fluids), shock (types, stages, management) and pain (assessment scales, drug and non-drug management)."
+ },
+ "ahn4": {
+  "toc": [
+   [
+    "4.1 Review of anatomy and physiology of the respiratory system",
+    3,
+    1
+   ],
+   [
+    "4.2 Nursing assessment",
+    4,
+    1
+   ],
+   [
+    "History taking",
+    4,
+    2
+   ],
+   [
+    "Physical assessment",
+    4,
+    2
+   ],
+   [
+    "4.3 Diagnostic tests",
+    5,
+    1
+   ],
+   [
+    "Interpreting arterial blood gases",
+    6,
+    2
+   ],
+   [
+    "Procedure: assisting with thoracentesis",
+    7,
+    2
+   ],
+   [
+    "4.4 Upper respiratory tract infections",
+    8,
+    1
+   ],
+   [
+    "4.5 Chronic obstructive pulmonary disease (COPD)",
+    9,
+    1
+   ],
+   [
+    "Medical management",
+    10,
+    2
+   ],
+   [
+    "Nursing management of COPD",
+    11,
+    2
+   ],
+   [
+    "Asthma (reversible airway obstruction)",
+    11,
+    2
+   ],
+   [
+    "Procedure: using a metered-dose inhaler with a spacer",
+    12,
+    2
+   ],
+   [
+    "4.6 Pleural effusion and empyema",
+    12,
+    1
+   ],
+   [
+    "4.7 Bronchiectasis",
+    13,
+    1
+   ],
+   [
+    "4.8 Pneumonia",
+    13,
+    1
+   ],
+   [
+    "Nursing management of pneumonia",
+    14,
+    2
+   ],
+   [
+    "4.9 Lung abscess",
+    15,
+    1
+   ],
+   [
+    "4.10 Cysts and tumours of the lung",
+    16,
+    1
+   ],
+   [
+    "Lung cysts",
+    16,
+    2
+   ],
+   [
+    "Lung cancer (bronchogenic carcinoma)",
+    16,
+    2
+   ],
+   [
+    "4.11 Chest injuries",
+    17,
+    1
+   ],
+   [
+    "4.12 Acute respiratory distress syndrome (ARDS)",
+    18,
+    1
+   ],
+   [
+    "4.13 Pulmonary embolism",
+    19,
+    1
+   ],
+   [
+    "4.14 Health behaviours to prevent respiratory illness",
+    20,
+    1
+   ],
+   [
+    "4.15 Application and implications in nursing",
+    21,
+    1
+   ],
+   [
+    "4.16 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "4.17 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "Review of the respiratory system, respiratory assessment and diagnostic tests, and the causes, pathophysiology, features, treatment and nursing management of upper respiratory infections, COPD and asthma, pleural effusion and empyema, bronchiectasis, pneumonia, lung abscess, cysts and tumours, chest injuries, ARDS and pulmonary embolism, with health behaviours that prevent respiratory illness."
+ },
+ "ahn5": {
+  "toc": [
+   [
+    "5.1 Review of anatomy and physiology of the GI system",
+    3,
+    1
+   ],
+   [
+    "5.2 Nursing assessment: history and physical assessment",
+    3,
+    1
+   ],
+   [
+    "5.3 GI investigations",
+    5,
+    1
+   ],
+   [
+    "5.4 Disorders of the oral cavity: lips, gums and teeth",
+    6,
+    1
+   ],
+   [
+    "5.5 GI bleeding",
+    7,
+    1
+   ],
+   [
+    "5.6 GI infections",
+    7,
+    1
+   ],
+   [
+    "5.7 Inflammatory disorders",
+    8,
+    1
+   ],
+   [
+    "5.8 Tumours of the GI tract",
+    8,
+    1
+   ],
+   [
+    "5.9 Intestinal obstruction",
+    9,
+    1
+   ],
+   [
+    "5.10 Perforation and peritonitis",
+    9,
+    1
+   ],
+   [
+    "5.11 Peptic and duodenal ulcer",
+    10,
+    1
+   ],
+   [
+    "5.12 Malabsorption, appendicitis and hernias",
+    11,
+    1
+   ],
+   [
+    "Malabsorption",
+    11,
+    2
+   ],
+   [
+    "Appendicitis",
+    11,
+    2
+   ],
+   [
+    "Hernias",
+    11,
+    2
+   ],
+   [
+    "5.13 Haemorrhoids, fissures and fistulas",
+    12,
+    1
+   ],
+   [
+    "5.14 Pancreas: inflammation, cysts and tumours",
+    13,
+    1
+   ],
+   [
+    "5.15 Liver: inflammation, abscess, cysts, cirrhosis, portal hypertension, failure and tumours",
+    13,
+    1
+   ],
+   [
+    "Cirrhosis and portal hypertension",
+    14,
+    2
+   ],
+   [
+    "5.16 Gallbladder: inflammation, cholelithiasis and tumours",
+    15,
+    1
+   ],
+   [
+    "5.17 Gastric decompression, gavage, stoma care and feeding techniques",
+    17,
+    1
+   ],
+   [
+    "Procedure: intermittent (bolus) nasogastric tube feeding",
+    17,
+    2
+   ],
+   [
+    "Stoma care",
+    18,
+    2
+   ],
+   [
+    "5.18 Alternative therapies and drugs used in digestive disorders",
+    19,
+    1
+   ],
+   [
+    "5.19 Application and implications in nursing",
+    20,
+    1
+   ],
+   [
+    "5.20 Short answer questions",
+    21,
+    1
+   ],
+   [
+    "5.21 Long answer questions",
+    21,
+    1
+   ],
+   [
+    "Bibliography",
+    21,
+    1
+   ]
+  ],
+  "intro": "Review of the digestive system, GI assessment and investigations, and the nursing management of disorders of the mouth, GI bleeding, infections, inflammation, tumours, obstruction, perforation and peritonitis, peptic ulcer, malabsorption, appendicitis, hernias, anorectal conditions, and diseases of the pancreas, liver and gallbladder, with gastric decompression, tube feeding, stoma care and GI drugs."
+ },
+ "ahn6": {
+  "toc": [
+   [
+    "6.1 Review of anatomy and physiology of the cardiovascular system",
+    3,
+    1
+   ],
+   [
+    "6.2 Nursing assessment: history and physical assessment",
+    4,
+    1
+   ],
+   [
+    "History",
+    4,
+    2
+   ],
+   [
+    "Physical assessment",
+    5,
+    2
+   ],
+   [
+    "6.3 Invasive and non-invasive cardiac procedures",
+    5,
+    1
+   ],
+   [
+    "6.4 Disorders of the vascular system",
+    7,
+    1
+   ],
+   [
+    "Hypertension",
+    7,
+    2
+   ],
+   [
+    "Arteriosclerosis and atherosclerosis",
+    8,
+    2
+   ],
+   [
+    "Raynaud's disease and Raynaud's phenomenon",
+    8,
+    2
+   ],
+   [
+    "Aneurysm",
+    9,
+    2
+   ],
+   [
+    "Peripheral vascular disorders",
+    9,
+    2
+   ],
+   [
+    "6.5 Coronary artery diseases",
+    10,
+    1
+   ],
+   [
+    "Angina pectoris",
+    10,
+    2
+   ],
+   [
+    "Myocardial infarction (MI)",
+    11,
+    2
+   ],
+   [
+    "6.6 Valvular disorders: congenital and acquired",
+    13,
+    1
+   ],
+   [
+    "6.7 Rheumatic and inflammatory heart diseases",
+    15,
+    1
+   ],
+   [
+    "Rheumatic fever and rheumatic heart disease (RHD)",
+    15,
+    2
+   ],
+   [
+    "Pericarditis, myocarditis and endocarditis",
+    15,
+    2
+   ],
+   [
+    "Cardiomyopathies",
+    16,
+    2
+   ],
+   [
+    "6.8 Cardiac dysrhythmias and heart block",
+    16,
+    1
+   ],
+   [
+    "6.9 Heart failure and related emergencies",
+    18,
+    1
+   ],
+   [
+    "Congestive heart failure (CHF)",
+    18,
+    2
+   ],
+   [
+    "Cor pulmonale, pulmonary oedema, cardiogenic shock and cardiac tamponade",
+    19,
+    2
+   ],
+   [
+    "6.10 Cardiopulmonary arrest and basic life support (BLS/BCLS)",
+    20,
+    1
+   ],
+   [
+    "6.11 Application and implications in nursing",
+    22,
+    1
+   ],
+   [
+    "6.12 Short answer questions",
+    23,
+    1
+   ],
+   [
+    "6.13 Long answer questions",
+    23,
+    1
+   ],
+   [
+    "Bibliography",
+    23,
+    1
+   ]
+  ],
+  "intro": "Review of the heart and circulation, cardiac assessment, ECG and cardiac procedures, hypertension and vascular disorders, coronary artery disease and myocardial infarction, valvular and rheumatic heart disease, dysrhythmias and heart block, heart failure, shock and tamponade, and BLS for cardiopulmonary arrest (AHA 2025)."
+ },
+ "ahn7": {
+  "toc": [
+   [
+    "7.1 Review of anatomy and physiology of blood",
+    3,
+    1
+   ],
+   [
+    "7.2 Nursing assessment: history, physical assessment and diagnostic tests",
+    4,
+    1
+   ],
+   [
+    "7.3 Anaemia",
+    5,
+    1
+   ],
+   [
+    "7.4 Polycythaemia",
+    7,
+    1
+   ],
+   [
+    "7.5 Bleeding disorders: clotting factor and platelet defects",
+    8,
+    1
+   ],
+   [
+    "7.6 Thalassaemia",
+    9,
+    1
+   ],
+   [
+    "7.7 Leukaemia",
+    10,
+    1
+   ],
+   [
+    "7.8 Leukopenia and agranulocytosis",
+    11,
+    1
+   ],
+   [
+    "7.9 Lymphomas and myelomas",
+    12,
+    1
+   ],
+   [
+    "Multiple myeloma",
+    12,
+    2
+   ],
+   [
+    "7.10 Blood transfusion and the blood centre",
+    13,
+    1
+   ],
+   [
+    "7.11 Health education on blood donation",
+    15,
+    1
+   ],
+   [
+    "7.12 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "7.13 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "7.14 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Review of blood and haematopoiesis, assessment and blood tests, anaemias, polycythaemia, bleeding disorders, thalassaemia, leukaemia, leukopenia and agranulocytosis, lymphomas and myeloma, with blood transfusion, the blood centre and blood donation."
+ },
+ "ahn8": {
+  "toc": [
+   [
+    "8.1 Review of anatomy and physiology of the endocrine system",
+    3,
+    1
+   ],
+   [
+    "8.2 Nursing assessment: history and physical assessment",
+    5,
+    1
+   ],
+   [
+    "Physical assessment",
+    5,
+    2
+   ],
+   [
+    "Common diagnostic tests",
+    6,
+    2
+   ],
+   [
+    "8.3 Disorders of the pituitary gland",
+    6,
+    1
+   ],
+   [
+    "Hyperpituitarism: acromegaly and gigantism",
+    7,
+    2
+   ],
+   [
+    "Hypopituitarism",
+    7,
+    2
+   ],
+   [
+    "Pituitary tumours and transsphenoidal hypophysectomy",
+    7,
+    2
+   ],
+   [
+    "Diabetes insipidus (DI)",
+    8,
+    2
+   ],
+   [
+    "Syndrome of inappropriate ADH secretion (SIADH)",
+    8,
+    2
+   ],
+   [
+    "8.4 Disorders of the thyroid gland",
+    9,
+    1
+   ],
+   [
+    "Hyperthyroidism (thyrotoxicosis)",
+    9,
+    2
+   ],
+   [
+    "Hypothyroidism and myxoedema",
+    10,
+    2
+   ],
+   [
+    "Goitre and thyroid tumours",
+    11,
+    2
+   ],
+   [
+    "Nursing care after thyroidectomy",
+    12,
+    2
+   ],
+   [
+    "8.5 Disorders of the parathyroid glands",
+    12,
+    1
+   ],
+   [
+    "Hyperparathyroidism",
+    12,
+    2
+   ],
+   [
+    "Hypoparathyroidism",
+    13,
+    2
+   ],
+   [
+    "8.6 Disorders of the adrenal glands",
+    13,
+    1
+   ],
+   [
+    "Cushing syndrome (excess cortisol)",
+    13,
+    2
+   ],
+   [
+    "Addison disease (primary adrenal insufficiency)",
+    14,
+    2
+   ],
+   [
+    "Other adrenal disorders",
+    15,
+    2
+   ],
+   [
+    "8.7 Diabetes mellitus",
+    15,
+    1
+   ],
+   [
+    "Classification, causes and pathophysiology",
+    15,
+    2
+   ],
+   [
+    "Medical management: tablets and insulin",
+    16,
+    2
+   ],
+   [
+    "Procedure: subcutaneous insulin injection with a syringe",
+    17,
+    2
+   ],
+   [
+    "Acute complications: hypoglycaemia, DKA and HHS",
+    19,
+    2
+   ],
+   [
+    "Nursing management of the patient with diabetes",
+    21,
+    2
+   ],
+   [
+    "Diabetic diet plan",
+    22,
+    2
+   ],
+   [
+    "8.8 Application and implications in nursing",
+    23,
+    1
+   ],
+   [
+    "8.9 Short answer questions",
+    24,
+    1
+   ],
+   [
+    "8.10 Long answer questions",
+    24,
+    1
+   ],
+   [
+    "Bibliography",
+    24,
+    1
+   ]
+  ],
+  "intro": "Review of endocrine anatomy and physiology, endocrine assessment and tests, and the nursing management of pituitary, thyroid, parathyroid and adrenal disorders and diabetes mellitus, with insulin administration, diabetic diet planning and patient education."
+ },
+ "ahn9": {
+  "toc": [
+   [
+    "9.1 Review of anatomy and physiology of the skin",
+    3,
+    1
+   ],
+   [
+    "9.2 Nursing assessment: history and physical assessment",
+    4,
+    1
+   ],
+   [
+    "Health history",
+    4,
+    2
+   ],
+   [
+    "Physical assessment",
+    4,
+    2
+   ],
+   [
+    "Diagnostic tests",
+    6,
+    2
+   ],
+   [
+    "9.3 Infections and infestations of the skin",
+    6,
+    1
+   ],
+   [
+    "Bacterial infections",
+    6,
+    2
+   ],
+   [
+    "Viral infections",
+    7,
+    2
+   ],
+   [
+    "Fungal infections",
+    7,
+    2
+   ],
+   [
+    "Infestations",
+    8,
+    2
+   ],
+   [
+    "Leprosy (Hansen disease)",
+    8,
+    2
+   ],
+   [
+    "9.4 Dermatitis and other dermatoses",
+    8,
+    1
+   ],
+   [
+    "9.5 Acne, allergies, eczema and pemphigus",
+    9,
+    1
+   ],
+   [
+    "Allergies: urticaria, angioedema and drug eruptions",
+    10,
+    2
+   ],
+   [
+    "Eczema",
+    10,
+    2
+   ],
+   [
+    "Pemphigus",
+    11,
+    2
+   ],
+   [
+    "9.6 Psoriasis, malignant melanoma and alopecia",
+    12,
+    1
+   ],
+   [
+    "Psoriasis",
+    12,
+    2
+   ],
+   [
+    "Malignant melanoma and other skin cancers",
+    13,
+    2
+   ],
+   [
+    "Alopecia",
+    14,
+    2
+   ],
+   [
+    "9.7 Special therapies and alternative therapies",
+    14,
+    1
+   ],
+   [
+    "Medicated (therapeutic) baths",
+    14,
+    2
+   ],
+   [
+    "Other special therapies",
+    15,
+    2
+   ],
+   [
+    "Alternative therapies",
+    16,
+    2
+   ],
+   [
+    "9.8 Drugs used in the treatment of skin disorders",
+    16,
+    1
+   ],
+   [
+    "Procedure: applying topical medicines",
+    17,
+    2
+   ],
+   [
+    "9.9 Application and implications in nursing",
+    18,
+    1
+   ],
+   [
+    "9.10 Short answer questions",
+    19,
+    1
+   ],
+   [
+    "9.11 Long answer questions",
+    19,
+    1
+   ],
+   [
+    "Bibliography",
+    19,
+    1
+   ]
+  ],
+  "intro": "Review of the skin, skin assessment and lesions, skin infections and infestations, dermatitis, dermatoses, acne, allergies, eczema, pemphigus, psoriasis, melanoma and alopecia, with medicated baths, special and alternative therapies, skin drugs and health education on skin care."
+ },
+ "ahn10": {
+  "toc": [
+   [
+    "10.1 Review of anatomy and physiology of the musculoskeletal system",
+    3,
+    1
+   ],
+   [
+    "10.2 Nursing assessment",
+    4,
+    1
+   ],
+   [
+    "History",
+    4,
+    2
+   ],
+   [
+    "Physical assessment",
+    4,
+    2
+   ],
+   [
+    "Diagnostic tests and patient preparation",
+    4,
+    2
+   ],
+   [
+    "10.3 Musculoskeletal trauma",
+    5,
+    1
+   ],
+   [
+    "Soft-tissue injuries: contusion, sprain and strain",
+    5,
+    2
+   ],
+   [
+    "Dislocation and subluxation",
+    5,
+    2
+   ],
+   [
+    "Fracture",
+    5,
+    2
+   ],
+   [
+    "Medical and surgical management of fractures",
+    7,
+    2
+   ],
+   [
+    "Nursing management of a patient with a fracture",
+    8,
+    2
+   ],
+   [
+    "Amputation",
+    8,
+    2
+   ],
+   [
+    "10.4 Musculoskeletal infections and tumours",
+    9,
+    1
+   ],
+   [
+    "Osteomyelitis",
+    9,
+    2
+   ],
+   [
+    "Bone tumours",
+    9,
+    2
+   ],
+   [
+    "10.5 Orthopaedic modalities: cast, splint, traction and crutch walking",
+    10,
+    1
+   ],
+   [
+    "Cast",
+    10,
+    2
+   ],
+   [
+    "Splints",
+    11,
+    2
+   ],
+   [
+    "Traction",
+    11,
+    2
+   ],
+   [
+    "Crutch walking and other walking aids",
+    12,
+    2
+   ],
+   [
+    "10.6 Musculoskeletal inflammation: bursitis, synovitis and arthritis",
+    13,
+    1
+   ],
+   [
+    "10.7 Special therapies and alternative therapies",
+    14,
+    1
+   ],
+   [
+    "10.8 Metabolic bone disorders",
+    15,
+    1
+   ],
+   [
+    "10.9 Spinal column defects and deformities",
+    16,
+    1
+   ],
+   [
+    "Prolapsed intervertebral disc (PIVD)",
+    16,
+    2
+   ],
+   [
+    "Pott's spine (tuberculosis of the spine)",
+    17,
+    2
+   ],
+   [
+    "10.10 Rehabilitation and prosthesis",
+    17,
+    1
+   ],
+   [
+    "10.11 Replacement surgeries",
+    18,
+    1
+   ],
+   [
+    "10.12 Drugs used in musculoskeletal disorders",
+    18,
+    1
+   ],
+   [
+    "10.13 Application and implications in nursing",
+    19,
+    1
+   ],
+   [
+    "10.14 Short answer questions",
+    20,
+    1
+   ],
+   [
+    "10.15 Long answer questions",
+    20,
+    1
+   ],
+   [
+    "Bibliography",
+    20,
+    1
+   ]
+  ],
+  "intro": "Review of bones, joints and muscles, assessment and investigations, fractures and other injuries, amputation, casts, splints, traction and crutch walking, bone infections and tumours, arthritis, osteoporosis and other metabolic bone disorders, prolapsed disc and Pott's spine, rehabilitation, prostheses and joint replacement, with nursing care for each."
+ },
+ "ahn11": {
+  "toc": [
+   [
+    "11.1 Overview of infectious diseases and the infectious process",
+    3,
+    1
+   ],
+   [
+    "11.2 Nursing assessment",
+    4,
+    1
+   ],
+   [
+    "11.3 Tuberculosis",
+    5,
+    1
+   ],
+   [
+    "11.4 Diarrhoeal diseases, hepatitis A–E and typhoid",
+    6,
+    1
+   ],
+   [
+    "Diarrhoeal diseases",
+    6,
+    2
+   ],
+   [
+    "Viral hepatitis A–E",
+    7,
+    2
+   ],
+   [
+    "Typhoid (enteric) fever",
+    8,
+    2
+   ],
+   [
+    "11.5 Herpes, chickenpox, smallpox, measles, mumps and influenza",
+    8,
+    1
+   ],
+   [
+    "11.6 Meningitis",
+    9,
+    1
+   ],
+   [
+    "11.7 Gas gangrene",
+    10,
+    1
+   ],
+   [
+    "11.8 Leprosy",
+    11,
+    1
+   ],
+   [
+    "11.9 Dengue, plague, malaria, chikungunya, swine flu and filariasis",
+    12,
+    1
+   ],
+   [
+    "Dengue",
+    12,
+    2
+   ],
+   [
+    "Malaria",
+    13,
+    2
+   ],
+   [
+    "11.10 Diphtheria, pertussis, tetanus and poliomyelitis",
+    14,
+    1
+   ],
+   [
+    "11.11 COVID-19",
+    15,
+    1
+   ],
+   [
+    "11.12 Special infection control measures",
+    16,
+    1
+   ],
+   [
+    "Notification",
+    16,
+    2
+   ],
+   [
+    "Isolation",
+    16,
+    2
+   ],
+   [
+    "Quarantine",
+    17,
+    2
+   ],
+   [
+    "Immunisation",
+    18,
+    2
+   ],
+   [
+    "11.13 Application and implications in nursing",
+    18,
+    1
+   ],
+   [
+    "11.14 Short answer questions",
+    19,
+    1
+   ],
+   [
+    "11.15 Long answer questions",
+    19,
+    1
+   ],
+   [
+    "Bibliography",
+    19,
+    1
+   ]
+  ],
+  "intro": "The infectious process and assessment, tuberculosis under NTEP, diarrhoeal diseases, hepatitis A to E, typhoid, viral rash illnesses, influenza, meningitis, gas gangrene, leprosy, dengue, malaria, chikungunya, plague, filariasis, swine flu, diphtheria, pertussis, tetanus, polio and COVID-19, with notification, isolation, quarantine and immunisation."
  }
 }

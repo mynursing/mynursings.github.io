@@ -21,6 +21,6 @@ window.MN_CONFIG = {
   DAYS: { subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2 },    // validity of each plan
   FREE_TEST_SIZE: 20,        // quick topic test size for students with a plan
   FREE_PER_DAY: 10,          // students without a plan: free questions per day in total (practice + quick tests)
-  FREE_SUBJECTS: ['eng', 'aan', 'aph', 'aso', 'aps', 'nfo', 'abi', 'anu', 'nfb', 'hni'],   // subjects that are free for everyone: complete PDF notes in preview/, no login, not sold
+  FREE_SUBJECTS: ['eng', 'aan', 'aph', 'aso', 'aps', 'nfo', 'abi', 'anu', 'nfb', 'hni', 'amc', 'pha', 'pat', 'ahn'],   // subjects that are free for everyone: complete PDF notes in preview/, no login, not sold
   CONTACT_EMAIL: 'support@mynursings.in'          // shown on plan and account pages for payment help
 };
