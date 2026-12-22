@@ -351,6 +351,10 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .tpc .mut{font-size:13px}
 .tpi{width:44px;height:54px;border-radius:8px;background:linear-gradient(160deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:end center;padding-bottom:7px;font-size:11px;font-weight:700;box-shadow:4px 4px 0 #dbe8fb}
 .arr{font-size:28px;color:var(--blue);line-height:1}
+.freeb{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:20px;background:linear-gradient(135deg,#e0f5f2,#e3f3f7);border:1.5px solid #b9e3dc}
+.freeb h2{font-size:22px;margin:0 0 6px;color:var(--navy)}.freeb p{margin:0;color:var(--muted,#4b5a70)}
+.fbadge{display:inline-block;background:#ef6c1a;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:middle}
+.fsub{margin-top:34px}.fsub:first-child{margin-top:0}.fsub h2{display:flex;align-items:center;gap:12px}
 .pre{background:var(--ce);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:8px 0 6px;line-height:1.5}
 
 /* ---------- quick notes ---------- */
@@ -734,6 +738,7 @@ footer a:hover{color:#fff}
       <div class="dd" id="dd">
         <button type="button" aria-expanded="false" aria-haspopup="true"><span class="en">More</span><span class="hi" lang="hi">और</span><svg class="ico"><use href="#i-chev"/></svg></button>
         <div class="dd-menu">
+          <a href="#free" data-p="free"><span class="en">Free notes</span><span class="hi" lang="hi">मुफ़्त नोट्स</span></a>
           <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
           <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
@@ -767,6 +772,7 @@ footer a:hover{color:#fff}
       <a href="#practice" data-p="practice"><span><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#tests" data-p="tests"><span><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#notes" data-p="notes"><span><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#free" data-p="free"><span><span class="en">Free notes</span><span class="hi" lang="hi">मुफ़्त नोट्स</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -948,6 +954,12 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="sec" id="freeHome" hidden>
+  <div class="wrap"><div class="freeb">
+    <div><h2 class="t"><span class="fbadge u">FREE</span><span class="en">Free B.Sc. Nursing notes</span><span class="hi" lang="hi">मुफ़्त बी.एससी. नर्सिंग नोट्स</span></h2><p class="t" id="freeHomeT"></p></div>
+    <a class="btn b1 u" href="#free"><span class="en">Open free notes</span><span class="hi" lang="hi">मुफ़्त नोट्स खोलें</span></a>
+  </div></div>
+</section>
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
@@ -1261,6 +1273,17 @@ footer a:hover{color:#fff}
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
 </div>
 
+<!-- ============ FREE NOTES (free subjects from FREE_SUBJECTS in paid-config.js) ============ -->
+<div data-page="free" hidden>
+<section class="ph band">
+  <div class="wrap">
+    <h1 class="t"><span class="en">Free notes</span><span class="hi" lang="hi">मुफ़्त नोट्स</span></h1>
+    <p class="t"><span class="en">Complete B.Sc. Nursing chapters (INC syllabus), free for everyone. No login and no payment: open any chapter and read it in full.</span><span class="hi" lang="hi">बी.एससी. नर्सिंग के पूरे अध्याय (INC पाठ्यक्रम), सभी के लिए मुफ़्त। लॉग इन या भुगतान की ज़रूरत नहीं: कोई भी अध्याय खोलें और पूरा पढ़ें।</span></p>
+  </div>
+</section>
+<section class="band"><div class="wrap" id="freeBox"></div></section>
+</div>
+
 <!-- ============ MY PROGRESS ============ -->
 <div data-page="progress" hidden>
 <section class="ph band">
@@ -1415,6 +1438,7 @@ footer a:hover{color:#fff}
         <h4><span class="en">Study</span><span class="hi" lang="hi">पढ़ाई</span></h4>
         <ul>
           <li><a href="#subjects"><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></a></li>
+          <li><a href="#free"><span class="en">Free notes</span><span class="hi" lang="hi">मुफ़्त नोट्स</span></a></li>
           <li><a href="#pdfs"><span class="en">PDF notes</span><span class="hi" lang="hi">PDF नोट्स</span></a></li>
           <li><a href="#notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a></li>
           <li><a href="/notes/"><span class="en">All topics</span><span class="hi" lang="hi">सभी टॉपिक</span></a></li>
@@ -1748,6 +1772,13 @@ function renderTopic(id){
   $('topB').innerHTML=NOQ(t.s)?`<div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`:`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick mock test','क्विक मॉक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic mock test','पूरा टॉपिक मॉक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
 <div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
 }
+
+// ---- Free notes page: every free subject (FREE_SUBJECTS) with its chapters, each opening straight in the reader ----
+const FK=KEYS.filter(k=>FREES.has(k)&&st(k).length);
+function renderFree(){
+  $('freeBox').innerHTML=FK.length?FK.map(k=>`<div class="fsub"><h2 class="t">${sic(k,COL[k])}<span>${T(S[k].n)}</span></h2><p class="t mut">${T(S[k].t)}</p><div class="tg2">${st(k).map(t=>`<a class="tpc" href="#read-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · read free`,`${t.pg} पेज · मुफ़्त पढ़ें`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`).join(''):`<p class="mut t">${T(['Free notes are coming soon.','मुफ़्त नोट्स जल्द आएँगे।'])}</p>`;
+}
+if(FK.length){$('freeHome').hidden=false;$('freeHomeT').innerHTML=T([`${FK.map(k=>`${S[k].n[0].replace(' (free)','')} (${st(k).length} chapters)`).join(' and ')} · complete chapters, no login`,`${FK.map(k=>`${S[k].n[1].replace(' (मुफ़्त)','')} (${st(k).length} अध्याय)`).join(' और ')} · पूरे अध्याय, लॉग इन नहीं`])}
 
 // PDF notes page, grouped by subject
 const PK=KEYS.filter(k=>st(k).length);
@@ -2182,9 +2213,9 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
-  {isNew:true,date:'Dec 2026',link:'#subject-aan',
+  {isNew:true,date:'Dec 2026',link:'#free',
    t:['Free for everyone: Applied Anatomy (B.Sc. Nursing Semester 1, INC syllabus) — 10 complete PDF chapters with labelled diagrams and nursing applications, no login needed','सभी के लिए मुफ़्त: अनुप्रयुक्त शरीर रचना (बी.एससी. नर्सिंग सेमेस्टर 1, INC पाठ्यक्रम) — लेबल किए चित्रों और नर्सिंग उपयोग सहित 10 पूरे PDF अध्याय, लॉग इन की ज़रूरत नहीं']},
-  {isNew:true,date:'Dec 2026',link:'#subject-eng',
+  {isNew:true,date:'Dec 2026',link:'#free',
    t:['Free for everyone: Communicative English (B.Sc. Nursing Semester 1, INC syllabus) — 7 complete PDF chapters on listening, speaking, reading and writing for nurses, no login needed','सभी के लिए मुफ़्त: संचारात्मक अंग्रेज़ी (बी.एससी. नर्सिंग सेमेस्टर 1, INC पाठ्यक्रम) — नर्सों के लिए सुनना, बोलना, पढ़ना और लिखना पर 7 पूरे PDF अध्याय, लॉग इन की ज़रूरत नहीं']},
   {isNew:true,date:'Dec 2026',link:'#subject-bio',
    t:['New subject: Biochemistry — 6 chapters of PDF notes with original diagrams and 300 MCQs, from enzymes and diabetes tests to lipid profile, electrolytes, ABG interpretation and organ function tests','नया विषय: जैव रसायन — 6 अध्यायों के PDF नोट्स, मूल चित्र और 300 MCQ: एंजाइम और मधुमेह जाँच से लेकर लिपिड प्रोफाइल, इलेक्ट्रोलाइट, ABG व्याख्या और अंग कार्य परीक्षण तक']},
@@ -2401,7 +2432,7 @@ document.addEventListener('click',e=>{
 });
 
 // Router
-const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account','progress'];
+const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account','progress','free'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'home';let page=h,arg=null;
   if(h==='mock')page='tests';
@@ -2420,6 +2451,7 @@ function route(){
   if(page==='plans'&&window.MN)MN.renderPlans($('plansBox'),arg);
   if(page==='account'&&window.MN)MN.renderAccount($('acctBox'));
   if(page==='progress'){PGRST=false;renderProgress()}
+  if(page==='free')renderFree();
   if(page==='subject')renderSubject(arg);
   if(page==='topic')renderTopic(arg);
   if(page==='topic'||page==='pdfs')warmReader();
