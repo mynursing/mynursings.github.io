@@ -119,6 +119,7 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
   Microbiology (`mic`) on 19 December 2026,
   Oncology Nursing (`onc`, 19 chapters) on 21 December 2026, and
   Nutrition (`nut`, 8 chapters) on 22 December 2026.
+  Psychology (`psy`, 8 chapters) on 22 December 2026.
 
 ## After adding new topics
 
