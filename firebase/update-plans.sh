@@ -26,3 +26,5 @@ fi
 (cd functions && npm install --no-audit --no-fund --loglevel=error)
 firebase deploy --only functions,storage,firestore:rules --force --project "$PROJECT"
 ok "Done. The monthly plans and the 2-day trial can now be bought."
+warn "Monthly renewals unlock through the Razorpay webhook: make sure it sends the subscription.charged,"
+warn "subscription.cancelled, subscription.halted and subscription.completed events as well as order.paid."

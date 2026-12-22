@@ -6,6 +6,9 @@
  *   razorpayWebhook (https)    Razorpay calls this on "order.paid" -> unlocks even if the
  *                              student closed the page before verifyPayment ran
  *   checkCoupon    (callable)  shows the price after a coupon, without using it
+ *   createSubscription / verifySubscription / cancelSubscription (callable)
+ *                              monthly plans that renew automatically (Razorpay Subscriptions);
+ *                              renewals arrive on the webhook as "subscription.charged"
  *
  * Coupons live in Firestore coupons/<CODE> {pct, off, max, used, plans, active, expires}
  * (managed with firebase/coupon.sh). A coupon can be used once per student; a 100% coupon
@@ -38,13 +41,20 @@ const PRICES = {subject: 99, mcq: 799, all: 4999, mall: 499, mnotes: 199, mmcq: 
 // Subject MCQ pass = all MCQs and tests of one subject (users/<uid>.mcq).
 // All-access = all notes + all MCQs and tests (users/<uid>.all).
 // Older subject passes in users/<uid>.subjects also include that subject's MCQs until they expire.
-// Monthly plans (30 days, renewed by buying again - nothing is charged automatically):
-//   m:all   = everything, adds 30 days to users/<uid>.all
+// Monthly plans renew automatically every month through Razorpay Subscriptions until the
+// student cancels (users/<uid>.subs.<kind> = {id, status}). Access runs to the end of the paid
+// month plus GRACE_DAYS, so a renewal that arrives a little late doesn't lock anyone out.
+//   m:all   = everything (users/<uid>.all)
 //   m:notes = PDF notes of every subject (users/<uid>.allNotes)
 //   m:mcq   = every MCQ and every test, NORCET papers included (users/<uid>.allMcq)
+// The Razorpay plans are created automatically on first use (Firestore rzpPlans/<mode>_<kind>_<paise>).
 // trial = everything for 2 days, once per account (users/<uid>.trial records that it was used).
 const DAYS = {subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2};  // validity
 const DAY_MS = 24 * 60 * 60 * 1000;
+const GRACE_DAYS = 2;
+const SUB_CYCLES = 60;   // a monthly subscription can renew for up to 5 years
+const MONTHLY = ['mall', 'mnotes', 'mmcq'];
+const FIELD = {mall: 'all', mnotes: 'allNotes', mmcq: 'allMcq'};
 
 function plan(code) {
   if (code === 'all') return {kind: 'all', amount: PRICES.all * 100, label: 'All-access pass - 1 year'};
@@ -97,6 +107,7 @@ async function couponFor(raw, code, uid) {
   if (c.max && (c.used || 0) >= c.max) throw couponErr('This coupon has already been used the maximum number of times.');
   const kind = plan(code).kind;
   if (kind === 'trial') throw couponErr('Coupons cannot be used on the 2-day trial.');
+  if (MONTHLY.includes(kind)) throw couponErr('Coupons work on the yearly plans only.');
   if (Array.isArray(c.plans) && c.plans.length && !c.plans.includes(kind)) throw couponErr('This coupon does not apply to this plan.');
   if (uid && c.once !== false && (await db.doc('coupons/' + c0 + '/uses/' + uid).get()).exists) {
     throw couponErr('You have already used this coupon.');
@@ -139,9 +150,7 @@ async function grant(uid, code, paymentId, orderId, amount, coupon, free) {
     const extend = (...cur) => admin.firestore.Timestamp.fromMillis(
       Math.max(Date.now(), ...cur.map(ms)) + DAYS[p.kind] * DAY_MS);
     const update = {updated: admin.firestore.FieldValue.serverTimestamp()};
-    if (p.kind === 'all' || p.kind === 'mall' || p.kind === 'trial') update.all = extend(d.all);
-    else if (p.kind === 'mnotes') update.allNotes = extend(d.allNotes);
-    else if (p.kind === 'mmcq') update.allMcq = extend(d.allMcq);
+    if (p.kind === 'all' || p.kind === 'trial') update.all = extend(d.all);
     else if (p.kind === 'mcq') update.mcq = {[p.s]: extend(d.mcq && d.mcq[p.s], d.subjects && d.subjects[p.s])};
     else update.notes = {[p.s]: extend(d.notes && d.notes[p.s], d.subjects && d.subjects[p.s])};
     if (p.kind === 'trial' && !d.trial) update.trial = admin.firestore.FieldValue.serverTimestamp();
@@ -155,6 +164,7 @@ exports.createOrder = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
   if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
   const code = req.data && req.data.plan;
   const p = plan(code);
+  if (MONTHLY.includes(p.kind)) throw new HttpsError('invalid-argument', 'Monthly plans are bought as a subscription. Please reload the page.');
   if (p.kind === 'trial') {
     // one trial per account: refuse once a trial has been unlocked for this login
     const u = await admin.firestore().doc('users/' + req.auth.uid).get();
@@ -204,6 +214,108 @@ exports.verifyPayment = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
   return {ok: true};
 });
 
+/* ---------------- monthly subscriptions ---------------- */
+
+/** Razorpay plan id for a monthly plan, created once per mode (test/live) and price. */
+async function rzpPlan(p) {
+  const mode = String(KEY_ID.value()).startsWith('rzp_live_') ? 'live' : 'test';
+  const ref = admin.firestore().doc('rzpPlans/' + mode + '_' + p.kind + '_' + p.amount);
+  const snap = await ref.get();
+  if (snap.exists && snap.data().id) return snap.data().id;
+  const made = await razorpay('/plans', 'POST', {
+    period: 'monthly', interval: 1,
+    item: {name: 'My Nursing - ' + p.label.replace(/ - 30 days$/, ''), amount: p.amount, currency: 'INR', description: p.label},
+    notes: {kind: p.kind},
+  });
+  await ref.set({id: made.id, kind: p.kind, amount: p.amount, at: admin.firestore.FieldValue.serverTimestamp()});
+  return made.id;
+}
+
+/** Give access for one paid month of a subscription (safe to call twice for the same payment). */
+async function grantSub(uid, code, paymentId, subId, endSec, amount) {
+  const p = plan(code);
+  if (!MONTHLY.includes(p.kind)) throw new HttpsError('invalid-argument', 'Unknown plan.');
+  const db = admin.firestore();
+  const userRef = db.doc('users/' + uid);
+  const payRef = db.doc('payments/' + paymentId);
+  const field = FIELD[p.kind];
+  // end of the paid month from Razorpay; if it isn't known yet, one month from now
+  const end = (Number(endSec) > 0 ? Number(endSec) * 1000 : Date.now() + 31 * DAY_MS) + GRACE_DAYS * DAY_MS;
+  await db.runTransaction(async (tx) => {
+    const u = await tx.get(userRef);
+    const d = u.exists ? u.data() : {};
+    const cur = d[field] && d[field].toMillis ? d[field].toMillis() : 0;
+    const update = {updated: admin.firestore.FieldValue.serverTimestamp(),
+      subs: {[p.kind]: {id: subId, status: 'active'}}};
+    // keep a cancelled status if the student already switched renewal off
+    const old = d.subs && d.subs[p.kind];
+    if (old && old.id === subId && old.status === 'cancelled') update.subs[p.kind].status = 'cancelled';
+    if (end > cur) update[field] = admin.firestore.Timestamp.fromMillis(end);
+    tx.set(userRef, update, {merge: true});
+    tx.set(payRef, {uid, plan: code, paymentId, subscriptionId: subId, amount: amount || 0,
+      at: admin.firestore.FieldValue.serverTimestamp()}, {merge: true});
+  });
+}
+
+async function setSubStatus(uid, kind, subId, status) {
+  const ref = admin.firestore().doc('users/' + uid);
+  const u = await ref.get();
+  const old = u.exists && u.data().subs && u.data().subs[kind];
+  if (old && old.id !== subId) return;   // an older subscription; the newer one decides
+  await ref.set({subs: {[kind]: {id: subId, status}}, updated: admin.firestore.FieldValue.serverTimestamp()}, {merge: true});
+}
+
+exports.createSubscription = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
+  if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
+  const code = req.data && req.data.plan;
+  const p = plan(code);
+  if (!MONTHLY.includes(p.kind)) throw new HttpsError('invalid-argument', 'Unknown plan.');
+  const u = await admin.firestore().doc('users/' + req.auth.uid).get();
+  const old = u.exists && u.data().subs && u.data().subs[p.kind];
+  if (old && old.status === 'active') {
+    throw new HttpsError('failed-precondition', 'This monthly plan is already active and renews automatically. You can manage it in My account.');
+  }
+  const sub = await razorpay('/subscriptions', 'POST', {
+    plan_id: await rzpPlan(p), total_count: SUB_CYCLES, quantity: 1, customer_notify: 1,
+    notes: {uid: req.auth.uid, plan: code},
+  });
+  await admin.firestore().doc('users/' + req.auth.uid).set(
+    {subs: {[p.kind]: {id: sub.id, status: 'created'}}}, {merge: true});
+  return {subscriptionId: sub.id, keyId: KEY_ID.value(), label: p.label.replace(/ - 30 days$/, '') + ' - renews monthly', amount: p.amount};
+});
+
+exports.verifySubscription = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
+  if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
+  const {subscriptionId, paymentId, signature} = req.data || {};
+  if (!subscriptionId || !paymentId || !signature) throw new HttpsError('invalid-argument', 'Missing payment details.');
+  const expected = crypto.createHmac('sha256', KEY_SECRET.value()).update(paymentId + '|' + subscriptionId).digest('hex');
+  if (!safeEqual(expected, signature)) throw new HttpsError('permission-denied', 'Payment could not be verified.');
+  const sub = await razorpay('/subscriptions/' + encodeURIComponent(subscriptionId));
+  if (!sub.notes || sub.notes.uid !== req.auth.uid) throw new HttpsError('permission-denied', 'This payment belongs to another account.');
+  const pay = await razorpay('/payments/' + encodeURIComponent(paymentId));
+  if (pay.status !== 'captured') {
+    throw new HttpsError('failed-precondition', 'Your subscription is set up. The first payment is still being confirmed and your plan will unlock automatically within a few minutes.');
+  }
+  await grantSub(req.auth.uid, sub.notes.plan, paymentId, sub.id, sub.current_end, pay.amount);
+  return {ok: true};
+});
+
+exports.cancelSubscription = onCall({secrets: [KEY_ID, KEY_SECRET]}, async (req) => {
+  if (!req.auth) throw new HttpsError('unauthenticated', 'Please log in first.');
+  const code = req.data && req.data.plan;
+  const p = plan(code);
+  if (!MONTHLY.includes(p.kind)) throw new HttpsError('invalid-argument', 'Unknown plan.');
+  const u = await admin.firestore().doc('users/' + req.auth.uid).get();
+  const old = u.exists && u.data().subs && u.data().subs[p.kind];
+  if (!old || !old.id) throw new HttpsError('failed-precondition', 'No monthly plan to cancel.');
+  if (old.status !== 'cancelled') {
+    // stop renewing; the month already paid for stays open until it ends
+    await razorpay('/subscriptions/' + encodeURIComponent(old.id) + '/cancel', 'POST', {cancel_at_cycle_end: 1});
+  }
+  await setSubStatus(req.auth.uid, p.kind, old.id, 'cancelled');
+  return {ok: true};
+});
+
 exports.razorpayWebhook = onRequest({secrets: [KEY_ID, KEY_SECRET, WEBHOOK_SECRET]}, async (req, res) => {
   const sig = req.get('x-razorpay-signature') || '';
   const expected = crypto.createHmac('sha256', WEBHOOK_SECRET.value()).update(req.rawBody).digest('hex');
@@ -213,7 +325,25 @@ exports.razorpayWebhook = onRequest({secrets: [KEY_ID, KEY_SECRET, WEBHOOK_SECRE
   }
   try {
     const ev = req.body || {};
-    if (ev.event === 'order.paid') {
+    if (/^subscription\./.test(ev.event || '')) {
+      const p = ev.payload || {};
+      const subId = p.subscription && p.subscription.entity && p.subscription.entity.id;
+      if (subId) {
+        // ask Razorpay itself, as for orders
+        const sub = await razorpay('/subscriptions/' + encodeURIComponent(subId));
+        const n = sub.notes || {};
+        const kind = n.plan && MONTHLY.includes((() => {try {return plan(n.plan).kind} catch (e) {return ''}})()) ? plan(n.plan).kind : '';
+        if (n.uid && kind) {
+          const paymentId = p.payment && p.payment.entity && p.payment.entity.id;
+          if (ev.event === 'subscription.charged' && paymentId) {
+            const pay = await razorpay('/payments/' + encodeURIComponent(paymentId));
+            if (pay.status === 'captured') await grantSub(n.uid, n.plan, pay.id, sub.id, sub.current_end, pay.amount);
+          } else if (['subscription.cancelled', 'subscription.completed', 'subscription.halted'].includes(ev.event)) {
+            await setSubStatus(n.uid, kind, sub.id, ev.event === 'subscription.halted' ? 'halted' : 'cancelled');
+          }
+        }
+      }
+    } else if (ev.event === 'order.paid') {
       const p = ev.payload || {};
       const orderId = p.order && p.order.entity && p.order.entity.id;
       const paymentId = p.payment && p.payment.entity && p.payment.entity.id;

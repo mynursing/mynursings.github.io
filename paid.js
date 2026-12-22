@@ -15,7 +15,13 @@
   const day = ms => new Date(ms).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
   const ls = {get(k) {try {return localStorage.getItem(k)} catch (e) {return null}}, set(k, v) {try {localStorage.setItem(k, v)} catch (e) {}}, del(k) {try {localStorage.removeItem(k)} catch (e) {}}};
 
-  const EMPTY = () => ({all: 0, allNotes: 0, allMcq: 0, trial: 0, subjects: {}, notes: {}, mcq: {}});
+  const EMPTY = () => ({all: 0, allNotes: 0, allMcq: 0, trial: 0, subs: {}, subjects: {}, notes: {}, mcq: {}});
+  // monthly plans renew through Razorpay Subscriptions; subs[kind] = {id, status: created|active|cancelled|halted}
+  const MCODE = {'m:all': 'mall', 'm:notes': 'mnotes', 'm:mcq': 'mmcq'};
+  const isMonthly = code => code in MCODE;
+  const subOf = code => (plans.subs || {})[MCODE[code]] || null;
+  const renewing = code => {const x = subOf(code); return !!x && x.status === 'active'};
+  const untilOf = code => code === 'm:all' || code === 'all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : plans.allMcq;
   let S = {}, TOPICS = [], user = null, plans = EMPTY(), fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
   let coupon = '';   // coupon code entered on the plans page (checked again by the server)
@@ -53,7 +59,7 @@
     const d = snap.exists() ? snap.data() : {};
     const ms = t => t && t.toMillis ? t.toMillis() : 0;
     const map = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, ms(v)]));
-    plans = {all: ms(d.all), allNotes: ms(d.allNotes), allMcq: ms(d.allMcq), trial: ms(d.trial), subjects: map(d.subjects), notes: map(d.notes), mcq: map(d.mcq)};
+    plans = {all: ms(d.all), allNotes: ms(d.allNotes), allMcq: ms(d.allMcq), trial: ms(d.trial), subs: d.subs || {}, subjects: map(d.subjects), notes: map(d.notes), mcq: map(d.mcq)};
   }
   async function watchAuth() {
     if (watching) return ready;
@@ -259,11 +265,13 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
         else if (code === 'm:mcq') p.allMcq = Math.max(now, p.allMcq || 0) + days;
         else p[m][k] = Math.max(now, p[m][k] || 0, p.subjects[k] || 0) + days;
         if (code === 'trial') p.trial = now;
+        if (isMonthly(code)) p.subs = Object.assign(p.subs || {}, {[MCODE[code]]: {id: 'sub_demo', status: 'active'}});
         ls.set('mn-demo-plans', JSON.stringify(p));
         loadPlans().then(() => {notify(); paid(code)});
       };
       return;
     }
+    if (isMonthly(code)) {subscribe(code); return}
     if (coupon && !noCoupon && code !== 'trial') {
       msg(['Checking your coupon…', 'आपका कूपन जाँचा जा रहा है…']);
       let c;
@@ -342,10 +350,66 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       msg([e.message || 'Could not start the payment. Please try again.', 'भुगतान शुरू नहीं हो सका। फिर कोशिश करें।'], 'mnerr');
     }
   }
+  // monthly plan: Razorpay Subscription that charges the same amount every month until cancelled
+  async function subscribe(code) {
+    if (renewing(code)) {msg(['This monthly plan is already active and renews automatically. You can manage it in My account.', 'यह मासिक प्लान पहले से सक्रिय है और अपने-आप रिन्यू होता है। इसे मेरा खाता में बदलें।']); return}
+    msg(['Starting secure payment…', 'सुरक्षित भुगतान शुरू हो रहा है…']);
+    try {
+      const f = await firebase();
+      const [{data: o}] = await Promise.all([f.Fn.httpsCallable(f.fn, 'createSubscription')({plan: code}), loadScript('https://checkout.razorpay.com/v1/checkout.js')]);
+      close();
+      const rz = new window.Razorpay({
+        key: o.keyId, subscription_id: o.subscriptionId,
+        name: 'My Nursing', description: o.label,
+        prefill: user.phone ? {contact: user.phone} : user.email ? {email: user.email} : {},
+        theme: {color: '#0c4f58'},
+        handler: async r => {
+          adsConversion({amount: o.amount, currency: 'INR', orderId: o.subscriptionId}, r);
+          msg(['Payment received. Confirming…', 'भुगतान मिला। पुष्टि हो रही है…']);
+          try {
+            await f.Fn.httpsCallable(f.fn, 'verifySubscription')({subscriptionId: o.subscriptionId, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature});
+            await loadPlans(); notify(); paid(code);
+          } catch (e) {
+            console.error(e);
+            msg([esc(e.message || '') || `We received your payment (ID ${esc(r.razorpay_payment_id)}) but could not confirm it yet. It usually unlocks within a few minutes - please reopen the site.`, `आपका भुगतान (ID ${esc(r.razorpay_payment_id)}) मिल गया है, पर पुष्टि अभी नहीं हो पाई। कुछ मिनट में अनलॉक हो जाएगा - साइट दोबारा खोलें।`], 'mnerr');
+          }
+        }
+      });
+      rz.on('payment.failed', r => msg([`Payment failed: ${esc(r.error && r.error.description)}. No plan was activated.`, `भुगतान विफल: ${esc(r.error && r.error.description)}। कोई प्लान सक्रिय नहीं हुआ।`], 'mnerr'));
+      rz.open();
+    } catch (e) {
+      console.error(e);
+      // before the new payment functions are deployed, Firebase answers "internal" / "not-found"
+      if (/Unknown plan/.test(e.message || '') || /not-found/.test(e.code || '') || (e.code === 'functions/internal' && /^internal$/i.test(e.message || ''))) {msg(['This plan is being set up. Please try again in a little while.', 'यह प्लान अभी तैयार हो रहा है। थोड़ी देर बाद फिर कोशिश करें।'], 'mnerr'); return}
+      msg([e.message || 'Could not start the payment. Please try again.', 'भुगतान शुरू नहीं हो सका। फिर कोशिश करें।'], 'mnerr');
+    }
+  }
+  // stop a monthly plan renewing; the month already paid for stays open
+  function cancelSub(code) {
+    const until = untilOf(code);
+    const d = show(`<h2 class="t">${L(['Cancel auto-renew?', 'ऑटो-रिन्यू रद्द करें?'])}</h2><p class="t">${L([`${planName(code)[0]} will not be charged again. You keep access until ${day(until)}.`, `${planName(code)[1]} के लिए फिर से पैसे नहीं कटेंगे। ${day(until)} तक एक्सेस बना रहेगा।`])}</p>
+<button class="btn b1 u" style="width:100%" id="mnCx">${L(['Yes, cancel auto-renew', 'हाँ, ऑटो-रिन्यू रद्द करें'])}</button>
+<button class="btn b3 u" style="width:100%;margin-top:10px" onclick="this.closest('dialog').close()">${L(['Keep my plan', 'प्लान जारी रखें'])}</button>`);
+    d.querySelector('#mnCx').onclick = async () => {
+      msg(['Cancelling auto-renew…', 'ऑटो-रिन्यू रद्द हो रहा है…']);
+      try {
+        if (DEMO) {
+          const p = Object.assign(EMPTY(), JSON.parse(ls.get('mn-demo-plans') || '{}'));
+          (p.subs[MCODE[code]] || {}).status = 'cancelled'; ls.set('mn-demo-plans', JSON.stringify(p));
+        } else {
+          const f = await firebase();
+          await f.Fn.httpsCallable(f.fn, 'cancelSubscription')({plan: code});
+        }
+        await loadPlans(); notify();
+        msg([`Auto-renew is cancelled. You keep access until ${day(until)}.`, `ऑटो-रिन्यू रद्द हो गया। ${day(until)} तक एक्सेस बना रहेगा।`], 'mnok');
+      } catch (e) {console.error(e); msg([esc(e.message || 'Could not cancel. Please try again or contact us.'), 'रद्द नहीं हो सका। फिर कोशिश करें या संपर्क करें।'], 'mnerr')}
+    };
+  }
   function paid(code) {
     const until = code === 'all' || code === 'm:all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : code === 'm:mcq' ? plans.allMcq
       : code.startsWith('mcq:') ? mcqUntil(code.slice(4)) : notesUntil(code.slice(4));
-    show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L([`${planName(code)[0]} is active until ${day(until)}.`, `${planName(code)[1]} ${day(until)} तक सक्रिय है।`])}</p>
+    const ren = isMonthly(code) && renewing(code);
+    show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L(ren ? [`${planName(code)[0]} is active and renews automatically every month. You can cancel any time in My account.`, `${planName(code)[1]} सक्रिय है और हर महीने अपने-आप रिन्यू होगा। आप कभी भी मेरा खाता में रद्द कर सकते हैं।`] : [`${planName(code)[0]} is active until ${day(until)}.`, `${planName(code)[1]} ${day(until)} तक सक्रिय है।`])}</p>
 <button class="btn b1 u" style="width:100%" onclick="this.closest('dialog').close()">${L(['Continue', 'आगे बढ़ें'])}</button>`);
   }
 
@@ -387,11 +451,13 @@ ${plans.trial ? '' : `<button class="mnlink u" style="display:block;margin:10px 
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
 ${trialBox}
 <h2 class="mnhd t">${L(['Monthly plans', 'मासिक प्लान'])}</h2>
-<p class="mnsmall t">${L(['30 days from the day you pay. Buy again to add 30 more days.', 'भुगतान के दिन से 30 दिन। 30 दिन और जोड़ने के लिए फिर खरीदें।'])}</p>
+<p class="mnsmall t">${L(['Renews automatically every month (UPI Autopay or card) until you cancel. Cancel any time in My account and keep access to the end of the month you paid for.', 'हर महीने अपने-आप रिन्यू होता है (UPI ऑटोपे या कार्ड), जब तक आप रद्द न करें। मेरा खाता में कभी भी रद्द करें, भुगतान किए गए महीने के अंत तक एक्सेस रहेगा।'])}</p>
 <div class="mnplans mnm">${monthly.map(([c, nm, price, items, until, ok]) => `<div class="mnplan"><h3 class="t">${L(nm)}</h3>
   <div class="mnprice">₹${R(price)}<small> / ${L(['month', 'माह'])}</small></div>
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
-  ${c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'm:all' ? 'b1' : 'b3'} u" data-buy="${c}">${L(ok ? ['Add 30 days', '30 दिन जोड़ें'] : [`Buy for ₹${R(price)}`, `₹${R(price)} में खरीदें`])}</button>`}</div>`).join('')}</div>
+  ${renewing(c) ? `<p class="mnact t">${L(['Active · renews automatically', 'सक्रिय · अपने-आप रिन्यू'])}</p><button class="btn b3 u" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button>`
+    : c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>`
+    : `${ok && subOf(c) ? `<p class="mnact t">${L([`Active until ${day(until)} · won't renew`, `${day(until)} तक सक्रिय · रिन्यू नहीं होगा`])}</p>` : active(until)}<button class="btn ${c === 'm:all' ? 'b1' : 'b3'} u" data-buy="${c}">${L([`Subscribe · ₹${R(price)}/month`, `सब्सक्राइब करें · ₹${R(price)}/माह`])}</button>`}</div>`).join('')}</div>
 <h2 class="mnhd t">${L(['Yearly plans', 'वार्षिक प्लान'])}</h2>
 <div class="mnplans">
  <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
@@ -412,7 +478,7 @@ ${trialBox}
 <div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
 <p class="mnsmall t" id="mnCpM">${coupon ? L([`Coupon ${esc(coupon)} will be applied when you choose a plan.`, `प्लान चुनने पर कूपन ${esc(coupon)} लागू होगा।`]) : ''}</p></div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
-<p class="mnsmall t">${L(['One-time payment through Razorpay (UPI, cards, net banking). Plans do not renew automatically. Prices include applicable taxes.', 'Razorpay से एक बार का भुगतान (UPI, कार्ड, नेट बैंकिंग)। प्लान अपने-आप रिन्यू नहीं होते। कीमतों में लागू कर शामिल हैं।'])}
+<p class="mnsmall t">${L(['Payments through Razorpay. Yearly plans and the trial are one-time payments and do not renew. Monthly plans renew automatically until you cancel. Prices include applicable taxes.', 'Razorpay से भुगतान। वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं और रिन्यू नहीं होते। मासिक प्लान रद्द करने तक अपने-आप रिन्यू होते हैं। कीमतों में लागू कर शामिल हैं।'])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
     el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {pickSub = b.dataset.sub; renderPlans(el)});
     const cpIn = el.querySelector('#mnCp'), cpM = el.querySelector('#mnCpM');
@@ -438,6 +504,7 @@ ${trialBox}
     el.querySelector('#mnCpB').onclick = apply;
     cpIn.onkeydown = e => {if (e.key === 'Enter') {e.preventDefault(); apply()}};
     el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
+    el.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelSub(b.dataset.cancel));
   }
   function renderAccount(el) {
     if (!user) {
@@ -455,9 +522,17 @@ ${trialBox}
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE</p>' : ''}<p class="t">${L(['Logged in as', 'लॉग इन खाता'])}</p><p style="margin-top:0"><b>${esc(user.label)}</b></p>
 <h3 class="t" style="margin-top:18px">${L(['Your plans', 'आपके प्लान'])}</h3>
 ${rows.length ? rows.map(([n, ms]) => `<div class="mnrow"><span class="t">${L(n)}</span><b class="${ms > Date.now() ? 'mnok' : 'mnerr'}">${ms > Date.now() ? L(['Active until ' + day(ms), day(ms) + ' तक सक्रिय']) : L(['Expired ' + day(ms), day(ms) + ' को समाप्त'])}</b></div>`).join('') : `<p class="mut t">${L(['No plan yet.', 'अभी कोई प्लान नहीं।'])}</p>`}
+${(() => {
+  const ms = Object.keys(MCODE).filter(c => subOf(c) && subOf(c).status !== 'created');
+  if (!ms.length) return '';
+  return `<h3 class="t" style="margin-top:18px">${L(['Monthly plans', 'मासिक प्लान'])}</h3>` + ms.map(c => `<div class="mnrow"><span class="t">${L(planName(c))}</span>${renewing(c)
+    ? `<span class="u" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="mnok">${L(['Renews monthly', 'हर महीने रिन्यू'])}</b><button class="btn b3" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button></span>`
+    : `<b class="mnerr t">${L(subOf(c).status === 'halted' ? ['Renewal payment failed', 'रिन्यू भुगतान विफल'] : ['Auto-renew off', 'ऑटो-रिन्यू बंद'])}</b>`}</div>`).join('');
+})()}
 <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a><button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>
 ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुगतान संबंधी प्रश्न:'])} <a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a></p>` : ''}`;
     document.getElementById('mnLo').onclick = () => logout();
+    el.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelSub(b.dataset.cancel));
   }
   function renderHeader() {
     const el = document.getElementById('acct');
