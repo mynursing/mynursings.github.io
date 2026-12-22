@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff1f4"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="400" cy="235" r="190" fill="#dff1f4"/><circle cx="400" cy="235" r="150" fill="#fff" opacity=".7"/>
+<path d="M60 70h20M70 60v20" stroke="#00838f" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+<path d="M722 60h16M730 52v16" stroke="#00838f" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+<circle cx="250" cy="60" r="7" fill="#00838f" opacity=".22"/><circle cx="560" cy="410" r="9" fill="#00838f" opacity=".22"/><circle cx="40" cy="250" r="6" fill="#00838f" opacity=".22"/>
+<!-- heart -->
+<path d="M330 330c-70-52-120-96-120-150a58 58 0 0 1 108-30h4a58 58 0 0 1 108 30c0 54-50 98-100 150z" fill="#ef9a9a" stroke="#0c2a66" stroke-width="6" stroke-linejoin="round"/>
+<path d="M200 230h70l20-40 28 90 22-50h40" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- bone -->
+<g transform="rotate(-30 560 250)" fill="#fff" stroke="#0c2a66" stroke-width="6">
+<path d="M500 238h120v24H500z"/><circle cx="492" cy="236" r="18"/><circle cx="492" cy="264" r="18"/><circle cx="628" cy="236" r="18"/><circle cx="628" cy="264" r="18"/>
+<path d="M500 240h120v20H500z" stroke="none"/></g>
+<!-- neuron -->
+<g stroke="#00838f" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="520" cy="360" r="16" fill="#b2ebf2"/><path d="M536 360h110M504 352l-22-14M506 370l-20 14M520 344v-22M646 360l16-12M646 360l16 12"/></g>
+<g transform="translate(610 54)"><rect width="140" height="50" rx="25" fill="#ef6c1a"/><text x="70" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#fff">FREE</text></g>
+</svg>

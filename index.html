@@ -97,7 +97,7 @@ html[data-lang=both] .ph h1>.hi{font-size:.6em}
 .c-indigo{background:#e8eaff;color:#4f46e5}
 .c-green{background:#e2f7e9;color:#15803d}
 .c-rose{background:#fde7ee;color:#be185d}
-.c-lime{background:#e3f4e1;color:#2e7d32}.c-cyan{background:#e0f5f7;color:#0e7490}.c-brown{background:#f7ebe2;color:#9a4a1c}.c-violet{background:#f3e6f6;color:#7b2d8b}
+.c-lime{background:#e3f4e1;color:#2e7d32}.c-cyan{background:#e0f5f7;color:#0e7490}.c-brown{background:#f7ebe2;color:#9a4a1c}.c-violet{background:#f3e6f6;color:#7b2d8b}.c-sea{background:#dff3f1;color:#00796b}.c-ocean{background:#dff1f4;color:#00838f}
 
 /* ---------- header ---------- */
 .hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
@@ -1467,10 +1467,12 @@ footer a:hover{color:#fff}
 {
 const S={
 ana:{n:['Anatomy & Physiology','शरीर रचना एवं शरीर क्रिया विज्ञान'],sh:['Anatomy & Physiology','शरीर रचना एवं क्रिया'],t:['Complete Anatomy & Physiology — body organisation, tissues, all body systems, fluid and acid–base balance, and applied physiology — chapter-wise notes','संपूर्ण शरीर रचना एवं क्रिया विज्ञान — शरीर का संगठन, ऊतक, सभी शरीर तंत्र, द्रव और अम्ल–क्षार संतुलन, तथा अनुप्रयुक्त शरीर क्रिया विज्ञान — अध्यायवार नोट्स'],ab:'A&amp;P'},
+aan:{n:['Applied Anatomy (free)','अनुप्रयुक्त शरीर रचना (मुफ़्त)'],sh:['Applied Anatomy','अनुप्रयुक्त शरीर रचना'],t:['Free for everyone: B.Sc. Nursing Semester 1 Applied Anatomy (INC syllabus) in 10 chapters — anatomical terms, cells and tissues, respiratory, digestive, circulatory and lymphatic, endocrine, sensory, musculoskeletal, renal, reproductive and nervous systems, with nursing applications','सभी के लिए मुफ़्त: बी.एससी. नर्सिंग सेमेस्टर 1 अनुप्रयुक्त शरीर रचना (INC पाठ्यक्रम) 10 अध्यायों में — शारीरिक शब्दावली, कोशिका एवं ऊतक, श्वसन, पाचन, परिसंचरण एवं लसीका, अंतःस्रावी, संवेदी, मस्कुलोस्केलेटल, वृक्क, प्रजनन और तंत्रिका तंत्र, नर्सिंग उपयोग सहित'],ab:'ANAT'},
 mic:{n:['Microbiology','सूक्ष्मजीव विज्ञान (माइक्रोबायोलॉजी)'],sh:['Microbiology','सूक्ष्मजीव विज्ञान'],t:['Introduction to microbiology (history, Koch\'s postulates, classification, microscopy, normal flora) and the morphology and physiology of bacteria — chapter-wise notes','सूक्ष्मजीव विज्ञान का परिचय (इतिहास, कोच की अभिधारणाएँ, वर्गीकरण, माइक्रोस्कोपी, सामान्य फ्लोरा) तथा जीवाणुओं की आकृति एवं शरीर क्रिया विज्ञान — अध्यायवार नोट्स'],ab:'MIC'},
 nut:{n:['Nutrition','पोषण विज्ञान (न्यूट्रिशन)'],sh:['Nutrition','पोषण'],t:['Applied nutrition and dietetics in 8 chapters — macronutrients, vitamins, minerals, balanced diet and My Plate, nutrition through the life cycle, malnutrition and national programmes, therapeutic diets and tube feeding, assessment and food safety','8 अध्यायों में अनुप्रयुक्त पोषण एवं आहार विज्ञान — वृहद पोषक तत्व, विटामिन, खनिज, संतुलित आहार और माई प्लेट, जीवन चक्र में पोषण, कुपोषण और राष्ट्रीय कार्यक्रम, चिकित्सीय आहार और ट्यूब फीडिंग, मूल्यांकन और खाद्य सुरक्षा'],ab:'NUT'},
  psy:{n:['Psychology','मनोविज्ञान (साइकोलॉजी)'],sh:['Psychology','मनोविज्ञान'],t:['Applied psychology in 8 chapters — schools and methods, brain and behaviour, mental health and defence mechanisms, stress and coping, Freud, Erikson, Piaget and Kohlberg, personality, learning, memory, intelligence, motivation, emotion, attitudes, psychological tests and soft skills','8 अध्यायों में अनुप्रयुक्त मनोविज्ञान — संप्रदाय और विधियाँ, मस्तिष्क और व्यवहार, मानसिक स्वास्थ्य और रक्षा तंत्र, तनाव और सामना, फ्रायड, एरिक्सन, पियाजे और कोलबर्ग, व्यक्तित्व, अधिगम, स्मृति, बुद्धि, अभिप्रेरणा, संवेग, अभिवृत्ति, मनोवैज्ञानिक परीक्षण और सॉफ्ट स्किल्स'],ab:'PSY'},
  soc:{n:['Sociology','समाजशास्त्र (सोशियोलॉजी)'],sh:['Sociology','समाजशास्त्र'],t:['Applied sociology in 6 chapters — basic concepts and socialisation, culture and transcultural nursing, family and marriage laws, caste, class and communities, social control and change, and social problems with laws and helplines','6 अध्यायों में अनुप्रयुक्त समाजशास्त्र — मूल अवधारणाएँ और समाजीकरण, संस्कृति और ट्रांसकल्चरल नर्सिंग, परिवार और विवाह कानून, जाति, वर्ग और समुदाय, सामाजिक नियंत्रण और परिवर्तन, तथा कानूनों और हेल्पलाइनों सहित सामाजिक समस्याएँ'],ab:'SOC'},
+ eng:{n:['Communicative English (free)','संचारात्मक अंग्रेज़ी (मुफ़्त)'],sh:['English','अंग्रेज़ी'],t:['Free for everyone: B.Sc. Nursing Semester 1 Communicative English (INC syllabus) in 7 chapters — communication, LSRGW basics with pronunciation and tenses, attentive listening, effective conversation and handoff, reading, writing skills (patient history, letters, reports, CV) and LSRW together','सभी के लिए मुफ़्त: बी.एससी. नर्सिंग सेमेस्टर 1 संचारात्मक अंग्रेज़ी (INC पाठ्यक्रम) 7 अध्यायों में — संचार, उच्चारण और काल सहित LSRGW, ध्यानपूर्वक सुनना, प्रभावी बातचीत और हैंडऑफ़, पढ़ना, लेखन कौशल (रोगी इतिहास, पत्र, रिपोर्ट, CV) और LSRW का संयुक्त उपयोग'],ab:'ENG'},
  bio:{n:['Biochemistry','जैव रसायन (बायोकेमिस्ट्री)'],sh:['Biochemistry','जैव रसायन'],t:['Applied biochemistry in 6 chapters — cell and enzymes, carbohydrates and diabetes tests, lipids and lipid profile, proteins and the urea cycle, electrolytes and ABG interpretation, and organ function tests with normal values','6 अध्यायों में अनुप्रयुक्त जैव रसायन — कोशिका और एंजाइम, कार्बोहाइड्रेट और मधुमेह जाँच, लिपिड और लिपिड प्रोफाइल, प्रोटीन और यूरिया चक्र, इलेक्ट्रोलाइट और ABG व्याख्या, तथा सामान्य मानों सहित अंग कार्य परीक्षण'],ab:'BIO'},
 fon:{n:['Fundamentals of Nursing','नर्सिंग के मूल सिद्धांत'],sh:['Fundamentals','मूल सिद्धांत'],t:['Vital signs, infection control, hygiene','वाइटल साइन्स, संक्रमण नियंत्रण, स्वच्छता'],ab:'FON'},
 msn:{n:['Medical-Surgical Nursing','मेडिकल-सर्जिकल नर्सिंग'],sh:['Med-Surg','मेड-सर्ज'],t:['Complete notes in 7 volumes, plus diabetes, renal failure & blood transfusion','7 खंडों में संपूर्ण नोट्स, साथ में डायबिटीज़, रीनल फेल्योर एवं रक्त आधान'],ab:'MSN'},
@@ -1651,8 +1653,8 @@ const KEYS=Object.keys(S);
 const tq=id=>Q.filter(q=>q.t===id);
 const sq=k=>Q.filter(q=>q.s===k);
 const st=k=>TOPICS.filter(t=>t.s===k);
-const ICON={ana:'i-body',mic:'i-microbe',nut:'i-leaf',psy:'i-bulb',soc:'i-globe',bio:'i-flask',fon:'i-book',msn:'i-cap',onc:'i-ribbon',obg:'i-mother',ped:'i-baby',chn:'i-users',mhn:'i-brain',phr:'i-pill',ccn:'i-heart'};
-const COL={ana:'c-red',mic:'c-green',nut:'c-lime',psy:'c-cyan',soc:'c-brown',bio:'c-violet',fon:'c-teal',msn:'c-blue',onc:'c-rose',obg:'c-pink',ped:'c-amber',chn:'c-sky',mhn:'c-purple',phr:'c-orange',ccn:'c-indigo'};
+const ICON={ana:'i-body',aan:'i-body',eng:'i-lang',mic:'i-microbe',nut:'i-leaf',psy:'i-bulb',soc:'i-globe',bio:'i-flask',fon:'i-book',msn:'i-cap',onc:'i-ribbon',obg:'i-mother',ped:'i-baby',chn:'i-users',mhn:'i-brain',phr:'i-pill',ccn:'i-heart'};
+const COL={ana:'c-red',aan:'c-ocean',eng:'c-sea',mic:'c-green',nut:'c-lime',psy:'c-cyan',soc:'c-brown',bio:'c-violet',fon:'c-teal',msn:'c-blue',onc:'c-rose',obg:'c-pink',ped:'c-amber',chn:'c-sky',mhn:'c-purple',phr:'c-orange',ccn:'c-indigo'};
 const sic=(k,c)=>`<span class="ab ${c||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span>`;
 
 // ---- paid plans (paid.js) ----
@@ -1663,9 +1665,11 @@ const dKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'
 function freeUsed(){try{const o=JSON.parse(localStorage.getItem('np-free-day')||'{}');return o.d===dKey()?(o.n|0):0}catch(e){return 0}}
 function freeUse(n){try{localStorage.setItem('np-free-day',JSON.stringify({d:dKey(),n:freeUsed()+n}))}catch(e){}}
 const freeLeft=()=>Math.max(0,DAYFREE-freeUsed());
-const has=k=>!!(window.MN&&MN.has(k));
+const FREES=new Set((window.MN_CONFIG&&MN_CONFIG.FREE_SUBJECTS)||[]);   // free subjects: complete notes open for everyone, no login (paid-config.js)
+const NOQ=k=>FREES.has(k)&&!sq(k).length;   // a free subject with notes only (no MCQs)
+const has=k=>FREES.has(k)||!!(window.MN&&MN.has(k));
 const hasAll=()=>!!(window.MN&&(MN.hasMcqAll?MN.hasMcqAll():MN.hasAll()));  // every MCQ, mixed mock test and paper (all-access or monthly all-MCQs)
-const hasN=k=>!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k)));
+const hasN=k=>FREES.has(k)||!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k)));
 const nqT=id=>Math.max(TP[id].nq||0,tq(id).length);
 const totS=k=>st(k).reduce((a,t)=>a+(t.nq||tq(t.id).length),0),TOTQ=TOPICS.reduce((a,t)=>a+(t.nq||0),0);
 const nqS=k=>st(k).reduce((a,t)=>a+nqT(t.id),0)+Q.filter(q=>q.s===k&&!q.t).length;
@@ -1713,11 +1717,11 @@ $('qdTag').innerHTML=qtag(qd);$('qdTag').classList.add(COL[qd.s]||'c-blue');$('q
 $('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.i;mark($('qdO'),qd.a,k);$('qdFb').innerHTML=fbox(k===qd.a,qd)});
 
 // Subject cards
-const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}"><img class="scart" src="img/subjects/${k}.svg" width="800" height="450" alt="" loading="lazy"><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
+const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}"><img class="scart" src="img/subjects/${k}.svg" width="800" height="450" alt="" loading="lazy"><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T(NOQ(k)?[`${nt} free PDF chapters`,`${nt} मुफ़्त PDF अध्याय`]:[`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
 $('sg').innerHTML=cards;
-$('sgHome').innerHTML=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="subj" href="#subject-${k}"><span class="ic ${COL[k]||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span><span><span class="t">${T(v.n)}</span><small class="u">${T([`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</small></span></a>`}).join('');
+$('sgHome').innerHTML=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="subj" href="#subject-${k}"><span class="ic ${COL[k]||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span><span><span class="t">${T(v.n)}</span><small class="u">${T(NOQ(k)?[`${nt} free PDF chapters`,`${nt} मुफ़्त PDF अध्याय`]:[`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</small></span></a>`}).join('');
 
-const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
+const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T(NOQ(t.s)?[`${t.pg} pages · free full notes`,`${t.pg} पेज · मुफ़्त पूरे नोट्स`]:[`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
 
 function renderSubject(k){
   if(needPaid([k],()=>{if(location.hash==='#subject-'+k)renderSubject(k)}))return renderSubject(k);
@@ -1726,7 +1730,7 @@ function renderSubject(k){
 <div class="shd">${sic(k)}<div><h1 class="t">${T(v.n)}</h1></div></div></div>
 <img class="sart" src="img/subjects/${k}.svg" width="800" height="450" alt="${v.n[0]} illustration">
 <div class="shb"><p class="t">${T(v.t)}</p>
-<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise free · ${DAYFREE} a day`,`मुफ़्त अभ्यास · रोज़ ${DAYFREE} प्रश्न`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a mock test','मॉक टेस्ट दें'])}</a></div>${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
+${NOQ(k)?`<div class="sbt u">${tps[0]?`<a class="btn b1" href="#read-${tps[0].id}">${T(['Start reading Chapter 1','अध्याय 1 पढ़ना शुरू करें'])}</a>`:''}</div><p class="u" style="margin-top:14px;font-weight:700">${T(['Free for everyone: every chapter opens in full, no login needed.','सभी के लिए मुफ़्त: हर अध्याय पूरा खुलता है, लॉग इन की ज़रूरत नहीं।'])}</p>`:`<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise free · ${DAYFREE} a day`,`मुफ़्त अभ्यास · रोज़ ${DAYFREE} प्रश्न`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a mock test','मॉक टेस्ट दें'])}</a></div>`}${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
   $('subT').innerHTML=tps.length?tps.map(topicRow).join(''):`<p class="mut t">${T(['Topic PDFs for this subject are coming soon.','इस विषय के टॉपिक PDF जल्द आएँगे।'])}</p>`;
   $('subNH').hidden=!notes.length;
   $('subN').innerHTML=notes.map(noteCard).join('');
@@ -1738,10 +1742,10 @@ function renderTopic(id){
   const t=TP[id],v=S[t.s],n=tq(id).length,sib=st(t.s),i=sib.indexOf(t),prev=sib[i-1],next=sib[i+1];
   $('topH').innerHTML=`<p class="crumb u"><a href="#subjects">${T(['Subjects','विषय'])}</a> / <a href="#subject-${t.s}">${T(v.sh)}</a></p>
 <h1 class="t">${T(t.t)}</h1>
-<p class="u">${T([`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T(hasN(t.s)?[`free: ${DAYFREE} questions a day`,`मुफ़्त: रोज़ ${DAYFREE} प्रश्न`]:[`free: first ${t.pp||5} pages + ${DAYFREE} questions a day`,`मुफ़्त: पहले ${t.pp||5} पेज + रोज़ ${DAYFREE} प्रश्न`])}`}</p>
-<div class="sbt u"><a class="btn b1" href="#read-${id}">${T(hasN(t.s)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a></div>`;
+<p class="u">${T(NOQ(t.s)?[`PDF notes · ${t.pg} pages · free for everyone`,`PDF नोट्स · ${t.pg} पेज · सभी के लिए मुफ़्त`]:[`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T(hasN(t.s)?[`free: ${DAYFREE} questions a day`,`मुफ़्त: रोज़ ${DAYFREE} प्रश्न`]:[`free: first ${t.pp||5} pages + ${DAYFREE} questions a day`,`मुफ़्त: पहले ${t.pp||5} पेज + रोज़ ${DAYFREE} प्रश्न`])}`}</p>
+<div class="sbt u"><a class="btn b1" href="#read-${id}">${T(hasN(t.s)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a>${NOQ(t.s)?'':`<a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a>`}</div>`;
   const q20=Math.min(has(t.s)?FREE:DAYFREE,n),nAll=nqT(id),fullOk=has(t.s)||nAll<=q20;
-  $('topB').innerHTML=`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick mock test','क्विक मॉक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic mock test','पूरा टॉपिक मॉक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
+  $('topB').innerHTML=NOQ(t.s)?`<div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`:`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick mock test','क्विक मॉक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic mock test','पूरा टॉपिक मॉक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
 <div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
 }
 
@@ -1749,13 +1753,13 @@ function renderTopic(id){
 const PK=KEYS.filter(k=>st(k).length);
 $('pdfJump').innerHTML=PK.map(k=>`<button class="chip u" data-k="${k}">${T(S[k].sh)}</button>`).join('');
 $('pdfJump').onclick=e=>{const b=e.target.closest('button');if(b)$('pg-'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})};
-function renderPdfs(){$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T([`${p.pg} pages · ${nqT(p.id)} MCQs`,`${p.pg} पेज · ${nqT(p.id)} MCQ`])}${hasN(k)?'':` · ${T([`free preview: ${p.pp||5} pages`,`मुफ़्त प्रीव्यू: ${p.pp||5} पेज`])}`}</p></div><div class="pbt u"><a class="btn b1" href="#read-${p.id}">${T(hasN(k)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b3" href="#t-${p.id}">${T(['Topic page & mock tests','टॉपिक पेज एवं मॉक टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');}
+function renderPdfs(){$('pdfList').innerHTML=PK.map(k=>`<h2 class="t pgh" id="pg-${k}">${T(S[k].n)}</h2><div class="pg2">${st(k).map(p=>`<article class="pc"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><h3 class="t">${T(p.t)}</h3><p class="pm u">${T(NOQ(k)?[`${p.pg} pages · free full notes`,`${p.pg} पेज · मुफ़्त पूरे नोट्स`]:[`${p.pg} pages · ${nqT(p.id)} MCQs`,`${p.pg} पेज · ${nqT(p.id)} MCQ`])}${hasN(k)?'':` · ${T([`free preview: ${p.pp||5} pages`,`मुफ़्त प्रीव्यू: ${p.pp||5} पेज`])}`}</p></div><div class="pbt u"><a class="btn b1" href="#read-${p.id}">${T(hasN(k)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a><a class="btn b3" href="#t-${p.id}">${T(NOQ(k)?['Topic page','टॉपिक पेज']:['Topic page & mock tests','टॉपिक पेज एवं मॉक टेस्ट'])}</a></div></article>`).join('')}</div>`).join('');}
 renderPdfs();
 
 // Web notes
 let nSub='all',nQ='';
 function chips(id,cur,fn,extra){
-  $(id).innerHTML=(extra||'')+['all',...KEYS].map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===cur}">${T(k==='all'?['All','सभी']:S[k].sh)}</button>`).join('');
+  $(id).innerHTML=(extra||'')+['all',...KEYS.filter(k=>!NOQ(k))].map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===cur}">${T(k==='all'?['All','सभी']:S[k].sh)}</button>`).join('');
   $(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)};
 }
 function renderNotes(){
@@ -1972,7 +1976,7 @@ ${N12MSG&&N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:
 <div class="tl">${SIZES.map(([n,l])=>{const ok=p>=n,lk=!okMix;return `<div class="tcard"><span class="ab">${n}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${n} questions · ${mins(n)} minutes`,`${n} प्रश्न · ${mins(n)} मिनट`])}</p></div>${lk?lockB(TSUB==='all'?'all':TSUB):`<button class="btn b1 u" data-mix="${n}"${ok?'':' disabled'}>${T(ok?['Start','शुरू करें']:[`Only ${p} questions`,`सिर्फ़ ${p} प्रश्न`])}</button>`}</div>`}).join('')}</div>
 <p class="mut t" style="margin-top:14px">${T([`${fmt(p)} questions in this pool, picked at random each time. Time follows the NORCET pace of 0.9 minutes per question.`,`इस पूल में ${fmt(p)} प्रश्न, हर बार रैंडम चुने जाते हैं। समय NORCET की गति पर: हर प्रश्न के लिए 0.9 मिनट।`])}</p>
 <h2 class="t" style="margin-top:36px">${T(['Topic mock tests','टॉपिक मॉक टेस्ट'])}</h2>
-${PK.map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{const n=nqT(t.id),lk=!has(k)&&n>Math.min(FREE,tq(t.id).length);return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T(has(k)?[`${FREE} questions`,`${FREE} प्रश्न`]:[`${DAYFREE} free`,`${DAYFREE} मुफ़्त`])}</a>${lk?`<button class="btn b1" data-unlock="${k}">🔒 ${T([`All ${n}`,`सभी ${n}`])}</button>`:`<a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a>`}</div></div>`}).join('')}</div>`).join('')}`;
+${PK.filter(k=>!NOQ(k)).map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{const n=nqT(t.id),lk=!has(k)&&n>Math.min(FREE,tq(t.id).length);return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T(has(k)?[`${FREE} questions`,`${FREE} प्रश्न`]:[`${DAYFREE} free`,`${DAYFREE} मुफ़्त`])}</a>${lk?`<button class="btn b1" data-unlock="${k}">🔒 ${T([`All ${n}`,`सभी ${n}`])}</button>`:`<a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a>`}</div></div>`}).join('')}</div>`).join('')}`;
   box.querySelector('#tS').onclick=e=>{const b=e.target.closest('button');if(b){TSUB=b.dataset.k;tests.render()}};
   box.querySelector('#tNeg').onchange=e=>{TNEG=e.target.checked};
   box.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{
@@ -2101,7 +2105,7 @@ function rdChOpen(on){
 function rdChSetup(id,t){
   const ch=(window.CHAPTERS||{})[id]||null;RD.ch=ch;$('rdCh').hidden=!ch;rdChOpen(false);
   $('rdChH').innerHTML=T(['Chapters','अध्याय']);
-  $('rdPr').href='#practice-'+id;$('rdTs').href='#test-'+id+'-20';
+  $('rdPr').href='#practice-'+id;$('rdTs').href='#test-'+id+'-20';$('rdPr').style.display=$('rdTs').style.display=NOQ(t.s)?'none':'';
   $('rdPr').innerHTML=T(['Practise MCQs','MCQ अभ्यास']);$('rdTs').innerHTML=T(['Take a mock test','मॉक टेस्ट दें']);
   $('rdChL').innerHTML=ch?ch.map(([title,p,l])=>`<li class="l${l}"><button type="button" data-p="${p}"><span>${title.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><em>p ${p}</em></button></li>`).join(''):'';
 }
@@ -2126,7 +2130,7 @@ async function openReader(id){
     const lib=await loadPdfJs();if(ld!==RD.ld)return;
     let full=hasN(t.s),fb=false;RD.full=full;
     const opts={standardFontDataUrl:PJS('standard_fonts/')};if(RDWK)opts.worker=RDWK;
-    if(full){rdMsg(T(['Loading full notes…','पूरे नोट्स लोड हो रहे हैं…']));try{opts.data=await MN.fullPdf(t)}catch(e){full=false;fb=true;RD.full=false}if(ld!==RD.ld)return}
+    if(full&&FREES.has(t.s))opts.url='preview/'+t.f;else if(full){rdMsg(T(['Loading full notes…','पूरे नोट्स लोड हो रहे हैं…']));try{opts.data=await MN.fullPdf(t)}catch(e){full=false;fb=true;RD.full=false}if(ld!==RD.ld)return}
     if(!full)opts.url='preview/'+t.f;
     const task=lib.getDocument(opts);rdMsg(T(['Opening PDF…','PDF खुल रहा है…']));
     task.onProgress=e=>{if(e.total&&ld===RD.ld){const pc=Math.min(100,Math.round(e.loaded/e.total*100));$('rdProg').style.width=pc+'%';if(!RD.doc)rdMsg(T([`Loading PDF… ${pc}%`,`PDF लोड हो रहा है… ${pc}%`]))}};
@@ -2178,6 +2182,10 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#subject-aan',
+   t:['Free for everyone: Applied Anatomy (B.Sc. Nursing Semester 1, INC syllabus) — 10 complete PDF chapters with labelled diagrams and nursing applications, no login needed','सभी के लिए मुफ़्त: अनुप्रयुक्त शरीर रचना (बी.एससी. नर्सिंग सेमेस्टर 1, INC पाठ्यक्रम) — लेबल किए चित्रों और नर्सिंग उपयोग सहित 10 पूरे PDF अध्याय, लॉग इन की ज़रूरत नहीं']},
+  {isNew:true,date:'Dec 2026',link:'#subject-eng',
+   t:['Free for everyone: Communicative English (B.Sc. Nursing Semester 1, INC syllabus) — 7 complete PDF chapters on listening, speaking, reading and writing for nurses, no login needed','सभी के लिए मुफ़्त: संचारात्मक अंग्रेज़ी (बी.एससी. नर्सिंग सेमेस्टर 1, INC पाठ्यक्रम) — नर्सों के लिए सुनना, बोलना, पढ़ना और लिखना पर 7 पूरे PDF अध्याय, लॉग इन की ज़रूरत नहीं']},
   {isNew:true,date:'Dec 2026',link:'#subject-bio',
    t:['New subject: Biochemistry — 6 chapters of PDF notes with original diagrams and 300 MCQs, from enzymes and diabetes tests to lipid profile, electrolytes, ABG interpretation and organ function tests','नया विषय: जैव रसायन — 6 अध्यायों के PDF नोट्स, मूल चित्र और 300 MCQ: एंजाइम और मधुमेह जाँच से लेकर लिपिड प्रोफाइल, इलेक्ट्रोलाइट, ABG व्याख्या और अंग कार्य परीक्षण तक']},
   {isNew:true,date:'Dec 2026',link:'#subject-soc',
@@ -2283,7 +2291,7 @@ const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page'
   {date:'Dec 2026',link:'/calculators/',
    t:['Nursing calculators and Quick Revision flashcards added','नर्सिंग कैलकुलेटर और क्विक रिवीज़न फ़्लैशकार्ड जोड़े गए']}
 ];
-const FEAT=['psy2','psy3','psy7'];   // topic PDFs shown under "New PDF notes"
+const FEAT=['aan1','eng1','aan4'];   // topic PDFs shown under "New PDF notes"
 // ---- end of edit block ----
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2352,7 +2360,7 @@ $('upd').innerHTML=UPDATES.map(u=>{
   return `<${tag}${attr}>${u.isNew?'<span class="new">NEW</span>':'<span class="dot"></span>'}<span class="txt t">${T(u.t)}</span><span class="d">${esc(u.date||'')}</span></${tag}>`;
 }).join('');
 $('arts').innerHTML=FEAT.map((id,i)=>{const t=TP[id];if(!t||!S[t.s])return '';const k=t.s;
-  return `<a class="art${i===0?' feat':''}" href="#t-${id}"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><div class="cat u">${T(S[k].n)}</div><h3 class="t">${T(t.t)}</h3><p class="pts mut u">${T([`${t.pg} pages · ${nqT(id)} MCQs`,`${t.pg} पेज · ${nqT(id)} MCQ`])}</p>${i===0?`<span class="rm u">${T(['Open topic →','टॉपिक खोलें →'])}</span>`:''}</div></a>`}).join('');
+  return `<a class="art${i===0?' feat':''}" href="#t-${id}"><div class="cov" aria-hidden="true"><span>NORCET</span><b>${S[k].ab}</b><span>PDF</span></div><div><div class="cat u">${T(S[k].n)}</div><h3 class="t">${T(t.t)}</h3><p class="pts mut u">${T(NOQ(k)?[`${t.pg} pages · free full notes`,`${t.pg} पेज · मुफ़्त पूरे नोट्स`]:[`${t.pg} pages · ${nqT(id)} MCQs`,`${t.pg} पेज · ${nqT(id)} MCQ`])}</p>${i===0?`<span class="rm u">${T(['Open topic →','टॉपिक खोलें →'])}</span>`:''}</div></a>`}).join('');
 
 // home search: subjects, topic PDFs and tools
 const IDX=[

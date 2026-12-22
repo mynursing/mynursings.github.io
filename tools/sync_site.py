@@ -94,6 +94,9 @@ BAR_JS = ("<script>(function(){var b=document.querySelector('.sbar'),t=document.
 
 
 def bar_html(tid):
+    t = next((x for x in TOPICS if x['id'] == tid), {})
+    if t and not t.get('nq'):   # free notes-only topic
+        return f'<nav class="sbar" aria-label="Quick actions"><a class="b1" href="/#read-{tid}">Read the full notes free</a></nav>'
     return (f'<nav class="sbar" aria-label="Quick actions"><a class="b1" href="/#read-{tid}">Read the notes</a>'
             f'<a href="/#practice-{tid}">Practise MCQs</a><a href="/#test-{tid}-20">Take a mock test</a></nav>')
 
@@ -130,8 +133,45 @@ def add_images(s):
     return re.sub(r'<div class="q"><p>(.*?)</p>(?!<figure)', fix, s, flags=re.S)
 
 
+def card_label(x):
+    return 'free notes' if not x.get('nq') else 'notes &amp; MCQs'
+
+
+def make_free_page(t, info):
+    """/notes/<id>/ page for a free notes-only topic (no MCQs, whole PDF open to everyone)."""
+    tpl = open('notes/obg1/index.html', encoding='utf-8').read()
+    head = tpl.split('<body>')[0]
+    sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
+    title = f"{t['t'][0]} – {sn_en} Notes | My Nursing".replace('&amp;amp;', '&amp;')
+    desc = (f"Free {sn_en} notes for B.Sc. Nursing (INC syllabus): {t['t'][0]}. "
+            f"Complete {t['pg']}-page PDF notes with labelled diagrams to read online, free for everyone with no login.")
+    head = re.sub(r'<title>.*?</title>', '<title>' + html.escape(html.unescape(title), quote=False) + '</title>', head)
+    head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), head)
+    head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(html.unescape(title)), head)
+    head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), head)
+    head = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + f"{SITE}/notes/{t['id']}/", head)
+    head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + f"{SITE}/notes/{t['id']}/", head)
+    toc = ''.join(('<li class="s">' if lvl == 2 else '<li>') + html.escape(x) + '</li>' for x, _, lvl in info.get('toc', []))
+    sibs = [x for x in TOPICS if x['s'] == t['s'] and x['id'] != t['id']]
+    more = ''.join(f'<a class="card" href="/notes/{x["id"]}/"><b>{html.escape(x["t"][0])}</b><span>{x["pg"]} pages · {card_label(x)}</span></a>' for x in sibs)
+    body = (f'<body><header><a href="/">✚ My Nursing</a></header><main>'
+            f'<p class="crumb"><a href="/">Home</a> › <a href="/notes/">Notes</a> › <a href="/#subject-{t["s"]}">{html.escape(sn_en)}</a></p>'
+            f'<h1>{html.escape(t["t"][0])}</h1><p class="hi" lang="hi">{html.escape(t["t"][1])}</p>'
+            f'<p class="meta">{html.escape(sn_en)} · {t["pg"]} pages · complete notes free for everyone, no login</p>'
+            f'<div class="btns"><a class="btn b1" href="/#read-{t["id"]}">Read the full notes free</a><a class="btn b2" href="/#subject-{t["s"]}">All chapters</a></div>'
+            + (f'<p>{html.escape(info["intro"])}</p>' if info.get('intro') else '')
+            + (f'<h2>What these notes cover</h2><ul class="toc">{toc}</ul>' if toc else '')
+            + (f'<h2>More {html.escape(sn_en)} notes</h2><div class="grid">{more}</div>' if more else '')
+            + '</main><footer><a href="/">www.mynursings.in</a> · Free nursing notes &amp; MCQs in English and Hindi</footer>'
+            "<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}</script>"
+            '</body>\n</html>\n')
+    return head + body
+
+
 def make_page(t, info):
     """A new /notes/<id>/ page in the same layout as the existing ones."""
+    if not t.get('nq'):
+        return make_free_page(t, info)
     tpl = open('notes/obg1/index.html', encoding='utf-8').read()
     head = tpl.split('<body>')[0]
     sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
@@ -196,7 +236,7 @@ for t in TOPICS:
         grid = m.group(2)
         for x in TOPICS:
             if x['s'] == t['s'] and x['id'] != t['id'] and f'href="/notes/{x["id"]}/"' not in grid:
-                grid += f'<a class="card" href="/notes/{x["id"]}/"><b>{html.escape(x["t"][0])}</b><span>{x["pg"]} pages · notes &amp; MCQs</span></a>'
+                grid += f'<a class="card" href="/notes/{x["id"]}/"><b>{html.escape(x["t"][0])}</b><span>{x["pg"]} pages · {card_label(x)}</span></a>'
         s = s[:m.start(2)] + grid + s[m.end(2):]
     s = ensure_canonical(s, f"{SITE}/notes/{t['id']}/")
     if '.sbar{' not in s:
