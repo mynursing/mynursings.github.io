@@ -2858,5 +2858,345 @@
    ]
   ],
   "intro": "Types and qualities of psychological tests, ethics, communication and assertiveness, time management, Johari window, life skills and SMART goals, with 50 MCQs."
+ },
+ "soc1": {
+  "toc": [
+   [
+    "1.1 Meaning and nature of sociology",
+    3,
+    1
+   ],
+   [
+    "1.2 Founders and perspectives",
+    3,
+    1
+   ],
+   [
+    "1.3 Sociology in nursing",
+    4,
+    1
+   ],
+   [
+    "1.4 Basic concepts",
+    4,
+    1
+   ],
+   [
+    "1.5 Individual and society",
+    5,
+    1
+   ],
+   [
+    "1.6 Socialisation",
+    5,
+    1
+   ],
+   [
+    "1.7 Social groups",
+    6,
+    1
+   ],
+   [
+    "1.8 Social processes",
+    6,
+    1
+   ],
+   [
+    "1.9 Multiple choice questions",
+    7,
+    1
+   ],
+   [
+    "1.10 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "1.11 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Meaning, founders and perspectives of sociology, sociology in nursing, society, community, association and institution, socialisation, social groups and social processes, with 50 MCQs."
+ },
+ "soc2": {
+  "toc": [
+   [
+    "2.1 Meaning and characteristics of culture",
+    3,
+    1
+   ],
+   [
+    "2.2 Important cultural concepts",
+    3,
+    1
+   ],
+   [
+    "2.3 Culture and health",
+    4,
+    1
+   ],
+   [
+    "2.4 Transcultural nursing",
+    5,
+    1
+   ],
+   [
+    "2.5 Cultural competence",
+    6,
+    1
+   ],
+   [
+    "2.6 Multiple choice questions",
+    7,
+    1
+   ],
+   [
+    "2.7 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "2.8 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Culture and its components, cultural lag and ethnocentrism, cultural practices in health in India, AYUSH, transcultural nursing and cultural competence, with 50 MCQs."
+ },
+ "soc3": {
+  "toc": [
+   [
+    "3.1 The family",
+    3,
+    1
+   ],
+   [
+    "3.2 Functions and life cycle of the family",
+    4,
+    1
+   ],
+   [
+    "3.3 The changing family in India",
+    5,
+    1
+   ],
+   [
+    "3.4 Marriage",
+    5,
+    1
+   ],
+   [
+    "3.5 Marriage and family laws in India",
+    6,
+    1
+   ],
+   [
+    "3.6 Problems of family and marriage",
+    6,
+    1
+   ],
+   [
+    "3.7 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "3.8 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "3.9 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Types, functions and life cycle of the family, the changing Indian family, forms and rules of marriage, marriage and family laws, dowry and domestic violence, with 50 MCQs."
+ },
+ "soc4": {
+  "toc": [
+   [
+    "4.1 Social stratification",
+    3,
+    1
+   ],
+   [
+    "4.2 The caste system",
+    3,
+    1
+   ],
+   [
+    "4.3 Class and socio-economic status",
+    4,
+    1
+   ],
+   [
+    "4.4 The rural community",
+    5,
+    1
+   ],
+   [
+    "4.5 The urban community",
+    6,
+    1
+   ],
+   [
+    "4.6 The tribal community",
+    6,
+    1
+   ],
+   [
+    "4.7 Multiple choice questions",
+    8,
+    1
+   ],
+   [
+    "4.8 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "4.9 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Caste and class, socio-economic status scales, social mobility, constitutional safeguards, rural, urban and tribal communities and Panchayati Raj, with 50 MCQs."
+ },
+ "soc5": {
+  "toc": [
+   [
+    "5.1 Social system and social organisation",
+    3,
+    1
+   ],
+   [
+    "5.2 Social disorganisation",
+    3,
+    1
+   ],
+   [
+    "5.3 Social control",
+    3,
+    1
+   ],
+   [
+    "5.4 Social change",
+    4,
+    1
+   ],
+   [
+    "5.5 Planned change and the nurse as change agent",
+    5,
+    1
+   ],
+   [
+    "5.6 Public opinion and leadership",
+    6,
+    1
+   ],
+   [
+    "5.7 Multiple choice questions",
+    7,
+    1
+   ],
+   [
+    "5.8 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "5.9 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Social system and institutions, social disorganisation, formal and informal social control, factors and theories of social change, Lewin's model and the nurse as change agent, with 50 MCQs."
+ },
+ "soc6": {
+  "toc": [
+   [
+    "6.1 Social problems",
+    3,
+    1
+   ],
+   [
+    "6.2 Poverty, unemployment and illiteracy",
+    3,
+    1
+   ],
+   [
+    "6.3 Problems of children",
+    4,
+    1
+   ],
+   [
+    "6.4 Problems of women",
+    5,
+    1
+   ],
+   [
+    "6.5 Alcoholism and drug abuse",
+    5,
+    1
+   ],
+   [
+    "6.6 HIV/AIDS, disability and the elderly",
+    5,
+    1
+   ],
+   [
+    "6.7 Role of the nurse",
+    6,
+    1
+   ],
+   [
+    "6.8 Multiple choice questions",
+    7,
+    1
+   ],
+   [
+    "6.9 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "6.10 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Poverty, unemployment, illiteracy, child labour and abuse, problems of women, substance abuse, HIV, disability and the elderly, with laws, helplines and the nurse's role, and 50 MCQs."
  }
 }
