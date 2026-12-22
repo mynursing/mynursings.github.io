@@ -5508,5 +5508,5295 @@
    ]
   ],
   "intro": "Using listening, speaking, reading and writing together: critical thinking, oral reports with ISBAR, presentations, writing instructions and reports, error analysis, group discussion, role play and health education talks."
+ },
+ "aph1": {
+  "toc": [
+   [
+    "1.1 Cell physiology",
+    3,
+    1
+   ],
+   [
+    "The cell membrane",
+    3,
+    2
+   ],
+   [
+    "Organelles and their functions",
+    4,
+    2
+   ],
+   [
+    "1.2 Transportation across the cell membrane",
+    4,
+    1
+   ],
+   [
+    "Passive transport",
+    5,
+    2
+   ],
+   [
+    "Osmotic pressure and tonicity",
+    5,
+    2
+   ],
+   [
+    "Active transport",
+    6,
+    2
+   ],
+   [
+    "Vesicular (bulk) transport",
+    6,
+    2
+   ],
+   [
+    "1.3 Body fluid compartments",
+    7,
+    1
+   ],
+   [
+    "Movement of fluid between compartments",
+    7,
+    2
+   ],
+   [
+    "Daily water balance",
+    8,
+    2
+   ],
+   [
+    "Major electrolytes",
+    8,
+    2
+   ],
+   [
+    "1.4 Maintenance of homeostasis",
+    9,
+    1
+   ],
+   [
+    "Parts of a control system",
+    9,
+    2
+   ],
+   [
+    "How fluid and electrolyte homeostasis is maintained",
+    10,
+    2
+   ],
+   [
+    "1.5 Cell cycle",
+    10,
+    1
+   ],
+   [
+    "Stages of mitosis",
+    11,
+    2
+   ],
+   [
+    "Control of the cell cycle",
+    11,
+    2
+   ],
+   [
+    "1.6 Tissues: formation and repair",
+    12,
+    1
+   ],
+   [
+    "Formation of tissues",
+    12,
+    2
+   ],
+   [
+    "Tissue repair",
+    12,
+    2
+   ],
+   [
+    "Phases of wound healing",
+    13,
+    2
+   ],
+   [
+    "1.7 Membranes and glands: functions",
+    13,
+    1
+   ],
+   [
+    "Glands",
+    14,
+    2
+   ],
+   [
+    "1.8 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "1.9 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "1.10 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Cell physiology and transport across the cell membrane, body fluid compartments, electrolytes and homeostasis, the cell cycle, formation and repair of tissues, membranes and glands, and their use in nursing."
+ },
+ "aph2": {
+  "toc": [
+   [
+    "2.1 Functions of the respiratory organs",
+    3,
+    1
+   ],
+   [
+    "2.2 Physiology of respiration: mechanism of breathing",
+    4,
+    1
+   ],
+   [
+    "Pressures in breathing",
+    4,
+    2
+   ],
+   [
+    "Muscles of respiration and their contribution",
+    4,
+    2
+   ],
+   [
+    "Compliance, surfactant and airway resistance",
+    5,
+    2
+   ],
+   [
+    "2.3 Pulmonary circulation: functional features",
+    5,
+    1
+   ],
+   [
+    "2.4 Pulmonary ventilation",
+    6,
+    1
+   ],
+   [
+    "2.5 Exchange of gases",
+    7,
+    1
+   ],
+   [
+    "The respiratory membrane and factors affecting diffusion",
+    8,
+    2
+   ],
+   [
+    "Exchange of gases in the tissues",
+    8,
+    2
+   ],
+   [
+    "2.6 Carriage of oxygen and carbon dioxide",
+    8,
+    1
+   ],
+   [
+    "Transport of oxygen",
+    8,
+    2
+   ],
+   [
+    "Transport of carbon dioxide",
+    9,
+    2
+   ],
+   [
+    "2.7 Regulation of respiration",
+    9,
+    1
+   ],
+   [
+    "Nervous control: the respiratory centres",
+    10,
+    2
+   ],
+   [
+    "Chemical control",
+    10,
+    2
+   ],
+   [
+    "2.8 Hypoxia, cyanosis, dyspnoea and periodic breathing",
+    11,
+    1
+   ],
+   [
+    "Hypoxia",
+    11,
+    2
+   ],
+   [
+    "Cyanosis",
+    11,
+    2
+   ],
+   [
+    "Dyspnoea",
+    12,
+    2
+   ],
+   [
+    "Periodic breathing and other breathing patterns",
+    12,
+    2
+   ],
+   [
+    "2.9 Respiratory changes during exercise",
+    13,
+    1
+   ],
+   [
+    "2.10 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "Normal respiratory rate at different ages",
+    14,
+    2
+   ],
+   [
+    "2.11 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "2.12 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Functions of the respiratory organs, mechanics of breathing, pulmonary circulation, lung volumes, gas exchange, transport of oxygen and carbon dioxide, regulation of respiration, hypoxia, cyanosis, dyspnoea, periodic breathing, exercise and nursing applications."
+ },
+ "aph3": {
+  "toc": [
+   [
+    "3.1 Functions of the organs of the digestive tract",
+    3,
+    1
+   ],
+   [
+    "3.2 Saliva",
+    4,
+    1
+   ],
+   [
+    "Functions of saliva",
+    5,
+    2
+   ],
+   [
+    "Regulation of salivary secretion",
+    5,
+    2
+   ],
+   [
+    "3.3 Gastric juice",
+    6,
+    1
+   ],
+   [
+    "Composition of gastric juice",
+    6,
+    2
+   ],
+   [
+    "Functions of gastric juice",
+    6,
+    2
+   ],
+   [
+    "Mechanism of secretion of hydrochloric acid",
+    6,
+    2
+   ],
+   [
+    "Regulation of gastric secretion",
+    7,
+    2
+   ],
+   [
+    "3.4 Pancreatic juice",
+    8,
+    1
+   ],
+   [
+    "Regulation of pancreatic secretion",
+    9,
+    2
+   ],
+   [
+    "3.5 Functions of the liver, gall bladder and pancreas",
+    9,
+    1
+   ],
+   [
+    "3.6 Composition and functions of bile",
+    10,
+    1
+   ],
+   [
+    "Functions of bile",
+    10,
+    2
+   ],
+   [
+    "3.7 Secretion and functions of the small and large intestine",
+    11,
+    1
+   ],
+   [
+    "Small intestine: succus entericus",
+    11,
+    2
+   ],
+   [
+    "Large intestine",
+    12,
+    2
+   ],
+   [
+    "3.8 Movements of the alimentary tract",
+    12,
+    1
+   ],
+   [
+    "3.9 Digestion and absorption of food",
+    13,
+    1
+   ],
+   [
+    "Absorption of food",
+    14,
+    2
+   ],
+   [
+    "3.10 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "Normal values related to the digestive system",
+    16,
+    2
+   ],
+   [
+    "3.11 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "3.12 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Functions of the digestive organs, saliva, gastric juice, pancreatic juice, bile, intestinal secretions, movements of the gut, digestion and absorption of food, functions of the liver, gall bladder and pancreas, and nursing applications."
+ },
+ "aph4": {
+  "toc": [
+   [
+    "4.1 Functions and properties of the heart",
+    3,
+    1
+   ],
+   [
+    "4.2 Conduction system of the heart",
+    4,
+    1
+   ],
+   [
+    "4.3 Cardiac cycle",
+    5,
+    1
+   ],
+   [
+    "4.4 Stroke volume and cardiac output",
+    6,
+    1
+   ],
+   [
+    "Factors affecting stroke volume",
+    6,
+    2
+   ],
+   [
+    "4.5 Blood pressure and pulse",
+    7,
+    1
+   ],
+   [
+    "Blood pressure",
+    7,
+    2
+   ],
+   [
+    "Pulse",
+    7,
+    2
+   ],
+   [
+    "4.6 Circulation: principles and factors influencing blood pressure and pulse",
+    8,
+    1
+   ],
+   [
+    "Principles of circulation",
+    8,
+    2
+   ],
+   [
+    "4.7 Coronary, pulmonary and systemic circulation",
+    9,
+    1
+   ],
+   [
+    "Coronary circulation",
+    9,
+    2
+   ],
+   [
+    "4.8 Heart rate and its regulation",
+    10,
+    1
+   ],
+   [
+    "4.9 Normal values and variations",
+    11,
+    1
+   ],
+   [
+    "4.10 Cardiovascular homeostasis in exercise and posture",
+    11,
+    1
+   ],
+   [
+    "Exercise",
+    11,
+    2
+   ],
+   [
+    "Posture",
+    12,
+    2
+   ],
+   [
+    "4.11 Regulation of blood pressure",
+    12,
+    1
+   ],
+   [
+    "4.12 Lymphatic system: formation and flow of lymph",
+    13,
+    1
+   ],
+   [
+    "4.13 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "Common terms in cardiovascular nursing",
+    14,
+    2
+   ],
+   [
+    "4.14 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "4.15 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Functions of the heart, conduction system, cardiac cycle, stroke volume and cardiac output, blood pressure and pulse, principles of circulation, coronary, pulmonary and systemic circulation, regulation of heart rate, exercise and posture, lymph, and nursing applications."
+ },
+ "aph5": {
+  "toc": [
+   [
+    "5.1 Blood: functions and physical characteristics",
+    3,
+    1
+   ],
+   [
+    "Physical characteristics",
+    3,
+    2
+   ],
+   [
+    "Composition of plasma",
+    3,
+    2
+   ],
+   [
+    "Functions of blood",
+    4,
+    2
+   ],
+   [
+    "5.2 Formation of blood cells (haemopoiesis)",
+    4,
+    1
+   ],
+   [
+    "5.3 Red blood cells: erythropoiesis, functions and life cycle",
+    5,
+    1
+   ],
+   [
+    "Haemoglobin",
+    6,
+    2
+   ],
+   [
+    "Erythropoiesis",
+    6,
+    2
+   ],
+   [
+    "Life cycle and destruction of the red cell",
+    7,
+    2
+   ],
+   [
+    "5.4 White blood cells: types and functions",
+    8,
+    1
+   ],
+   [
+    "5.5 Platelets: production and functions",
+    9,
+    1
+   ],
+   [
+    "5.6 Haemostasis and the clotting mechanism",
+    9,
+    1
+   ],
+   [
+    "Role of vasoconstriction",
+    10,
+    2
+   ],
+   [
+    "Role of the platelet plug",
+    10,
+    2
+   ],
+   [
+    "Coagulation factors",
+    10,
+    2
+   ],
+   [
+    "Intrinsic and extrinsic pathways of coagulation",
+    11,
+    2
+   ],
+   [
+    "5.7 Clotting time, bleeding time, PT and aPTT",
+    12,
+    1
+   ],
+   [
+    "5.8 Blood groups and types",
+    13,
+    1
+   ],
+   [
+    "ABO system",
+    13,
+    2
+   ],
+   [
+    "Rh system",
+    14,
+    2
+   ],
+   [
+    "Blood grouping, cross-matching and transfusion reactions",
+    14,
+    2
+   ],
+   [
+    "5.9 Reticuloendothelial system and immunity",
+    15,
+    1
+   ],
+   [
+    "Functions of the reticuloendothelial system",
+    15,
+    2
+   ],
+   [
+    "Immunity",
+    15,
+    2
+   ],
+   [
+    "5.10 Application in nursing",
+    16,
+    1
+   ],
+   [
+    "5.11 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "5.12 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Functions and physical characteristics of blood, formation of blood cells, red cells, white cells and platelets, haemostasis and clotting tests, blood groups, the reticuloendothelial system and immunity, with their use in nursing."
+ },
+ "aph6": {
+  "toc": [
+   [
+    "6.1 Hormones: types, action and control",
+    3,
+    1
+   ],
+   [
+    "Control of hormone release",
+    3,
+    2
+   ],
+   [
+    "6.2 Pineal gland",
+    4,
+    1
+   ],
+   [
+    "6.3 Pituitary gland and the hypothalamus",
+    4,
+    1
+   ],
+   [
+    "Hypothalamic control",
+    4,
+    2
+   ],
+   [
+    "Hormones of the anterior pituitary",
+    5,
+    2
+   ],
+   [
+    "Growth hormone",
+    5,
+    2
+   ],
+   [
+    "Hormones of the posterior pituitary",
+    6,
+    2
+   ],
+   [
+    "6.4 Thyroid gland",
+    6,
+    1
+   ],
+   [
+    "Actions of thyroid hormones",
+    7,
+    2
+   ],
+   [
+    "Calcitonin",
+    7,
+    2
+   ],
+   [
+    "6.5 Parathyroid glands and calcium balance",
+    8,
+    1
+   ],
+   [
+    "6.6 Thymus",
+    9,
+    1
+   ],
+   [
+    "6.7 Pancreas: the islets of Langerhans",
+    9,
+    1
+   ],
+   [
+    "Insulin",
+    9,
+    2
+   ],
+   [
+    "Glucagon and control of blood glucose",
+    9,
+    2
+   ],
+   [
+    "6.8 Adrenal glands",
+    10,
+    1
+   ],
+   [
+    "Hormones of the adrenal cortex",
+    11,
+    2
+   ],
+   [
+    "Hormones of the adrenal medulla",
+    11,
+    2
+   ],
+   [
+    "6.9 Other hormones",
+    12,
+    1
+   ],
+   [
+    "6.10 Alterations in disease",
+    12,
+    1
+   ],
+   [
+    "6.11 Application and implication in nursing",
+    13,
+    1
+   ],
+   [
+    "6.12 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "6.13 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "How hormones work and are controlled, the functions and hormones of the pineal, pituitary, thyroid, parathyroid, thymus, pancreas and adrenal glands, other hormones, their changes in disease and their use in nursing."
+ },
+ "aph7": {
+  "toc": [
+   [
+    "7.1 Sensory receptors",
+    3,
+    1
+   ],
+   [
+    "7.2 Functions of the skin",
+    4,
+    1
+   ],
+   [
+    "Regulation of body temperature",
+    4,
+    2
+   ],
+   [
+    "7.3 Vision",
+    5,
+    1
+   ],
+   [
+    "Refraction and accommodation",
+    5,
+    2
+   ],
+   [
+    "The pupil and the light reflex",
+    5,
+    2
+   ],
+   [
+    "Photoreceptors: rods and cones",
+    6,
+    2
+   ],
+   [
+    "Visual pathway",
+    6,
+    2
+   ],
+   [
+    "Aqueous humour, intraocular pressure and visual acuity",
+    7,
+    2
+   ],
+   [
+    "7.4 Hearing",
+    7,
+    1
+   ],
+   [
+    "7.5 Taste",
+    8,
+    1
+   ],
+   [
+    "7.6 Smell",
+    9,
+    1
+   ],
+   [
+    "7.7 Errors of refraction",
+    9,
+    1
+   ],
+   [
+    "7.8 Ageing changes in the senses",
+    10,
+    1
+   ],
+   [
+    "7.9 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "7.10 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "7.11 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Sensory receptors, the functions of the skin and temperature regulation, the physiology of vision, hearing, taste and smell, errors of refraction, ageing changes in the senses and their use in nursing."
+ },
+ "aph8": {
+  "toc": [
+   [
+    "8.1 Bones: functions, cells and growth",
+    3,
+    1
+   ],
+   [
+    "Bone growth and remodelling",
+    4,
+    2
+   ],
+   [
+    "8.2 Movements of bones of the axial and appendicular skeleton",
+    4,
+    1
+   ],
+   [
+    "8.3 Bone healing",
+    5,
+    1
+   ],
+   [
+    "8.4 Joints and joint movements",
+    6,
+    1
+   ],
+   [
+    "Joint movements",
+    7,
+    2
+   ],
+   [
+    "8.5 Alteration of joints in disease",
+    7,
+    1
+   ],
+   [
+    "8.6 Skeletal muscle: properties, functions and contraction",
+    8,
+    1
+   ],
+   [
+    "Neuromuscular junction and motor unit",
+    9,
+    2
+   ],
+   [
+    "Mechanism of muscle contraction",
+    9,
+    2
+   ],
+   [
+    "8.7 Cardiac and smooth muscle: structure and properties",
+    10,
+    1
+   ],
+   [
+    "Cardiac muscle",
+    10,
+    2
+   ],
+   [
+    "Smooth muscle",
+    10,
+    2
+   ],
+   [
+    "8.8 Application and implication in nursing",
+    11,
+    1
+   ],
+   [
+    "8.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "8.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Functions of bones, movements of the axial and appendicular skeleton, bone healing, joints and joint movements, joint diseases, properties and contraction of skeletal muscle, cardiac and smooth muscle, and their use in nursing."
+ },
+ "aph9": {
+  "toc": [
+   [
+    "9.1 Functions of the kidney in maintaining homeostasis",
+    3,
+    1
+   ],
+   [
+    "9.2 Formation of urine",
+    4,
+    1
+   ],
+   [
+    "Tubular reabsorption and secretion by segment",
+    4,
+    2
+   ],
+   [
+    "Concentration of urine: the countercurrent mechanism",
+    5,
+    2
+   ],
+   [
+    "Normal urine",
+    5,
+    2
+   ],
+   [
+    "9.3 Glomerular filtration rate (GFR)",
+    6,
+    1
+   ],
+   [
+    "The filtration membrane",
+    6,
+    2
+   ],
+   [
+    "Forces that produce filtration",
+    6,
+    2
+   ],
+   [
+    "Factors affecting GFR",
+    7,
+    2
+   ],
+   [
+    "Autoregulation of GFR",
+    7,
+    2
+   ],
+   [
+    "Measurement of GFR: renal clearance",
+    7,
+    2
+   ],
+   [
+    "9.4 Functions of the ureters, urinary bladder and urethra",
+    8,
+    1
+   ],
+   [
+    "Ureters",
+    8,
+    2
+   ],
+   [
+    "Urinary bladder",
+    8,
+    2
+   ],
+   [
+    "Urethra",
+    8,
+    2
+   ],
+   [
+    "9.5 Micturition",
+    9,
+    1
+   ],
+   [
+    "Steps of micturition",
+    9,
+    2
+   ],
+   [
+    "Abnormalities of micturition",
+    10,
+    2
+   ],
+   [
+    "9.6 Regulation of renal function",
+    10,
+    1
+   ],
+   [
+    "Nervous control",
+    10,
+    2
+   ],
+   [
+    "Hormonal control",
+    10,
+    2
+   ],
+   [
+    "Regulation of water balance by ADH",
+    11,
+    2
+   ],
+   [
+    "Regulation of acid–base balance and potassium",
+    12,
+    2
+   ],
+   [
+    "9.7 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "Intake and output and fluid balance",
+    12,
+    2
+   ],
+   [
+    "Urine tests and specimen collection",
+    12,
+    2
+   ],
+   [
+    "Helping normal micturition and bladder care",
+    13,
+    2
+   ],
+   [
+    "9.8 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "9.9 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "How the kidneys keep the internal environment constant: urine formation, glomerular filtration rate, the work of the ureters, bladder and urethra, micturition and the hormonal control of kidney function, with nursing applications."
+ },
+ "aph10": {
+  "toc": [
+   [
+    "10.1 Hormonal control of reproduction",
+    3,
+    1
+   ],
+   [
+    "10.2 Functions and hormones of the ovary",
+    4,
+    1
+   ],
+   [
+    "Ovarian (follicular) cycle",
+    4,
+    2
+   ],
+   [
+    "10.3 The menstrual cycle",
+    5,
+    1
+   ],
+   [
+    "10.4 Oogenesis",
+    6,
+    1
+   ],
+   [
+    "10.5 Fertilisation",
+    7,
+    1
+   ],
+   [
+    "10.6 Implantation",
+    8,
+    1
+   ],
+   [
+    "Events at implantation",
+    9,
+    2
+   ],
+   [
+    "10.7 Functions of the breast",
+    10,
+    1
+   ],
+   [
+    "Lactation",
+    10,
+    2
+   ],
+   [
+    "10.8 Male reproductive system: spermatogenesis",
+    11,
+    1
+   ],
+   [
+    "10.9 Male hormones and their functions",
+    12,
+    1
+   ],
+   [
+    "10.10 Semen",
+    12,
+    1
+   ],
+   [
+    "10.11 Application and implication in providing nursing care",
+    13,
+    1
+   ],
+   [
+    "Menstrual health",
+    13,
+    2
+   ],
+   [
+    "Family planning and infertility",
+    14,
+    2
+   ],
+   [
+    "10.12 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "10.13 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Physiology of the female and male reproductive systems: menstrual cycle, ovarian hormones, oogenesis, fertilisation, implantation, functions of the breast, spermatogenesis, testosterone and semen, with nursing applications."
+ },
+ "aph11": {
+  "toc": [
+   [
+    "11.1 Overview of the nervous system",
+    3,
+    1
+   ],
+   [
+    "11.2 Neurons: types, structure and functions",
+    3,
+    1
+   ],
+   [
+    "11.3 Nerve impulse",
+    4,
+    1
+   ],
+   [
+    "Resting membrane potential",
+    4,
+    2
+   ],
+   [
+    "Action potential",
+    4,
+    2
+   ],
+   [
+    "The synapse",
+    5,
+    2
+   ],
+   [
+    "11.4 Functions of the brain: medulla, pons, cerebrum and cerebellum",
+    6,
+    1
+   ],
+   [
+    "Medulla oblongata",
+    6,
+    2
+   ],
+   [
+    "Pons",
+    6,
+    2
+   ],
+   [
+    "Cerebrum",
+    7,
+    2
+   ],
+   [
+    "Cerebellum",
+    7,
+    2
+   ],
+   [
+    "11.5 Sensory and motor nervous system",
+    7,
+    1
+   ],
+   [
+    "Sensory system",
+    7,
+    2
+   ],
+   [
+    "Motor system",
+    8,
+    2
+   ],
+   [
+    "11.6 Peripheral nervous system",
+    9,
+    1
+   ],
+   [
+    "11.7 Autonomic nervous system and autonomic functions",
+    9,
+    1
+   ],
+   [
+    "Autonomic functions and their control",
+    10,
+    2
+   ],
+   [
+    "11.8 Limbic system and higher mental functions",
+    10,
+    1
+   ],
+   [
+    "Higher mental functions",
+    11,
+    2
+   ],
+   [
+    "11.9 Vestibular apparatus",
+    11,
+    1
+   ],
+   [
+    "11.10 Functions of cranial nerves",
+    12,
+    1
+   ],
+   [
+    "11.11 Physiology of pain",
+    13,
+    1
+   ],
+   [
+    "Referred pain",
+    13,
+    2
+   ],
+   [
+    "Control of pain",
+    14,
+    2
+   ],
+   [
+    "11.12 Reflexes",
+    14,
+    1
+   ],
+   [
+    "11.13 Cerebrospinal fluid and the brain barriers",
+    15,
+    1
+   ],
+   [
+    "Blood–brain barrier and blood–CSF barrier",
+    16,
+    2
+   ],
+   [
+    "11.14 Application and implication in nursing",
+    16,
+    1
+   ],
+   [
+    "Neurological assessment",
+    16,
+    2
+   ],
+   [
+    "11.15 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "11.16 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Physiology of the nervous system: neurons and the nerve impulse, functions of the brain, sensory and motor systems, peripheral and autonomic nerves, limbic system, vestibular apparatus, cranial nerves, pain, reflexes and CSF, with nursing applications."
+ },
+ "aso1": {
+  "toc": [
+   [
+    "1.1 Meaning and definitions of sociology",
+    3,
+    1
+   ],
+   [
+    "Some basic terms used in this course",
+    3,
+    2
+   ],
+   [
+    "1.2 Origin and development of sociology",
+    4,
+    1
+   ],
+   [
+    "Sociology in India",
+    4,
+    2
+   ],
+   [
+    "1.3 Nature of sociology",
+    5,
+    1
+   ],
+   [
+    "Characteristics of sociology explained",
+    5,
+    2
+   ],
+   [
+    "Is sociology a science?",
+    6,
+    2
+   ],
+   [
+    "1.4 Scope of sociology",
+    6,
+    1
+   ],
+   [
+    "Subject matter of sociology (what sociology studies)",
+    7,
+    2
+   ],
+   [
+    "Branches (fields) of sociology",
+    7,
+    2
+   ],
+   [
+    "1.5 Relationship of sociology with other sciences",
+    7,
+    1
+   ],
+   [
+    "1.6 Methods of sociology",
+    8,
+    1
+   ],
+   [
+    "Steps of a sociological (scientific) study",
+    9,
+    2
+   ],
+   [
+    "1.7 Significance of sociology in nursing",
+    9,
+    1
+   ],
+   [
+    "Health and illness are social",
+    9,
+    2
+   ],
+   [
+    "The patient role: Parsons' sick role",
+    10,
+    2
+   ],
+   [
+    "Uses of sociology for the nurse",
+    11,
+    2
+   ],
+   [
+    "1.8 Summary",
+    12,
+    1
+   ],
+   [
+    "1.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "1.10 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit I of B.Sc. Nursing Applied Sociology: meaning, definitions, nature and scope of sociology, its pioneers, its links with other sciences, methods, medical sociology and the significance of sociology in nursing."
+ },
+ "aso2": {
+  "toc": [
+   [
+    "2.1 Society, community, association and institution",
+    3,
+    1
+   ],
+   [
+    "Society",
+    3,
+    2
+   ],
+   [
+    "Community",
+    4,
+    2
+   ],
+   [
+    "Association",
+    4,
+    2
+   ],
+   [
+    "Institution",
+    4,
+    2
+   ],
+   [
+    "2.2 Individual and society",
+    5,
+    1
+   ],
+   [
+    "2.3 Personal disorganisation",
+    5,
+    1
+   ],
+   [
+    "2.4 Social group: meaning, characteristics and classification",
+    6,
+    1
+   ],
+   [
+    "Primary and secondary groups (C. H. Cooley)",
+    7,
+    2
+   ],
+   [
+    "2.5 Social processes",
+    8,
+    1
+   ],
+   [
+    "Co-operation",
+    8,
+    2
+   ],
+   [
+    "Competition",
+    8,
+    2
+   ],
+   [
+    "Conflict",
+    9,
+    2
+   ],
+   [
+    "Accommodation",
+    9,
+    2
+   ],
+   [
+    "Assimilation",
+    9,
+    2
+   ],
+   [
+    "Isolation",
+    10,
+    2
+   ],
+   [
+    "2.6 Socialisation",
+    10,
+    1
+   ],
+   [
+    "Process of socialisation: theories of the self",
+    10,
+    2
+   ],
+   [
+    "Agencies of socialisation",
+    11,
+    2
+   ],
+   [
+    "2.7 Social change: nature, process and role of the nurse",
+    12,
+    1
+   ],
+   [
+    "Nature (characteristics) of social change",
+    12,
+    2
+   ],
+   [
+    "Factors of social change",
+    12,
+    2
+   ],
+   [
+    "Process of social change",
+    13,
+    2
+   ],
+   [
+    "Role of the nurse in social change",
+    13,
+    2
+   ],
+   [
+    "2.8 Urban, rural and tribal communities",
+    14,
+    1
+   ],
+   [
+    "Rural community: structure and characteristics",
+    14,
+    2
+   ],
+   [
+    "Urban community: structure and characteristics",
+    14,
+    2
+   ],
+   [
+    "Tribal community: structure and characteristics",
+    15,
+    2
+   ],
+   [
+    "Major health problems in urban, rural and tribal communities",
+    16,
+    2
+   ],
+   [
+    "2.9 Importance of social structure in the nursing profession",
+    16,
+    1
+   ],
+   [
+    "2.10 Summary",
+    17,
+    1
+   ],
+   [
+    "2.11 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "2.12 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit II of B.Sc. Nursing Applied Sociology: society, community, association and institution, individual and society, personal disorganisation, social groups, social processes, socialisation, social change, rural, urban and tribal communities and their health problems, and the importance of social structure in nursing."
+ },
+ "aso3": {
+  "toc": [
+   [
+    "3.1 Meaning and definitions of culture",
+    3,
+    1
+   ],
+   [
+    "3.2 Nature and characteristics of culture",
+    3,
+    1
+   ],
+   [
+    "Components of culture",
+    4,
+    2
+   ],
+   [
+    "Units of culture",
+    5,
+    2
+   ],
+   [
+    "3.3 Evolution of culture",
+    5,
+    1
+   ],
+   [
+    "Processes by which culture grows and changes",
+    5,
+    2
+   ],
+   [
+    "3.4 Diversity and uniformity of culture",
+    6,
+    1
+   ],
+   [
+    "Cultural diversity",
+    6,
+    2
+   ],
+   [
+    "Cultural uniformity (unity)",
+    6,
+    2
+   ],
+   [
+    "Related concepts",
+    6,
+    2
+   ],
+   [
+    "3.5 Difference between culture and civilisation",
+    7,
+    1
+   ],
+   [
+    "3.6 Culture and socialisation",
+    8,
+    1
+   ],
+   [
+    "3.7 Transcultural society",
+    8,
+    1
+   ],
+   [
+    "Transcultural nursing",
+    8,
+    2
+   ],
+   [
+    "Cultural competence",
+    9,
+    2
+   ],
+   [
+    "3.8 Culture, modernisation and their impact on health and disease",
+    10,
+    1
+   ],
+   [
+    "Culture and health",
+    10,
+    2
+   ],
+   [
+    "Modernisation and its impact on health and disease",
+    10,
+    2
+   ],
+   [
+    "3.9 Summary",
+    11,
+    1
+   ],
+   [
+    "3.10 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "3.11 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit III of B.Sc. Nursing Applied Sociology: meaning, nature, characteristics, components and evolution of culture, diversity and uniformity, culture and civilisation, culture and socialisation, transcultural society and nursing, and the impact of culture and modernisation on health and disease."
+ },
+ "aso4": {
+  "toc": [
+   [
+    "4.1 The family: meaning and definitions",
+    3,
+    1
+   ],
+   [
+    "4.2 Characteristics of the family",
+    3,
+    1
+   ],
+   [
+    "4.3 Types of family",
+    4,
+    1
+   ],
+   [
+    "The joint family in India",
+    5,
+    2
+   ],
+   [
+    "4.4 Functions of the family",
+    6,
+    1
+   ],
+   [
+    "Family life cycle",
+    6,
+    2
+   ],
+   [
+    "Family health assessment: the genogram",
+    7,
+    2
+   ],
+   [
+    "4.5 Marriage: meaning and definitions",
+    8,
+    1
+   ],
+   [
+    "4.6 Forms of marriage",
+    9,
+    1
+   ],
+   [
+    "On the basis of number of spouses",
+    9,
+    2
+   ],
+   [
+    "On the basis of rules for choosing a partner",
+    9,
+    2
+   ],
+   [
+    "Traditional Hindu forms of marriage",
+    9,
+    2
+   ],
+   [
+    "Muslim and Christian marriage",
+    10,
+    2
+   ],
+   [
+    "4.7 Social customs relating to marriage",
+    10,
+    1
+   ],
+   [
+    "4.8 Importance of marriage",
+    11,
+    1
+   ],
+   [
+    "4.9 Legislation on Indian marriage and family",
+    11,
+    1
+   ],
+   [
+    "The Hindu Marriage Act, 1955",
+    11,
+    2
+   ],
+   [
+    "Other important laws",
+    12,
+    2
+   ],
+   [
+    "4.10 Influence of marriage and family on health and health practices",
+    13,
+    1
+   ],
+   [
+    "4.11 Summary",
+    14,
+    1
+   ],
+   [
+    "4.12 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "4.13 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit IV of B.Sc. Nursing Applied Sociology: characteristics, basic needs, types and functions of the family, family life cycle, forms of marriage, marriage customs, importance of marriage, Indian laws on marriage and family, and the influence of marriage and family on health."
+ },
+ "aso5": {
+  "toc": [
+   [
+    "5.1 Introduction to social stratification",
+    3,
+    1
+   ],
+   [
+    "Characteristics of stratification",
+    3,
+    2
+   ],
+   [
+    "Bases of stratification",
+    4,
+    2
+   ],
+   [
+    "Forms of stratification",
+    4,
+    2
+   ],
+   [
+    "5.2 Functions of stratification",
+    4,
+    1
+   ],
+   [
+    "Functionalist view (Davis and Moore, 1945)",
+    4,
+    2
+   ],
+   [
+    "Conflict view (Karl Marx, Melvin Tumin)",
+    5,
+    2
+   ],
+   [
+    "5.3 The Indian caste system: origin and characteristics",
+    5,
+    1
+   ],
+   [
+    "Varna and jati",
+    5,
+    2
+   ],
+   [
+    "Theories of origin",
+    6,
+    2
+   ],
+   [
+    "Characteristics of caste",
+    6,
+    2
+   ],
+   [
+    "Caste in modern India",
+    7,
+    2
+   ],
+   [
+    "5.4 Positive and negative impact of caste in society",
+    7,
+    1
+   ],
+   [
+    "5.5 Class system and status",
+    8,
+    1
+   ],
+   [
+    "Characteristics of class",
+    8,
+    2
+   ],
+   [
+    "Views on class",
+    8,
+    2
+   ],
+   [
+    "Status and role",
+    9,
+    2
+   ],
+   [
+    "Measuring socio-economic status (SES) in health work",
+    9,
+    2
+   ],
+   [
+    "5.6 Social mobility: meaning and types",
+    10,
+    1
+   ],
+   [
+    "Processes of mobility in India",
+    11,
+    2
+   ],
+   [
+    "Factors affecting social mobility",
+    11,
+    2
+   ],
+   [
+    "5.7 Race: concept and criteria of racial classification",
+    11,
+    1
+   ],
+   [
+    "Criteria used in racial classification",
+    11,
+    2
+   ],
+   [
+    "Major racial groups",
+    12,
+    2
+   ],
+   [
+    "5.8 Influence of class, caste and race on health",
+    12,
+    1
+   ],
+   [
+    "Influence of class",
+    13,
+    2
+   ],
+   [
+    "Influence of caste",
+    13,
+    2
+   ],
+   [
+    "Influence of race and ethnicity",
+    13,
+    2
+   ],
+   [
+    "5.9 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "5.10 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "5.11 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Social stratification, its forms and functions, the Indian caste system, class and status, social mobility, race, and how caste, class and race affect health, with nursing implications."
+ },
+ "aso6": {
+  "toc": [
+   [
+    "6.1 Social organisation: meaning, elements and types",
+    3,
+    1
+   ],
+   [
+    "Types of social organisation",
+    4,
+    2
+   ],
+   [
+    "6.2 Voluntary associations",
+    4,
+    1
+   ],
+   [
+    "6.3 Social system",
+    5,
+    1
+   ],
+   [
+    "Types of social system",
+    6,
+    2
+   ],
+   [
+    "Role and status as structural elements of a social system",
+    6,
+    2
+   ],
+   [
+    "6.4 Interrelationship of institutions",
+    6,
+    1
+   ],
+   [
+    "6.5 Social control: meaning, aims and process",
+    7,
+    1
+   ],
+   [
+    "Aims of social control",
+    7,
+    2
+   ],
+   [
+    "Process of social control",
+    8,
+    2
+   ],
+   [
+    "6.6 Social norms, morals and values",
+    8,
+    1
+   ],
+   [
+    "6.7 Social disorganisation: definition, causes, control and planning",
+    9,
+    1
+   ],
+   [
+    "Symptoms (characteristics)",
+    9,
+    2
+   ],
+   [
+    "Control and planning",
+    10,
+    2
+   ],
+   [
+    "6.8 Major social problems in India",
+    10,
+    1
+   ],
+   [
+    "6.9 Vulnerable groups",
+    12,
+    1
+   ],
+   [
+    "6.10 Fundamental rights of individuals, women and children",
+    13,
+    1
+   ],
+   [
+    "6.11 Role of the nurse in reducing social problems and enhancing coping",
+    14,
+    1
+   ],
+   [
+    "6.12 Social welfare programmes in India",
+    14,
+    1
+   ],
+   [
+    "6.13 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "6.14 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Social organisation, voluntary associations, social systems, institutions, social control, norms and values, social disorganisation, major social problems in India, vulnerable groups, fundamental rights, the nurse's role and welfare programmes."
+ },
+ "aso7": {
+  "toc": [
+   [
+    "7.1 Introduction to clinical sociology",
+    3,
+    1
+   ],
+   [
+    "History in brief",
+    3,
+    2
+   ],
+   [
+    "Nature and characteristics",
+    3,
+    2
+   ],
+   [
+    "Levels of intervention",
+    4,
+    2
+   ],
+   [
+    "Roles of a clinical sociologist",
+    4,
+    2
+   ],
+   [
+    "Steps of clinical sociological practice",
+    4,
+    2
+   ],
+   [
+    "Clinical sociology in the hospital and the community",
+    5,
+    2
+   ],
+   [
+    "7.2 Sociological strategies for developing services for the abused",
+    6,
+    1
+   ],
+   [
+    "Understanding the social roots of abuse: the ecological model",
+    6,
+    2
+   ],
+   [
+    "Strategies for developing services",
+    6,
+    2
+   ],
+   [
+    "Services and laws for the abused in India",
+    7,
+    2
+   ],
+   [
+    "7.3 Use of clinical sociology in crisis intervention",
+    8,
+    1
+   ],
+   [
+    "Characteristics of crisis",
+    8,
+    2
+   ],
+   [
+    "Phases of crisis (Caplan)",
+    9,
+    2
+   ],
+   [
+    "Goals and principles of crisis intervention",
+    9,
+    2
+   ],
+   [
+    "What clinical sociology adds to crisis intervention",
+    10,
+    2
+   ],
+   [
+    "7.4 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "7.5 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "7.6 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Clinical sociology and its use in hospitals and the community: levels and steps of intervention, the sick role, sociological strategies for services for the abused, and crisis intervention, with the nurse's role."
+ },
+ "aps1": {
+  "toc": [
+   [
+    "1.1 Meaning of psychology",
+    3,
+    1
+   ],
+   [
+    "Nature of psychology",
+    3,
+    2
+   ],
+   [
+    "Aims (goals) of psychology",
+    4,
+    2
+   ],
+   [
+    "1.2 Development of psychology",
+    4,
+    1
+   ],
+   [
+    "Schools of psychology",
+    4,
+    2
+   ],
+   [
+    "1.3 Scope of psychology",
+    5,
+    1
+   ],
+   [
+    "1.4 Branches of psychology",
+    6,
+    1
+   ],
+   [
+    "1.5 Methods of psychology",
+    7,
+    1
+   ],
+   [
+    "Introspection",
+    7,
+    2
+   ],
+   [
+    "Observation",
+    7,
+    2
+   ],
+   [
+    "Experimental method",
+    7,
+    2
+   ],
+   [
+    "Other methods",
+    7,
+    2
+   ],
+   [
+    "1.6 Relationship of psychology with other subjects",
+    8,
+    1
+   ],
+   [
+    "1.7 Significance of psychology in nursing",
+    9,
+    1
+   ],
+   [
+    "1.8 Applied psychology to solve everyday issues",
+    10,
+    1
+   ],
+   [
+    "1.9 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "1.10 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit I of B.Sc. Nursing Applied Psychology: meaning of psychology, its development, scope, branches and methods, its relationship with other subjects, its significance in nursing and how applied psychology helps with everyday problems."
+ },
+ "aps2": {
+  "toc": [
+   [
+    "2.1 Biological basis of behaviour: introduction",
+    3,
+    1
+   ],
+   [
+    "2.2 Body-mind relationship",
+    3,
+    1
+   ],
+   [
+    "2.3 Genetics and behaviour",
+    4,
+    1
+   ],
+   [
+    "How genes influence behaviour: methods of study",
+    5,
+    2
+   ],
+   [
+    "Genetic and chromosomal conditions that affect behaviour",
+    5,
+    2
+   ],
+   [
+    "2.4 Inheritance of behaviour",
+    5,
+    1
+   ],
+   [
+    "2.5 Brain and behaviour",
+    6,
+    1
+   ],
+   [
+    "Neurons and neurotransmitters",
+    6,
+    2
+   ],
+   [
+    "Parts of the brain and their functions",
+    7,
+    2
+   ],
+   [
+    "Two hemispheres",
+    8,
+    2
+   ],
+   [
+    "Autonomic nervous system and endocrine glands",
+    8,
+    2
+   ],
+   [
+    "2.6 Psychology and sensation: the sensory process",
+    9,
+    1
+   ],
+   [
+    "Characteristics of normal sensation",
+    10,
+    2
+   ],
+   [
+    "Abnormal sensation and perception",
+    10,
+    2
+   ],
+   [
+    "2.7 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "2.8 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit II of B.Sc. Nursing Applied Psychology: body-mind relationship, genetics and inheritance of behaviour, the brain and behaviour, and the sensory process in health and its abnormalities, with nursing applications."
+ },
+ "aps3": {
+  "toc": [
+   [
+    "3.1 Concept of mental health and mental hygiene",
+    3,
+    1
+   ],
+   [
+    "Mental health",
+    3,
+    2
+   ],
+   [
+    "Mental hygiene movement",
+    4,
+    2
+   ],
+   [
+    "3.2 Characteristics of a mentally healthy person",
+    4,
+    1
+   ],
+   [
+    "3.3 Warning signs of poor mental health",
+    5,
+    1
+   ],
+   [
+    "3.4 Promotive and preventive mental health strategies and services",
+    5,
+    1
+   ],
+   [
+    "Mental health services in India",
+    5,
+    2
+   ],
+   [
+    "Promotive strategies",
+    6,
+    2
+   ],
+   [
+    "3.5 Defence mechanisms and their implications",
+    6,
+    1
+   ],
+   [
+    "Implications in nursing",
+    7,
+    2
+   ],
+   [
+    "3.6 Frustration and conflict",
+    8,
+    1
+   ],
+   [
+    "Frustration",
+    8,
+    2
+   ],
+   [
+    "Conflict and its types",
+    8,
+    2
+   ],
+   [
+    "Measures to overcome frustration and conflict",
+    9,
+    2
+   ],
+   [
+    "3.7 Role of the nurse in reducing frustration and conflict and enhancing coping",
+    10,
+    1
+   ],
+   [
+    "3.8 Dealing with ego",
+    10,
+    1
+   ],
+   [
+    "Ego states and transactional analysis",
+    11,
+    2
+   ],
+   [
+    "3.9 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "3.10 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit III of B.Sc. Nursing Applied Psychology: concept of mental health and mental hygiene, the mentally healthy person, warning signs, promotive and preventive services in India, defence mechanisms, frustration and conflict, the nurse's role in coping, and dealing with ego."
+ },
+ "aps4": {
+  "toc": [
+   [
+    "4.1 Introduction: growth and development",
+    3,
+    1
+   ],
+   [
+    "Principles of development",
+    3,
+    2
+   ],
+   [
+    "4.2 Development across the life span",
+    4,
+    1
+   ],
+   [
+    "Theories that describe the life span",
+    4,
+    2
+   ],
+   [
+    "Prenatal period (conception to birth)",
+    5,
+    2
+   ],
+   [
+    "Infancy and early childhood (birth to 6 years)",
+    5,
+    2
+   ],
+   [
+    "Middle and late childhood (6 to 12 years)",
+    6,
+    2
+   ],
+   [
+    "Adolescence (about 12 to 18 years; WHO: 10 to 19 years)",
+    6,
+    2
+   ],
+   [
+    "Early and middle adulthood (about 18 to 65 years)",
+    7,
+    2
+   ],
+   [
+    "Late adulthood (65 years and above; in India, 60 years is the age of a senior citizen)",
+    7,
+    2
+   ],
+   [
+    "Death and dying",
+    7,
+    2
+   ],
+   [
+    "4.3 Role of the nurse in supporting normal growth and development",
+    8,
+    1
+   ],
+   [
+    "4.4 Psychological needs of various groups in health and sickness",
+    8,
+    1
+   ],
+   [
+    "4.5 Introduction to child psychology and the role of the nurse",
+    9,
+    1
+   ],
+   [
+    "Common behaviour problems in children",
+    9,
+    2
+   ],
+   [
+    "Psychological needs of hospitalised children",
+    9,
+    2
+   ],
+   [
+    "4.6 Psychology of vulnerable individuals and the role of the nurse",
+    10,
+    1
+   ],
+   [
+    "Role of the nurse with vulnerable groups",
+    11,
+    2
+   ],
+   [
+    "4.7 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "4.8 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit IV of B.Sc. Nursing Applied Psychology: physical, psychosocial and cognitive development from the prenatal period to late adulthood, death and dying, psychological needs in health and sickness, child psychology, vulnerable groups and the role of the nurse."
+ },
+ "aps5": {
+  "toc": [
+   [
+    "5.1 Meaning and definition of personality",
+    3,
+    1
+   ],
+   [
+    "Characteristics of personality",
+    3,
+    2
+   ],
+   [
+    "Determinants of personality",
+    4,
+    2
+   ],
+   [
+    "5.2 Classification of personality",
+    4,
+    1
+   ],
+   [
+    "Type theories",
+    5,
+    2
+   ],
+   [
+    "Trait theories",
+    6,
+    2
+   ],
+   [
+    "Other approaches to personality",
+    7,
+    2
+   ],
+   [
+    "5.3 Measurement and evaluation of personality: introduction",
+    8,
+    1
+   ],
+   [
+    "5.4 Alteration in personality",
+    9,
+    1
+   ],
+   [
+    "Signs that personality may be altered",
+    9,
+    2
+   ],
+   [
+    "Personality disorders",
+    9,
+    2
+   ],
+   [
+    "Personality change due to other causes",
+    9,
+    2
+   ],
+   [
+    "5.5 Role of the nurse: identifying and improving personality",
+    10,
+    1
+   ],
+   [
+    "Identification of individual personality",
+    10,
+    2
+   ],
+   [
+    "Improvement in altered personality",
+    10,
+    2
+   ],
+   [
+    "5.6 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "5.7 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit V of B.Sc. Nursing Applied Psychology: meaning and definition of personality, its determinants, classification by type and trait theories, measurement and evaluation of personality, alteration in personality and the role of the nurse."
+ },
+ "aps6": {
+  "toc": [
+   [
+    "6.1 Attention",
+    3,
+    1
+   ],
+   [
+    "Types of attention",
+    3,
+    2
+   ],
+   [
+    "Determinants (factors) of attention",
+    4,
+    2
+   ],
+   [
+    "Span, duration and degree of attention",
+    4,
+    2
+   ],
+   [
+    "6.2 Perception",
+    5,
+    1
+   ],
+   [
+    "Principles of perception",
+    5,
+    2
+   ],
+   [
+    "Factors affecting perception",
+    6,
+    2
+   ],
+   [
+    "6.3 Intelligence",
+    7,
+    1
+   ],
+   [
+    "Effect of heredity and environment on intelligence",
+    7,
+    2
+   ],
+   [
+    "Intelligence quotient (IQ) and classification",
+    8,
+    2
+   ],
+   [
+    "Introduction to the measurement of intelligence: tests",
+    8,
+    2
+   ],
+   [
+    "Mental deficiency (intellectual disability)",
+    9,
+    2
+   ],
+   [
+    "6.4 Learning",
+    10,
+    1
+   ],
+   [
+    "Types of learning",
+    10,
+    2
+   ],
+   [
+    "Theories (methods) of learning",
+    10,
+    2
+   ],
+   [
+    "Factors influencing learning",
+    12,
+    2
+   ],
+   [
+    "The learning process",
+    12,
+    2
+   ],
+   [
+    "Habit formation",
+    12,
+    2
+   ],
+   [
+    "6.5 Memory",
+    13,
+    1
+   ],
+   [
+    "Factors influencing memory",
+    14,
+    2
+   ],
+   [
+    "Methods to improve memory",
+    14,
+    2
+   ],
+   [
+    "Forgetting",
+    15,
+    2
+   ],
+   [
+    "6.6 Thinking, reasoning and problem solving",
+    16,
+    1
+   ],
+   [
+    "Types of thinking",
+    16,
+    2
+   ],
+   [
+    "Problem solving",
+    17,
+    2
+   ],
+   [
+    "6.7 Aptitude and individual differences",
+    17,
+    1
+   ],
+   [
+    "Individual differences and variability",
+    18,
+    2
+   ],
+   [
+    "6.8 Psychometric assessment of cognitive processes: introduction",
+    18,
+    1
+   ],
+   [
+    "6.9 Alteration in cognitive processes",
+    19,
+    1
+   ],
+   [
+    "6.10 Short answer questions",
+    20,
+    1
+   ],
+   [
+    "6.11 Long answer questions",
+    20,
+    1
+   ],
+   [
+    "Bibliography",
+    20,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit VI of B.Sc. Nursing Applied Psychology: attention, perception, intelligence and its tests, mental deficiency, learning and habit formation, memory and forgetting, thinking, reasoning and problem solving, aptitude, psychometric assessment and alterations in cognitive processes, with nursing applications."
+ },
+ "aps7": {
+  "toc": [
+   [
+    "7.1 Motivation: meaning and concept",
+    3,
+    1
+   ],
+   [
+    "Types of motivation",
+    3,
+    2
+   ],
+   [
+    "7.2 Theories of motivation",
+    4,
+    1
+   ],
+   [
+    "Maslow's hierarchy of needs",
+    4,
+    2
+   ],
+   [
+    "Other theories of motivation",
+    4,
+    2
+   ],
+   [
+    "7.3 The motivation cycle",
+    5,
+    1
+   ],
+   [
+    "7.4 Biological and special motives",
+    6,
+    1
+   ],
+   [
+    "Biological (physiological, primary) motives",
+    6,
+    2
+   ],
+   [
+    "Special (social, psychological, secondary) motives",
+    6,
+    2
+   ],
+   [
+    "7.5 Emotions",
+    7,
+    1
+   ],
+   [
+    "Theories of emotion",
+    7,
+    2
+   ],
+   [
+    "Development of emotions",
+    8,
+    2
+   ],
+   [
+    "Alteration of emotion",
+    8,
+    2
+   ],
+   [
+    "Emotions in sickness",
+    9,
+    2
+   ],
+   [
+    "Handling emotions in self and others",
+    9,
+    2
+   ],
+   [
+    "7.6 Stress and adaptation",
+    10,
+    1
+   ],
+   [
+    "The stress cycle: general adaptation syndrome",
+    10,
+    2
+   ],
+   [
+    "Effects of stress",
+    11,
+    2
+   ],
+   [
+    "Adaptation and coping",
+    11,
+    2
+   ],
+   [
+    "7.7 Attitudes",
+    12,
+    1
+   ],
+   [
+    "Nature (characteristics) of attitudes",
+    12,
+    2
+   ],
+   [
+    "Formation and factors affecting attitudes",
+    12,
+    2
+   ],
+   [
+    "Attitudinal change",
+    13,
+    2
+   ],
+   [
+    "Role of attitude in health and sickness",
+    13,
+    2
+   ],
+   [
+    "7.8 Psychometric assessment of emotions and attitude: introduction",
+    14,
+    1
+   ],
+   [
+    "7.9 Role of the nurse in caring for an emotionally sick client",
+    15,
+    1
+   ],
+   [
+    "7.10 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "7.11 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit VII of B.Sc. Nursing Applied Psychology: motivation and its theories, the motivation cycle, biological and social motives, emotions and their development and alteration, stress and adaptation, attitudes and attitude change, psychometric assessment of emotions and attitudes, and the nurse's role with emotionally sick clients."
+ },
+ "aps8": {
+  "toc": [
+   [
+    "8.1 Psychological assessment: introduction",
+    3,
+    1
+   ],
+   [
+    "Methods of psychological assessment",
+    3,
+    2
+   ],
+   [
+    "8.2 Types of psychological tests",
+    4,
+    1
+   ],
+   [
+    "8.3 Development of a psychological test",
+    4,
+    1
+   ],
+   [
+    "8.4 Characteristics of a good psychological test",
+    5,
+    1
+   ],
+   [
+    "Reliability (consistency)",
+    5,
+    2
+   ],
+   [
+    "Validity (accuracy)",
+    6,
+    2
+   ],
+   [
+    "Other characteristics",
+    6,
+    2
+   ],
+   [
+    "8.5 Principles of psychological testing",
+    7,
+    1
+   ],
+   [
+    "8.6 Uses of psychological tests",
+    7,
+    1
+   ],
+   [
+    "8.7 Interpretation of test scores",
+    7,
+    1
+   ],
+   [
+    "Some commonly used tests",
+    8,
+    2
+   ],
+   [
+    "8.8 Role of the nurse in psychological assessment",
+    9,
+    1
+   ],
+   [
+    "8.9 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "8.10 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit VIII of B.Sc. Nursing Applied Psychology: meaning of psychological assessment, types of psychological tests, how a test is developed, characteristics of a good test (reliability, validity, norms), principles, uses and interpretation of tests, common tests and the role of the nurse."
+ },
+ "aps9": {
+  "toc": [
+   [
+    "9.1 Concept of soft skills",
+    3,
+    1
+   ],
+   [
+    "9.2 Types of soft skills",
+    3,
+    1
+   ],
+   [
+    "9.3 The way of communication",
+    4,
+    1
+   ],
+   [
+    "Building relationship with client and society",
+    5,
+    2
+   ],
+   [
+    "9.4 Interpersonal relationships (IPR)",
+    5,
+    1
+   ],
+   [
+    "Interpersonal skills",
+    6,
+    2
+   ],
+   [
+    "Barriers to interpersonal relationships and communication",
+    7,
+    2
+   ],
+   [
+    "Strategies to overcome barriers",
+    7,
+    2
+   ],
+   [
+    "9.5 Survival strategies",
+    8,
+    1
+   ],
+   [
+    "Managing time",
+    8,
+    2
+   ],
+   [
+    "Coping with stress",
+    8,
+    2
+   ],
+   [
+    "Resilience",
+    8,
+    2
+   ],
+   [
+    "Work-life balance",
+    9,
+    2
+   ],
+   [
+    "9.6 Applying soft skills to workplace and society",
+    9,
+    1
+   ],
+   [
+    "Presentation skills",
+    9,
+    2
+   ],
+   [
+    "Social etiquette",
+    9,
+    2
+   ],
+   [
+    "Telephone etiquette",
+    10,
+    2
+   ],
+   [
+    "Motivational skills",
+    10,
+    2
+   ],
+   [
+    "Teamwork",
+    10,
+    2
+   ],
+   [
+    "9.7 Use of soft skills in nursing",
+    11,
+    1
+   ],
+   [
+    "9.8 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "9.9 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit IX of B.Sc. Nursing Applied Psychology: concept and types of soft skills, the way of communication, building relationships with clients and society, interpersonal relationships, barriers and strategies, survival strategies (time management, stress, resilience, work-life balance), and soft skills at the workplace, in society and in nursing."
+ },
+ "aps10": {
+  "toc": [
+   [
+    "10.1 Concept of self-empowerment",
+    3,
+    1
+   ],
+   [
+    "10.2 Dimensions of self-empowerment",
+    3,
+    1
+   ],
+   [
+    "10.3 Self-empowerment development",
+    4,
+    1
+   ],
+   [
+    "10.4 Importance of women's empowerment in society",
+    6,
+    1
+   ],
+   [
+    "Why it is important",
+    6,
+    2
+   ],
+   [
+    "Problems faced by women in India",
+    6,
+    2
+   ],
+   [
+    "10.5 Professional etiquette and personal grooming",
+    7,
+    1
+   ],
+   [
+    "10.6 Role of the nurse in empowering others",
+    9,
+    1
+   ],
+   [
+    "10.7 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "10.8 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit X of B.Sc. Nursing Applied Psychology: meaning and dimensions of self-empowerment, how self-empowerment develops, the importance of women's empowerment in society with Indian laws and schemes, professional etiquette and personal grooming, and the role of the nurse in empowering others."
+ },
+ "nfo1": {
+  "toc": [
+   [
+    "1.1 Concept of health",
+    3,
+    1
+   ],
+   [
+    "Definitions of health",
+    3,
+    2
+   ],
+   [
+    "Dimensions of health",
+    4,
+    2
+   ],
+   [
+    "1.2 Maslow's hierarchy of needs",
+    5,
+    1
+   ],
+   [
+    "1.3 Health-illness continuum",
+    6,
+    1
+   ],
+   [
+    "Other models of health and illness",
+    7,
+    2
+   ],
+   [
+    "1.4 Factors influencing health",
+    7,
+    1
+   ],
+   [
+    "1.5 Causes and risk factors for developing illness",
+    9,
+    1
+   ],
+   [
+    "Causes of illness",
+    9,
+    2
+   ],
+   [
+    "Risk factors",
+    9,
+    2
+   ],
+   [
+    "1.6 Illness: types and illness behaviour",
+    10,
+    1
+   ],
+   [
+    "Disease and illness",
+    10,
+    2
+   ],
+   [
+    "Types of illness",
+    10,
+    2
+   ],
+   [
+    "Illness behaviour",
+    11,
+    2
+   ],
+   [
+    "The sick role (Talcott Parsons, 1951)",
+    11,
+    2
+   ],
+   [
+    "Factors that influence illness behaviour",
+    11,
+    2
+   ],
+   [
+    "1.7 Impact of illness on the patient and family",
+    12,
+    1
+   ],
+   [
+    "Impact on the patient",
+    12,
+    2
+   ],
+   [
+    "Impact on the family",
+    12,
+    2
+   ],
+   [
+    "1.8 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "1.9 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "1.10 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit I of B.Sc. Nursing Foundation I: WHO definition and dimensions of health, Maslow's hierarchy of needs, the health-illness continuum, factors influencing health, causes and risk factors of illness, types of illness, illness behaviour and the impact of illness on the patient and family."
+ },
+ "nfo2": {
+  "toc": [
+   [
+    "2.1 Basic concepts and meanings",
+    3,
+    1
+   ],
+   [
+    "Primary health care (PHC) approach",
+    3,
+    2
+   ],
+   [
+    "Sectors in Indian health care",
+    4,
+    2
+   ],
+   [
+    "2.2 Levels of illness prevention",
+    4,
+    1
+   ],
+   [
+    "2.3 Levels of care",
+    5,
+    1
+   ],
+   [
+    "Health care structure in India",
+    6,
+    2
+   ],
+   [
+    "Rural health infrastructure (Indian Public Health Standards, 2022)",
+    6,
+    2
+   ],
+   [
+    "2.4 Types of health care agencies and services",
+    8,
+    1
+   ],
+   [
+    "2.5 Hospitals: types, organisation and functions",
+    9,
+    1
+   ],
+   [
+    "Types of hospitals",
+    9,
+    2
+   ],
+   [
+    "Organisation of a hospital",
+    9,
+    2
+   ],
+   [
+    "Functions of a hospital",
+    10,
+    2
+   ],
+   [
+    "2.6 Health care teams in hospitals",
+    11,
+    1
+   ],
+   [
+    "2.7 National health programmes: an overview",
+    12,
+    1
+   ],
+   [
+    "2.8 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "2.9 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "2.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit II of B.Sc. Nursing Foundation I: basic concepts of health care delivery, levels of prevention, levels of care in India (sub-centre and Ayushman Arogya Mandir, PHC, CHC, district and tertiary hospitals), types of health care agencies, hospitals and their organisation and functions, the health care team and an overview of national health programmes."
+ },
+ "nfo3": {
+  "toc": [
+   [
+    "3.1 History of nursing (world)",
+    3,
+    1
+   ],
+   [
+    "Primitive and ancient period",
+    3,
+    2
+   ],
+   [
+    "Early Christian era (1-500 AD)",
+    4,
+    2
+   ],
+   [
+    "Middle Ages (500-1500 AD)",
+    4,
+    2
+   ],
+   [
+    "The \"dark period\" of nursing (about 1550-1850)",
+    4,
+    2
+   ],
+   [
+    "Reforms before Nightingale",
+    4,
+    2
+   ],
+   [
+    "Modern nursing (after 1860)",
+    4,
+    2
+   ],
+   [
+    "3.2 History of nursing in India",
+    5,
+    1
+   ],
+   [
+    "Ancient and medieval India",
+    5,
+    2
+   ],
+   [
+    "Colonial period",
+    6,
+    2
+   ],
+   [
+    "After independence",
+    6,
+    2
+   ],
+   [
+    "3.3 Contributions of Florence Nightingale",
+    7,
+    1
+   ],
+   [
+    "3.4 Nursing: definitions and concepts",
+    8,
+    1
+   ],
+   [
+    "Definitions of nurse",
+    8,
+    2
+   ],
+   [
+    "Definitions of nursing",
+    8,
+    2
+   ],
+   [
+    "Concepts of nursing (the metaparadigm)",
+    8,
+    2
+   ],
+   [
+    "Philosophy of nursing",
+    9,
+    2
+   ],
+   [
+    "Characteristics and nature of nursing",
+    9,
+    2
+   ],
+   [
+    "Scope of nursing (nursing practice)",
+    9,
+    2
+   ],
+   [
+    "Functions of a nurse",
+    10,
+    2
+   ],
+   [
+    "Qualities of a nurse",
+    10,
+    2
+   ],
+   [
+    "Categories of nursing personnel",
+    11,
+    2
+   ],
+   [
+    "3.5 Nursing as a profession",
+    12,
+    1
+   ],
+   [
+    "3.6 Values",
+    13,
+    1
+   ],
+   [
+    "Professional values in nursing",
+    13,
+    2
+   ],
+   [
+    "Values clarification",
+    13,
+    2
+   ],
+   [
+    "3.7 Code of ethics and professional conduct for nurses",
+    14,
+    1
+   ],
+   [
+    "Ethical principles",
+    14,
+    2
+   ],
+   [
+    "Code of ethics for nurses in India (INC): main areas",
+    14,
+    2
+   ],
+   [
+    "Professional conduct: dos and don'ts",
+    15,
+    2
+   ],
+   [
+    "3.8 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "3.9 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "3.10 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit III of B.Sc. Nursing Foundation I: history of nursing in the world and in India, contributions of Florence Nightingale, definitions, concepts, philosophy, objectives, nature and scope of nursing, functions and qualities of a nurse, categories of nursing personnel, nursing as a profession, values, and the code of ethics and professional conduct for nurses."
+ },
+ "nfo4": {
+  "toc": [
+   [
+    "4.1 Communication: meaning and levels",
+    3,
+    1
+   ],
+   [
+    "Levels of communication",
+    3,
+    2
+   ],
+   [
+    "4.2 Elements and process of communication",
+    4,
+    1
+   ],
+   [
+    "4.3 Types and modes of communication",
+    5,
+    1
+   ],
+   [
+    "Verbal communication",
+    5,
+    2
+   ],
+   [
+    "Non-verbal communication",
+    5,
+    2
+   ],
+   [
+    "Other types of communication",
+    6,
+    2
+   ],
+   [
+    "Modes of communication",
+    6,
+    2
+   ],
+   [
+    "4.4 Factors influencing communication",
+    6,
+    1
+   ],
+   [
+    "4.5 Therapeutic communication techniques",
+    7,
+    1
+   ],
+   [
+    "4.6 Barriers to communication and non-therapeutic techniques",
+    8,
+    1
+   ],
+   [
+    "Barriers to effective communication",
+    8,
+    2
+   ],
+   [
+    "Non-therapeutic communication techniques",
+    8,
+    2
+   ],
+   [
+    "4.7 Professional communication",
+    9,
+    1
+   ],
+   [
+    "4.8 Helping relationship: the nurse-patient relationship",
+    10,
+    1
+   ],
+   [
+    "Purposes of the nurse-patient relationship",
+    10,
+    2
+   ],
+   [
+    "Therapeutic versus social relationship",
+    10,
+    2
+   ],
+   [
+    "Characteristics of a helping relationship",
+    11,
+    2
+   ],
+   [
+    "Phases of the nurse-patient relationship",
+    11,
+    2
+   ],
+   [
+    "4.9 Communicating effectively with patients, families and team members",
+    12,
+    1
+   ],
+   [
+    "With patients",
+    12,
+    2
+   ],
+   [
+    "With families",
+    12,
+    2
+   ],
+   [
+    "With team members",
+    12,
+    2
+   ],
+   [
+    "4.10 Communication with vulnerable groups",
+    13,
+    1
+   ],
+   [
+    "4.11 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "4.12 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "4.13 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit IV of B.Sc. Nursing Foundation I: levels, elements, process, types and modes of communication, factors influencing it, therapeutic and non-therapeutic techniques, barriers, professional communication, the nurse-patient (helping) relationship and its phases, and communicating with patients, families, team members and vulnerable groups."
+ },
+ "nfo5": {
+  "toc": [
+   [
+    "5.1 Introduction: basic terms",
+    3,
+    1
+   ],
+   [
+    "Qualities of a good record",
+    3,
+    2
+   ],
+   [
+    "5.2 Purposes of reports and records",
+    4,
+    1
+   ],
+   [
+    "5.3 Confidentiality",
+    5,
+    1
+   ],
+   [
+    "Why confidentiality matters",
+    5,
+    2
+   ],
+   [
+    "Laws and codes in India (introduction)",
+    5,
+    2
+   ],
+   [
+    "When information may be shared",
+    5,
+    2
+   ],
+   [
+    "5.4 Types of client records and common record-keeping forms",
+    6,
+    1
+   ],
+   [
+    "Ward (unit) records and registers",
+    6,
+    2
+   ],
+   [
+    "5.5 Methods (systems) of documentation",
+    7,
+    1
+   ],
+   [
+    "Other formats you will see",
+    8,
+    2
+   ],
+   [
+    "5.6 Guidelines for documentation",
+    8,
+    1
+   ],
+   [
+    "Legal guidelines: do's and don'ts",
+    9,
+    2
+   ],
+   [
+    "Error-prone abbreviations to avoid",
+    9,
+    2
+   ],
+   [
+    "Retention of records",
+    10,
+    2
+   ],
+   [
+    "5.7 Reporting",
+    10,
+    1
+   ],
+   [
+    "Change-of-shift report (handover)",
+    10,
+    2
+   ],
+   [
+    "Contents of a good handover",
+    11,
+    2
+   ],
+   [
+    "Transfer report",
+    11,
+    2
+   ],
+   [
+    "Incident report",
+    11,
+    2
+   ],
+   [
+    "Other reports",
+    12,
+    2
+   ],
+   [
+    "5.8 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "5.9 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "5.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Purposes of records and reports, confidentiality, types of patient records, documentation systems such as SOAPIE, PIE and focus charting, guidelines and legal do's and don'ts, and change-of-shift, transfer and incident reports."
+ },
+ "nfo6": {
+  "toc": [
+   [
+    "6.1 Guidelines for taking vital signs",
+    3,
+    1
+   ],
+   [
+    "6.2 Body temperature",
+    4,
+    1
+   ],
+   [
+    "Factors affecting body temperature",
+    5,
+    2
+   ],
+   [
+    "Assessment of body temperature: sites",
+    5,
+    2
+   ],
+   [
+    "Procedure: measuring oral temperature (electronic thermometer)",
+    6,
+    2
+   ],
+   [
+    "Temperature alterations",
+    6,
+    2
+   ],
+   [
+    "Fever (pyrexia)",
+    7,
+    2
+   ],
+   [
+    "Stages of fever",
+    7,
+    2
+   ],
+   [
+    "Types of fever",
+    7,
+    2
+   ],
+   [
+    "Nursing management of a patient with fever",
+    8,
+    2
+   ],
+   [
+    "Hot and cold applications",
+    9,
+    2
+   ],
+   [
+    "6.3 Pulse",
+    10,
+    1
+   ],
+   [
+    "Assessment of pulse: sites",
+    11,
+    2
+   ],
+   [
+    "Procedure: radial pulse",
+    11,
+    2
+   ],
+   [
+    "Alterations in pulse",
+    12,
+    2
+   ],
+   [
+    "6.4 Respiration",
+    12,
+    1
+   ],
+   [
+    "Regulation of respiration",
+    12,
+    2
+   ],
+   [
+    "Procedure: counting respirations",
+    13,
+    2
+   ],
+   [
+    "Arterial oxygen saturation (SpO2)",
+    14,
+    2
+   ],
+   [
+    "Alterations in respiration",
+    14,
+    2
+   ],
+   [
+    "6.5 Blood pressure",
+    16,
+    1
+   ],
+   [
+    "Physiology: what decides blood pressure",
+    16,
+    2
+   ],
+   [
+    "Assessment of blood pressure: sites and equipment",
+    17,
+    2
+   ],
+   [
+    "Procedure: measuring blood pressure (brachial, two-step method)",
+    18,
+    2
+   ],
+   [
+    "Common errors in BP assessment",
+    18,
+    2
+   ],
+   [
+    "Alterations in blood pressure",
+    19,
+    2
+   ],
+   [
+    "6.6 Documenting vital signs",
+    20,
+    1
+   ],
+   [
+    "6.7 Application and implications in nursing",
+    20,
+    1
+   ],
+   [
+    "6.8 Short answer questions",
+    21,
+    1
+   ],
+   [
+    "6.9 Long answer questions",
+    21,
+    1
+   ],
+   [
+    "Bibliography",
+    21,
+    1
+   ]
+  ],
+  "intro": "Guidelines for taking vital signs; temperature, pulse, respiration, oxygen saturation and blood pressure with their physiology, regulation, factors, sites, equipment, step-by-step procedures, alterations, fever, hot and cold applications and documentation on the TPR chart."
+ },
+ "nfo7": {
+  "toc": [
+   [
+    "7.1 Introduction and basic terms",
+    3,
+    1
+   ],
+   [
+    "Principles of care of equipment",
+    3,
+    2
+   ],
+   [
+    "7.2 Types: disposable and reusable",
+    4,
+    1
+   ],
+   [
+    "7.3 Linen",
+    4,
+    1
+   ],
+   [
+    "Handling of linen in the ward",
+    5,
+    2
+   ],
+   [
+    "Laundering and care of linen",
+    5,
+    2
+   ],
+   [
+    "7.4 Care of articles by material",
+    6,
+    1
+   ],
+   [
+    "Rubber goods",
+    6,
+    2
+   ],
+   [
+    "Glassware",
+    6,
+    2
+   ],
+   [
+    "Metal articles",
+    7,
+    2
+   ],
+   [
+    "Plastics",
+    7,
+    2
+   ],
+   [
+    "Furniture",
+    7,
+    2
+   ],
+   [
+    "7.5 Indent",
+    8,
+    1
+   ],
+   [
+    "Steps in preparing an indent",
+    8,
+    2
+   ],
+   [
+    "7.6 Maintenance of equipment",
+    9,
+    1
+   ],
+   [
+    "7.7 Inventory",
+    9,
+    1
+   ],
+   [
+    "Stock taking and handing over",
+    10,
+    2
+   ],
+   [
+    "Inventory control methods",
+    10,
+    2
+   ],
+   [
+    "7.8 Role of the nurse",
+    10,
+    1
+   ],
+   [
+    "7.9 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "7.10 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Disposable and reusable hospital articles, care of linen, rubber goods, glassware, metal, plastics and furniture, and an introduction to indent, maintenance and inventory of ward equipment."
+ },
+ "nfo8": {
+  "toc": [
+   [
+    "8.1 Introduction: nature of infection",
+    3,
+    1
+   ],
+   [
+    "8.2 Chain of infection",
+    4,
+    1
+   ],
+   [
+    "8.3 Types of infection",
+    4,
+    1
+   ],
+   [
+    "8.4 Stages of infection",
+    5,
+    1
+   ],
+   [
+    "8.5 Factors increasing susceptibility to infection",
+    6,
+    1
+   ],
+   [
+    "8.6 Body defences against infection",
+    6,
+    1
+   ],
+   [
+    "Inflammatory response",
+    6,
+    2
+   ],
+   [
+    "Immune response",
+    7,
+    2
+   ],
+   [
+    "8.7 Health care associated infection (nosocomial infection)",
+    8,
+    1
+   ],
+   [
+    "Sources and prevention programme",
+    8,
+    2
+   ],
+   [
+    "8.8 Introductory concept of asepsis",
+    9,
+    1
+   ],
+   [
+    "Principles of surgical asepsis",
+    9,
+    2
+   ],
+   [
+    "Disinfection and sterilisation",
+    9,
+    2
+   ],
+   [
+    "8.9 Precautions: hand hygiene",
+    10,
+    1
+   ],
+   [
+    "8.10 Personal protective equipment (PPE)",
+    12,
+    1
+   ],
+   [
+    "8.11 Standard and transmission-based precautions",
+    12,
+    1
+   ],
+   [
+    "Transmission-based precautions",
+    13,
+    2
+   ],
+   [
+    "Needle-stick and splash injury: first aid and reporting",
+    13,
+    2
+   ],
+   [
+    "8.12 Biomedical waste management",
+    14,
+    1
+   ],
+   [
+    "Types of hospital waste",
+    14,
+    2
+   ],
+   [
+    "Segregation and colour coding (Schedule I)",
+    14,
+    2
+   ],
+   [
+    "Other requirements of the rules",
+    15,
+    2
+   ],
+   [
+    "Hazards of improper waste management",
+    15,
+    2
+   ],
+   [
+    "8.13 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "8.14 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "8.15 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Nature, chain, types and stages of infection, body defences, health care associated infections, medical and surgical asepsis, hand hygiene, PPE, standard and transmission-based precautions, and biomedical waste management under the BMW Rules 2016 as amended."
+ },
+ "nfo9": {
+  "toc": [
+   [
+    "9.1 Comfort",
+    3,
+    1
+   ],
+   [
+    "Factors influencing comfort",
+    3,
+    2
+   ],
+   [
+    "9.2 Hospital beds and bed making",
+    4,
+    1
+   ],
+   [
+    "Types of beds",
+    4,
+    2
+   ],
+   [
+    "Newer (latest) beds and mattresses",
+    5,
+    2
+   ],
+   [
+    "Principles of bed making",
+    5,
+    2
+   ],
+   [
+    "Procedure: making an occupied bed",
+    6,
+    2
+   ],
+   [
+    "9.3 Therapeutic positions",
+    7,
+    1
+   ],
+   [
+    "9.4 Comfort devices",
+    8,
+    1
+   ],
+   [
+    "9.5 Rest and sleep",
+    9,
+    1
+   ],
+   [
+    "9.6 Physiology of sleep",
+    9,
+    1
+   ],
+   [
+    "Stages of sleep",
+    9,
+    2
+   ],
+   [
+    "9.7 Factors affecting sleep",
+    10,
+    1
+   ],
+   [
+    "9.8 Promoting rest and sleep",
+    10,
+    1
+   ],
+   [
+    "9.9 Sleep disorders",
+    11,
+    1
+   ],
+   [
+    "9.10 Pain: definition and physiology",
+    12,
+    1
+   ],
+   [
+    "9.11 Common causes of pain",
+    13,
+    1
+   ],
+   [
+    "9.12 Types of pain",
+    13,
+    1
+   ],
+   [
+    "9.13 Pain assessment",
+    14,
+    1
+   ],
+   [
+    "Pain scales",
+    14,
+    2
+   ],
+   [
+    "Narcotic (opioid) assessment scales: sedation and withdrawal",
+    15,
+    2
+   ],
+   [
+    "9.14 Pharmacological pain relief",
+    16,
+    1
+   ],
+   [
+    "Use of narcotics (opioids): safety and law",
+    16,
+    2
+   ],
+   [
+    "Patient-controlled analgesia (PCA)",
+    17,
+    2
+   ],
+   [
+    "TENS (transcutaneous electrical nerve stimulation)",
+    17,
+    2
+   ],
+   [
+    "9.15 Non-pharmacological pain relief",
+    18,
+    1
+   ],
+   [
+    "9.16 Invasive techniques of pain management",
+    18,
+    1
+   ],
+   [
+    "9.17 Newer measures in pain management",
+    19,
+    1
+   ],
+   [
+    "9.18 Complementary and alternative healing modalities (CAM)",
+    19,
+    1
+   ],
+   [
+    "9.19 Application and implications in nursing",
+    19,
+    1
+   ],
+   [
+    "9.20 Short answer questions",
+    20,
+    1
+   ],
+   [
+    "9.21 Long answer questions",
+    20,
+    1
+   ],
+   [
+    "Bibliography",
+    20,
+    1
+   ]
+  ],
+  "intro": "Comfort and its factors, types of hospital beds and bed making, therapeutic positions, comfort devices, sleep and its disorders, and pain: physiology, types, assessment scales and drug and non-drug relief."
+ },
+ "nfo10": {
+  "toc": [
+   [
+    "10.1 Patient safety and the health care environment",
+    3,
+    1
+   ],
+   [
+    "10.2 Physical environment",
+    4,
+    1
+   ],
+   [
+    "Temperature",
+    4,
+    2
+   ],
+   [
+    "Humidity",
+    4,
+    2
+   ],
+   [
+    "Noise",
+    4,
+    2
+   ],
+   [
+    "Ventilation",
+    4,
+    2
+   ],
+   [
+    "Light",
+    5,
+    2
+   ],
+   [
+    "Odour",
+    5,
+    2
+   ],
+   [
+    "Pest control",
+    5,
+    2
+   ],
+   [
+    "10.3 Reduction of physical hazards: fire and accidents",
+    5,
+    1
+   ],
+   [
+    "Fire",
+    5,
+    2
+   ],
+   [
+    "Accidents",
+    7,
+    2
+   ],
+   [
+    "10.4 Fall risk assessment",
+    7,
+    1
+   ],
+   [
+    "Morse Fall Scale",
+    7,
+    2
+   ],
+   [
+    "10.5 Role of the nurse in providing a safe and clean environment",
+    9,
+    1
+   ],
+   [
+    "10.6 Safety devices: restraints",
+    10,
+    1
+   ],
+   [
+    "Purposes and indications",
+    11,
+    2
+   ],
+   [
+    "Legal implications and consent",
+    11,
+    2
+   ],
+   [
+    "Application of restraints: skill and practice guidelines",
+    11,
+    2
+   ],
+   [
+    "10.7 Other safety devices",
+    12,
+    1
+   ],
+   [
+    "10.8 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "10.9 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "10.10 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Patient safety and the physical environment, reducing fire and accident hazards, fall risk assessment, the nurse's role in a safe and clean environment, restraints and other safety devices."
+ },
+ "nfo11": {
+  "toc": [
+   [
+    "11.1 Introduction",
+    3,
+    1
+   ],
+   [
+    "How patients feel on admission",
+    3,
+    2
+   ],
+   [
+    "11.2 Admission to the hospital unit and preparation of the unit",
+    4,
+    1
+   ],
+   [
+    "Admission bed",
+    4,
+    2
+   ],
+   [
+    "11.3 Admission procedure",
+    5,
+    1
+   ],
+   [
+    "11.4 Medico-legal issues in admission",
+    6,
+    1
+   ],
+   [
+    "11.5 Roles and responsibilities of the nurse in admission",
+    7,
+    1
+   ],
+   [
+    "11.6 Discharge from the hospital: types",
+    7,
+    1
+   ],
+   [
+    "11.7 Discharge planning",
+    8,
+    1
+   ],
+   [
+    "11.8 Discharge procedure",
+    9,
+    1
+   ],
+   [
+    "Procedure for LAMA (DAMA)",
+    10,
+    2
+   ],
+   [
+    "Referral and transfer",
+    10,
+    2
+   ],
+   [
+    "Procedure when a patient absconds",
+    10,
+    2
+   ],
+   [
+    "11.9 Medico-legal issues in discharge",
+    11,
+    1
+   ],
+   [
+    "11.10 Roles and responsibilities of the nurse in discharge",
+    11,
+    1
+   ],
+   [
+    "11.11 Care of the unit after discharge",
+    11,
+    1
+   ],
+   [
+    "11.12 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "11.13 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    13,
+    1
+   ]
+  ],
+  "intro": "Preparing the patient unit and admission bed, the admission procedure, types of discharge (planned, LAMA, abscond, referral, transfer), discharge planning and procedure, medico-legal issues and care of the unit after discharge."
+ },
+ "nfo12": {
+  "toc": [
+   [
+    "12.1 Elements of normal movement",
+    3,
+    1
+   ],
+   [
+    "1. Alignment and posture",
+    3,
+    2
+   ],
+   [
+    "2. Joint mobility",
+    3,
+    2
+   ],
+   [
+    "3. Balance",
+    4,
+    2
+   ],
+   [
+    "4. Coordinated movement",
+    4,
+    2
+   ],
+   [
+    "12.2 Principles of body mechanics",
+    4,
+    1
+   ],
+   [
+    "12.3 Factors affecting body alignment and activity",
+    5,
+    1
+   ],
+   [
+    "12.4 Exercise: types and benefits",
+    6,
+    1
+   ],
+   [
+    "12.5 Effects of immobility",
+    6,
+    1
+   ],
+   [
+    "12.6 Maintenance of normal body alignment and activity",
+    8,
+    1
+   ],
+   [
+    "12.7 Alterations in body alignment and mobility",
+    8,
+    1
+   ],
+   [
+    "12.8 Nursing interventions for impaired alignment and mobility",
+    9,
+    1
+   ],
+   [
+    "Assessment",
+    9,
+    2
+   ],
+   [
+    "Devices used to support alignment",
+    9,
+    2
+   ],
+   [
+    "Range of motion exercises",
+    9,
+    2
+   ],
+   [
+    "Muscle strengthening exercises",
+    10,
+    2
+   ],
+   [
+    "Maintaining body alignment: positions",
+    11,
+    2
+   ],
+   [
+    "Moving the patient in bed",
+    12,
+    2
+   ],
+   [
+    "Lifting",
+    12,
+    2
+   ],
+   [
+    "Transferring",
+    12,
+    2
+   ],
+   [
+    "Walking",
+    13,
+    2
+   ],
+   [
+    "12.9 Assisting clients with ambulation: mobility aids",
+    13,
+    1
+   ],
+   [
+    "12.10 Care of the immobile patient: nursing process approach",
+    14,
+    1
+   ],
+   [
+    "12.11 Care of patients with casts and splints",
+    15,
+    1
+   ],
+   [
+    "Nursing care of a patient in a cast",
+    15,
+    2
+   ],
+   [
+    "Care of a patient with a splint",
+    16,
+    2
+   ],
+   [
+    "12.12 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "12.13 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "12.14 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Normal movement, body mechanics, exercise, the effects of immobility and the nursing care of patients with restricted mobility: ROM exercises, positioning, moving, lifting, transferring, ambulation aids, the nursing process and care of casts and splints."
+ },
+ "nfo13": {
+  "toc": [
+   [
+    "13.1 Importance of patient teaching",
+    3,
+    1
+   ],
+   [
+    "13.2 Purposes of patient teaching",
+    3,
+    1
+   ],
+   [
+    "13.3 Basics of teaching and learning",
+    4,
+    1
+   ],
+   [
+    "Domains of learning",
+    4,
+    2
+   ],
+   [
+    "Principles of teaching and learning",
+    4,
+    2
+   ],
+   [
+    "13.4 Process of patient teaching",
+    5,
+    1
+   ],
+   [
+    "Step 1: Assessment",
+    6,
+    2
+   ],
+   [
+    "Step 2: Nursing diagnosis",
+    6,
+    2
+   ],
+   [
+    "Step 3: Planning",
+    6,
+    2
+   ],
+   [
+    "Step 4: Implementation (teaching)",
+    6,
+    2
+   ],
+   [
+    "Step 5: Evaluation",
+    7,
+    2
+   ],
+   [
+    "Documentation",
+    7,
+    2
+   ],
+   [
+    "13.5 Integrating the nursing process in patient teaching",
+    7,
+    1
+   ],
+   [
+    "A simple teaching plan",
+    8,
+    2
+   ],
+   [
+    "Discharge teaching: the METHOD guide",
+    8,
+    2
+   ],
+   [
+    "Teaching special groups",
+    8,
+    2
+   ],
+   [
+    "13.6 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "13.7 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "13.8 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "Patient teaching: its importance and purposes, the domains and principles of learning, the process of patient teaching, and how the nursing process is used to plan, give and evaluate teaching."
+ },
+ "nfo14": {
+  "toc": [
+   [
+    "14.1 First aid: definition, principles, scope and rules",
+    3,
+    1
+   ],
+   [
+    "Aims of first aid: the three Ps",
+    3,
+    2
+   ],
+   [
+    "The primary survey",
+    5,
+    2
+   ],
+   [
+    "14.2 Wounds, haemorrhage and shock",
+    5,
+    1
+   ],
+   [
+    "Wounds",
+    5,
+    2
+   ],
+   [
+    "Haemorrhage (bleeding)",
+    6,
+    2
+   ],
+   [
+    "Shock",
+    7,
+    2
+   ],
+   [
+    "Bandages and slings",
+    7,
+    2
+   ],
+   [
+    "14.3 Musculoskeletal injuries: fractures, dislocations and muscle injuries",
+    7,
+    1
+   ],
+   [
+    "Fractures",
+    7,
+    2
+   ],
+   [
+    "14.4 Transportation of injured persons",
+    9,
+    1
+   ],
+   [
+    "14.5 Respiratory emergencies and basic CPR",
+    10,
+    1
+   ],
+   [
+    "Cardiac arrest and cardiopulmonary resuscitation (CPR)",
+    11,
+    2
+   ],
+   [
+    "14.6 Unconsciousness",
+    13,
+    1
+   ],
+   [
+    "14.7 Foreign bodies",
+    15,
+    1
+   ],
+   [
+    "14.8 Burns and scalds",
+    15,
+    1
+   ],
+   [
+    "First aid for burns and scalds",
+    16,
+    2
+   ],
+   [
+    "14.9 Poisoning, bites and stings",
+    17,
+    1
+   ],
+   [
+    "General first aid for poisoning",
+    17,
+    2
+   ],
+   [
+    "Snake bite",
+    18,
+    2
+   ],
+   [
+    "Animal bites (dog, cat, monkey) and rabies",
+    18,
+    2
+   ],
+   [
+    "14.10 Frostbite and effects of heat",
+    19,
+    1
+   ],
+   [
+    "Effects of cold",
+    19,
+    2
+   ],
+   [
+    "Effects of heat",
+    19,
+    2
+   ],
+   [
+    "14.11 Community emergencies",
+    20,
+    1
+   ],
+   [
+    "First aid in specific community emergencies",
+    20,
+    2
+   ],
+   [
+    "Triage",
+    21,
+    2
+   ],
+   [
+    "14.12 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "14.13 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "First aid principles, rules and scope, and the first aid management of wounds, bleeding and shock, fractures, transport of the injured, respiratory emergencies and basic CPR (AHA 2025), unconsciousness, foreign bodies, burns, poisoning, bites and stings, heat and cold injuries, and community emergencies."
  }
 }
