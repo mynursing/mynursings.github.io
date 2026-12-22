@@ -11,7 +11,7 @@ This adds login, plans and locked content. It went live on `main` on 15 December
 | First 5 pages of every PDF (`preview/` folder) | Complete PDF notes |
 | Web notes, study plan, notes pages | |
 
-**Free subjects:** subjects listed in `FREE_SUBJECTS` in `paid-config.js` (now Communicative English `eng`, Applied Anatomy `aan`, Applied Physiology `aph`, Applied Sociology `aso`, Applied Psychology `aps` and Nursing Foundation I `nfo`) are open to everyone with no login. Their complete PDFs sit in the public `preview/` folder, they are not in the Firebase `SUBJECTS` list, nothing is uploaded to Firebase for them, and they are left out of the plan choices. A free subject with no MCQs hides its practice and test buttons.
+**Free subjects:** subjects listed in `FREE_SUBJECTS` in `paid-config.js` (now Communicative English `eng`, Applied Anatomy `aan`, Applied Physiology `aph`, Applied Sociology `aso`, Applied Psychology `aps`, Nursing Foundation I `nfo`, Applied Biochemistry `abi`, Applied Nutrition and Dietetics `anu`, Nursing Foundation II `nfb` and Health/Nursing Informatics `hni`) are open to everyone with no login. Their complete PDFs sit in the public `preview/` folder, they are not in the Firebase `SUBJECTS` list, nothing is uploaded to Firebase for them, and they are left out of the plan choices. A free subject with no MCQs hides its practice and test buttons.
 
 Plans: **Subject notes pass ₹99/year** (complete PDF notes of one subject), **Subject MCQ pass ₹799/year** (all MCQs and tests of one subject) or **All-access ₹4,999/year** (all notes, every MCQ and all tests). One-time payment, no auto-renewal. Subject passes bought before December 2026 also include that subject's MCQs until they expire.
 
