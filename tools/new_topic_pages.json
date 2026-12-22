@@ -19938,5 +19938,4540 @@
    ]
   ],
   "intro": "The infectious process and assessment, tuberculosis under NTEP, diarrhoeal diseases, hepatitis A to E, typhoid, viral rash illnesses, influenza, meningitis, gas gangrene, leprosy, dengue, malaria, chikungunya, plague, filariasis, swine flu, diphtheria, pertussis, tetanus, polio and COVID-19, with notification, isolation, quarantine and immunisation."
+ },
+ "phb1": {
+  "toc": [
+   [
+    "1.1 Antihistamines in ENT and eye disorders",
+    4,
+    1
+   ],
+   [
+    "1.2 Topical applications for the eye",
+    5,
+    1
+   ],
+   [
+    "Chloramphenicol eye drops and ointment: drug profile",
+    5,
+    2
+   ],
+   [
+    "Gentamicin eye (and ear) drops: drug profile",
+    6,
+    2
+   ],
+   [
+    "Other groups of eye drugs",
+    6,
+    2
+   ],
+   [
+    "Drugs for glaucoma",
+    7,
+    2
+   ],
+   [
+    "1.3 Topical applications for the ear",
+    9,
+    1
+   ],
+   [
+    "Soda glycerin ear drops: drug profile",
+    9,
+    2
+   ],
+   [
+    "Boric spirit ear drops: drug profile",
+    9,
+    2
+   ],
+   [
+    "1.4 Topical applications for the nose",
+    11,
+    1
+   ],
+   [
+    "1.5 Topical applications for the buccal cavity: chlorhexidine mouthwash",
+    12,
+    1
+   ],
+   [
+    "1.6 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "1.7 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "1.8 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Antihistamines and the topical drugs used for the eye (chloramphenicol and gentamicin eye drops, antiglaucoma drugs, mydriatics), ear (soda glycerin and boric spirit ear drops), nose and mouth (chlorhexidine mouthwash), with doses, adverse effects, instillation technique and the role of the nurse."
+ },
+ "phb2": {
+  "toc": [
+   [
+    "2.1 Renin-angiotensin system and the drugs acting on it",
+    3,
+    1
+   ],
+   [
+    "ACE inhibitors (enalapril as the example): drug profile",
+    4,
+    2
+   ],
+   [
+    "Angiotensin receptor blockers (losartan, telmisartan): drug profile",
+    4,
+    2
+   ],
+   [
+    "2.2 Diuretics",
+    5,
+    1
+   ],
+   [
+    "Loop diuretics (furosemide): drug profile",
+    6,
+    2
+   ],
+   [
+    "Thiazide diuretics (hydrochlorothiazide, chlorthalidone): drug profile",
+    7,
+    2
+   ],
+   [
+    "Potassium-sparing, osmotic and carbonic anhydrase inhibitor diuretics",
+    7,
+    2
+   ],
+   [
+    "2.3 Antidiuretics",
+    9,
+    1
+   ],
+   [
+    "2.4 Drugs toxic to the kidney (nephrotoxic drugs)",
+    11,
+    1
+   ],
+   [
+    "2.5 Urinary antiseptics",
+    12,
+    1
+   ],
+   [
+    "Nitrofurantoin: drug profile",
+    12,
+    2
+   ],
+   [
+    "2.6 Treatment of urinary tract infection: acidifiers and alkalinisers",
+    13,
+    1
+   ],
+   [
+    "Urinary acidifiers and alkalinisers",
+    13,
+    2
+   ],
+   [
+    "2.7 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "2.8 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "2.9 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Drugs acting on the renin-angiotensin system, diuretics and antidiuretics, drugs that are toxic to the kidney, urinary antiseptics and the treatment of urinary tract infection with acidifiers and alkalinisers, with doses, adverse effects and the role of the nurse."
+ },
+ "phb3": {
+  "toc": [
+   [
+    "3.1 Basis of drug action on the nervous system",
+    3,
+    1
+   ],
+   [
+    "3.2 Analgesics: NSAIDs and antipyretics",
+    3,
+    1
+   ],
+   [
+    "Aspirin (acetylsalicylic acid): drug profile",
+    4,
+    2
+   ],
+   [
+    "Paracetamol (antipyretic and analgesic): drug profile",
+    5,
+    2
+   ],
+   [
+    "3.3 Opioids and other central analgesics",
+    6,
+    1
+   ],
+   [
+    "Morphine: drug profile",
+    6,
+    2
+   ],
+   [
+    "3.4 General anaesthesia",
+    8,
+    1
+   ],
+   [
+    "Preanaesthetic medication",
+    9,
+    2
+   ],
+   [
+    "3.5 Local anaesthetics",
+    11,
+    1
+   ],
+   [
+    "Lignocaine (lidocaine): drug profile",
+    11,
+    2
+   ],
+   [
+    "3.6 Medical gases: oxygen, nitrous oxide, carbon dioxide and others",
+    12,
+    1
+   ],
+   [
+    "Oxygen therapy: drug profile",
+    13,
+    2
+   ],
+   [
+    "3.7 Hypnotics and sedatives",
+    14,
+    1
+   ],
+   [
+    "Benzodiazepines (diazepam as the example): drug profile",
+    15,
+    2
+   ],
+   [
+    "3.8 Skeletal muscle relaxants",
+    16,
+    1
+   ],
+   [
+    "3.9 Antipsychotics",
+    17,
+    1
+   ],
+   [
+    "3.10 Mood stabilisers",
+    19,
+    1
+   ],
+   [
+    "Lithium carbonate: drug profile",
+    19,
+    2
+   ],
+   [
+    "3.11 Antidepressants",
+    20,
+    1
+   ],
+   [
+    "3.12 Antianxiety drugs (anxiolytics)",
+    22,
+    1
+   ],
+   [
+    "3.13 Anticonvulsants (antiepileptic drugs)",
+    22,
+    1
+   ],
+   [
+    "Phenytoin sodium: drug profile",
+    23,
+    2
+   ],
+   [
+    "3.14 Drugs for neurodegenerative disorders and miscellaneous drugs",
+    24,
+    1
+   ],
+   [
+    "Parkinson's disease",
+    24,
+    2
+   ],
+   [
+    "Alzheimer's disease and other dementias",
+    25,
+    2
+   ],
+   [
+    "3.15 Stimulants, ethyl alcohol and treatment of methyl alcohol poisoning",
+    26,
+    1
+   ],
+   [
+    "CNS stimulants",
+    26,
+    2
+   ],
+   [
+    "Ethyl alcohol (ethanol)",
+    26,
+    2
+   ],
+   [
+    "Methyl alcohol (methanol) poisoning",
+    27,
+    2
+   ],
+   [
+    "3.16 Application and implications in nursing",
+    28,
+    1
+   ],
+   [
+    "3.17 Short answer questions",
+    29,
+    1
+   ],
+   [
+    "3.18 Long answer questions",
+    29,
+    1
+   ],
+   [
+    "Bibliography",
+    29,
+    1
+   ]
+  ],
+  "intro": "NSAIDs, antipyretics and opioids, general and local anaesthetics with premedication, medical gases, hypnotics, muscle relaxants, antipsychotics, mood stabilisers, antidepressants, antianxiety drugs, anticonvulsants, drugs for Parkinson's and Alzheimer's disease, stimulants, alcohol and methanol poisoning, with the role of the nurse."
+ },
+ "phb4": {
+  "toc": [
+   [
+    "4.1 Female sex hormones and their control",
+    3,
+    1
+   ],
+   [
+    "4.2 Oestrogens and antioestrogens",
+    4,
+    1
+   ],
+   [
+    "4.3 Progestins (progestogens) and antiprogestins",
+    5,
+    1
+   ],
+   [
+    "4.4 Oral and other hormonal contraceptives",
+    6,
+    1
+   ],
+   [
+    "Combined oral contraceptive pill: drug profile",
+    6,
+    2
+   ],
+   [
+    "4.5 Hormone replacement therapy (HRT)",
+    9,
+    1
+   ],
+   [
+    "4.6 Vaginal contraceptives",
+    10,
+    1
+   ],
+   [
+    "4.7 Drugs for infertility",
+    11,
+    1
+   ],
+   [
+    "4.8 Drugs for medical termination of pregnancy",
+    13,
+    1
+   ],
+   [
+    "4.9 Uterine stimulants and relaxants",
+    14,
+    1
+   ],
+   [
+    "4.10 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "4.11 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "4.12 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Oestrogens and progestins, oral contraceptives and hormone replacement therapy, vaginal contraceptives, drugs for infertility, drugs for medical termination of pregnancy, and uterine stimulants and relaxants, with doses, adverse effects and the role of the nurse."
+ },
+ "phb5": {
+  "toc": [
+   [
+    "5.1 Drug use in pregnancy: general principles",
+    3,
+    1
+   ],
+   [
+    "5.2 Tetanus prophylaxis",
+    3,
+    1
+   ],
+   [
+    "5.3 Iron, folic acid, calcium and vitamin K1 supplementation",
+    4,
+    1
+   ],
+   [
+    "Iron and folic acid",
+    5,
+    2
+   ],
+   [
+    "Calcium",
+    6,
+    2
+   ],
+   [
+    "Vitamin K1 (phytomenadione)",
+    6,
+    2
+   ],
+   [
+    "5.4 Oxytocin",
+    6,
+    1
+   ],
+   [
+    "5.5 Misoprostol",
+    8,
+    1
+   ],
+   [
+    "5.6 Ergometrine and methylergometrine",
+    9,
+    1
+   ],
+   [
+    "5.7 15-methyl prostaglandin F2-alpha (carboprost)",
+    10,
+    1
+   ],
+   [
+    "Drugs in the management of postpartum haemorrhage",
+    10,
+    2
+   ],
+   [
+    "5.8 Magnesium sulphate",
+    11,
+    1
+   ],
+   [
+    "5.9 Calcium gluconate",
+    12,
+    1
+   ],
+   [
+    "5.10 Other important drugs around labour",
+    13,
+    1
+   ],
+   [
+    "5.11 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "5.12 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "5.13 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Important drugs for women before, during and after labour: Td vaccine, iron, folic acid, calcium and vitamin K1, oxytocin, misoprostol, ergometrine, carboprost (15-methyl PGF2-alpha), magnesium sulphate and calcium gluconate, with doses, cautions and the role of the nurse."
+ },
+ "phb6": {
+  "toc": [
+   [
+    "6.1 Drugs used for deaddiction",
+    3,
+    1
+   ],
+   [
+    "Alcohol dependence",
+    3,
+    2
+   ],
+   [
+    "Opioid dependence",
+    4,
+    2
+   ],
+   [
+    "Tobacco (nicotine) dependence",
+    4,
+    2
+   ],
+   [
+    "6.2 Drugs used in CPR and emergencies",
+    5,
+    1
+   ],
+   [
+    "Adrenaline (epinephrine)",
+    5,
+    2
+   ],
+   [
+    "Chlorpheniramine, hydrocortisone and dexamethasone",
+    6,
+    2
+   ],
+   [
+    "Other drugs of the emergency trolley",
+    7,
+    2
+   ],
+   [
+    "6.3 IV fluids and electrolyte replacement",
+    8,
+    1
+   ],
+   [
+    "Electrolyte replacement",
+    9,
+    2
+   ],
+   [
+    "6.4 Common poisons and drugs used in poisoning",
+    10,
+    1
+   ],
+   [
+    "Activated charcoal",
+    10,
+    2
+   ],
+   [
+    "Ipecac (syrup of ipecacuanha)",
+    11,
+    2
+   ],
+   [
+    "Common antidotes",
+    11,
+    2
+   ],
+   [
+    "Anti-snake venom (ASV)",
+    12,
+    2
+   ],
+   [
+    "6.5 Vitamins and minerals supplementation",
+    14,
+    1
+   ],
+   [
+    "6.6 Vaccines and sera: the Universal Immunization Programme",
+    15,
+    1
+   ],
+   [
+    "Sera and immunoglobulins (passive immunisation)",
+    16,
+    2
+   ],
+   [
+    "6.7 Anticancer drugs: chemotherapeutic drugs commonly used",
+    17,
+    1
+   ],
+   [
+    "Common adverse effects of cytotoxic drugs",
+    18,
+    2
+   ],
+   [
+    "6.8 Immunosuppressants and immunostimulants",
+    19,
+    1
+   ],
+   [
+    "6.9 Application and implications in nursing",
+    20,
+    1
+   ],
+   [
+    "6.10 Short answer questions",
+    21,
+    1
+   ],
+   [
+    "6.11 Long answer questions",
+    21,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "Drugs for deaddiction, CPR and emergencies (adrenaline, chlorpheniramine, hydrocortisone, dexamethasone), IV fluids and electrolytes, poisoning and antidotes with activated charcoal and anti-snake venom, vitamins and minerals, vaccines and sera of the national schedule, anticancer drugs and immune modulators, with the role of the nurse."
+ },
+ "phb7": {
+  "toc": [
+   [
+    "7.1 Introduction to alternative systems of medicine",
+    3,
+    1
+   ],
+   [
+    "7.2 Ayurveda",
+    4,
+    1
+   ],
+   [
+    "Methods of treatment",
+    5,
+    2
+   ],
+   [
+    "7.3 Unani medicine",
+    5,
+    1
+   ],
+   [
+    "7.4 Siddha medicine",
+    6,
+    1
+   ],
+   [
+    "7.5 Homoeopathy",
+    6,
+    1
+   ],
+   [
+    "7.6 Yoga, Naturopathy and Sowa-Rigpa",
+    7,
+    1
+   ],
+   [
+    "7.7 Drugs used for common ailments",
+    7,
+    1
+   ],
+   [
+    "7.8 Regulation, quality and safety of AYUSH drugs",
+    8,
+    1
+   ],
+   [
+    "Adverse effects and herb-drug interactions",
+    8,
+    2
+   ],
+   [
+    "7.9 Application and implications in nursing",
+    9,
+    1
+   ],
+   [
+    "7.10 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "7.11 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    10,
+    1
+   ]
+  ],
+  "intro": "An introduction to the AYUSH systems (Ayurveda, Yoga and Naturopathy, Unani, Siddha, Sowa-Rigpa and Homoeopathy), the common herbal and other remedies used for everyday ailments, their regulation and safety, herb-drug interactions and the role of the nurse."
+ },
+ "phb8": {
+  "toc": [
+   [
+    "8.1 Prescriptive role of nurse practitioners: introduction",
+    3,
+    1
+   ],
+   [
+    "Types of prescribing",
+    3,
+    2
+   ],
+   [
+    "Nurse prescribing in other countries",
+    4,
+    2
+   ],
+   [
+    "Expanded and prescriptive roles of nurses in India",
+    4,
+    2
+   ],
+   [
+    "8.2 Legal and ethical issues related to prescribing",
+    5,
+    1
+   ],
+   [
+    "Legal points for nurses in everyday practice",
+    6,
+    2
+   ],
+   [
+    "Ethical issues in prescribing",
+    6,
+    2
+   ],
+   [
+    "8.3 Principles of prescribing",
+    7,
+    1
+   ],
+   [
+    "Tools for rational prescribing",
+    8,
+    2
+   ],
+   [
+    "Pharmacological basis of good prescribing",
+    8,
+    2
+   ],
+   [
+    "8.4 Steps of prescribing",
+    9,
+    1
+   ],
+   [
+    "Taking a medication history before prescribing",
+    9,
+    2
+   ],
+   [
+    "Choosing a P-drug",
+    10,
+    2
+   ],
+   [
+    "Writing a prescription",
+    10,
+    2
+   ],
+   [
+    "8.5 Prescribing in special groups and dose calculation",
+    12,
+    1
+   ],
+   [
+    "Calculating doses for children",
+    12,
+    2
+   ],
+   [
+    "Older adults, polypharmacy and deprescribing",
+    13,
+    2
+   ],
+   [
+    "Drug-food interactions and timing",
+    13,
+    2
+   ],
+   [
+    "8.6 Prescribing for common conditions under standard treatment protocols",
+    14,
+    1
+   ],
+   [
+    "8.7 Medication safety and pharmacovigilance",
+    15,
+    1
+   ],
+   [
+    "Pharmacovigilance",
+    16,
+    2
+   ],
+   [
+    "8.8 Prescribing competencies",
+    17,
+    1
+   ],
+   [
+    "Communication and patient education",
+    18,
+    2
+   ],
+   [
+    "Prescribing chronic disease medicines under protocols (example)",
+    18,
+    2
+   ],
+   [
+    "8.9 Application and implications in nursing",
+    18,
+    1
+   ],
+   [
+    "8.10 Short answer questions",
+    19,
+    1
+   ],
+   [
+    "8.11 Long answer questions",
+    19,
+    1
+   ],
+   [
+    "Bibliography",
+    19,
+    1
+   ]
+  ],
+  "intro": "The Fundamentals of Prescribing module: the prescriptive role of nurse practitioners, Indian laws and ethics on prescribing, principles of rational prescribing, the WHO six steps and how to write a prescription, prescribing in special groups, medication safety and the prescribing competencies a nurse needs."
+ },
+ "pgn1": {
+  "toc": [
+   [
+    "1.1 Kidneys and urinary tract",
+    3,
+    1
+   ],
+   [
+    "Glomerulonephritis",
+    3,
+    2
+   ],
+   [
+    "Pyelonephritis",
+    4,
+    2
+   ],
+   [
+    "Renal calculi (urolithiasis)",
+    4,
+    2
+   ],
+   [
+    "Cystitis",
+    5,
+    2
+   ],
+   [
+    "Renal cell carcinoma",
+    5,
+    2
+   ],
+   [
+    "Renal failure: acute kidney injury and chronic kidney disease",
+    6,
+    2
+   ],
+   [
+    "1.2 Male genital system",
+    7,
+    1
+   ],
+   [
+    "Cryptorchidism",
+    7,
+    2
+   ],
+   [
+    "Testicular atrophy",
+    7,
+    2
+   ],
+   [
+    "Benign prostatic hyperplasia",
+    7,
+    2
+   ],
+   [
+    "Carcinoma of the prostate",
+    8,
+    2
+   ],
+   [
+    "Carcinoma of the penis",
+    8,
+    2
+   ],
+   [
+    "1.3 Female genital system",
+    9,
+    1
+   ],
+   [
+    "Carcinoma of the cervix",
+    9,
+    2
+   ],
+   [
+    "Carcinoma of the endometrium",
+    10,
+    2
+   ],
+   [
+    "Uterine fibroids (leiomyoma)",
+    10,
+    2
+   ],
+   [
+    "Vesicular (hydatidiform) mole and choriocarcinoma",
+    10,
+    2
+   ],
+   [
+    "Ovarian cysts and tumours",
+    11,
+    2
+   ],
+   [
+    "1.4 Breast",
+    11,
+    1
+   ],
+   [
+    "Carcinoma of the breast",
+    12,
+    2
+   ],
+   [
+    "1.5 Central nervous system",
+    12,
+    1
+   ],
+   [
+    "Meningitis",
+    12,
+    2
+   ],
+   [
+    "Encephalitis",
+    13,
+    2
+   ],
+   [
+    "Stroke (cerebrovascular accident)",
+    13,
+    2
+   ],
+   [
+    "Tumours of the central nervous system",
+    14,
+    2
+   ],
+   [
+    "1.6 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "1.7 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "1.8 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Pathological changes in common diseases of the kidneys and urinary tract, male and female genital systems, breast and central nervous system, with their nursing implications."
+ },
+ "pgn2": {
+  "toc": [
+   [
+    "2.1 Examination of cerebrospinal fluid (CSF)",
+    3,
+    1
+   ],
+   [
+    "Collection of CSF by lumbar puncture",
+    4,
+    2
+   ],
+   [
+    "Examination of CSF and its interpretation",
+    4,
+    2
+   ],
+   [
+    "2.2 Other body cavity fluids, sputum and wound discharge",
+    5,
+    1
+   ],
+   [
+    "Serous fluids: pleural, peritoneal and pericardial",
+    5,
+    2
+   ],
+   [
+    "Sputum",
+    6,
+    2
+   ],
+   [
+    "Wound discharge (pus)",
+    7,
+    2
+   ],
+   [
+    "2.3 Analysis of semen",
+    7,
+    1
+   ],
+   [
+    "Collection of semen",
+    7,
+    2
+   ],
+   [
+    "2.4 Urine examination",
+    9,
+    1
+   ],
+   [
+    "Physical characteristics",
+    9,
+    2
+   ],
+   [
+    "Chemical analysis",
+    9,
+    2
+   ],
+   [
+    "Microscopic examination",
+    10,
+    2
+   ],
+   [
+    "Urine culture and sensitivity",
+    10,
+    2
+   ],
+   [
+    "2.5 Faeces (stool) examination",
+    11,
+    1
+   ],
+   [
+    "Characteristics of faeces",
+    11,
+    2
+   ],
+   [
+    "Stool examination",
+    11,
+    2
+   ],
+   [
+    "2.6 Methods of collection of urine and faeces",
+    12,
+    1
+   ],
+   [
+    "2.7 Application and implications in nursing",
+    13,
+    1
+   ],
+   [
+    "2.8 Short answer questions",
+    14,
+    1
+   ],
+   [
+    "2.9 Long answer questions",
+    14,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Collection and laboratory examination of CSF and other body fluids, sputum, wound discharge, semen, urine and faeces, with normal values and the nurse’s role."
+ },
+ "pgn3": {
+  "toc": [
+   [
+    "3.1 Genetics in nursing and its impact on families",
+    3,
+    1
+   ],
+   [
+    "Practical application of genetics in nursing",
+    3,
+    2
+   ],
+   [
+    "Impact of a genetic condition on families",
+    3,
+    2
+   ],
+   [
+    "3.2 Review of cell division: mitosis and meiosis",
+    4,
+    1
+   ],
+   [
+    "3.3 Characteristics and structure of genes",
+    5,
+    1
+   ],
+   [
+    "3.4 Chromosomes, sex determination and chromosomal aberrations",
+    6,
+    1
+   ],
+   [
+    "Sex determination",
+    6,
+    2
+   ],
+   [
+    "Chromosomal aberrations",
+    6,
+    2
+   ],
+   [
+    "3.5 Patterns of inheritance",
+    7,
+    1
+   ],
+   [
+    "Mendelian theory of inheritance",
+    7,
+    2
+   ],
+   [
+    "Multiple alleles and blood groups",
+    7,
+    2
+   ],
+   [
+    "Single-gene (Mendelian) patterns",
+    8,
+    2
+   ],
+   [
+    "Sex-linked inheritance",
+    8,
+    2
+   ],
+   [
+    "3.6 Mechanism of inheritance and errors in transmission (mutation)",
+    9,
+    1
+   ],
+   [
+    "3.7 Short answer questions",
+    10,
+    1
+   ],
+   [
+    "3.8 Long answer questions",
+    10,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Genetics in nursing, cell division, genes and chromosomes, sex determination, chromosomal aberrations, Mendelian and sex-linked inheritance, blood group alleles and mutation."
+ },
+ "pgn4": {
+  "toc": [
+   [
+    "4.1 Conditions affecting the mother: genetic and infections",
+    3,
+    1
+   ],
+   [
+    "Maternal genetic and medical conditions",
+    3,
+    2
+   ],
+   [
+    "Maternal infections (TORCH and others)",
+    4,
+    2
+   ],
+   [
+    "4.2 Consanguinity and atopy",
+    4,
+    1
+   ],
+   [
+    "4.3 Prenatal nutrition and food allergies",
+    5,
+    1
+   ],
+   [
+    "4.4 Maternal age",
+    5,
+    1
+   ],
+   [
+    "4.5 Maternal drug therapy and the effect of radiation, drugs and chemicals",
+    6,
+    1
+   ],
+   [
+    "Radiation and chemicals",
+    6,
+    2
+   ],
+   [
+    "4.6 Prenatal testing and diagnosis",
+    6,
+    1
+   ],
+   [
+    "4.7 Infertility and spontaneous abortion",
+    8,
+    1
+   ],
+   [
+    "Infertility: genetic aspects",
+    8,
+    2
+   ],
+   [
+    "Spontaneous abortion (miscarriage)",
+    8,
+    2
+   ],
+   [
+    "4.8 Neural tube defects and the role of folic acid",
+    8,
+    1
+   ],
+   [
+    "4.9 Down syndrome (trisomy 21)",
+    9,
+    1
+   ],
+   [
+    "4.10 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "4.11 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "How maternal disease and infection, consanguinity, nutrition, maternal age, drugs, radiation and chemicals affect the unborn baby; prenatal diagnosis, infertility, miscarriage, neural tube defects and Down syndrome."
+ },
+ "pgn5": {
+  "toc": [
+   [
+    "5.1 Screening for congenital abnormalities",
+    3,
+    1
+   ],
+   [
+    "Examination of the newborn",
+    3,
+    2
+   ],
+   [
+    "Newborn screening tests",
+    4,
+    2
+   ],
+   [
+    "5.2 Screening for developmental delay",
+    5,
+    1
+   ],
+   [
+    "Genetic causes and evaluation of developmental delay",
+    6,
+    2
+   ],
+   [
+    "5.3 Screening for dysmorphism",
+    7,
+    1
+   ],
+   [
+    "5.4 Genetic tests used in neonates and children",
+    8,
+    1
+   ],
+   [
+    "5.5 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "5.6 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "5.7 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Screening newborns and children for congenital abnormalities, developmental delay and dysmorphism, the genetic tests used, RBSK, and the nurse’s role."
+ },
+ "pgn6": {
+  "toc": [
+   [
+    "6.1 Cancer genetics: familial cancer",
+    3,
+    1
+   ],
+   [
+    "6.2 Inborn errors of metabolism",
+    4,
+    1
+   ],
+   [
+    "6.3 Blood group alleles and haematological disorders",
+    5,
+    1
+   ],
+   [
+    "6.4 Genetic haemochromatosis",
+    6,
+    1
+   ],
+   [
+    "6.5 Huntington disease",
+    7,
+    1
+   ],
+   [
+    "6.6 Mental illness",
+    8,
+    1
+   ],
+   [
+    "6.7 Application and implications in nursing",
+    8,
+    1
+   ],
+   [
+    "6.8 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "6.9 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Familial cancer, inborn errors of metabolism, blood group alleles and inherited blood disorders, genetic haemochromatosis, Huntington disease and the genetics of mental illness."
+ },
+ "pgn7": {
+  "toc": [
+   [
+    "7.1 Genetic testing",
+    3,
+    1
+   ],
+   [
+    "7.2 Gene therapy",
+    4,
+    1
+   ],
+   [
+    "7.3 Genetic counselling",
+    5,
+    1
+   ],
+   [
+    "7.4 Legal and ethical issues",
+    7,
+    1
+   ],
+   [
+    "7.5 Role of the nurse in genetic services",
+    8,
+    1
+   ],
+   [
+    "7.6 Short answer questions",
+    9,
+    1
+   ],
+   [
+    "7.7 Long answer questions",
+    9,
+    1
+   ],
+   [
+    "Bibliography",
+    9,
+    1
+   ]
+  ],
+  "intro": "Genetic testing, gene therapy, genetic counselling, legal and ethical issues in genetics in India, and the role of the nurse in genetic services."
+ },
+ "ahb1": {
+  "toc": [
+   [
+    "1.1 Review of anatomy and physiology of the ear, nose and throat",
+    3,
+    1
+   ],
+   [
+    "The ear",
+    3,
+    2
+   ],
+   [
+    "The nose and paranasal sinuses",
+    4,
+    2
+   ],
+   [
+    "The throat: pharynx and larynx",
+    4,
+    2
+   ],
+   [
+    "1.2 History, physical assessment and diagnostic tests",
+    5,
+    1
+   ],
+   [
+    "History",
+    5,
+    2
+   ],
+   [
+    "Physical examination",
+    5,
+    2
+   ],
+   [
+    "1.3 Disorders of the external ear",
+    6,
+    1
+   ],
+   [
+    "Otalgia (earache)",
+    7,
+    2
+   ],
+   [
+    "1.4 Disorders of the middle ear",
+    7,
+    1
+   ],
+   [
+    "Impacted wax (cerumen)",
+    7,
+    2
+   ],
+   [
+    "Procedure: ear syringing (irrigation)",
+    8,
+    2
+   ],
+   [
+    "Perforation of the tympanic membrane",
+    9,
+    2
+   ],
+   [
+    "Otitis media",
+    9,
+    2
+   ],
+   [
+    "Otosclerosis",
+    10,
+    2
+   ],
+   [
+    "Tumours of the middle ear",
+    10,
+    2
+   ],
+   [
+    "1.5 Disorders of the inner ear",
+    10,
+    1
+   ],
+   [
+    "Ménière's disease",
+    10,
+    2
+   ],
+   [
+    "1.6 Upper respiratory airway infections",
+    12,
+    1
+   ],
+   [
+    "1.7 Epistaxis, nasal obstruction and laryngeal obstruction",
+    13,
+    1
+   ],
+   [
+    "Epistaxis (nosebleed)",
+    13,
+    2
+   ],
+   [
+    "Nasal obstruction",
+    14,
+    2
+   ],
+   [
+    "Laryngeal obstruction",
+    15,
+    2
+   ],
+   [
+    "Tracheostomy",
+    15,
+    2
+   ],
+   [
+    "1.8 Deafness and its management",
+    16,
+    1
+   ],
+   [
+    "Management of deafness",
+    17,
+    2
+   ],
+   [
+    "1.9 Common ENT nursing procedures",
+    18,
+    1
+   ],
+   [
+    "1.10 Application and implications in nursing",
+    19,
+    1
+   ],
+   [
+    "1.11 Short answer questions",
+    19,
+    1
+   ],
+   [
+    "1.12 Long answer questions",
+    20,
+    1
+   ],
+   [
+    "Bibliography",
+    20,
+    1
+   ]
+  ],
+  "intro": "Review of the ear, nose and throat, ENT assessment and tests, disorders of the external, middle and inner ear, upper airway infections, epistaxis, nasal and laryngeal obstruction, tracheostomy care, and deafness and its management."
+ },
+ "ahb2": {
+  "toc": [
+   [
+    "2.1 Review of anatomy and physiology of the eye",
+    3,
+    1
+   ],
+   [
+    "Accessory structures",
+    4,
+    2
+   ],
+   [
+    "Physiology of vision",
+    4,
+    2
+   ],
+   [
+    "2.2 History, physical assessment and diagnostic tests",
+    4,
+    1
+   ],
+   [
+    "Eye history",
+    5,
+    2
+   ],
+   [
+    "Physical assessment",
+    5,
+    2
+   ],
+   [
+    "Diagnostic tests",
+    6,
+    2
+   ],
+   [
+    "2.3 Refractive errors",
+    7,
+    1
+   ],
+   [
+    "Management of refractive errors",
+    7,
+    2
+   ],
+   [
+    "2.4 Disorders of the eyelids",
+    8,
+    1
+   ],
+   [
+    "Infections and inflammations",
+    8,
+    2
+   ],
+   [
+    "Deformities of the eyelids",
+    8,
+    2
+   ],
+   [
+    "2.5 Disorders of the conjunctiva",
+    9,
+    1
+   ],
+   [
+    "Conjunctivitis",
+    9,
+    2
+   ],
+   [
+    "Other conjunctival disorders",
+    10,
+    2
+   ],
+   [
+    "2.6 Disorders of the cornea: keratitis and corneal ulcer",
+    10,
+    1
+   ],
+   [
+    "2.7 Common eye procedures",
+    12,
+    1
+   ],
+   [
+    "Procedure: instillation of eye drops",
+    12,
+    2
+   ],
+   [
+    "2.8 Cataract",
+    13,
+    1
+   ],
+   [
+    "2.9 Glaucoma",
+    15,
+    1
+   ],
+   [
+    "Drugs used in glaucoma",
+    16,
+    2
+   ],
+   [
+    "Surgical and laser management",
+    16,
+    2
+   ],
+   [
+    "2.10 Retinal detachment",
+    17,
+    1
+   ],
+   [
+    "2.11 Blindness",
+    18,
+    1
+   ],
+   [
+    "2.12 Eye donation, eye banking and transplantation",
+    19,
+    1
+   ],
+   [
+    "Eye donation",
+    19,
+    2
+   ],
+   [
+    "Eye banking",
+    20,
+    2
+   ],
+   [
+    "Corneal transplantation (keratoplasty)",
+    20,
+    2
+   ],
+   [
+    "2.13 Application and implications in nursing",
+    20,
+    1
+   ],
+   [
+    "2.14 Short answer questions",
+    21,
+    1
+   ],
+   [
+    "2.15 Long answer questions",
+    21,
+    1
+   ],
+   [
+    "Bibliography",
+    21,
+    1
+   ]
+  ],
+  "intro": "Review of the eye, eye assessment and tests, refractive errors, disorders of the eyelids, conjunctiva and cornea, cataract, glaucoma, retinal detachment, blindness, and eye donation, banking and transplantation."
+ },
+ "ahb3": {
+  "toc": [
+   [
+    "3.1 Review of anatomy and physiology of the genitourinary system",
+    3,
+    1
+   ],
+   [
+    "3.2 History, physical assessment and diagnostic tests",
+    4,
+    1
+   ],
+   [
+    "History",
+    4,
+    2
+   ],
+   [
+    "Physical assessment",
+    5,
+    2
+   ],
+   [
+    "Diagnostic tests",
+    5,
+    2
+   ],
+   [
+    "3.3 Urinary tract infections",
+    6,
+    1
+   ],
+   [
+    "3.4 Nephritis and nephrotic syndrome",
+    7,
+    1
+   ],
+   [
+    "Acute glomerulonephritis (acute nephritic syndrome)",
+    7,
+    2
+   ],
+   [
+    "Chronic glomerulonephritis",
+    8,
+    2
+   ],
+   [
+    "Nephrotic syndrome",
+    8,
+    2
+   ],
+   [
+    "3.5 Renal calculi (urolithiasis)",
+    9,
+    1
+   ],
+   [
+    "3.6 Acute kidney injury (acute renal failure)",
+    11,
+    1
+   ],
+   [
+    "3.7 Chronic kidney disease (chronic renal failure)",
+    13,
+    1
+   ],
+   [
+    "Haemodialysis",
+    14,
+    2
+   ],
+   [
+    "Peritoneal dialysis (PD)",
+    15,
+    2
+   ],
+   [
+    "Kidney transplantation",
+    15,
+    2
+   ],
+   [
+    "3.8 Disorders of the ureter, urinary bladder and urethra",
+    16,
+    1
+   ],
+   [
+    "3.9 Disorders of the prostate",
+    17,
+    1
+   ],
+   [
+    "Prostatitis (inflammation and infection)",
+    17,
+    2
+   ],
+   [
+    "Benign prostatic hyperplasia (BPH)",
+    17,
+    2
+   ],
+   [
+    "3.10 Urinary catheterisation and related procedures",
+    19,
+    1
+   ],
+   [
+    "Procedure: indwelling urinary catheterisation",
+    20,
+    2
+   ],
+   [
+    "3.11 Application and implications in nursing",
+    21,
+    1
+   ],
+   [
+    "3.12 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "3.13 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "Review of the kidneys and urinary tract, assessment and tests, urinary tract infections, nephritis, nephrotic syndrome, renal calculi, acute and chronic kidney failure with dialysis, disorders of the ureter, bladder and urethra, and prostate disorders including BPH."
+ },
+ "ahb4": {
+  "toc": [
+   [
+    "4.1 Review of anatomy and physiology",
+    3,
+    1
+   ],
+   [
+    "Physiology in brief",
+    4,
+    2
+   ],
+   [
+    "4.2 History, physical assessment and diagnostic tests",
+    5,
+    1
+   ],
+   [
+    "Physical examination",
+    5,
+    2
+   ],
+   [
+    "Diagnostic tests",
+    6,
+    2
+   ],
+   [
+    "4.3 Infections and disorders of the testis, penis and adjacent structures",
+    7,
+    1
+   ],
+   [
+    "Phimosis and paraphimosis",
+    7,
+    2
+   ],
+   [
+    "Balanitis and balanoposthitis",
+    7,
+    2
+   ],
+   [
+    "Epididymitis and epididymo-orchitis",
+    8,
+    2
+   ],
+   [
+    "Orchitis",
+    8,
+    2
+   ],
+   [
+    "Other conditions of the scrotum and penis (summary)",
+    9,
+    2
+   ],
+   [
+    "Nursing care after circumcision and scrotal surgery",
+    10,
+    2
+   ],
+   [
+    "4.4 Sexual dysfunction",
+    10,
+    1
+   ],
+   [
+    "Erectile dysfunction (ED)",
+    10,
+    2
+   ],
+   [
+    "Ejaculatory and desire disorders",
+    11,
+    2
+   ],
+   [
+    "4.5 Male infertility",
+    11,
+    1
+   ],
+   [
+    "Pathophysiology in brief",
+    12,
+    2
+   ],
+   [
+    "Management",
+    12,
+    2
+   ],
+   [
+    "4.6 Male contraception",
+    12,
+    1
+   ],
+   [
+    "4.7 Male breast disorders and climacteric changes",
+    13,
+    1
+   ],
+   [
+    "Gynaecomastia",
+    13,
+    2
+   ],
+   [
+    "Tumours of the male breast",
+    14,
+    2
+   ],
+   [
+    "Climacteric changes in men (late-onset hypogonadism)",
+    14,
+    2
+   ],
+   [
+    "4.8 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "4.9 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "4.10 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Review of the male reproductive system, history, examination and tests, and the nursing management of phimosis, epididymitis, orchitis and other scrotal problems, sexual dysfunction, male infertility, male contraception and male breast disorders."
+ },
+ "ahb5": {
+  "toc": [
+   [
+    "5.1 Review of anatomy and physiology of the skin and connective tissues",
+    4,
+    1
+   ],
+   [
+    "Functions of the skin (what is lost in a burn)",
+    5,
+    2
+   ],
+   [
+    "Connective tissue and wound healing",
+    5,
+    2
+   ],
+   [
+    "5.2 History, physical assessment, assessment of burns and fluid and electrolyte loss",
+    5,
+    1
+   ],
+   [
+    "History",
+    6,
+    2
+   ],
+   [
+    "Primary survey: ABCDE",
+    6,
+    2
+   ],
+   [
+    "Assessing the extent: total body surface area (TBSA)",
+    6,
+    2
+   ],
+   [
+    "Assessing the depth",
+    7,
+    2
+   ],
+   [
+    "Severity and referral to a burn unit",
+    8,
+    2
+   ],
+   [
+    "Fluid and electrolyte changes after a burn",
+    8,
+    2
+   ],
+   [
+    "5.3 Burns",
+    9,
+    1
+   ],
+   [
+    "Types and causes",
+    9,
+    2
+   ],
+   [
+    "Pathophysiology",
+    9,
+    2
+   ],
+   [
+    "Clinical features and complications",
+    10,
+    2
+   ],
+   [
+    "First aid",
+    10,
+    2
+   ],
+   [
+    "Emergency (resuscitative) management in hospital",
+    11,
+    2
+   ],
+   [
+    "Fluid resuscitation",
+    11,
+    2
+   ],
+   [
+    "Wound care (acute phase)",
+    12,
+    2
+   ],
+   [
+    "Infection control in the burn unit",
+    13,
+    2
+   ],
+   [
+    "Nutrition",
+    13,
+    2
+   ],
+   [
+    "Nursing diagnoses and interventions",
+    14,
+    2
+   ],
+   [
+    "Special burns",
+    14,
+    2
+   ],
+   [
+    "Rehabilitative phase",
+    14,
+    2
+   ],
+   [
+    "5.4 Reconstructive and cosmetic surgery",
+    15,
+    1
+   ],
+   [
+    "Skin grafts and flaps",
+    15,
+    2
+   ],
+   [
+    "Reconstructive and cosmetic procedures by purpose",
+    16,
+    2
+   ],
+   [
+    "Gender reassignment (gender-affirming) surgery",
+    16,
+    2
+   ],
+   [
+    "Pre-operative nursing care for reconstructive and cosmetic surgery",
+    17,
+    2
+   ],
+   [
+    "Post-operative care of skin grafts and flaps",
+    17,
+    2
+   ],
+   [
+    "5.5 Legal and ethical aspects",
+    18,
+    1
+   ],
+   [
+    "Burns",
+    18,
+    2
+   ],
+   [
+    "Reconstructive and cosmetic surgery",
+    18,
+    2
+   ],
+   [
+    "5.6 Special therapies",
+    18,
+    1
+   ],
+   [
+    "Negative pressure wound therapy (vacuum dressing)",
+    18,
+    2
+   ],
+   [
+    "Limited access dressing (LAD)",
+    19,
+    2
+   ],
+   [
+    "Laser",
+    20,
+    2
+   ],
+   [
+    "Liposuction",
+    20,
+    2
+   ],
+   [
+    "Skin health rejuvenation",
+    20,
+    2
+   ],
+   [
+    "Dermal fillers",
+    21,
+    2
+   ],
+   [
+    "5.7 Application and implications in nursing",
+    21,
+    1
+   ],
+   [
+    "5.8 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "5.9 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "Review of the skin, assessment of burns and fluid loss, first aid and hospital care of burns, reconstructive and cosmetic surgery, legal and ethical points, and special therapies such as vacuum dressing, lasers, liposuction and dermal fillers."
+ },
+ "ahb6": {
+  "toc": [
+   [
+    "6.1 Review of anatomy and physiology of the nervous system",
+    3,
+    1
+   ],
+   [
+    "6.2 History, physical and neurological assessment, and diagnostic tests",
+    5,
+    1
+   ],
+   [
+    "History",
+    5,
+    2
+   ],
+   [
+    "Neurological assessment",
+    5,
+    2
+   ],
+   [
+    "Diagnostic tests",
+    6,
+    2
+   ],
+   [
+    "6.3 Headache",
+    7,
+    1
+   ],
+   [
+    "6.4 Head injuries",
+    7,
+    1
+   ],
+   [
+    "Raised intracranial pressure (ICP)",
+    8,
+    2
+   ],
+   [
+    "Management of head injury and raised ICP",
+    9,
+    2
+   ],
+   [
+    "6.5 Spinal injuries: paraplegia, hemiplegia and quadriplegia",
+    10,
+    1
+   ],
+   [
+    "Management",
+    11,
+    2
+   ],
+   [
+    "6.6 Spinal cord compression: herniation of the intervertebral disc",
+    11,
+    1
+   ],
+   [
+    "6.7 Intracranial tumours and cerebral aneurysms",
+    13,
+    1
+   ],
+   [
+    "Cerebral (intracranial) aneurysm",
+    13,
+    2
+   ],
+   [
+    "Intracranial tumours (summary)",
+    13,
+    2
+   ],
+   [
+    "6.8 Infections: meningitis, encephalitis, brain abscess and neurocysticercosis",
+    13,
+    1
+   ],
+   [
+    "Meningitis",
+    14,
+    2
+   ],
+   [
+    "6.9 Movement disorders: chorea, seizures and epilepsies",
+    15,
+    1
+   ],
+   [
+    "Chorea",
+    15,
+    2
+   ],
+   [
+    "Seizures and epilepsy",
+    15,
+    2
+   ],
+   [
+    "6.10 Cerebrovascular disorders: cerebrovascular accident (stroke)",
+    17,
+    1
+   ],
+   [
+    "6.11 Cranial and spinal neuropathies: Bell's palsy and trigeminal neuralgia",
+    19,
+    1
+   ],
+   [
+    "6.12 Peripheral neuropathies",
+    19,
+    1
+   ],
+   [
+    "6.13 Degenerative diseases: Alzheimer's disease and Parkinson's disease",
+    20,
+    1
+   ],
+   [
+    "6.14 Guillain-Barré syndrome, myasthenia gravis and multiple sclerosis",
+    21,
+    1
+   ],
+   [
+    "6.15 Rehabilitation of the patient with neurological deficit",
+    21,
+    1
+   ],
+   [
+    "Crutch walking",
+    22,
+    2
+   ],
+   [
+    "6.16 Application and implications in nursing",
+    23,
+    1
+   ],
+   [
+    "6.17 Short answer questions",
+    24,
+    1
+   ],
+   [
+    "6.18 Long answer questions",
+    24,
+    1
+   ],
+   [
+    "Bibliography",
+    24,
+    1
+   ]
+  ],
+  "intro": "Review of the nervous system, neurological assessment and tests, and the nursing management of headache, head and spinal injuries, disc prolapse, aneurysms, CNS infections, epilepsy, stroke, neuropathies, degenerative diseases, GBS, myasthenia gravis, multiple sclerosis and rehabilitation."
+ },
+ "ahb7": {
+  "toc": [
+   [
+    "7.1 Review of the immune system",
+    3,
+    1
+   ],
+   [
+    "Disorders of the immune system",
+    4,
+    2
+   ],
+   [
+    "7.2 Nursing assessment: history and physical assessment",
+    4,
+    1
+   ],
+   [
+    "History",
+    4,
+    2
+   ],
+   [
+    "Physical assessment",
+    5,
+    2
+   ],
+   [
+    "Immunological status assessment and tests",
+    5,
+    2
+   ],
+   [
+    "7.3 HIV and AIDS",
+    6,
+    1
+   ],
+   [
+    "Epidemiology",
+    6,
+    2
+   ],
+   [
+    "Transmission",
+    6,
+    2
+   ],
+   [
+    "Pathophysiology",
+    6,
+    2
+   ],
+   [
+    "Clinical features and WHO clinical staging (adults)",
+    7,
+    2
+   ],
+   [
+    "Diagnosis",
+    8,
+    2
+   ],
+   [
+    "Management of HIV and AIDS",
+    8,
+    2
+   ],
+   [
+    "Prevention of transmission",
+    9,
+    2
+   ],
+   [
+    "Barrier nursing and reverse barrier nursing",
+    10,
+    2
+   ],
+   [
+    "7.4 Role of the nurse: counselling, health education, home care and rehabilitation",
+    11,
+    1
+   ],
+   [
+    "Counselling",
+    11,
+    2
+   ],
+   [
+    "Nursing management of a patient with HIV and AIDS",
+    12,
+    2
+   ],
+   [
+    "Nutritional management",
+    12,
+    2
+   ],
+   [
+    "Home care and rehabilitation",
+    12,
+    2
+   ],
+   [
+    "7.5 National AIDS Control Programme and agencies for infection control",
+    13,
+    1
+   ],
+   [
+    "7.6 Other immune disorders in brief",
+    14,
+    1
+   ],
+   [
+    "Anaphylaxis",
+    14,
+    2
+   ],
+   [
+    "Systemic lupus erythematosus (SLE)",
+    14,
+    2
+   ],
+   [
+    "7.7 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "7.8 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "7.9 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Review of the immune system, immunological assessment, HIV and AIDS (epidemiology, transmission, prevention, ART and nursing care), counselling, home care and rehabilitation, barrier and reverse barrier nursing, NACO and the national and international agencies for infection control."
+ },
+ "ahb8": {
+  "toc": [
+   [
+    "8.1 Structure and characteristics of normal and cancer cells",
+    3,
+    1
+   ],
+   [
+    "Carcinogenesis and spread",
+    4,
+    2
+   ],
+   [
+    "8.2 Epidemiology, causes and classification",
+    4,
+    1
+   ],
+   [
+    "Causes and risk factors",
+    4,
+    2
+   ],
+   [
+    "Classification by tissue of origin",
+    5,
+    2
+   ],
+   [
+    "Grading and staging",
+    5,
+    2
+   ],
+   [
+    "8.3 Prevention, screening, early detection and warning signs",
+    6,
+    1
+   ],
+   [
+    "8.4 Nursing assessment and diagnostic tests",
+    7,
+    1
+   ],
+   [
+    "8.5 Clinical manifestations and general management",
+    8,
+    1
+   ],
+   [
+    "8.6 Chemotherapy",
+    9,
+    1
+   ],
+   [
+    "Side effects and their nursing management",
+    11,
+    2
+   ],
+   [
+    "8.7 Radiotherapy and radiation safety",
+    11,
+    1
+   ],
+   [
+    "8.8 Stem cell transplant, immunotherapy and gene therapy",
+    13,
+    1
+   ],
+   [
+    "Haematopoietic stem cell (bone marrow) transplant",
+    13,
+    2
+   ],
+   [
+    "8.9 Common malignancies of various body systems",
+    15,
+    1
+   ],
+   [
+    "Breast cancer",
+    15,
+    2
+   ],
+   [
+    "Cancers of the female reproductive system",
+    15,
+    2
+   ],
+   [
+    "Cancers of the urinary and male reproductive systems",
+    15,
+    2
+   ],
+   [
+    "Cancers of the eye, ear, nose and larynx",
+    16,
+    2
+   ],
+   [
+    "Sarcomas and tumours of the brain and spinal cord",
+    16,
+    2
+   ],
+   [
+    "8.10 Oncological emergencies",
+    17,
+    1
+   ],
+   [
+    "8.11 Psychological aspects of cancer and supportive care",
+    18,
+    1
+   ],
+   [
+    "8.12 Palliative care module",
+    18,
+    1
+   ],
+   [
+    "Pain management",
+    19,
+    2
+   ],
+   [
+    "Symptom control",
+    20,
+    2
+   ],
+   [
+    "End-of-life care",
+    20,
+    2
+   ],
+   [
+    "Indian palliative care programme",
+    21,
+    2
+   ],
+   [
+    "8.13 Nursing management of a patient with cancer",
+    21,
+    1
+   ],
+   [
+    "8.14 Application and implications in nursing",
+    22,
+    1
+   ],
+   [
+    "8.15 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "8.16 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    23,
+    1
+   ]
+  ],
+  "intro": "Normal and cancer cells, cancer epidemiology, causes, staging, prevention, screening and warning signs, assessment and tests, common cancers of each body system, oncological emergencies, chemotherapy, radiotherapy with radiation safety and AERB rules, surgery, stem cell transplant, immunotherapy and gene therapy, psychological care, and the palliative care module (pain ladder, symptom control, end-of-life and hospice care, national programme)."
+ },
+ "ahb9": {
+  "toc": [
+   [
+    "9.1 Concept and principles of disaster nursing",
+    3,
+    1
+   ],
+   [
+    "Principles of disaster nursing",
+    3,
+    2
+   ],
+   [
+    "Related policies and laws in India",
+    3,
+    2
+   ],
+   [
+    "9.2 Types of disaster",
+    4,
+    1
+   ],
+   [
+    "9.3 Disaster preparedness: team, guidelines, protocols, equipment and resources",
+    5,
+    1
+   ],
+   [
+    "Triage",
+    6,
+    2
+   ],
+   [
+    "9.4 Principles of emergency management",
+    7,
+    1
+   ],
+   [
+    "9.5 Polytrauma",
+    8,
+    1
+   ],
+   [
+    "Pathophysiology",
+    8,
+    2
+   ],
+   [
+    "Management of the polytrauma patient",
+    8,
+    2
+   ],
+   [
+    "Nursing management of the trauma patient",
+    9,
+    2
+   ],
+   [
+    "9.6 Bites and stings",
+    10,
+    1
+   ],
+   [
+    "Snakebite",
+    10,
+    2
+   ],
+   [
+    "Animal bites and rabies",
+    11,
+    2
+   ],
+   [
+    "9.7 Poisoning",
+    12,
+    1
+   ],
+   [
+    "9.8 Thermal emergencies",
+    13,
+    1
+   ],
+   [
+    "9.9 Medico-legal aspects of emergency care",
+    14,
+    1
+   ],
+   [
+    "9.10 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "9.11 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "9.12 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Disaster nursing (concept, principles, policies, types of disaster, NDMA structure and preparedness with team, protocols, equipment and triage), principles of emergency management, polytrauma, bites and stings, poisoning, heat and cold emergencies, and the medico-legal aspects of emergency care."
+ },
+ "ahb10": {
+  "toc": [
+   [
+    "10.1 Concepts of ageing",
+    3,
+    1
+   ],
+   [
+    "Theories of ageing",
+    3,
+    2
+   ],
+   [
+    "10.2 History and physical assessment of the older person",
+    4,
+    1
+   ],
+   [
+    "Taking the history",
+    4,
+    2
+   ],
+   [
+    "Physical examination: points special to older people",
+    5,
+    2
+   ],
+   [
+    "Assessment tools used in geriatric care",
+    5,
+    2
+   ],
+   [
+    "10.3 Ageing process, age-related body changes and psychosocial aspects",
+    6,
+    1
+   ],
+   [
+    "Psychosocial aspects of ageing",
+    7,
+    2
+   ],
+   [
+    "Common problems of older people: delirium, dementia and depression",
+    7,
+    2
+   ],
+   [
+    "10.4 Stress and coping in the elderly patient",
+    8,
+    1
+   ],
+   [
+    "10.5 Psychosocial and sexual abuse of the elderly",
+    8,
+    1
+   ],
+   [
+    "Psychological (emotional) abuse",
+    9,
+    2
+   ],
+   [
+    "Sexual abuse",
+    9,
+    2
+   ],
+   [
+    "Sexuality in later life",
+    9,
+    2
+   ],
+   [
+    "10.6 Role of the family and of formal and non-formal caregivers",
+    10,
+    1
+   ],
+   [
+    "Caregiver burden and how the nurse helps",
+    10,
+    2
+   ],
+   [
+    "10.7 Use of aids and prostheses",
+    10,
+    1
+   ],
+   [
+    "Hearing aids",
+    10,
+    2
+   ],
+   [
+    "Dentures",
+    11,
+    2
+   ],
+   [
+    "Other aids and prostheses",
+    12,
+    2
+   ],
+   [
+    "10.8 Legal and ethical issues",
+    12,
+    1
+   ],
+   [
+    "10.9 National programmes, privileges, community programmes and health services",
+    13,
+    1
+   ],
+   [
+    "National Programme for Health Care of the Elderly (NPHCE)",
+    13,
+    2
+   ],
+   [
+    "Other schemes and privileges for senior citizens",
+    13,
+    2
+   ],
+   [
+    "Community programmes and health services",
+    14,
+    2
+   ],
+   [
+    "10.10 Home and institutional care",
+    14,
+    1
+   ],
+   [
+    "Nursing in home care",
+    14,
+    2
+   ],
+   [
+    "Nursing in institutional care",
+    14,
+    2
+   ],
+   [
+    "10.11 Application and implications in nursing",
+    15,
+    1
+   ],
+   [
+    "10.12 Short answer questions",
+    16,
+    1
+   ],
+   [
+    "10.13 Long answer questions",
+    16,
+    1
+   ],
+   [
+    "Bibliography",
+    16,
+    1
+   ]
+  ],
+  "intro": "Concepts and theories of ageing, geriatric history and assessment, age-related body changes and psychosocial aspects, stress and coping, elder abuse, family and caregivers, hearing aids and dentures, legal and ethical issues, NPHCE and other programmes for older people, and home and institutional care."
+ },
+ "ahb11": {
+  "toc": [
+   [
+    "11.1 Principles of critical care nursing",
+    3,
+    1
+   ],
+   [
+    "Levels of critical care",
+    3,
+    2
+   ],
+   [
+    "11.2 Organisation of the ICU: physical set-up, policies and staffing",
+    4,
+    1
+   ],
+   [
+    "Physical set-up",
+    4,
+    2
+   ],
+   [
+    "Policies",
+    5,
+    2
+   ],
+   [
+    "Staffing norms",
+    5,
+    2
+   ],
+   [
+    "11.3 Protocols, equipment and supplies",
+    5,
+    1
+   ],
+   [
+    "Admission and discharge",
+    5,
+    2
+   ],
+   [
+    "Common ICU protocols",
+    6,
+    2
+   ],
+   [
+    "Equipment and supplies",
+    6,
+    2
+   ],
+   [
+    "11.4 Use and application of critical care biomedical equipment",
+    7,
+    1
+   ],
+   [
+    "Cardiac (multipara) monitors and haemodynamic monitoring",
+    7,
+    2
+   ],
+   [
+    "Mechanical ventilators",
+    7,
+    2
+   ],
+   [
+    "Nursing care of the patient on a ventilator",
+    9,
+    2
+   ],
+   [
+    "Procedure: endotracheal (ET) suction (open method)",
+    9,
+    2
+   ],
+   [
+    "Weaning from the ventilator",
+    9,
+    2
+   ],
+   [
+    "Defibrillators",
+    10,
+    2
+   ],
+   [
+    "Infusion pumps, resuscitation equipment and pacemakers",
+    10,
+    2
+   ],
+   [
+    "11.5 Arterial blood gas (ABG) analysis",
+    11,
+    1
+   ],
+   [
+    "Collecting an arterial sample",
+    11,
+    2
+   ],
+   [
+    "11.6 Advanced cardiac life support (ACLS)",
+    12,
+    1
+   ],
+   [
+    "11.7 Nursing management of the critically ill patient",
+    13,
+    1
+   ],
+   [
+    "Care bundles and the ABCDEF approach",
+    14,
+    2
+   ],
+   [
+    "Common nursing diagnoses and interventions",
+    14,
+    2
+   ],
+   [
+    "11.8 Transitional care",
+    15,
+    1
+   ],
+   [
+    "11.9 Ethical and legal aspects of critical care",
+    16,
+    1
+   ],
+   [
+    "11.10 Breaking bad news: communication with patient and family",
+    16,
+    1
+   ],
+   [
+    "11.11 End-of-life care in the ICU",
+    17,
+    1
+   ],
+   [
+    "11.12 Application and implications in nursing",
+    17,
+    1
+   ],
+   [
+    "11.13 Short answer questions",
+    18,
+    1
+   ],
+   [
+    "11.14 Long answer questions",
+    18,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "Principles of critical care nursing, ICU set-up, policies and staffing, protocols and equipment (monitors, ventilators, defibrillators, infusion pumps), ABG, ACLS, care of the critically ill, transitional care, ethics and law, breaking bad news and end-of-life care in the ICU."
+ },
+ "ahb12": {
+  "toc": [
+   [
+    "12.1 Occupational health and occupational hazards",
+    3,
+    1
+   ],
+   [
+    "12.2 History, physical examination and diagnostic tests",
+    4,
+    1
+   ],
+   [
+    "Occupational history",
+    4,
+    2
+   ],
+   [
+    "Physical examination",
+    4,
+    2
+   ],
+   [
+    "Diagnostic tests",
+    5,
+    2
+   ],
+   [
+    "12.3 Occupational diseases and their management",
+    5,
+    1
+   ],
+   [
+    "Pneumoconioses",
+    5,
+    2
+   ],
+   [
+    "Silicosis",
+    6,
+    2
+   ],
+   [
+    "Other pneumoconioses and occupational lung diseases",
+    6,
+    2
+   ],
+   [
+    "Lead poisoning (plumbism)",
+    7,
+    2
+   ],
+   [
+    "Other occupational poisonings",
+    7,
+    2
+   ],
+   [
+    "Occupational cancers",
+    8,
+    2
+   ],
+   [
+    "Occupational skin, hearing and heat disorders",
+    8,
+    2
+   ],
+   [
+    "12.4 Prevention and control of occupational diseases",
+    9,
+    1
+   ],
+   [
+    "Laws, schemes and institutions in India",
+    9,
+    2
+   ],
+   [
+    "12.5 Nursing management",
+    10,
+    1
+   ],
+   [
+    "Nursing management of a worker with occupational lung disease (for example silicosis)",
+    10,
+    2
+   ],
+   [
+    "Role of the occupational health nurse",
+    10,
+    2
+   ],
+   [
+    "12.6 Industrial visit: points to observe",
+    11,
+    1
+   ],
+   [
+    "12.7 Application and implications in nursing",
+    11,
+    1
+   ],
+   [
+    "12.8 Short answer questions",
+    12,
+    1
+   ],
+   [
+    "12.9 Long answer questions",
+    12,
+    1
+   ],
+   [
+    "Bibliography",
+    12,
+    1
+   ]
+  ],
+  "intro": "Occupational hazards, occupational history, physical examination and diagnostic tests, occupational diseases such as pneumoconioses, lead poisoning, occupational cancers, skin and hearing disorders, their management, prevention and laws, and the role of the occupational health nurse."
+ },
+ "pve1": {
+  "toc": [
+   [
+    "1.1 Profession",
+    3,
+    1
+   ],
+   [
+    "Criteria (characteristics) of a profession",
+    3,
+    2
+   ],
+   [
+    "Nursing as a profession",
+    4,
+    2
+   ],
+   [
+    "1.2 Professionalism",
+    5,
+    1
+   ],
+   [
+    "Characteristics of professionalism",
+    5,
+    2
+   ],
+   [
+    "Concepts, attributes and indicators of professionalism",
+    5,
+    2
+   ],
+   [
+    "1.3 Challenges of professionalism",
+    6,
+    1
+   ],
+   [
+    "Personal identity versus professional identity",
+    7,
+    2
+   ],
+   [
+    "Preservation of self-integrity",
+    7,
+    2
+   ],
+   [
+    "Communication and relationship with team members",
+    8,
+    2
+   ],
+   [
+    "Relationship with patients and society",
+    8,
+    2
+   ],
+   [
+    "1.4 Professional conduct",
+    8,
+    1
+   ],
+   [
+    "Following ethical principles",
+    8,
+    2
+   ],
+   [
+    "Adhering to policies, rules and regulations of the institution",
+    9,
+    2
+   ],
+   [
+    "Professional etiquette and behaviour",
+    9,
+    2
+   ],
+   [
+    "Professional grooming: uniform and dress code",
+    9,
+    2
+   ],
+   [
+    "Professional boundaries",
+    9,
+    2
+   ],
+   [
+    "1.5 Regulatory bodies and professional organisations",
+    10,
+    1
+   ],
+   [
+    "Indian Nursing Council (INC)",
+    11,
+    2
+   ],
+   [
+    "State Nursing Councils (SNC)",
+    11,
+    2
+   ],
+   [
+    "Professional organisations",
+    12,
+    2
+   ],
+   [
+    "1.6 Application and implications in nursing",
+    12,
+    1
+   ],
+   [
+    "1.7 Summary",
+    13,
+    1
+   ],
+   [
+    "1.8 Short answer questions",
+    13,
+    1
+   ],
+   [
+    "1.9 Long answer questions",
+    13,
+    1
+   ],
+   [
+    "Bibliography",
+    14,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit I of B.Sc. Nursing Professionalism, Professional Values and Ethics: profession and its criteria, nursing as a profession, concepts, attributes and challenges of professionalism, professional conduct, grooming and boundaries, and the roles of INC, State Nursing Councils, TNAI, SNA, CMAI Nurses League, ICN and ICM."
+ },
+ "pve2": {
+  "toc": [
+   [
+    "2.1 Values",
+    3,
+    1
+   ],
+   [
+    "Characteristics of values",
+    3,
+    2
+   ],
+   [
+    "2.2 Value clarification",
+    4,
+    1
+   ],
+   [
+    "Value clarification exercise",
+    4,
+    2
+   ],
+   [
+    "2.3 Personal and professional values",
+    4,
+    1
+   ],
+   [
+    "2.4 Professional socialisation",
+    5,
+    1
+   ],
+   [
+    "2.5 Professional values in nursing",
+    6,
+    1
+   ],
+   [
+    "Importance of professional values in nursing and health care",
+    6,
+    2
+   ],
+   [
+    "Caring: definition and process",
+    6,
+    2
+   ],
+   [
+    "Compassion: sympathy versus empathy, and altruism",
+    7,
+    2
+   ],
+   [
+    "Conscientiousness",
+    7,
+    2
+   ],
+   [
+    "Dedication and devotion to work",
+    8,
+    2
+   ],
+   [
+    "Respect for the person: human dignity",
+    8,
+    2
+   ],
+   [
+    "Privacy and confidentiality",
+    8,
+    2
+   ],
+   [
+    "Honesty and integrity: truth telling",
+    8,
+    2
+   ],
+   [
+    "Trust and credibility: fidelity and loyalty",
+    9,
+    2
+   ],
+   [
+    "Advocacy",
+    9,
+    2
+   ],
+   [
+    "2.6 Application and implications in nursing",
+    10,
+    1
+   ],
+   [
+    "2.7 Summary",
+    10,
+    1
+   ],
+   [
+    "2.8 Short answer questions",
+    11,
+    1
+   ],
+   [
+    "2.9 Long answer questions",
+    11,
+    1
+   ],
+   [
+    "Bibliography",
+    11,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit II of B.Sc. Nursing Professionalism, Professional Values and Ethics: values and value clarification, personal and professional values, professional socialisation, and the professional values of nursing: caring, compassion, conscientiousness, dedication, human dignity, privacy and confidentiality, honesty, trust, fidelity and advocacy."
+ },
+ "pve3": {
+  "toc": [
+   [
+    "3.1 Ethics and bioethics: definitions",
+    3,
+    1
+   ],
+   [
+    "Branches of ethics and ethical theories",
+    3,
+    2
+   ],
+   [
+    "3.2 Ethical principles",
+    4,
+    1
+   ],
+   [
+    "Beneficence: do good",
+    5,
+    2
+   ],
+   [
+    "Non-maleficence: patient safety, protecting from harm, reporting errors",
+    5,
+    2
+   ],
+   [
+    "Justice: treating each person as equal",
+    6,
+    2
+   ],
+   [
+    "Autonomy: self-determination and freedom of choice",
+    6,
+    2
+   ],
+   [
+    "3.3 Ethical issues and ethical dilemmas: common ethical problems",
+    7,
+    1
+   ],
+   [
+    "Conflict of interest",
+    7,
+    2
+   ],
+   [
+    "Paternalism",
+    7,
+    2
+   ],
+   [
+    "Deception",
+    7,
+    2
+   ],
+   [
+    "Privacy and confidentiality",
+    7,
+    2
+   ],
+   [
+    "Valid consent and refusal",
+    7,
+    2
+   ],
+   [
+    "Allocation of scarce nursing resources",
+    8,
+    2
+   ],
+   [
+    "Conflicts concerning new technologies",
+    9,
+    2
+   ],
+   [
+    "Whistle-blowing",
+    9,
+    2
+   ],
+   [
+    "Beginning-of-life issues",
+    9,
+    2
+   ],
+   [
+    "End-of-life issues",
+    10,
+    2
+   ],
+   [
+    "Do Not Resuscitate (DNR) orders",
+    11,
+    2
+   ],
+   [
+    "Issues related to psychiatric care",
+    11,
+    2
+   ],
+   [
+    "3.4 Process of ethical decision making",
+    12,
+    1
+   ],
+   [
+    "3.5 Ethics committees: roles and responsibilities",
+    14,
+    1
+   ],
+   [
+    "Clinical (hospital) ethics committee: clinical decision making",
+    14,
+    2
+   ],
+   [
+    "Institutional Ethics Committee (IEC): research",
+    15,
+    2
+   ],
+   [
+    "3.6 Codes of ethics",
+    15,
+    1
+   ],
+   [
+    "ICN Code of Ethics for Nurses (2021)",
+    15,
+    2
+   ],
+   [
+    "Indian Nursing Council: Code of Ethics for Nurses in India",
+    16,
+    2
+   ],
+   [
+    "3.7 Patients' Bill of Rights: 17 patients' rights",
+    17,
+    1
+   ],
+   [
+    "3.8 Application and implications in nursing",
+    18,
+    1
+   ],
+   [
+    "3.9 Summary",
+    19,
+    1
+   ],
+   [
+    "3.10 Short answer questions",
+    19,
+    1
+   ],
+   [
+    "3.11 Long answer questions",
+    19,
+    1
+   ],
+   [
+    "Bibliography",
+    20,
+    1
+   ]
+  ],
+  "intro": "Free notes on Unit III of B.Sc. Nursing Professionalism, Professional Values and Ethics: ethics and bioethics, the ethical principles, common ethical issues and dilemmas (consent, scarce resources, whistle-blowing, beginning and end of life, psychiatric care), the process of ethical decision making, ethics committees, the ICN and INC codes of ethics and the 17 patients' rights."
+ },
+ "chi1": {
+  "toc": [
+   [
+    "1.1 Historical development of child health",
+    3,
+    1
+   ],
+   [
+    "1.2 Philosophy and modern concept of child care",
+    4,
+    1
+   ],
+   [
+    "Cultural and religious considerations in child care",
+    4,
+    2
+   ],
+   [
+    "1.3 National policy and legislation for child health and welfare",
+    5,
+    1
+   ],
+   [
+    "National policies",
+    5,
+    2
+   ],
+   [
+    "Laws protecting children",
+    5,
+    2
+   ],
+   [
+    "1.4 National programmes and agencies for child welfare",
+    6,
+    1
+   ],
+   [
+    "Agencies working for child welfare",
+    7,
+    2
+   ],
+   [
+    "1.5 Internationally accepted rights of the child",
+    7,
+    1
+   ],
+   [
+    "1.6 Changing trends in hospital care and in preventive, promotive and curative child health",
+    8,
+    1
+   ],
+   [
+    "1.7 Preventive paediatrics",
+    8,
+    1
+   ],
+   [
+    "Immunisation",
+    9,
+    2
+   ],
+   [
+    "Cold chain",
+    10,
+    2
+   ],
+   [
+    "Care of under-five children and under-five clinics",
+    11,
+    2
+   ],
+   [
+    "Preventive measures towards accidents",
+    12,
+    2
+   ],
+   [
+    "1.8 Child morbidity and mortality rates",
+    12,
+    1
+   ],
+   [
+    "1.9 Difference between an adult and a child in response to illness",
+    14,
+    1
+   ],
+   [
+    "1.10 The hospitalised child and the family",
+    14,
+    1
+   ],
+   [
+    "Hospital environment for the sick child",
+    14,
+    2
+   ],
+   [
+    "Impact of hospitalisation on the child and family",
+    15,
+    2
+   ],
+   [
+    "Communication techniques for children",
+    15,
+    2
+   ],
+   [
+    "Grief and bereavement",
+    16,
+    2
+   ],
+   [
+    "1.11 Role of the child health nurse in caring for a hospitalised child",
+    17,
+    1
+   ],
+   [
+    "1.12 Principles of pre- and postoperative care of infants and children",
+    17,
+    1
+   ],
+   [
+    "1.13 Child health nursing procedures",
+    18,
+    1
+   ],
+   [
+    "Administration of medication",
+    18,
+    2
+   ],
+   [
+    "Calculation of fluid requirement",
+    19,
+    2
+   ],
+   [
+    "Application of restraints",
+    19,
+    2
+   ],
+   [
+    "Assessment of pain in children",
+    20,
+    2
+   ],
+   [
+    "1.14 Application and implications in nursing",
+    21,
+    1
+   ],
+   [
+    "1.15 Short answer questions",
+    22,
+    1
+   ],
+   [
+    "1.16 Long answer questions",
+    22,
+    1
+   ],
+   [
+    "Bibliography",
+    22,
+    1
+   ]
+  ],
+  "intro": "Modern concepts of child care: history and philosophy, national policies, laws, programmes and child rights, preventive paediatrics with the National Immunization Schedule and cold chain, child mortality, hospitalised children and their families, and common child health nursing procedures with pain scales."
+ },
+ "chi2": {
+  "toc": [
+   [
+    "2.1 Definition and principles of growth and development",
+    3,
+    1
+   ],
+   [
+    "2.2 Factors affecting growth and development",
+    4,
+    1
+   ],
+   [
+    "2.3 Growth from birth to adolescence",
+    5,
+    1
+   ],
+   [
+    "Weight, length and head circumference",
+    5,
+    2
+   ],
+   [
+    "Assessment of growth",
+    6,
+    2
+   ],
+   [
+    "Puberty and adolescence",
+    6,
+    2
+   ],
+   [
+    "2.4 Development from birth to adolescence",
+    7,
+    1
+   ],
+   [
+    "2.5 Growth and developmental theories",
+    8,
+    1
+   ],
+   [
+    "Freud: psychosexual theory",
+    8,
+    2
+   ],
+   [
+    "Erikson: psychosocial theory",
+    9,
+    2
+   ],
+   [
+    "Piaget: cognitive theory",
+    9,
+    2
+   ],
+   [
+    "Kohlberg: theory of moral development",
+    10,
+    2
+   ],
+   [
+    "2.6 Needs of normal children and parental guidance",
+    10,
+    1
+   ],
+   [
+    "2.7 Nutritional needs of infants and children",
+    11,
+    1
+   ],
+   [
+    "Breastfeeding",
+    12,
+    2
+   ],
+   [
+    "Supplementary and artificial feeding",
+    13,
+    2
+   ],
+   [
+    "Complementary feeding (weaning)",
+    14,
+    2
+   ],
+   [
+    "2.8 Baby-Friendly Hospital concept",
+    14,
+    1
+   ],
+   [
+    "2.9 Play: types, value and selection of play material",
+    15,
+    1
+   ],
+   [
+    "2.10 Application and implications in nursing",
+    17,
+    1
+   ],
+   [
+    "2.11 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "2.12 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    18,
+    1
+   ]
+  ],
+  "intro": "The healthy child: principles and factors of growth and development, growth and milestones from birth to adolescence, the theories of Freud, Erikson, Piaget and Kohlberg, needs and parental guidance, breastfeeding, complementary feeding, the Baby-Friendly Hospital Initiative and play."
+ },
+ "chi3": {
+  "toc": [
+   [
+    "3.1 Appraisal of the newborn",
+    3,
+    1
+   ],
+   [
+    "Apgar score",
+    3,
+    2
+   ],
+   [
+    "3.2 Nursing care of the normal newborn: essential newborn care",
+    5,
+    1
+   ],
+   [
+    "3.3 Neonatal resuscitation",
+    6,
+    1
+   ],
+   [
+    "3.4 Nursing management of the low birth weight baby",
+    7,
+    1
+   ],
+   [
+    "3.5 Kangaroo mother care",
+    8,
+    1
+   ],
+   [
+    "3.6 Nursing management of common neonatal disorders",
+    9,
+    1
+   ],
+   [
+    "Hyperbilirubinaemia (neonatal jaundice)",
+    9,
+    2
+   ],
+   [
+    "Hypothermia",
+    10,
+    2
+   ],
+   [
+    "Hyperthermia",
+    11,
+    2
+   ],
+   [
+    "Metabolic disorders",
+    11,
+    2
+   ],
+   [
+    "Neonatal infections",
+    12,
+    2
+   ],
+   [
+    "Neonatal seizures",
+    13,
+    2
+   ],
+   [
+    "Respiratory distress syndrome",
+    13,
+    2
+   ],
+   [
+    "Retinopathy of prematurity",
+    14,
+    2
+   ],
+   [
+    "3.7 Organisation of the neonatal care unit",
+    15,
+    1
+   ],
+   [
+    "3.8 Neonatal equipment",
+    15,
+    1
+   ],
+   [
+    "3.9 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "3.10 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "3.11 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Nursing care of the neonate: appraisal and essential care of the normal newborn, neonatal resuscitation, low birth weight babies and Kangaroo mother care, common neonatal disorders such as jaundice, hypothermia, sepsis, seizures, RDS and ROP, and the organisation and equipment of a newborn care unit."
+ },
+ "chi4": {
+  "toc": [
+   [
+    "4.1 Introduction to IMNCI",
+    3,
+    1
+   ],
+   [
+    "Background",
+    3,
+    2
+   ],
+   [
+    "Objectives of IMNCI",
+    4,
+    2
+   ],
+   [
+    "Three components of IMNCI",
+    4,
+    2
+   ],
+   [
+    "Indian adaptations of IMCI",
+    4,
+    2
+   ],
+   [
+    "4.2 The IMNCI case management process",
+    5,
+    1
+   ],
+   [
+    "4.3 Assessment and classification of the sick young infant (birth up to 2 months)",
+    6,
+    1
+   ],
+   [
+    "Check for possible serious bacterial infection and jaundice",
+    6,
+    2
+   ],
+   [
+    "Diarrhoea in the young infant",
+    7,
+    2
+   ],
+   [
+    "Check for feeding problem or low weight",
+    7,
+    2
+   ],
+   [
+    "4.4 Assessment and classification of the sick child (2 months up to 5 years)",
+    8,
+    1
+   ],
+   [
+    "General danger signs",
+    8,
+    2
+   ],
+   [
+    "Cough or difficult breathing",
+    9,
+    2
+   ],
+   [
+    "Diarrhoea",
+    9,
+    2
+   ],
+   [
+    "Fever",
+    10,
+    2
+   ],
+   [
+    "Ear problem",
+    11,
+    2
+   ],
+   [
+    "Check for malnutrition and anaemia",
+    11,
+    2
+   ],
+   [
+    "Check immunisation and vitamin A status",
+    12,
+    2
+   ],
+   [
+    "4.5 Treatment of the sick young infant and the sick child",
+    12,
+    1
+   ],
+   [
+    "Urgent pre-referral treatment",
+    12,
+    2
+   ],
+   [
+    "Teaching the mother to give oral drugs at home",
+    13,
+    2
+   ],
+   [
+    "Treating local infections at home",
+    13,
+    2
+   ],
+   [
+    "4.6 Counselling the mother",
+    14,
+    1
+   ],
+   [
+    "Feeding recommendations (healthy and sick child)",
+    14,
+    2
+   ],
+   [
+    "Fluids and when to return",
+    14,
+    2
+   ],
+   [
+    "4.7 Follow-up care",
+    15,
+    1
+   ],
+   [
+    "4.8 Facility-based IMNCI and the role of the nurse",
+    15,
+    1
+   ],
+   [
+    "Role of the nurse in IMNCI",
+    16,
+    2
+   ],
+   [
+    "4.9 Application and implications in nursing",
+    16,
+    1
+   ],
+   [
+    "4.10 Short answer questions",
+    17,
+    1
+   ],
+   [
+    "4.11 Long answer questions",
+    17,
+    1
+   ],
+   [
+    "Bibliography",
+    17,
+    1
+   ]
+  ],
+  "intro": "Integrated Management of Neonatal and Childhood Illnesses (IMNCI): the case management process, colour-coded classification of the sick young infant and the sick child, treatment, counselling of the mother and follow-up."
+ },
+ "chi5": {
+  "toc": [
+   [
+    "5.1 The respiratory system of the child",
+    3,
+    1
+   ],
+   [
+    "5.2 Congenital malformations of the respiratory tract",
+    4,
+    1
+   ],
+   [
+    "Tracheo-oesophageal fistula and oesophageal atresia",
+    4,
+    2
+   ],
+   [
+    "Congenital diaphragmatic hernia (CDH)",
+    5,
+    2
+   ],
+   [
+    "5.3 Acute nasopharyngitis (common cold)",
+    7,
+    1
+   ],
+   [
+    "5.4 Tonsillitis",
+    7,
+    1
+   ],
+   [
+    "Tonsillectomy",
+    8,
+    2
+   ],
+   [
+    "5.5 Croup (acute laryngotracheobronchitis)",
+    8,
+    1
+   ],
+   [
+    "5.6 Bronchitis",
+    10,
+    1
+   ],
+   [
+    "5.7 Bronchiolitis",
+    10,
+    1
+   ],
+   [
+    "5.8 Pneumonia",
+    11,
+    1
+   ],
+   [
+    "5.9 Bronchial asthma",
+    12,
+    1
+   ],
+   [
+    "Drugs used in childhood asthma",
+    13,
+    2
+   ],
+   [
+    "Acute asthma attack",
+    13,
+    2
+   ],
+   [
+    "5.10 Nursing procedures in respiratory care",
+    14,
+    1
+   ],
+   [
+    "5.11 Type 1 (juvenile) diabetes mellitus",
+    15,
+    1
+   ],
+   [
+    "Management: insulin, food, activity, monitoring and education",
+    15,
+    2
+   ],
+   [
+    "Diabetic ketoacidosis (DKA)",
+    17,
+    2
+   ],
+   [
+    "5.12 Hypothyroidism in children",
+    17,
+    1
+   ],
+   [
+    "Congenital hypothyroidism",
+    17,
+    2
+   ],
+   [
+    "Acquired (juvenile) hypothyroidism",
+    18,
+    2
+   ],
+   [
+    "5.13 Application and implications in nursing",
+    19,
+    1
+   ],
+   [
+    "5.14 Short answer questions",
+    20,
+    1
+   ],
+   [
+    "5.15 Long answer questions",
+    20,
+    1
+   ],
+   [
+    "Bibliography",
+    20,
+    1
+   ]
+  ],
+  "intro": "Nursing management of children with respiratory and endocrine disorders: tracheo-oesophageal fistula, diaphragmatic hernia, nasopharyngitis, tonsillitis, croup, bronchitis, bronchiolitis, pneumonia, asthma, type 1 diabetes and hypothyroidism."
+ },
+ "chi6": {
+  "toc": [
+   [
+    "6.1 Recognising the seriously ill or injured child",
+    3,
+    1
+   ],
+   [
+    "6.2 Accidents: causes and prevention",
+    3,
+    1
+   ],
+   [
+    "Causes: why children get injured",
+    4,
+    2
+   ],
+   [
+    "Principles of prevention",
+    4,
+    2
+   ],
+   [
+    "6.3 Poisoning",
+    5,
+    1
+   ],
+   [
+    "6.4 Foreign bodies",
+    6,
+    1
+   ],
+   [
+    "Foreign body in the airway",
+    6,
+    2
+   ],
+   [
+    "6.5 Haemorrhage",
+    7,
+    1
+   ],
+   [
+    "6.6 Burns",
+    8,
+    1
+   ],
+   [
+    "Hospital management of major burns",
+    9,
+    2
+   ],
+   [
+    "Electrical burns",
+    10,
+    2
+   ],
+   [
+    "6.7 Drowning",
+    10,
+    1
+   ],
+   [
+    "6.8 Paediatric life support (AHA guidelines)",
+    11,
+    1
+   ],
+   [
+    "Procedure: CPR for an infant or child (health worker)",
+    12,
+    2
+   ],
+   [
+    "Paediatric advanced life support (PALS): overview",
+    13,
+    2
+   ],
+   [
+    "6.9 Application and implications in nursing",
+    14,
+    1
+   ],
+   [
+    "6.10 Short answer questions",
+    15,
+    1
+   ],
+   [
+    "6.11 Long answer questions",
+    15,
+    1
+   ],
+   [
+    "Bibliography",
+    15,
+    1
+   ]
+  ],
+  "intro": "Childhood emergencies and their nursing management: accidents and their prevention, poisoning, foreign bodies, haemorrhage, burns and drowning, with paediatric life support (CPR) as per the AHA 2025 guidelines."
  }
 }
