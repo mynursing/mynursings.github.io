@@ -35,8 +35,9 @@
   const hasAll = () => plans.all > Date.now();
   const hasMcqAll = () => hasAll() || (plans.allMcq || 0) > Date.now();     // every MCQ, mock test and paper
   const hasNotesAll = () => hasAll() || (plans.allNotes || 0) > Date.now(); // notes of every subject
-  const has = k => hasMcqAll() || live('subjects', k) || live('mcq', k);          // MCQs and tests
-  const hasNotes = k => hasNotesAll() || live('subjects', k) || live('notes', k);   // complete PDF notes
+  const FREE = new Set(C.FREE_SUBJECTS || []);   // free subjects: everything open, nothing to buy
+  const has = k => FREE.has(k) || hasMcqAll() || live('subjects', k) || live('mcq', k);          // MCQs and tests
+  const hasNotes = k => FREE.has(k) || hasNotesAll() || live('subjects', k) || live('notes', k);   // complete PDF notes
   const notesUntil = k => Math.max((plans.subjects || {})[k] || 0, (plans.notes || {})[k] || 0);
   const mcqUntil = k => Math.max((plans.subjects || {})[k] || 0, (plans.mcq || {})[k] || 0);
   function notify() {renderHeader(); listeners.forEach(f => {try {f()} catch (e) {console.error(e)}})}
@@ -439,7 +440,7 @@ ${plans.trial ? '' : `<button class="mnlink u" style="display:block;margin:10px 
   let pickSub = null;
   function renderPlans(el, k) {
     if (k && S[k]) pickSub = k;
-    if (!pickSub) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S)[0];
+    if (!pickSub || FREE.has(pickSub)) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S).find(x => !FREE.has(x));
     const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
     const monthly = [
       ['m:all', ['All-access', 'ऑल-एक्सेस'], PR.mall, [['Everything: all notes, every MCQ and all tests', 'सब कुछ: सभी नोट्स, सभी MCQ और सभी टेस्ट'], ['NORCET practice sets and timed mock tests', 'NORCET प्रैक्टिस सेट और टाइम्ड मॉक टेस्ट']], plans.all, hasAll()],
@@ -466,7 +467,7 @@ ${trialBox}
   ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
  <div class="mnplan"><h3 class="t">${L(['Single subject', 'एक विषय'])}</h3>
   <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
-  <div class="mnchips u">${Object.keys(S).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
+  <div class="mnchips u">${Object.keys(S).filter(x => !FREE.has(x)).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
   ${[['sub', ['Notes pass', 'नोट्स पास'], PR.subject, [['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']], notesUntil(pickSub), hasNotes(pickSub)],
      ['mcq', ['MCQ pass', 'MCQ पास'], PR.mcq, [['Every MCQ of this subject, chapter-wise', 'इस विषय के सभी MCQ, अध्यायवार'], ['Topic mock tests and 20/50/100/200-question mock tests of this subject', 'इस विषय के टॉपिक मॉक टेस्ट और 20/50/100/200 प्रश्न के मॉक टेस्ट']], mcqUntil(pickSub), has(pickSub)]]
     .map(([c, nm, price, items, until, ok]) => `<div class="mnopt"><h4 class="t">${L(nm)}</h4>
@@ -589,6 +590,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
     }
   }
   async function fullPdf(t) {
+    if (FREE.has(t.s)) return new Uint8Array(await (await fetch('preview/' + t.f)).arrayBuffer());   // free subjects keep the whole PDF in preview/
     if (DEMO) {
       const r = await fetch('_local_paid/full/' + t.f);
       if (!r.ok) throw new Error('missing');
