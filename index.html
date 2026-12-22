@@ -354,7 +354,7 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .freeb{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:20px;background:linear-gradient(135deg,#e0f5f2,#e3f3f7);border:1.5px solid #b9e3dc}
 .freeb h2{font-size:22px;margin:0 0 6px;color:var(--navy)}.freeb p{margin:0;color:var(--muted,#4b5a70)}
 .fbadge{display:inline-block;background:#ef6c1a;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:middle}
-.fsub{margin-top:34px}.fsub:first-child{margin-top:0}.fsem{margin:44px 0 0;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:26px;color:var(--navy)}.fsem:first-child{margin-top:0}.fsem+.fsub{margin-top:22px}.fsub h2{display:flex;align-items:center;gap:12px}
+.fsub{margin-top:34px}.fsub:first-child{margin-top:0}.fsem{margin:44px 0 0;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:26px;color:var(--navy)}.fsem:first-child{margin-top:0}.fsem+.fsub,.fsem+.fsoon{margin-top:22px}.fsemt{margin-bottom:30px}.fsemt .chip{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;text-decoration:none;min-height:52px;padding:6px 16px;border-radius:14px;line-height:1.25}.fsemt .chip small{font-size:12px;font-weight:400;opacity:.75}.fsemt .chip[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}.fsoon{margin-top:34px;padding:18px 22px;border:1.5px dashed var(--line);border-radius:16px}.fsoon h3{margin:0 0 8px;font-size:18px;color:var(--navy)}.fsoon ul{margin:0;padding-left:20px}.fsoon li{margin:4px 0}.fsoon p{margin:0}.fsub h2{display:flex;align-items:center;gap:12px}
 .pre{background:var(--ce);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:8px 0 6px;line-height:1.5}
 
 /* ---------- quick notes ---------- */
@@ -1793,9 +1793,21 @@ function renderTopic(id){
 // ---- Free notes page: every free subject (FREE_SUBJECTS) with its chapters, each opening straight in the reader ----
 const FK=KEYS.filter(k=>FREES.has(k)&&st(k).length);
 const semOf=k=>{const m=/Semester (\d+)/.exec(S[k].t[0]);return m?+m[1]:0};
-function renderFree(){
-  let lastSem=-1;
-  $('freeBox').innerHTML=FK.length?FK.map(k=>{const sm=semOf(k),hd=sm!==lastSem&&sm?`<h2 class="t fsem">${T([`Semester ${sm}`,`सेमेस्टर ${sm}`])}</h2>`:'';lastSem=sm;return hd+`<div class="fsub"><h2 class="t">${sic(k,COL[k])}<span>${T(S[k].n)}</span></h2><p class="t mut">${T(S[k].t)}</p><div class="tg2">${st(k).map(t=>`<a class="tpc" href="#read-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · read free`,`${t.pg} पेज · मुफ़्त पढ़ें`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`}).join(''):`<p class="mut t">${T(['Free notes are coming soon.','मुफ़्त नोट्स जल्द आएँगे।'])}</p>`;
+// INC B.Sc. Nursing programme structure: subjects of each semester, in the order of the INC chart; [key] = free notes on this site, [en,hi] = not written yet
+const SEMS={1:['eng','aan','aph','aso','aps','nfo'],2:['abi','anu','nfb','hni'],3:['amc','pha','pat','ahn'],4:['phb','pgn','ahb','pve'],
+ 5:['chi',['Mental Health Nursing I','मानसिक स्वास्थ्य नर्सिंग I'],['Community Health Nursing I (including Environmental Science & Epidemiology)','सामुदायिक स्वास्थ्य नर्सिंग I (पर्यावरण विज्ञान और महामारी विज्ञान सहित)'],['Educational Technology / Nursing Education','शैक्षिक प्रौद्योगिकी / नर्सिंग शिक्षा'],['Introduction to Forensic Nursing and Indian Laws','फॉरेंसिक नर्सिंग और भारतीय कानूनों का परिचय']],
+ 6:[['Child Health Nursing II','बाल स्वास्थ्य नर्सिंग II'],['Mental Health Nursing II','मानसिक स्वास्थ्य नर्सिंग II'],['Nursing Management & Leadership','नर्सिंग प्रबंधन और नेतृत्व'],['Midwifery / Obstetrics and Gynaecology (OBG) Nursing I','मिडवाइफरी / प्रसूति एवं स्त्री रोग (OBG) नर्सिंग I']],
+ 7:[['Community Health Nursing II','सामुदायिक स्वास्थ्य नर्सिंग II'],['Nursing Research & Statistics','नर्सिंग अनुसंधान और सांख्यिकी'],['Midwifery / Obstetrics and Gynaecology (OBG) Nursing II','मिडवाइफरी / प्रसूति एवं स्त्री रोग (OBG) नर्सिंग II']],
+ 8:[]};
+const semHas=k=>typeof k==='string'&&FREES.has(k)&&st(k).length;
+function renderFree(arg){
+  const sems=Object.keys(SEMS).map(Number),first=sems.find(n=>SEMS[n].some(semHas))||1;
+  const sm=SEMS[+arg]?+arg:first,list=SEMS[sm],have=list.filter(semHas),soon=list.filter(k=>!semHas(k));
+  const chips=`<nav class="chips fsemt u" aria-label="Semesters">${sems.map(n=>{const c=SEMS[n].filter(semHas).reduce((a,k)=>a+st(k).length,0);return `<a class="chip" href="#free-${n}"${n===sm?' aria-current="page"':''}>${T([`Semester ${n}`,`सेमेस्टर ${n}`])}<small>${c?T([`${c} chapters`,`${c} अध्याय`]):n===8?T(['Internship','इंटर्नशिप']):T(['Coming soon','जल्द आ रहा है'])}</small></a>`}).join('')}</nav>`;
+  const subs=have.map(k=>`<div class="fsub"><h2 class="t">${sic(k,COL[k])}<span>${T(S[k].n)}</span></h2><p class="t mut">${T(S[k].t)}</p><div class="tg2">${st(k).map(t=>`<a class="tpc" href="#read-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T([`${t.pg} pages · read free`,`${t.pg} पेज · मुफ़्त पढ़ें`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`).join('')}</div></div>`).join('');
+  const soonH=soon.length?`<div class="fsoon"><h3 class="t">${T(have.length?['Coming soon in this semester','इस सेमेस्टर में जल्द आ रहे विषय']:['Subjects of this semester (coming soon)','इस सेमेस्टर के विषय (जल्द आ रहे हैं)'])}</h3><ul class="t">${soon.map(x=>`<li>${T(typeof x==='string'?S[x].n:x)}</li>`).join('')}</ul></div>`:'';
+  const intern=sm===8?`<div class="fsoon"><h3 class="t">${T(['Internship (intensive practicum / residency posting)','इंटर्नशिप (गहन प्रैक्टिकम / रेज़िडेंसी पोस्टिंग)'])}</h3><p class="t mut">${T(['Semester 8 is clinical practice, so it has no theory notes.','सेमेस्टर 8 क्लिनिकल अभ्यास है, इसलिए इसमें थ्योरी नोट्स नहीं हैं।'])}</p></div>`:'';
+  $('freeBox').innerHTML=chips+`<h2 class="t fsem">${T([`Semester ${sm}`,`सेमेस्टर ${sm}`])}</h2>`+subs+soonH+intern;
 }
 if(FK.length){$('freeHome').hidden=false;const fn=FK.reduce((a,k)=>a+st(k).length,0),sems=[...new Set(FK.map(semOf))].filter(Boolean).sort();const sr=(w,t)=>sems.length>2?`${sems[0]} ${t} ${sems[sems.length-1]}`:sems.join(w);$('freeHomeT').innerHTML=T([`B.Sc. Nursing ${sems.length>1?'Semesters':'Semester'} ${sr(' and ','to')} · ${FK.length} subjects, ${fn} complete chapters · no login`,`बी.एससी. नर्सिंग सेमेस्टर ${sr(' और ','से')} · ${FK.length} विषय, ${fn} पूरे अध्याय · लॉग इन नहीं`])}
 
@@ -2468,6 +2480,7 @@ function route(){
   else if(h.startsWith('practice-')){page='practice';arg=h.slice(9)}
   else if(h.startsWith('plans-')){page='plans';arg=h.slice(6)}
   else if(h.startsWith('test-')){page='tests';arg=h.slice(5)}
+  else if(h.startsWith('free-')){page='free';arg=h.slice(5)}
   else if(h.startsWith('read-')){page='reader';arg=h.slice(5);if(!TP[arg])page='pdfs'}
   else if(!PAGES.includes(page))page='home';
   if(page!=='reader'){closeReader();RD.prev=h}
@@ -2478,7 +2491,7 @@ function route(){
   if(page==='plans'&&window.MN)MN.renderPlans($('plansBox'),arg);
   if(page==='account'&&window.MN)MN.renderAccount($('acctBox'));
   if(page==='progress'){PGRST=false;renderProgress()}
-  if(page==='free')renderFree();
+  if(page==='free')renderFree(arg);
   if(page==='subject')renderSubject(arg);
   if(page==='topic')renderTopic(arg);
   if(page==='topic'||page==='pdfs')warmReader();
