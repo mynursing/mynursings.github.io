@@ -17,7 +17,8 @@ def B(en, hi):
 
 NAV = [('/#home', 'Home', 'होम'), ('/#subjects', 'Subjects', 'विषय'), 
        ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Mock Tests', 'मॉक टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
-MORE = [('/#syllabus', 'Nursing syllabus', 'नर्सिंग पाठ्यक्रम'), ('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
+MORE = [('/#syllabus', 'Nursing syllabus', 'नर्सिंग पाठ्यक्रम'), ('/#critical-care', 'Critical care syllabus', 'क्रिटिकल केयर पाठ्यक्रम'),
+        ('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
         ('/revision/', 'Revision', 'रिवीज़न'), ('/calculators/', 'Calculators', 'कैलकुलेटर'), ('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर'),
         ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#progress', 'My progress', 'मेरी प्रगति'), ('/#about', 'About', 'परिचय')]
 LANG = ('<div class="lang" role="group" aria-label="Language">'
@@ -56,7 +57,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
           '<p class="t">' + B('High-yield notes, MCQ practice and timed tests for NORCET and staff nurse exams — in English and Hindi.',
                               'NORCET और स्टाफ़ नर्स परीक्षाओं के लिए महत्वपूर्ण नोट्स, MCQ अभ्यास और टाइम्ड टेस्ट — English और हिंदी में।') + '</p></div>'
           '<div class="u"><h4>' + B('Study', 'पढ़ाई') + '</h4><ul>'
-          + LI('/#subjects', 'Subjects', 'विषय') + LI('/#syllabus', 'Nursing syllabus', 'नर्सिंग पाठ्यक्रम') + LI('/#notes', 'Quick notes', 'त्वरित नोट्स')
+          + LI('/#subjects', 'Subjects', 'विषय') + LI('/#syllabus', 'Nursing syllabus', 'नर्सिंग पाठ्यक्रम') + LI('/#critical-care', 'Critical care syllabus', 'क्रिटिकल केयर पाठ्यक्रम') + LI('/#notes', 'Quick notes', 'त्वरित नोट्स')
           + LI('/notes/', 'All topics', 'सभी टॉपिक') + LI('/revision/', 'Revision', 'रिवीज़न') + '</ul></div>'
           '<div class="u"><h4>' + B('Practice', 'अभ्यास') + '</h4><ul>'
           + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Mock Tests', 'मॉक टेस्ट') + LI('/#progress', 'My progress', 'मेरी प्रगति') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
