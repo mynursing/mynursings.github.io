@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f5e9"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="400" cy="235" r="190" fill="#e8f5e9"/><circle cx="400" cy="235" r="150" fill="#fff" opacity=".7"/>
+<path d="M60 70h20M70 60v20" stroke="#1b5e20" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+<circle cx="250" cy="60" r="7" fill="#1b5e20" opacity=".22"/><circle cx="560" cy="410" r="9" fill="#1b5e20" opacity=".22"/><circle cx="40" cy="250" r="6" fill="#1b5e20" opacity=".22"/>
+<g stroke="#0c2a66" stroke-width="6" fill="#fff"><circle cx="300" cy="190" r="34"/><circle cx="500" cy="190" r="34"/><circle cx="400" cy="300" r="34"/></g>
+<g stroke="#1b5e20" stroke-width="6"><path d="M334 190h132M318 220l60 52M482 220l-60 52"/></g>
+<g fill="#a5d6a7" stroke="#0c2a66" stroke-width="5"><path d="M262 270q38-40 76 0z"/><path d="M462 270q38-40 76 0z"/><path d="M362 380q38-40 76 0z"/></g>
+<g transform="translate(610 54)"><rect width="140" height="50" rx="25" fill="#ef6c1a"/><text x="70" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#fff">FREE</text></g>
+</svg>
