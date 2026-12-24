@@ -127,7 +127,7 @@ messages beyond the free daily amount are billed, and this stops bots sending OT
   Sociology (`soc`, 6 chapters) on 22 December 2026.
   Biochemistry (`bio`, 6 chapters) on 22 December 2026.
   Critical Care & Emergency (`ccn`): chapter-wise notes ccn1-ccn57 (20 MCQs each, 5 free) added on 24 December 2026
-  (pack: My Nursing ADDON critical care ch1-57.zip). Builder: critical-care/build/site_integrate_ccn.py in the project files.
+  (pack: My Nursing ADDON critical care ch1-57.zip); ccn58-ccn123 on 24 December 2026 (pack: My Nursing ADDON critical care ch58-123.zip). Builder: critical-care/build/site_integrate_ccn.py in the project files.
 
 ## After adding new topics
 
