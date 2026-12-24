@@ -142,7 +142,7 @@ def make_free_page(t, info):
     tpl = open('notes/obg1/index.html', encoding='utf-8').read()
     head = re.split(r'<body[\s>]', tpl)[0]   # template may have <body class=...>
     sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
-    title = f"{t['t'][0]} – {sn_en} Notes | My Nursing".replace('&amp;amp;', '&amp;')
+    title = f"{t['t'][0]} – {sn_en} Notes | MyNursings".replace('&amp;amp;', '&amp;')
     desc = (f"Free {sn_en} notes for B.Sc. Nursing (INC syllabus): {t['t'][0]}. "
             f"Complete {t['pg']}-page PDF notes with labelled diagrams to read online, free for everyone with no login.")
     head = re.sub(r'<title>.*?</title>', '<title>' + html.escape(html.unescape(title), quote=False) + '</title>', head)
@@ -154,7 +154,7 @@ def make_free_page(t, info):
     toc = ''.join(('<li class="s">' if lvl == 2 else '<li>') + html.escape(x) + '</li>' for x, _, lvl in info.get('toc', []))
     sibs = [x for x in TOPICS if x['s'] == t['s'] and x['id'] != t['id']]
     more = ''.join(f'<a class="card" href="/notes/{x["id"]}/"><b>{html.escape(x["t"][0])}</b><span>{x["pg"]} pages · {card_label(x)}</span></a>' for x in sibs)
-    body = (f'<body><header><a href="/">✚ My Nursing</a></header><main>'
+    body = (f'<body><header><a href="/">✚ MyNursings</a></header><main>'
             f'<p class="crumb"><a href="/">Home</a> › <a href="/notes/">Notes</a> › <a href="/#subject-{t["s"]}">{html.escape(sn_en)}</a></p>'
             f'<h1>{html.escape(t["t"][0])}</h1><p class="hi" lang="hi">{html.escape(t["t"][1])}</p>'
             f'<p class="meta">{html.escape(sn_en)} · {t["pg"]} pages · complete notes free for everyone, no login</p>'
@@ -175,7 +175,7 @@ def make_page(t, info):
     tpl = open('notes/obg1/index.html', encoding='utf-8').read()
     head = re.split(r'<body[\s>]', tpl)[0]   # template may have <body class=...>
     sn_en, sn_hi = SUBJ[t['s']] if t['s'] in SUBJ else (info.get('subject', t['s']), info.get('subject_hi', ''))
-    title = f"{t['t'][0]} – {sn_en} Notes &amp; MCQs | My Nursing".replace('&amp;amp;', '&amp;')
+    title = f"{t['t'][0]} – {sn_en} Notes &amp; MCQs | MyNursings".replace('&amp;amp;', '&amp;')
     desc = (f"Free {sn_en} notes for NORCET, ESIC, RRB and staff nurse exams: {t['t'][0]}. "
             f"{t['pg']}-page notes to read online and {t['nq']} MCQs with answers, in English and Hindi.")
     head = re.sub(r'<title>.*?</title>', '<title>' + html.escape(html.unescape(title), quote=False) + '</title>', head)
@@ -196,7 +196,7 @@ def make_page(t, info):
                    f'<p><b>Answer: {K[q[4]]}. {html.escape(q[3][q[4]])}</b><br>{html.escape(q[5] or "")}</p></details></div>')
     sibs = [x for x in TOPICS if x['s'] == t['s'] and x['id'] != t['id']]
     more = ''.join(f'<a class="card" href="/notes/{x["id"]}/"><b>{html.escape(x["t"][0])}</b><span>{x["pg"]} pages · notes &amp; MCQs</span></a>' for x in sibs)
-    body = (f'<body><header><a href="/">✚ My Nursing</a></header><main>'
+    body = (f'<body><header><a href="/">✚ MyNursings</a></header><main>'
             f'<p class="crumb"><a href="/">Home</a> › <a href="/notes/">Notes</a> › <a href="/#subject-{t["s"]}">{html.escape(sn_en)}</a></p>'
             f'<h1>{html.escape(t["t"][0])}</h1><p class="hi" lang="hi">{html.escape(t["t"][1])}</p>'
             f'<p class="meta">{html.escape(sn_en)} · {t["pg"]} pages · {t["nq"]} MCQs with answers · free preview online</p>'
@@ -281,3 +281,7 @@ save(p, s0, s)
 print(f'{TOTAL:,} MCQs in {NT} topics · {len(changed)} files updated')
 for c in changed:
     print('  ', c)
+
+# titles, brand name and share tags
+import runpy
+runpy.run_path('tools/site_meta.py')

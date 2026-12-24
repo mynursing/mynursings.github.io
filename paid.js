@@ -1,4 +1,4 @@
-/* My Nursing - login, plans and paid content (works with paid-config.js).
+/* MyNursings - login, plans and paid content (works with paid-config.js).
  * Exposes window.MN. Firebase and Razorpay are loaded only when needed. */
 (function () {
   'use strict';
@@ -327,7 +327,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       close();
       const rz = new window.Razorpay({
         key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId,
-        name: 'My Nursing', description: o.label,
+        name: 'MyNursings', description: o.label,
         prefill: user.phone ? {contact: user.phone} : user.email ? {email: user.email} : {},
         theme: {color: '#0c4f58'},
         handler: async r => {
@@ -361,7 +361,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       close();
       const rz = new window.Razorpay({
         key: o.keyId, subscription_id: o.subscriptionId,
-        name: 'My Nursing', description: o.label,
+        name: 'MyNursings', description: o.label,
         prefill: user.phone ? {contact: user.phone} : user.email ? {email: user.email} : {},
         theme: {color: '#0c4f58'},
         handler: async r => {
@@ -438,6 +438,7 @@ ${plans.trial ? '' : `<button class="mnlink u" style="display:block;margin:10px 
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
   let pickSub = null;
+  let moreOpen = false;
   function renderPlans(el, k) {
     if (k && S[k]) pickSub = k;
     if (!pickSub || FREE.has(pickSub)) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S).find(x => !FREE.has(x));
@@ -449,22 +450,27 @@ ${plans.trial ? '' : `<button class="mnlink u" style="display:block;margin:10px 
     const trialBox = plans.trial || hasAll() ? '' : `<div class="mntrial"><div><h3 class="t">${L(['Try everything for 2 days', '2 दिन सब कुछ आज़माएँ'])}</h3>
   <p class="t">${L([`All notes, every MCQ and all tests for 2 days at ₹${R(PR.trial)}. One trial per account.`, `सभी नोट्स, सभी MCQ और सभी टेस्ट 2 दिन के लिए ₹${R(PR.trial)} में। हर खाते के लिए एक बार।`])}</p></div>
   <button class="btn b1 u" data-buy="trial">${L([`Start trial · ₹${R(PR.trial)}`, `ट्रायल शुरू करें · ₹${R(PR.trial)}`])}</button></div>`;
-    el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
-${trialBox}
-<h2 class="mnhd t">${L(['Monthly plans', 'मासिक प्लान'])}</h2>
-<p class="mnsmall t">${L(['Renews automatically every month (UPI Autopay or card) until you cancel. Cancel any time in My account and keep access to the end of the month you paid for.', 'हर महीने अपने-आप रिन्यू होता है (UPI ऑटोपे या कार्ड), जब तक आप रद्द न करें। मेरा खाता में कभी भी रद्द करें, भुगतान किए गए महीने के अंत तक एक्सेस रहेगा।'])}</p>
-<div class="mnplans mnm">${monthly.map(([c, nm, price, items, until, ok]) => `<div class="mnplan"><h3 class="t">${L(nm)}</h3>
+    const mCard = ([c, nm, price, items, until, ok]) => `<div class="mnplan"><h3 class="t">${L(nm)}</h3>
   <div class="mnprice">₹${R(price)}<small> / ${L(['month', 'माह'])}</small></div>
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${renewing(c) ? `<p class="mnact t">${L(['Active · renews automatically', 'सक्रिय · अपने-आप रिन्यू'])}</p><button class="btn b3 u" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button>`
     : c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>`
-    : `${ok && subOf(c) ? `<p class="mnact t">${L([`Active until ${day(until)} · won't renew`, `${day(until)} तक सक्रिय · रिन्यू नहीं होगा`])}</p>` : active(until)}<button class="btn ${c === 'm:all' ? 'b1' : 'b3'} u" data-buy="${c}">${L([`Subscribe · ₹${R(price)}/month`, `सब्सक्राइब करें · ₹${R(price)}/माह`])}</button>`}</div>`).join('')}</div>
-<h2 class="mnhd t">${L(['Yearly plans', 'वार्षिक प्लान'])}</h2>
+    : `${ok && subOf(c) ? `<p class="mnact t">${L([`Active until ${day(until)} · won't renew`, `${day(until)} तक सक्रिय · रिन्यू नहीं होगा`])}</p>` : active(until)}<button class="btn ${c === 'm:all' ? 'b1' : 'b3'} u" data-buy="${c}">${L([`Subscribe · ₹${R(price)}/month`, `सब्सक्राइब करें · ₹${R(price)}/माह`])}</button>`}</div>`;
+    // the smaller plans are folded; open them when the student came for one subject or already has one
+    if (k || (plans.allNotes || 0) > Date.now() || (plans.allMcq || 0) > Date.now()) moreOpen = true;
+    el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
+${trialBox}
+<h2 class="mnhd t">${L(['Everything in one plan', 'एक प्लान में सब कुछ'])}</h2>
 <div class="mnplans">
  <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
   <div class="mnprice">₹${R(PR.all)}<small> / ${L(['year', 'वर्ष'])}</small></div>
   <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['20, 50, 100 and 200-question timed mock tests', '20, 50, 100 और 200 प्रश्न के टाइम्ड मॉक टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
+ ${mCard(monthly[0])}
+</div>
+<p class="mnsmall t">${L(['The monthly plans renew automatically every month (UPI Autopay or card) until you cancel. Cancel any time in My account and keep access to the end of the month you paid for.', 'हर महीने अपने-आप रिन्यू होता है (UPI ऑटोपे या कार्ड), जब तक आप रद्द न करें। मेरा खाता में कभी भी रद्द करें, भुगतान किए गए महीने के अंत तक एक्सेस रहेगा।'])}</p>
+<details class="tfold mnmore"${moreOpen ? ' open' : ''}><summary><span class="t">${L(['Only need notes, MCQs or one subject?', 'सिर्फ़ नोट्स, MCQ या एक विषय चाहिए?'])}</span><small class="u mut">${L([`from ₹${R(PR.subject)}`, `₹${R(PR.subject)} से`])}</small></summary>
+<div class="mnplans">${monthly.slice(1).map(mCard).join('')}
  <div class="mnplan"><h3 class="t">${L(['Single subject', 'एक विषय'])}</h3>
   <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
   <div class="mnchips u">${Object.keys(S).filter(x => !FREE.has(x)).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
@@ -475,12 +481,14 @@ ${trialBox}
   <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
   ${(c === 'mcq' ? hasMcqAll() : hasNotesAll()) ? `<p class="mnact t">${L(['Included in your plan', 'आपके प्लान में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'mcq' ? 'b1' : 'b3'} u" data-buy="${c}:${pickSub}">${L(ok ? [`Extend ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'} by 1 year`, `${S[pickSub].sh[1]} ${nm[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'}`, `${S[pickSub].sh[1]} ${nm[1]} खरीदें`])}</button>`}</div>`).join('')}</div>
 </div>
+</details>
 <div class="mncoupon"><h3 class="t">${L(['Have a coupon code?', 'कूपन कोड है?'])}</h3>
 <div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
 <p class="mnsmall t" id="mnCpM">${coupon ? L([`Coupon ${esc(coupon)} will be applied when you choose a plan.`, `प्लान चुनने पर कूपन ${esc(coupon)} लागू होगा।`]) : ''}</p></div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
 <p class="mnsmall t">${L(['Payments through Razorpay. Yearly plans and the trial are one-time payments and do not renew. Monthly plans renew automatically until you cancel. Prices include applicable taxes.', 'Razorpay से भुगतान। वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं और रिन्यू नहीं होते। मासिक प्लान रद्द करने तक अपने-आप रिन्यू होते हैं। कीमतों में लागू कर शामिल हैं।'])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
+    const more = el.querySelector('.mnmore'); if (more) more.ontoggle = () => {moreOpen = more.open};
     el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {pickSub = b.dataset.sub; renderPlans(el)});
     const cpIn = el.querySelector('#mnCp'), cpM = el.querySelector('#mnCpM');
     const say = (h, cls) => {cpM.className = 'mnsmall t ' + (cls || ''); cpM.innerHTML = L(h)};

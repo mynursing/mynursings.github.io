@@ -1,4 +1,4 @@
-/* My Nursing – drug classifications.
+/* MyNursings – drug classifications.
    [system, classEn, classHi, nameClue, examples, usesEn, usesHi, sideEffectsEn, sideEffectsHi, nursingEn, nursingHi] */
 window.RV_DRUG_SYS=[['cvs','Heart & blood','हृदय और रक्त'],['resp','Respiratory','श्वसन'],['gi','Digestive','पाचन'],['inf','Antimicrobials','रोगाणुरोधी'],['cns','Brain, pain & mind','मस्तिष्क, दर्द और मन'],['endo','Hormones & diabetes','हार्मोन और मधुमेह'],['obg','Obstetric','प्रसूति'],['onco','Cancer drugs','कैंसर की दवाएँ']];
 window.RV_DRUGS=[

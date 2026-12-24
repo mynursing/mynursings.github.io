@@ -1,4 +1,4 @@
-/* My Nursing – flashcards. Deck: [id, nameEn, nameHi, [[frontEn, frontHi, backEn, backHi], ...]] */
+/* MyNursings – flashcards. Deck: [id, nameEn, nameHi, [[frontEn, frontHi, backEn, backHi], ...]] */
 window.RV_FLASH=[
 ['fon','Fundamentals','नर्सिंग के मूल सिद्धांत',[
 ['Normal respiratory rate of a healthy adult?','स्वस्थ वयस्क की सामान्य श्वसन दर?','12–20 breaths/min. Below 12 = bradypnoea; above 20 = tachypnoea.','12–20 साँस/मिनट। 12 से कम = ब्रैडीप्निया; 20 से अधिक = टैकीप्निया।'],
