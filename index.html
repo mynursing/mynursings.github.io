@@ -16,13 +16,13 @@
 <meta name="theme-color" content="#0c4f58">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 7,800 MCQs with answers and timed mock tests, in English and Hindi.">
+<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 9,120 MCQs with answers and timed mock tests, in English and Hindi.">
 <link rel="canonical" href="https://mynursings.in/">
 <script>if(location.hostname==="www.mynursings.in")location.replace("https://mynursings.in"+location.pathname+location.search+location.hash)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyNursings">
 <meta property="og:title" content="MyNursings – Free NORCET Nursing Notes, MCQs &amp; Mock Tests">
-<meta property="og:description" content="Topic-wise nursing notes, 7,800 MCQs with answers and mock tests in English and Hindi.">
+<meta property="og:description" content="Topic-wise nursing notes, 9,120 MCQs with answers and mock tests in English and Hindi.">
 <meta property="og:url" content="https://mynursings.in/">
 <meta name="claude:search" content="MyNursings: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a large MCQ bank with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan, plans and an about page. Light design in navy, teal and orange with a daily MCQ card, a NORCET countdown, a study checklist and an English, Hindi or both language switch. Similar to a NORCET or nursing officer test-series site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1987,7 +1987,7 @@ function renderCC(arg){
   let h='';
   if(!p){
     h=`<p class="t mut ccintro">${T([`${CCS.length} parts · ${tot} topics. Pick a part to see its chapters. Topics marked “Notes” open the chapter notes and MCQs.`,`${CCS.length} भाग · ${tot} टॉपिक। अध्याय देखने के लिए कोई भाग चुनें। “नोट्स” वाले टॉपिक साइट के क्रिटिकल केयर नोट्स और MCQ खोलते हैं।`])}</p>`
-     +`<div class="semg">${CCS.map((x,i)=>{const o0=CCS.slice(0,i).reduce((a,y)=>a+y.c.length,0),nl=x.c.filter((r,j)=>TP['ccn'+(o0+j+1)]||(x.k!=='dr'&&x.k!=='sc'&&typeof r[1]==='string'&&(TP[r[1]]||r[1].startsWith('/')))).length;return `<a class="semc" href="#critical-care-${i+1}"><span class="semn u">${i+1}</span><span class="semx"><b class="t">${T(x.n)}</b><span class="u mut">${T([`${x.c.length} ${CCU[x.k][0]}`,`${x.c.length} ${CCU[x.k][1]}`])}${nl?' · '+T(x.k==='ca'?[`${nl} with calculator`,`${nl} कैलकुलेटर के साथ`]:[`${nl} with notes`,`${nl} नोट्स के साथ`]):''}</span></span><span class="arr" aria-hidden="true">›</span></a>`}).join('')}</div>`
+     +`<div class="semg">${CCS.map((x,i)=>{const o0=CCS.slice(0,i).reduce((a,y)=>a+y.c.length,0),nl=x.c.filter((r,j)=>TP['ccn'+(o0+j+1)]||(x.k!=='dr'&&x.k!=='sc'&&typeof r[1]==='string'&&(TP[r[1]]||r[1].startsWith('/')))).length;return `<a class="semc" href="#critical-care-${i+1}"><span class="semn u">${i+1}</span><span class="semx"><b class="t">${T(x.n)}</b><span class="u mut">${T([`${x.c.length} ${CCU[x.k][0]}`,`${x.c.length} ${CCU[x.k][1]}`])}${nl?' · '+T([`${nl} with notes`,`${nl} नोट्स के साथ`]):''}</span></span><span class="arr" aria-hidden="true">›</span></a>`}).join('')}</div>`
      +(linked.size?`<div class="fsoon"><h3 class="t">${T(['Case-based critical care MCQ sets','केस-आधारित क्रिटिकल केयर MCQ सेट'])}</h3><ul class="t">${[...linked].map(id=>`<li><a href="#t-${id}">${T(TP[id].t)}</a></li>`).join('')}</ul></div>`:'');
   }else{
     const off=CCS.slice(0,n-1).reduce((a,x)=>a+x.c.length,0),chp=i=>TP['ccn'+(off+i+1)];
@@ -2443,7 +2443,7 @@ const EXAM={
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
   {isNew:true,date:'Dec 2026',link:'#critical-care',
-   t:['New in Critical Care & Emergency: 57 chapter-wise notes with 20 MCQs each — ICU care, monitoring and ventilation, cardiac and respiratory emergencies, trauma, burns, poisoning, snake bite and more','क्रिटिकल केयर एवं इमरजेंसी में नया: 57 अध्याय-वार नोट्स, हर अध्याय में 20 MCQ — ICU देखभाल, मॉनिटरिंग और वेंटिलेशन, हृदय और श्वसन आपात स्थितियाँ, ट्रॉमा, बर्न्स, विषाक्तता, साँप का काटना और अधिक']},
+   t:['Complete in Critical Care & Emergency: all 123 syllabus topics as chapter-wise notes with 20 MCQs each — ICU care and ventilation, cardiac, respiratory, trauma, neuro and renal emergencies, procedures, drugs, calculations and scoring systems','क्रिटिकल केयर एवं इमरजेंसी पूरा: पाठ्यक्रम के सभी 123 टॉपिक अध्याय-वार नोट्स के रूप में, हर अध्याय में 20 MCQ — ICU देखभाल और वेंटिलेशन, हृदय, श्वसन, ट्रॉमा, तंत्रिका और किडनी की आपात स्थितियाँ, प्रक्रियाएँ, दवाएँ, गणनाएँ और स्कोरिंग सिस्टम']},
   {isNew:true,date:'Dec 2026',link:'#critical-care',
    t:['New page: Critical Care & Emergency Nursing syllabus — 10 parts, from ICU care, cardiac, respiratory, neuro and renal emergencies to procedures, drugs, calculations and scoring systems','नया पेज: क्रिटिकल केयर एवं इमरजेंसी नर्सिंग पाठ्यक्रम — 10 भाग, ICU देखभाल, हृदय, श्वसन, तंत्रिका और किडनी की आपात स्थितियों से लेकर प्रक्रियाएँ, दवाएँ, गणनाएँ और स्कोरिंग सिस्टम तक']},
   {isNew:true,date:'Dec 2026',link:'#syllabus-6',
