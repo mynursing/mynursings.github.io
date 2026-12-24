@@ -1,4 +1,4 @@
-/* My Nursing – medical terminology. [type, term, meaningEn, meaningHi, example]  type: p prefix · s suffix · r root · t term */
+/* MyNursings – medical terminology. [type, term, meaningEn, meaningHi, example]  type: p prefix · s suffix · r root · t term */
 window.RV_TERMS=[
 ['p','a- / an-','without, absence of','बिना, अभाव','anuria, apnoea'],
 ['p','ab-','away from','से दूर','abduction'],

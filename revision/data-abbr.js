@@ -1,4 +1,4 @@
-/* My Nursing – abbreviations. [category, abbreviation, full form (EN), meaning (HI), noteEn, noteHi] */
+/* MyNursings – abbreviations. [category, abbreviation, full form (EN), meaning (HI), noteEn, noteHi] */
 window.RV_ABBR_CATS=[['rx','Prescription & timing','प्रिस्क्रिप्शन और समय'],['route','Routes','दवा देने के मार्ग'],['assess','Assessment & charting','आकलन और चार्टिंग'],['lab','Tests & investigations','जाँचें'],['dx','Diseases & conditions','रोग और स्थितियाँ'],['ward','Hospital & procedures','अस्पताल और प्रक्रियाएँ'],['chn','Community health (India)','सामुदायिक स्वास्थ्य (भारत)'],['warn','Do-not-use (error-prone)','प्रयोग न करें (ग़लती वाले)']];
 window.RV_ABBR=[
 ['rx','OD','Once daily','दिन में एक बार','From Latin omni die. In some countries OD means "right eye" — write "once daily" if unclear.','कुछ देशों में OD का अर्थ "दायीं आँख" भी है — संदेह हो तो "once daily" लिखें।'],

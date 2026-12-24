@@ -2,16 +2,10 @@
 <html lang="en" data-lang="both">
 <head>
 <!--mn:gtag--><script async src="https://www.googletagmanager.com/gtag/js?id=AW-677803768"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-677803768');gtag('config','G-VMDVCGZ56K');</script><!--/mn:gtag-->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MZQJ2W8R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="ymy8hnViGXdX0-kQjoJz_INV38SP2OEZt_-j5iaQI9s" />
-<title>MyNursings – Free NORCET Nursing Notes, MCQs &amp; Mock Tests in English and Hindi</title>
+<title>MyNursings – NORCET Nursing Notes, MCQs &amp; Mock Tests</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0c4f58">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -21,9 +15,13 @@
 <script>if(location.hostname==="www.mynursings.in")location.replace("https://mynursings.in"+location.pathname+location.search+location.hash)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyNursings">
-<meta property="og:title" content="MyNursings – Free NORCET Nursing Notes, MCQs &amp; Mock Tests">
+<meta property="og:title" content="MyNursings – NORCET Nursing Notes, MCQs &amp; Mock Tests">
 <meta property="og:description" content="Topic-wise nursing notes, 9,120 MCQs with answers and mock tests in English and Hindi.">
 <meta property="og:url" content="https://mynursings.in/">
+<meta property="og:image" content="https://mynursings.in/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="MyNursings: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a large MCQ bank with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan, plans and an about page. Light design in navy, teal and orange with a daily MCQ card, a NORCET countdown, a study checklist and an English, Hindi or both language switch. Similar to a NORCET or nursing officer test-series site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,7 +184,10 @@ html[lang=hi] .hero h1{letter-spacing:0;line-height:1.2}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
 .sec-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
 .more{color:var(--blue);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.more{flex:none}
 .more .ico{width:16px;height:16px;stroke-width:2.2}
+.allsub{margin-top:14px;width:100%}
+@media(min-width:761px){.allsub{display:none}}
 
 .exam{position:relative;color:#fff;border-radius:28px;padding:46px 46px 130px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:center;background:radial-gradient(520px 320px at 82% 35%,rgba(47,123,230,.6),transparent 70%),linear-gradient(135deg,#0a235c,#12398a)}
 .exam::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px);background-size:20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
@@ -423,6 +424,18 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .tc2{grid-template-columns:minmax(0,1fr)!important}
 .tbt{display:flex;gap:8px;flex-wrap:wrap}
 .tbt .btn{flex:1;min-width:120px;padding:0 14px;min-height:40px;font-size:14px}
+.tfold{border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:10px}
+.tfold>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;font-weight:600;color:var(--navy);list-style:none}
+.tfold>summary::-webkit-details-marker{display:none}
+.tfold>summary small{flex:none;margin-left:auto;white-space:nowrap;font-weight:500}
+.tfold>summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);margin-top:-4px}
+.tfold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.tfold>.tl{padding:4px 12px 14px}
+body .mntrial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border:2px dashed var(--teal);border-radius:22px;padding:18px 20px;margin-bottom:22px;background:var(--mint)}
+body .mnmore{margin-top:20px}
+body .mnmore .mnhd{margin:18px 4px 4px}
+body .mnmore .mnplans,body .mnmore>.mnsmall{padding:0 12px}
+body .mnmore .mnplans{padding-bottom:14px}
 .tgh{font-size:17px;color:var(--navy);margin:24px 0 10px}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:44px;margin-top:6px;padding:0;font-size:14px}
 .lbl{font-weight:600;margin:16px 0 8px;color:var(--navy)}
@@ -615,7 +628,8 @@ footer a:hover{color:#fff}
   .course-grid{gap:12px}
   .course .body{padding:12px}
   .course h3{font-size:14.5px}
-  .course .btn{font-size:13px;padding:0 10px}
+  .course .btn{font-size:12.5px;padding:0 8px;gap:5px}
+  .course .btn .ico{display:none}
   .mock-grid{grid-template-columns:minmax(0,1fr)}
   .dash-in{flex-direction:column;align-items:stretch;gap:18px}
   .ring-wrap{align-self:center}
@@ -947,8 +961,8 @@ footer a:hover{color:#fff}
       </div>
       <div class="qt">
         <h3 class="t"><span class="en">Take a Quick Mock Test</span><span class="hi" lang="hi">क्विक मॉक टेस्ट दें</span></h3>
-        <p class="u"><span class="en">20 MCQs • 18 minutes • free</span><span class="hi" lang="hi">20 MCQ • 18 मिनट • मुफ़्त</span></p>
-        <a class="btn btn-navy u" href="#test-mix-20"><svg class="ico bolt"><use href="#i-bolt"/></svg><span class="en">Start MCQ</span><span class="hi" lang="hi">MCQ शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <p class="u"><span class="en">10 MCQs • 9 minutes • free</span><span class="hi" lang="hi">10 MCQ • 9 मिनट • मुफ़्त</span></p>
+        <a class="btn btn-navy u" href="#test-free"><svg class="ico bolt"><use href="#i-bolt"/></svg><span class="en">Start MCQ</span><span class="hi" lang="hi">MCQ शुरू करें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -967,6 +981,7 @@ footer a:hover{color:#fff}
       <a class="more u" href="#subjects"><span class="en">View All</span><span class="hi" lang="hi">सभी देखें</span><svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="subj-grid" id="sgHome"></div>
+    <a class="btn b3 u allsub" href="#subjects"><span class="en">View all subjects</span><span class="hi" lang="hi">सभी विषय देखें</span></a>
   </div>
 </section>
 
@@ -1496,6 +1511,7 @@ footer a:hover{color:#fff}
 <script src="questions.js"></script>
 <script src="chapters.js"></script>
 <script src="qimg.js"></script>
+<script src="keyfix.js"></script>
 <script src="paid-config.js"></script>
 <script src="paid.js"></script>
 <script>
@@ -1694,7 +1710,8 @@ const Q=[
 // ---- question bank from questions.js (topic PDFs) ----
 const TOPICS=window.TOPICS||[],QB=window.QB||[];
 const TP={};TOPICS.forEach(t=>{TP[t.id]=t});
-QB.forEach(([t,pre,q,o,a,r,dep])=>Q.push({s:TP[t]?TP[t].s:'fon',t,pre,q,o,a,r,dep}));
+const KF=r=>window.MNKEY?window.MNKEY(r):r;   // corrected answer keys (keyfix.js)
+QB.map(KF).forEach(([t,pre,q,o,a,r,dep])=>Q.push({s:TP[t]?TP[t].s:'fon',t,pre,q,o,a,r,dep}));
 
 const T=a=>typeof a==='string'?a:a[0]===a[1]?a[0]:`<span class="en">${a[0]}</span><span class="hi" lang="hi">${a[1]}</span>`;
 const $=id=>document.getElementById(id);
@@ -1702,6 +1719,11 @@ const K='ABCDE';
 const fmt=n=>n.toLocaleString('en-IN');
 const mins=n=>Math.max(1,Math.round(n*0.9));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// the same question can sit in more than one chapter: keep one copy in a mixed set
+const stem=q=>String(Array.isArray(q.q)?q.q[0]:q.q).toLowerCase().replace(/\d+-year-old/g,'').replace(/side-effect/g,'side effect').replace(/[^a-z0-9]+/g,'')+'|'+(q.pre||'');
+const uniqQ=a=>{const m=new Map();return a.filter(q=>{const k=stem(q),v=m.get(k)||[];if(!v.length){m.set(k,[q]);return true}
+  // same wording with a different right answer (for example "which vaccine is at risk") is a different question
+  const n=y=>String(Array.isArray(y.o[y.a])?y.o[y.a][0]:y.o[y.a]).toLowerCase().replace(/[^a-z0-9]+/g,'');const same=v.some(y=>{const p=n(y),r=n(q);return p===r||p.includes(r)||r.includes(p)||[...p].sort().join('')===[...r].sort().join('')});if(!same){v.push(q);return true}return false})};
 const shq=q=>{const ix=shuffle(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
 const qimg=q=>{const L=window.QIMG||[],s=(q.pre||'')+' '+(Array.isArray(q.q)?q.q[0]:q.q);for(const m of L)if(s.includes(m.k))return m;return null};
 const qcut=(x,m)=>m&&m.cut&&typeof x==='string'?x.replace(new RegExp(m.cut,'s'),'').trim():x;
@@ -1726,6 +1748,8 @@ const FREE=(window.MN_CONFIG&&MN_CONFIG.FREE_TEST_SIZE)||20;   // quick-test siz
 const DAYFREE=(window.MN_CONFIG&&MN_CONFIG.FREE_PER_DAY)||10;
 const dKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function freeUsed(){try{const o=JSON.parse(localStorage.getItem('np-free-day')||'{}');return o.d===dKey()?(o.n|0):0}catch(e){return 0}}
+// the free question on screen is kept, so a refresh shows the same one again and does not use up the allowance
+function freeOpen(s,k){try{const o=JSON.parse(localStorage.getItem('np-free-open')||'{}'),m=o.d===dKey()?o.m:{};if(k===undefined)return m[s];if(k===null)delete m[s];else m[s]=k;localStorage.setItem('np-free-open',JSON.stringify({d:dKey(),m}))}catch(e){}}
 function freeUse(n){try{localStorage.setItem('np-free-day',JSON.stringify({d:dKey(),n:freeUsed()+n}))}catch(e){}}
 const freeLeft=()=>Math.max(0,DAYFREE-freeUsed());
 const FREES=new Set((window.MN_CONFIG&&MN_CONFIG.FREE_SUBJECTS)||[]);   // free subjects: complete notes open for everyone, no login (paid-config.js)
@@ -1743,7 +1767,7 @@ async function loadPaid(keys){
   const got=await MN.ensure(keys);
   Object.entries(got).forEach(([id,rows])=>{
     for(let i=Q.length-1;i>=0;i--)if(Q[i].t===id)Q.splice(i,1);
-    rows.forEach(([t,pre,q,o,a,r,dep])=>Q.push({s:TP[t]?TP[t].s:'fon',t,pre,q,o,a,r,dep}));
+    rows.map(KF).forEach(([t,pre,q,o,a,r,dep])=>Q.push({s:TP[t]?TP[t].s:'fon',t,pre,q,o,a,r,dep}));
   });
 }
 // load the full question banks a student has bought, then call again
@@ -1782,7 +1806,8 @@ $('qdO').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.
 // Subject cards
 const cards=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="sc" href="#subject-${k}"><img class="scart" src="img/subjects/${k}.svg" width="800" height="450" alt="" loading="lazy"><h3 class="t">${T(v.n)}</h3><p class="tp t">${T(v.t)}</p><span class="cnt u">${T(NOQ(k)?[`${nt} free PDF chapters`,`${nt} मुफ़्त PDF अध्याय`]:[`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</span></a>`}).join('');
 $('sg').innerHTML=cards;
-$('sgHome').innerHTML=KEYS.map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="subj" href="#subject-${k}"><span class="ic ${COL[k]||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span><span><span class="t">${T(v.n)}</span><small class="u">${T(NOQ(k)?[`${nt} free PDF chapters`,`${nt} मुफ़्त PDF अध्याय`]:[`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</small></span></a>`}).join('');
+const HOME8=['fon','msn','ccn','phr','obg','ped','chn','mhn'].filter(k=>S[k]);   // subjects shown on the home page; the rest are under View all
+$('sgHome').innerHTML=(HOME8.length?HOME8:KEYS.slice(0,8)).map(k=>{const v=S[k],nt=st(k).length,nq=totS(k)||sq(k).length;return `<a class="subj" href="#subject-${k}"><span class="ic ${COL[k]||''}"><svg class="ico"><use href="#${ICON[k]||'i-book'}"/></svg></span><span><span class="t">${T(v.n)}</span><small class="u">${T(NOQ(k)?[`${nt} free PDF chapters`,`${nt} मुफ़्त PDF अध्याय`]:[`${nt?nt+(nt===1?' topic · ':' topics · '):''}${fmt(nq)} questions`,`${nt?nt+' टॉपिक · ':''}${fmt(nq)} प्रश्न`])}</small></span></a>`}).join('');
 
 const topicRow=t=>`<a class="tpc" href="#t-${t.id}"><span class="tpi" aria-hidden="true">PDF</span><span class="tpx"><b class="t">${T(t.t)}</b><span class="u mut">${T(NOQ(t.s)?[`${t.pg} pages · free full notes`,`${t.pg} पेज · मुफ़्त पूरे नोट्स`]:[`${t.pg} pages · ${tq(t.id).length} questions`,`${t.pg} पेज · ${tq(t.id).length} प्रश्न`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
 
@@ -2037,7 +2062,7 @@ function startP(s){
   const ks=s==='all'?KEYS:TP[s]?[TP[s].s]:S[s]?[s]:KEYS;
   if(needPaid(ks,()=>startP(s))){$('qc').innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
   const pool=(s==='all'?Q:TP[s]?tq(s):sq(s)).filter(q=>!q.dep);
-  P={s,deck:shuffle(pool).map(shq),i:0,c:0,w:0,ans:null,seen:{}};
+  P={s,deck:uniqQ(shuffle(pool)).map(shq),i:0,c:0,w:0,ans:null,seen:{}};
   chips('pch',TP[s]?'':s,startP,TP[s]?`<button class="chip u" data-k="${s}" aria-pressed="true">${T(TP[s].t)}</button>`:'');
   renderP();
 }
@@ -2057,13 +2082,17 @@ function renderP(){
       box.innerHTML=`<div class="end"><p class="u mut">${T(['Daily free limit reached','आज की मुफ़्त सीमा पूरी'])}</p><span class="big">${DAYFREE}<small> / ${DAYFREE}</small></span><p class="t">${T([`You have used today's ${DAYFREE} free questions. Come back tomorrow for ${DAYFREE} more, or unlock every MCQ and test with a plan.`,`आपने आज के ${DAYFREE} मुफ़्त प्रश्न पूरे कर लिए। कल ${DAYFREE} और प्रश्न मिलेंगे, या प्लान से सभी MCQ और टेस्ट अनलॉक करें।`])}</p>${lockB(s==='all'?'all':k,['Unlock all MCQs','सभी MCQ अनलॉक करें'],'day')}</div>`;
       return}
   }
+  if(lk(P.deck[P.i])&&!P.seen[P.i]&&P.ans===null){
+    const k=freeOpen(P.s),j=k?P.deck.findIndex((q,x)=>x>=P.i&&lk(q)&&q.t+stem(q)===k):-1;
+    if(j>P.i){const tmp=P.deck[P.i];P.deck[P.i]=P.deck[j];P.deck[j]=tmp}
+    freeOpen(P.s,P.deck[P.i].t+stem(P.deck[P.i]));
+  }
   const q=P.deck[P.i];
-  if(lk(q)&&!P.seen[P.i]){P.seen[P.i]=1;freeUse(1)}
   const fl=lk(q)?`<p class="u mut" style="font-size:13px;margin:-4px 0 8px">${T([`Free today: ${freeLeft()} of ${DAYFREE} left`,`आज मुफ़्त: ${DAYFREE} में से ${freeLeft()} बाकी`])}</p>`:'';
   box.innerHTML=`<div class="qh"><span class="u">${T([`Question ${fmt(P.i+1)} of ${fmt(n)}`,`प्रश्न ${fmt(P.i+1)} / ${fmt(n)}`])}</span><span class="tag u">${qtag(q)}</span></div><div class="bar"><i style="width:${P.i/n*100}%"></i></div>${fl}${qh(q)}<div id="pOpts">${opts(q)}</div><div id="pFb"></div>`;
   $('pOpts').onclick=e=>{
     const b=e.target.closest('.opt');if(!b||P.ans!==null)return;
-    const k=+b.dataset.i;P.ans=k;const right=k===q.a;right?P.c++:P.w++;try{logAns(q,right)}catch(e){}
+    const k=+b.dataset.i;P.ans=k;if(lk(q)&&!P.seen[P.i]){P.seen[P.i]=1;freeUse(1);freeOpen(P.s,null)}const right=k===q.a;right?P.c++:P.w++;try{logAns(q,right)}catch(e){}
     mark($('pOpts'),q.a,k);
     $('pFb').innerHTML=fbox(right,q)+bmBtn(q,'id="pBm"')+`<button class="btn b1 u nx" id="pNext">${T(P.i+1<n?['Next question','अगला प्रश्न']:['See result','परिणाम देखें'])}</button>`;
     $('pBm').onclick=e=>bmFlip(e.currentTarget,q);
@@ -2214,7 +2243,7 @@ function renderProgress(){
 }
 
 // Tests page
-let TSUB='all',TNEG=true;
+let TSUB='all',TNEG=true;const TOPEN=new Set();   // TOPEN = subjects unfolded under Topic mock tests
 const SIZES=[[20,['Mini mock test','मिनी मॉक टेस्ट']],[50,['Quick mock test','क्विक मॉक टेस्ट']],[100,['Large mock test','लार्ज मॉक टेस्ट']],[200,['Full mock test · NORCET pattern','फुल मॉक टेस्ट · NORCET पैटर्न']]];
 const pool=()=>Q.filter(q=>!q.dep&&(TSUB==='all'||q.s===TSUB));
 const tests=makeRunner($('tc'),box=>{
@@ -2236,12 +2265,14 @@ ${N12MSG&&N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:
 <div class="tl">${SIZES.map(([n,l])=>{const ok=p>=n,lk=!okMix;return `<div class="tcard"><span class="ab">${n}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${n} questions · ${mins(n)} minutes`,`${n} प्रश्न · ${mins(n)} मिनट`])}</p></div>${lk?lockB(TSUB==='all'?'all':TSUB):`<button class="btn b1 u" data-mix="${n}"${ok?'':' disabled'}>${T(ok?['Start','शुरू करें']:[`Only ${p} questions`,`सिर्फ़ ${p} प्रश्न`])}</button>`}</div>`}).join('')}</div>
 <p class="mut t" style="margin-top:14px">${T([`${fmt(p)} questions in this pool, picked at random each time. Time follows the NORCET pace of 0.9 minutes per question.`,`इस पूल में ${fmt(p)} प्रश्न, हर बार रैंडम चुने जाते हैं। समय NORCET की गति पर: हर प्रश्न के लिए 0.9 मिनट।`])}</p>
 <h2 class="t" style="margin-top:36px">${T(['Topic mock tests','टॉपिक मॉक टेस्ट'])}</h2>
-${PK.filter(k=>!NOQ(k)).map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="tl">${st(k).map(t=>{const n=nqT(t.id),lk=!has(k)&&n>Math.min(FREE,tq(t.id).length);return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T(has(k)?[`${FREE} questions`,`${FREE} प्रश्न`]:[`${DAYFREE} free`,`${DAYFREE} मुफ़्त`])}</a>${lk?`<button class="btn b1" data-unlock="${k}">🔒 ${T([`All ${n}`,`सभी ${n}`])}</button>`:`<a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a>`}</div></div>`}).join('')}</div>`).join('')}`;
+<p class="mut t" style="margin:6px 0 12px">${T(['Tap a subject to see its tests.','टेस्ट देखने के लिए विषय पर टैप करें।'])}</p>
+${PK.filter(k=>!NOQ(k)).map(k=>`<details class="tfold"${TOPEN.has(k)?' open':''} data-k="${k}"><summary><span class="t">${T(S[k].n)}</span><small class="u mut">${T([`${st(k).length} tests`,`${st(k).length} टेस्ट`])}</small></summary><div class="tl">${st(k).map(t=>{const n=nqT(t.id),lk=!has(k)&&n>Math.min(FREE,tq(t.id).length);return `<div class="tcard tc2"><div><h3 class="t">${T(t.t)}</h3><p class="u mut">${T([`${n} questions`,`${n} प्रश्न`])}</p></div><div class="tbt u"><a class="btn b3" href="#test-${t.id}-20">${T(has(k)?[`${FREE} questions`,`${FREE} प्रश्न`]:[`${DAYFREE} free`,`${DAYFREE} मुफ़्त`])}</a>${lk?`<button class="btn b1" data-unlock="${k}">🔒 ${T([`All ${n}`,`सभी ${n}`])}</button>`:`<a class="btn b1" href="#test-${t.id}-all">${T([`All ${n}`,`सभी ${n}`])}</a>`}</div></div>`}).join('')}</div></details>`).join('')}`;
+  box.querySelectorAll('.tfold').forEach(d=>d.ontoggle=()=>{d.open?TOPEN.add(d.dataset.k):TOPEN.delete(d.dataset.k)});
   box.querySelector('#tS').onclick=e=>{const b=e.target.closest('button');if(b){TSUB=b.dataset.k;tests.render()}};
   box.querySelector('#tNeg').onchange=e=>{TNEG=e.target.checked};
   box.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{
     const n=+b.dataset.mix,l=SIZES.find(s=>s[0]===n)[1],sub=TSUB==='all'?['All subjects','सभी विषय']:S[TSUB].sh;
-    tests.start(shuffle(pool()).slice(0,n),mins(n),TNEG,[`${l[0]} · ${sub[0]}`,`${l[1]} · ${sub[1]}`]);
+    tests.start(uniqQ(shuffle(pool())).slice(0,n),mins(n),TNEG,[`${l[0]} · ${sub[0]}`,`${l[1]} · ${sub[1]}`]);
     box.scrollIntoView({block:'start'});
   });
 },['All mock tests','सभी मॉक टेस्ट']);
@@ -2439,7 +2470,7 @@ document.addEventListener('keydown',e=>{if(!RD.doc||e.target.tagName==='INPUT')r
 const EXAM={
   date:'2027-04-10T00:00:00+05:30',   // change for the next exam (keep +05:30)
   title:['NORCET 12 Exam In','NORCET 12 परीक्षा में शेष'],
-  note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
+  note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
   {isNew:true,date:'Dec 2026',link:'#critical-care',
@@ -2610,7 +2641,17 @@ function startMix(n){
   if(!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
   if(needPaid(KEYS,()=>{if(tests.R.st!=='run')startMix(n)}))return;
   const p=pool();if(p.length<n){tests.R.st='idle';tests.render();return}
-  tests.start(shuffle(p).slice(0,n),mins(n),TNEG,[`${sz[1][0]} · All subjects`,`${sz[1][1]} · सभी विषय`]);
+  tests.start(uniqQ(shuffle(p)).slice(0,n),mins(n),TNEG,[`${sz[1][0]} · All subjects`,`${sz[1][1]} · सभी विषय`]);
+}
+
+// the homepage quick mock test: free for everyone, uses today's free questions
+function startFreeMix(){
+  if(hasAll()){startMix(20);return}
+  const left=freeLeft();tests.R.st='idle';
+  if(!left){tests.render();if(window.MN)MN.paywall('all','day');return}
+  const qs=uniqQ(shuffle(Q.filter(q=>!q.dep))).slice(0,Math.min(DAYFREE,left));
+  freeUse(qs.length);TSUB='all';
+  tests.start(qs,mins(qs.length),TNEG,[`Free quick mock test · ${qs.length} questions`,`मुफ़्त क्विक मॉक टेस्ट · ${qs.length} प्रश्न`]);
 }
 
 // study checklist, built from the 8-week plan
@@ -2708,6 +2749,7 @@ function route(){
   if(page==='tests'&&arg){
     if(tests.R.st!=='run'){
       if(arg.startsWith('sub-')){const k=arg.slice(4);if(S[k]){TSUB=k;tests.R.st='idle';tests.render()}}
+      else if(arg==='free')startFreeMix();
       else if(arg.startsWith('mix-'))startMix(+arg.slice(4));
       else if(arg.startsWith('n12-')||arg.startsWith('s2-'))startN12(arg);
       else{const m=arg.match(/^(.+)-(20|all)$/);if(m&&TP[m[1]])startTopicTest(m[1],m[2])}

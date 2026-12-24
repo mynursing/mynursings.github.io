@@ -1,4 +1,4 @@
-/* My Nursing - settings for login and paid plans.
+/* MyNursings - settings for login and paid plans.
  *
  * While FIREBASE.apiKey is empty the site runs in DEMO MODE: login accepts any details,
  * "payments" are pretend, and paid content is read from a local folder. Never publish
