@@ -4,7 +4,7 @@
   <url><loc>https://mynursings.in/revision/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/calculators/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/calendar/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mynursings.in/notes/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mynursings.in/notes/</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/notes/ana1/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/ana2/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/ana3/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
@@ -49,12 +49,12 @@
   <url><loc>https://mynursings.in/notes/msn-diabetes/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/msn-renal/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/msn-blood/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mynursings.in/notes/ccn-abg/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mynursings.in/notes/ccn-shock/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mynursings.in/notes/ccn-burn/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mynursings.in/notes/ccn-vent/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mynursings.in/notes/ccn-cpr/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mynursings.in/notes/ccn-icu/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn-abg/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn-shock/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn-burn/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn-vent/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn-cpr/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn-icu/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/chn-epi/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/chn-imm/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/chn-fp/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
@@ -399,4 +399,61 @@
   <url><loc>https://mynursings.in/notes/nrs6/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/nrs7/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://mynursings.in/notes/nrs8/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn1/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn2/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn3/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn4/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn5/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn6/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn7/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn8/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn9/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn10/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn11/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn12/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn13/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn14/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn15/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn16/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn17/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn18/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn19/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn20/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn21/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn22/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn23/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn24/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn25/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn26/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn27/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn28/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn29/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn30/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn31/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn32/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn33/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn34/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn35/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn36/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn37/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn38/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn39/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn40/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn41/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn42/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn43/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn44/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn45/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn46/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn47/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn48/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn49/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn50/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn51/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn52/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn53/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn54/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn55/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn56/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mynursings.in/notes/ccn57/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
 </urlset>
