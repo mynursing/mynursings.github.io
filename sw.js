@@ -1,4 +1,4 @@
-/* Service worker for My Nursing (mynursings.in)
+/* Service worker for MyNursings (mynursings.in)
  *
  *  - Pages, questions.js and other site files: always fetched fresh from the
  *    internet first, so your updates show straight away. A copy is kept so

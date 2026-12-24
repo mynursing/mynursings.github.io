@@ -1,4 +1,4 @@
-/* My Nursing – important clinical values. Group: [id, nameEn, nameHi, rows]; row: [nameEn, nameHi, value (string or [en,hi]), noteEn, noteHi] */
+/* MyNursings – important clinical values. Group: [id, nameEn, nameHi, rows]; row: [nameEn, nameHi, value (string or [en,hi]), noteEn, noteHi] */
 window.RV_CLIN=[
 ['cpr','CPR & emergencies (AHA 2025)','CPR और आपात स्थिति (AHA 2025)',[
  ['Compression rate','कम्प्रेशन दर','100–120 /min'],
