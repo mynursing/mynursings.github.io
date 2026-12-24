@@ -1267,7 +1267,7 @@ footer a:hover{color:#fff}
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">Ten NORCET 12 prelims practice sets, three Stage II sets, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">दस NORCET 12 प्रीलिम्स प्रैक्टिस सेट, तीन चरण-II सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">Ten NORCET 12 prelims practice sets, ten Stage II sets, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">दस NORCET 12 प्रीलिम्स प्रैक्टिस सेट, दस चरण-II सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -2226,8 +2226,8 @@ const tests=makeRunner($('tc'),box=>{
 <div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Prelims Practice Set ${i}`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes · 5 sections × 18 min','100 प्रश्न · 90 मिनट · 5 सेक्शन × 18 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
 ${N12MSG&&!N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 <h2 class="t" style="margin-top:36px">${T(['NORCET 12 Stage II practice sets','NORCET 12 चरण-II प्रैक्टिस सेट'])}</h2>
-<p class="mut t" style="margin-top:6px">${T(['Full sets in the NORCET Stage-II pattern: 160 clinical, case-based nursing questions in 180 minutes, from medical-surgical, critical care, oncology, fundamentals, OBG, paediatrics, community health, mental health and pharmacology. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-II पैटर्न के पूरे सेट: 180 मिनट में 160 क्लिनिकल, केस-आधारित नर्सिंग प्रश्न, मेडिकल-सर्जिकल, क्रिटिकल केयर, ऑन्कोलॉजी, मूल सिद्धांत, प्रसूति, बाल रोग, सामुदायिक स्वास्थ्य, मानसिक स्वास्थ्य और फार्माकोलॉजी से। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
-<div class="tl">${S2.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Stage II Practice Set ${i}`,`NORCET 12 चरण-II प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['160 questions · 180 minutes · case-based','160 प्रश्न · 180 मिनट · केस-आधारित'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
+<p class="mut t" style="margin-top:6px">${T(['Ten full sets in the NORCET Stage-II pattern: 160 clinical, case-based nursing questions in 180 minutes, from medical-surgical, critical care, oncology, fundamentals, OBG, paediatrics, community health, mental health and pharmacology. Sets 4 to 10 follow the current exam with 4 timed sections of 40 questions and 45 minutes each; each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-II पैटर्न के दस पूरे सेट: 180 मिनट में 160 क्लिनिकल, केस-आधारित नर्सिंग प्रश्न, मेडिकल-सर्जिकल, क्रिटिकल केयर, ऑन्कोलॉजी, मूल सिद्धांत, प्रसूति, बाल रोग, सामुदायिक स्वास्थ्य, मानसिक स्वास्थ्य और फार्माकोलॉजी से। सेट 4 से 10 वर्तमान परीक्षा की तरह 40-40 प्रश्नों के 4 समयबद्ध सेक्शन में हैं, हर सेक्शन 45 मिनट का; हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
+<div class="tl">${S2.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Stage II Practice Set ${i}`,`NORCET 12 चरण-II प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(i>=S2SEC_FROM?['160 questions · 180 minutes · 4 sections × 45 min · case-based','160 प्रश्न · 180 मिनट · 4 सेक्शन × 45 मिनट · केस-आधारित']:['160 questions · 180 minutes · case-based','160 प्रश्न · 180 मिनट · केस-आधारित'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
 ${N12MSG&&N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 <h2 class="t" style="margin-top:36px">${T(['Mixed mock tests','मिक्स्ड मॉक टेस्ट'])}</h2>
 <p class="lbl u">${T(['Questions from','प्रश्न किससे'])}</p>
@@ -2248,8 +2248,10 @@ ${PK.filter(k=>!NOQ(k)).map(k=>`<h3 class="tgh t">${T(S[k].n)}</h3><div class="t
 // NORCET 12 prelims practice sets: each set is one bank (all-access only), loaded when started.
 // A set is 100 questions in 5 timed sections of 20 (18 minutes each): sections 1-4 nursing, section 5 GK and aptitude.
 const N12=[1,2,3,4,5,6,7,8,9,10].map(i=>[`n12-${i}`,i]);
-// NORCET 12 Stage II practice sets: 160 case-based questions in 180 minutes, no sections; all-access only.
-const S2=[1,2,3].map(i=>[`s2-${i}`,i]);
+// NORCET 12 Stage II practice sets: 160 case-based questions in 180 minutes; all-access only.
+// Sets 1-3 have no sections; from set 4 on, 4 timed sections of 40 questions and 45 minutes each (current NORCET pattern).
+const S2=[1,2,3,4,5,6,7,8,9,10].map(i=>[`s2-${i}`,i]);
+const S2SEC_FROM=4,S2SEC=[1,2,3,4].map(i=>({n:40,min:45,l:[`Section ${i}`,`सेक्शन ${i}`]}));
 const N12SEC=[1,2,3,4,5].map(i=>({n:20,min:18,l:i<5?[`Section ${i} · Nursing`,`सेक्शन ${i} · नर्सिंग`]:['Section 5 · GK & aptitude','सेक्शन 5 · सामान्य ज्ञान व अभिरुचि']}));
 const N12LB={gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति']};
 let N12MSG=null;
@@ -2264,7 +2266,7 @@ async function startN12(id){
   if(tests.R.st==='run')return;
   if(!rows||!rows.length){N12MSG=['This set isn\'t available right now. Please try again in a little while.','यह सेट अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];N12MSG.s2=s2;tests.render();return}
   const qs=rows.map(([k,q,o,a,r])=>({s:S[k]?k:'fon',lb:N12LB[k]||null,q,o,a,r}));
-  if(s2)tests.start(qs,180,TNEG,[`NORCET 12 Stage II Practice Set ${p[1]} · ${qs.length} questions`,`NORCET 12 चरण-II प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`]);
+  if(s2)tests.start(qs,180,TNEG,[`NORCET 12 Stage II Practice Set ${p[1]} · ${qs.length} questions`,`NORCET 12 चरण-II प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`],p[1]>=S2SEC_FROM&&qs.length===160?S2SEC:null);
   else tests.start(qs,90,TNEG,[`NORCET 12 Prelims Practice Set ${p[1]} · 100 questions`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${p[1]} · 100 प्रश्न`],qs.length===100?N12SEC:null);
   $('tc').scrollIntoView({block:'start'});
 }
@@ -2442,6 +2444,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#tests',
+   t:['New: NORCET 12 Stage II practice sets 4 to 10 on the Mock Tests page — 1,120 more case-based questions with explanations, in 4 timed sections of 45 minutes like the current exam','नया: मॉक टेस्ट पेज पर NORCET 12 चरण-II प्रैक्टिस सेट 4 से 10 — 1,120 नए केस-आधारित प्रश्न व्याख्या सहित, वर्तमान परीक्षा की तरह 45-45 मिनट के 4 समयबद्ध सेक्शन में']},
   {isNew:true,date:'Dec 2026',link:'#critical-care',
    t:['Complete in Critical Care & Emergency: all 123 syllabus topics as chapter-wise notes with 20 MCQs each — ICU care and ventilation, cardiac, respiratory, trauma, neuro and renal emergencies, procedures, drugs, calculations and scoring systems','क्रिटिकल केयर एवं इमरजेंसी पूरा: पाठ्यक्रम के सभी 123 टॉपिक अध्याय-वार नोट्स के रूप में, हर अध्याय में 20 MCQ — ICU देखभाल और वेंटिलेशन, हृदय, श्वसन, ट्रॉमा, तंत्रिका और किडनी की आपात स्थितियाँ, प्रक्रियाएँ, दवाएँ, गणनाएँ और स्कोरिंग सिस्टम']},
   {isNew:true,date:'Dec 2026',link:'#critical-care',
