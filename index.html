@@ -16,13 +16,13 @@
 <meta name="theme-color" content="#0c4f58">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 6,660 MCQs with answers and timed mock tests, in English and Hindi.">
+<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 7,800 MCQs with answers and timed mock tests, in English and Hindi.">
 <link rel="canonical" href="https://mynursings.in/">
 <script>if(location.hostname==="www.mynursings.in")location.replace("https://mynursings.in"+location.pathname+location.search+location.hash)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyNursings">
 <meta property="og:title" content="MyNursings – Free NORCET Nursing Notes, MCQs &amp; Mock Tests">
-<meta property="og:description" content="Topic-wise nursing notes, 6,660 MCQs with answers and mock tests in English and Hindi.">
+<meta property="og:description" content="Topic-wise nursing notes, 7,800 MCQs with answers and mock tests in English and Hindi.">
 <meta property="og:url" content="https://mynursings.in/">
 <meta name="claude:search" content="MyNursings: a bilingual English and Hindi nursing exam-prep website with subject pages and topic sub-pages, topic-wise PDF notes, a large MCQ bank with instant answers, mini, quick, large and full 200-question timed tests with negative marking, topic tests, quick notes, an 8-week study plan, plans and an about page. Light design in navy, teal and orange with a daily MCQ card, a NORCET countdown, a study checklist and an English, Hindi or both language switch. Similar to a NORCET or nursing officer test-series site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1545,7 +1545,7 @@ ped:{n:['Paediatric Nursing','बाल रोग नर्सिंग'],sh:['P
 chn:{n:['Community Health Nursing','सामुदायिक स्वास्थ्य नर्सिंग'],sh:['Community','सामुदायिक'],t:['Epidemiology, immunization, family planning, TB','महामारी विज्ञान, टीकाकरण, परिवार नियोजन, TB'],ab:'CHN'},
 mhn:{n:['Mental Health Nursing','मानसिक स्वास्थ्य नर्सिंग'],sh:['Mental health','मानसिक स्वास्थ्य'],t:['Schizophrenia, mood disorders, drugs, ECT, MHCA 2017','सिज़ोफ्रेनिया, मूड विकार, दवाएँ, ECT, MHCA 2017'],ab:'MHN'},
 phr:{n:['Pharmacology','फार्माकोलॉजी (औषध विज्ञान)'],sh:['Pharmacology','फार्माकोलॉजी'],t:['General pharmacology chapter-wise, plus antidotes, drug safety and calculations','अध्यायवार सामान्य औषध विज्ञान, साथ में एंटीडोट, दवा सुरक्षा और गणना'],ab:'PHR'},
-ccn:{n:['Critical Care & Emergency','क्रिटिकल केयर एवं इमरजेंसी'],sh:['Critical care','क्रिटिकल केयर'],t:['ABG, shock, burns, ventilator, CPR, ICU monitoring','ABG, शॉक, बर्न्स, वेंटिलेटर, CPR, ICU मॉनिटरिंग'],ab:'CCN'}
+ccn:{n:['Critical Care & Emergency','क्रिटिकल केयर एवं इमरजेंसी'],sh:['Critical care','क्रिटिकल केयर'],t:['Chapter-wise critical care and emergency nursing: ICU care and monitoring, ventilation, ABG, cardiac, respiratory and trauma emergencies, burns, poisoning and more, plus case-based MCQ sets','अध्याय-वार क्रिटिकल केयर एवं इमरजेंसी नर्सिंग: ICU देखभाल और मॉनिटरिंग, वेंटिलेशन, ABG, हृदय, श्वसन और ट्रॉमा आपात स्थितियाँ, बर्न्स, विषाक्तता और अधिक, साथ में केस-आधारित MCQ सेट'],ab:'CCN'}
 };
 
 const N=[
@@ -1986,11 +1986,13 @@ function renderCC(arg){
   const tot=CCS.reduce((a,x)=>a+x.c.length,0),linked=new Set(CCS.flatMap(x=>x.c.map(r=>typeof r[1]==='string'&&TP[r[1]]?r[1]:null)).filter(Boolean));
   let h='';
   if(!p){
-    h=`<p class="t mut ccintro">${T([`${CCS.length} parts · ${tot} topics. Pick a part to see its chapters. Topics marked “Notes” open the site's critical care notes and MCQs.`,`${CCS.length} भाग · ${tot} टॉपिक। अध्याय देखने के लिए कोई भाग चुनें। “नोट्स” वाले टॉपिक साइट के क्रिटिकल केयर नोट्स और MCQ खोलते हैं।`])}</p>`
-     +`<div class="semg">${CCS.map((x,i)=>{const nl=x.c.filter(r=>typeof r[1]==='string'&&(TP[r[1]]||r[1].startsWith('/'))).length;return `<a class="semc" href="#critical-care-${i+1}"><span class="semn u">${i+1}</span><span class="semx"><b class="t">${T(x.n)}</b><span class="u mut">${T([`${x.c.length} ${CCU[x.k][0]}`,`${x.c.length} ${CCU[x.k][1]}`])}${nl?' · '+T(x.k==='ca'?[`${nl} with calculator`,`${nl} कैलकुलेटर के साथ`]:[`${nl} with notes`,`${nl} नोट्स के साथ`]):''}</span></span><span class="arr" aria-hidden="true">›</span></a>`}).join('')}</div>`
-     +(linked.size?`<div class="fsoon"><h3 class="t">${T(['Critical care notes on the site','साइट पर क्रिटिकल केयर नोट्स'])}</h3><ul class="t">${[...linked].map(id=>`<li><a href="#t-${id}">${T(TP[id].t)}</a></li>`).join('')}</ul></div>`:'');
+    h=`<p class="t mut ccintro">${T([`${CCS.length} parts · ${tot} topics. Pick a part to see its chapters. Topics marked “Notes” open the chapter notes and MCQs.`,`${CCS.length} भाग · ${tot} टॉपिक। अध्याय देखने के लिए कोई भाग चुनें। “नोट्स” वाले टॉपिक साइट के क्रिटिकल केयर नोट्स और MCQ खोलते हैं।`])}</p>`
+     +`<div class="semg">${CCS.map((x,i)=>{const o0=CCS.slice(0,i).reduce((a,y)=>a+y.c.length,0),nl=x.c.filter((r,j)=>TP['ccn'+(o0+j+1)]||(x.k!=='dr'&&x.k!=='sc'&&typeof r[1]==='string'&&(TP[r[1]]||r[1].startsWith('/')))).length;return `<a class="semc" href="#critical-care-${i+1}"><span class="semn u">${i+1}</span><span class="semx"><b class="t">${T(x.n)}</b><span class="u mut">${T([`${x.c.length} ${CCU[x.k][0]}`,`${x.c.length} ${CCU[x.k][1]}`])}${nl?' · '+T(x.k==='ca'?[`${nl} with calculator`,`${nl} कैलकुलेटर के साथ`]:[`${nl} with notes`,`${nl} नोट्स के साथ`]):''}</span></span><span class="arr" aria-hidden="true">›</span></a>`}).join('')}</div>`
+     +(linked.size?`<div class="fsoon"><h3 class="t">${T(['Case-based critical care MCQ sets','केस-आधारित क्रिटिकल केयर MCQ सेट'])}</h3><ul class="t">${[...linked].map(id=>`<li><a href="#t-${id}">${T(TP[id].t)}</a></li>`).join('')}</ul></div>`:'');
   }else{
+    const off=CCS.slice(0,n-1).reduce((a,x)=>a+x.c.length,0),chp=i=>TP['ccn'+(off+i+1)];
     const row=(r,i)=>{
+      const cp=chp(i);if(cp)return `<a class="tpc ccr" href="#t-${cp.id}"><span class="ccno${p.k==='sc'?' ccab':''} u">${p.k==='sc'?r[0]:i+1}</span><span class="tpx"><b class="t">${p.k==='sc'?r[0]+' · ':''}${T(p.k==='sc'?r[1]:r[0])}</b><span class="u mut"><span class="cctag">${T(['Notes','नोट्स'])}</span> ${T([`${cp.pg} pages · 20 MCQs`,`${cp.pg} पेज · 20 MCQ`])}</span></span><span class="arr" aria-hidden="true">›</span></a>`;
       if(p.k==='dr')return `<div class="tpc ccr"><span class="ccno u">${i+1}</span><span class="tpx"><b class="t">${T(r[0])}</b><span class="u mut">${T(['Examples: ','उदाहरण: '])}${r[1]}</span></span></div>`;
       if(p.k==='sc')return `<div class="tpc ccr"><span class="ccno ccab u">${r[0]}</span><span class="tpx"><b class="t">${r[0]}</b><span class="t mut">${T(r[1])}</span></span></div>`;
       const l=r[1],tp=l&&TP[l],calc=l&&l.startsWith('/'),soon=T(['Coming soon','जल्द आ रहा है']);
@@ -2440,6 +2442,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#critical-care',
+   t:['New in Critical Care & Emergency: 57 chapter-wise notes with 20 MCQs each — ICU care, monitoring and ventilation, cardiac and respiratory emergencies, trauma, burns, poisoning, snake bite and more','क्रिटिकल केयर एवं इमरजेंसी में नया: 57 अध्याय-वार नोट्स, हर अध्याय में 20 MCQ — ICU देखभाल, मॉनिटरिंग और वेंटिलेशन, हृदय और श्वसन आपात स्थितियाँ, ट्रॉमा, बर्न्स, विषाक्तता, साँप का काटना और अधिक']},
   {isNew:true,date:'Dec 2026',link:'#critical-care',
    t:['New page: Critical Care & Emergency Nursing syllabus — 10 parts, from ICU care, cardiac, respiratory, neuro and renal emergencies to procedures, drugs, calculations and scoring systems','नया पेज: क्रिटिकल केयर एवं इमरजेंसी नर्सिंग पाठ्यक्रम — 10 भाग, ICU देखभाल, हृदय, श्वसन, तंत्रिका और किडनी की आपात स्थितियों से लेकर प्रक्रियाएँ, दवाएँ, गणनाएँ और स्कोरिंग सिस्टम तक']},
   {isNew:true,date:'Dec 2026',link:'#syllabus-6',
