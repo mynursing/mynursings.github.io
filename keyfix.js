@@ -29,8 +29,28 @@
     ['appropriate initial regimen?', '2HRZE / 4HRE', 'NTEP uses 2HRZE/4HRE daily for drug-sensitive TB.']
   ];
   var FREEZE = ['Hepatitis B', 'DPT', 'Td', 'Pentavalent', 'PCV', 'IPV', 'fIPV'];
+  // Wording fixes that match the corrected PDFs: options that were also right, printed twice or out of date.
+  var THIN = 'Suppression of ovulation and thinning of endometrium', HPO = 'Suppression of ovulation via HPO axis inhibition',
+    DEL = 'Delay or inhibition of ovulation', COPPER = 'Destruction of sperm by copper ions', TUBES = 'Blockage of the fallopian tubes',
+    IRR = 'Irregular bleeding or spotting';
+  function edit(row) {
+    var q = row[2], o = row[3].slice();
+    function rep(a, b) {var i = o.indexOf(a); if (i >= 0 && o.indexOf(b) < 0) o[i] = b}
+    if (q.indexOf('What is the primary mechanism of action of') === 0) {
+      if (q.indexOf('ECP') > 0) rep(THIN, COPPER);
+      if (q.indexOf('COCs') > 0) {rep(THIN, COPPER); rep(DEL, TUBES)}
+      if (q.indexOf('DMPA') > 0) {rep(HPO, COPPER); rep(DEL, TUBES)}
+    } else if (q.indexOf('A client using DMPA (Antara) complains') === 0) rep('Increased menstrual bleeding and dysmenorrhea', IRR);
+    else if (q.indexOf('WHO Category 4 (absolute) contraindication for the use of DMPA') > 0 && o.indexOf('Current breast cancer') < 0)
+      q = q.replace('WHO Category 4 (absolute) contraindication for the use of', 'WHO Category 3 condition (risks usually outweigh the benefits) for the use of');
+    else if (q.indexOf('failure rate of the Condom (Male)') > 0) {
+      var a = o.indexOf('7.0 to 9.0'), b = o.lastIndexOf('7.0 to 9.0'); if (a !== b) o[b] = '3.0 to 6.0';
+    } else rep('TB patients for nutritional support (Rs 500/month)', 'TB patients for nutritional support (Rs 1,000/month)');
+    row = row.slice(); row[2] = q; row[3] = o; return row;
+  }
   window.MNKEY = function (row) {   // row = [topic, case, question, options, answer, explanation, dep]
     if (!/^chn-/.test(row[0]) || typeof row[2] !== 'string' || !Array.isArray(row[3])) return row;
+    row = edit(row);
     var q = row[2], o = row[3], want = -1, why = '';
     if (q.indexOf('ILR drops to -2') >= 0) {
       var hit = o.map(function (x, i) {return FREEZE.indexOf(x) >= 0 ? i : -1}).filter(function (i) {return i >= 0});
