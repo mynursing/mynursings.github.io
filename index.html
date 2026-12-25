@@ -2058,9 +2058,11 @@ $('srch').addEventListener('input',e=>{nQ=e.target.value;renderNotes()});
 // Practice (instant answers)
 let P={};
 function updScore(){const t=P.c+P.w;$('psC').textContent=P.c;$('psW').textContent=P.w;$('psA').textContent=t?Math.round(P.c/t*100)+'%':'–'}
+let PWANT='all';   // the latest choice; a slower load for an earlier choice must not replace it
 function startP(s){
+  PWANT=s;
   const ks=s==='all'?KEYS:TP[s]?[TP[s].s]:S[s]?[s]:KEYS;
-  if(needPaid(ks,()=>startP(s))){$('qc').innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
+  if(needPaid(ks,()=>{if(PWANT===s)startP(s)})){$('qc').innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
   const pool=(s==='all'?Q:TP[s]?tq(s):sq(s)).filter(q=>!q.dep);
   P={s,deck:uniqQ(shuffle(pool)).map(shq),i:0,c:0,w:0,ans:null,seen:{}};
   chips('pch',TP[s]?'':s,startP,TP[s]?`<button class="chip u" data-k="${s}" aria-pressed="true">${T(TP[s].t)}</button>`:'');
@@ -2771,7 +2773,7 @@ if(window.MN){
     if(RD.id&&TP[RD.id]&&RD.full!==hasN(TP[RD.id].s)){const id=RD.id;closeReader();openReader(id)}
     const h=location.hash.slice(1);
     if(/^(subject-|t-|plans|account)/.test(h))route();
-    else if(h.startsWith('practice')||(!h&&P.i===0))startP(P.s);
+    else if(h.startsWith('practice')||(!h&&P.i===0))startP(PWANT);
   });
 }
 setN('all');startP('all');tests.render();route();
