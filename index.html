@@ -1282,7 +1282,7 @@ footer a:hover{color:#fff}
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">Ten NORCET 12 prelims practice sets, ten Stage II sets, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">दस NORCET 12 प्रीलिम्स प्रैक्टिस सेट, दस चरण-II सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">Ten NORCET 12 prelims practice sets, ten Stage II sets, ten CRPF SI (Staff Nurse) sets, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">दस NORCET 12 प्रीलिम्स प्रैक्टिस सेट, दस चरण-II सेट, दस CRPF SI (स्टाफ नर्स) सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -2255,11 +2255,15 @@ const tests=makeRunner($('tc'),box=>{
   box.innerHTML=`<h2 class="t">${T(['NORCET 12 Prelims practice sets','NORCET 12 प्रीलिम्स प्रैक्टिस सेट'])}</h2>
 <p class="mut t" style="margin-top:6px">${T(['Ten full sets in the NORCET Stage-I (prelims) pattern: 100 questions (80 nursing + 20 general knowledge and aptitude) in 90 minutes, split into 5 sections of 20 questions with 18 minutes each. Each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-I (प्रीलिम्स) पैटर्न के दस पूरे सेट: 90 मिनट में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 20-20 प्रश्नों के 5 सेक्शन, हर सेक्शन 18 मिनट का। हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
 <div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Prelims Practice Set ${i}`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes · 5 sections × 18 min','100 प्रश्न · 90 मिनट · 5 सेक्शन × 18 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
-${N12MSG&&!N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
+${N12MSG&&!N12MSG.s2&&!N12MSG.cr?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 <h2 class="t" style="margin-top:36px">${T(['NORCET 12 Stage II practice sets','NORCET 12 चरण-II प्रैक्टिस सेट'])}</h2>
 <p class="mut t" style="margin-top:6px">${T(['Ten full sets in the NORCET Stage-II pattern: 160 clinical, case-based nursing questions in 180 minutes, from medical-surgical, critical care, oncology, fundamentals, OBG, paediatrics, community health, mental health and pharmacology. Sets 4 to 10 follow the current exam with 4 timed sections of 40 questions and 45 minutes each; each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-II पैटर्न के दस पूरे सेट: 180 मिनट में 160 क्लिनिकल, केस-आधारित नर्सिंग प्रश्न, मेडिकल-सर्जिकल, क्रिटिकल केयर, ऑन्कोलॉजी, मूल सिद्धांत, प्रसूति, बाल रोग, सामुदायिक स्वास्थ्य, मानसिक स्वास्थ्य और फार्माकोलॉजी से। सेट 4 से 10 वर्तमान परीक्षा की तरह 40-40 प्रश्नों के 4 समयबद्ध सेक्शन में हैं, हर सेक्शन 45 मिनट का; हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
 <div class="tl">${S2.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Stage II Practice Set ${i}`,`NORCET 12 चरण-II प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(i>=S2SEC_FROM?['160 questions · 180 minutes · 4 sections × 45 min · case-based','160 प्रश्न · 180 मिनट · 4 सेक्शन × 45 मिनट · केस-आधारित']:['160 questions · 180 minutes · case-based','160 प्रश्न · 180 मिनट · केस-आधारित'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
 ${N12MSG&&N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
+<h2 class="t" style="margin-top:36px">${T(['CRPF SI (Staff Nurse) practice sets','CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट'])}</h2>
+<p class="mut t" style="margin-top:6px">${T(['Ten full sets in the pattern of the CRPF Paramedical Staff 2027 computer-based test for Sub-Inspector (Staff Nurse): 100 questions of 1 mark in 2 hours. Part A has 50 questions: reasoning 10, general knowledge 10, numerical aptitude 15 and English 15. Part B has 50 nursing questions at GNM level. The notice mentions no negative marking, so these sets have none. To qualify, UR/EWS candidates need 45% in each part and 50% overall (SC/ST/OBC: 40% and 45%). These are practice sets written in the pattern of past papers, not CRPF\'s own papers. Answers and explanations appear after you submit.','CRPF पैरामेडिकल स्टाफ 2027 की सब-इंस्पेक्टर (स्टाफ नर्स) कंप्यूटर आधारित परीक्षा के पैटर्न के दस पूरे सेट: 2 घंटे में 1-1 अंक के 100 प्रश्न। भाग A में 50 प्रश्न: तर्कशक्ति 10, सामान्य ज्ञान 10, संख्यात्मक अभिरुचि 15 और अंग्रेज़ी 15। भाग B में GNM स्तर के 50 नर्सिंग प्रश्न। सूचना में नेगेटिव मार्किंग का उल्लेख नहीं है, इसलिए इन सेटों में नहीं है। पास होने के लिए UR/EWS को हर भाग में 45% और कुल 50% चाहिए (SC/ST/OBC: 40% और 45%)। ये पिछले प्रश्नपत्रों के पैटर्न पर लिखे प्रैक्टिस सेट हैं, CRPF के अपने प्रश्नपत्र नहीं। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
+<div class="tl">${CRPF.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`CRPF SI (Staff Nurse) Practice Set ${i}`,`CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 120 minutes · Part A 50 + Part B 50','100 प्रश्न · 120 मिनट · भाग A 50 + भाग B 50'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
+${N12MSG&&N12MSG.cr?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 <h2 class="t" style="margin-top:36px">${T(['Mixed mock tests','मिक्स्ड मॉक टेस्ट'])}</h2>
 <p class="lbl u">${T(['Questions from','प्रश्न किससे'])}</p>
 <div class="chips" id="tS">${['all',...KEYS].filter(k=>k==='all'||sq(k).length>=20).map(k=>`<button class="chip u" data-k="${k}" aria-pressed="${k===TSUB}">${T(k==='all'?['All subjects','सभी विषय']:S[k].sh)}</button>`).join('')}</div>
@@ -2286,10 +2290,12 @@ const N12=[1,2,3,4,5,6,7,8,9,10].map(i=>[`n12-${i}`,i]);
 const S2=[1,2,3,4,5,6,7,8,9,10].map(i=>[`s2-${i}`,i]);
 const S2SEC_FROM=4,S2SEC=[1,2,3,4].map(i=>({n:40,min:45,l:[`Section ${i}`,`सेक्शन ${i}`]}));
 const N12SEC=[1,2,3,4,5].map(i=>({n:20,min:18,l:i<5?[`Section ${i} · Nursing`,`सेक्शन ${i} · नर्सिंग`]:['Section 5 · GK & aptitude','सेक्शन 5 · सामान्य ज्ञान व अभिरुचि']}));
-const N12LB={gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति']};
+const N12LB={gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति'],rea:['Reasoning','तर्कशक्ति'],num:['Numerical aptitude','संख्यात्मक अभिरुचि'],lng:['English','अंग्रेज़ी']};
+// CRPF SI (Staff Nurse) practice sets: 100 questions in 120 minutes, Part A (reasoning, GK, numerical, English) then Part B (nursing); all-access only, no negative marking.
+const CRPF=[1,2,3,4,5,6,7,8,9,10].map(i=>[`crpf-${i}`,i]);
 let N12MSG=null;
 async function startN12(id){
-  const s2=id.startsWith('s2-'),p=(s2?S2:N12).find(x=>x[0]===id);if(!p)return;
+  const s2=id.startsWith('s2-'),cr=id.startsWith('crpf-'),p=(cr?CRPF:s2?S2:N12).find(x=>x[0]===id);if(!p)return;
   N12MSG=null;
   if(window.MN&&MN.ready)await MN.ready;
   if(tests.R.st==='run')return;
@@ -2297,9 +2303,10 @@ async function startN12(id){
   tests.R.st='idle';$('tc').innerHTML=`<p class="u mut">${T(['Loading the set…','सेट लोड हो रहा है…'])}</p>`;
   const rows=window.MN&&MN.paper?await MN.paper(id):null;
   if(tests.R.st==='run')return;
-  if(!rows||!rows.length){N12MSG=['This set isn\'t available right now. Please try again in a little while.','यह सेट अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];N12MSG.s2=s2;tests.render();return}
-  const qs=rows.map(([k,q,o,a,r])=>({s:S[k]?k:'fon',lb:N12LB[k]||null,q,o,a,r}));
-  if(s2)tests.start(qs,180,TNEG,[`NORCET 12 Stage II Practice Set ${p[1]} · ${qs.length} questions`,`NORCET 12 चरण-II प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`],p[1]>=S2SEC_FROM&&qs.length===160?S2SEC:null);
+  if(!rows||!rows.length){N12MSG=['This set isn\'t available right now. Please try again in a little while.','यह सेट अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];N12MSG.s2=s2;N12MSG.cr=cr;tests.render();return}
+  const qs=rows.map(([k,q,o,a,r,pre])=>({s:S[k]?k:'fon',lb:N12LB[k]||null,q,o,a,r,...(pre?{pre}:{})}));
+  if(cr)tests.start(qs,120,false,[`CRPF SI (Staff Nurse) Practice Set ${p[1]} · ${qs.length} questions`,`CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`]);
+  else if(s2)tests.start(qs,180,TNEG,[`NORCET 12 Stage II Practice Set ${p[1]} · ${qs.length} questions`,`NORCET 12 चरण-II प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`],p[1]>=S2SEC_FROM&&qs.length===160?S2SEC:null);
   else tests.start(qs,90,TNEG,[`NORCET 12 Prelims Practice Set ${p[1]} · 100 questions`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${p[1]} · 100 प्रश्न`],qs.length===100?N12SEC:null);
   $('tc').scrollIntoView({block:'start'});
 }
@@ -2477,6 +2484,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#tests',
+   t:['New: 10 CRPF SI (Staff Nurse) practice sets on the Mock Tests page for the CRPF Paramedical 2027 exam — 100 questions in 2 hours each, with reasoning, GK, maths, English and nursing, and explanations','नया: मॉक टेस्ट पेज पर CRPF पैरामेडिकल 2027 परीक्षा के लिए 10 CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट — हर सेट में 2 घंटे में 100 प्रश्न, तर्कशक्ति, सामान्य ज्ञान, गणित, अंग्रेज़ी और नर्सिंग, व्याख्या सहित']},
   {isNew:true,date:'Dec 2026',link:'#tests',
    t:['New: NORCET 12 Stage II practice sets 4 to 10 on the Mock Tests page — 1,120 more case-based questions with explanations, in 4 timed sections of 45 minutes like the current exam','नया: मॉक टेस्ट पेज पर NORCET 12 चरण-II प्रैक्टिस सेट 4 से 10 — 1,120 नए केस-आधारित प्रश्न व्याख्या सहित, वर्तमान परीक्षा की तरह 45-45 मिनट के 4 समयबद्ध सेक्शन में']},
   {isNew:true,date:'Dec 2026',link:'#critical-care',
@@ -2757,7 +2766,7 @@ function route(){
       if(arg.startsWith('sub-')){const k=arg.slice(4);if(S[k]){TSUB=k;tests.R.st='idle';tests.render()}}
       else if(arg==='free')startFreeMix();
       else if(arg.startsWith('mix-'))startMix(+arg.slice(4));
-      else if(arg.startsWith('n12-')||arg.startsWith('s2-'))startN12(arg);
+      else if(arg.startsWith('n12-')||arg.startsWith('s2-')||arg.startsWith('crpf-'))startN12(arg);
       else{const m=arg.match(/^(.+)-(20|all)$/);if(m&&TP[m[1]])startTopicTest(m[1],m[2])}
     }
     try{history.replaceState(null,'','#tests')}catch(e){}
