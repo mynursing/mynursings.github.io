@@ -122,6 +122,9 @@ html[data-lang=both] .ph h1>.hi{font-size:.6em}
 .acct{display:flex;align-items:center;gap:4px}
 .hdr #acct .btn{min-height:38px;padding:0 16px;font-size:13.5px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:0;box-shadow:0 10px 22px -12px rgba(13,143,124,.75)}
 .menu-btn{display:none;width:42px;height:42px;border-radius:12px;place-items:center;background:var(--sky);color:var(--navy)}
+.hsrch{display:grid;width:42px;height:42px;border-radius:12px;place-items:center;background:var(--sky);color:var(--navy);flex:none}
+.hsrch:hover{color:var(--teal)}
+.hsrch .ico{width:21px;height:21px}
 .drawer{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(16,42,92,.35);max-height:calc(100vh - 62px);overflow:auto}
 .drawer.open{display:block}
 .drawer .wrap{padding-top:10px;padding-bottom:18px}
@@ -598,6 +601,8 @@ footer a:hover{color:#fff}
   .brand{font-size:18px;gap:7px}.brand svg{width:32px;height:32px}
   .hdr-actions .lang{display:none}
   .hdr #acct .btn{padding:0 12px;font-size:13px}
+  .hsrch,.menu-btn{width:40px;height:40px}
+  .hdr-actions{gap:8px}
   .band{padding:32px 0}
   .ph{padding:34px 0 38px}
   .hwrap{padding:24px 16px 100px;gap:8px}
@@ -764,6 +769,7 @@ footer a:hover{color:#fff}
       </div>
     </nav>
     <div class="hdr-actions">
+      <a class="hsrch" id="hsrch" href="#search" aria-label="Search / खोजें" title="Search"><svg class="ico"><use href="#i-search"/></svg></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-l="en" aria-pressed="false">EN</button>
         <button type="button" data-l="hi" aria-pressed="false" lang="hi">हिं</button>
@@ -780,6 +786,7 @@ footer a:hover{color:#fff}
         <button type="button" data-l="hi" aria-pressed="false" lang="hi">हिं</button>
         <button type="button" data-l="both" aria-pressed="true">EN+हिं</button>
       </div>
+      <a href="#search" class="dsrch"><span><span class="en">Search</span><span class="hi" lang="hi">खोजें</span></span><svg class="ico"><use href="#i-search"/></svg></a>
       <a href="#home" data-p="home"><span><span class="en">Home</span><span class="hi" lang="hi">होम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#subjects" data-p="subjects"><span><span class="en">Subjects</span><span class="hi" lang="hi">विषय</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#practice" data-p="practice"><span><span class="en">Practice</span><span class="hi" lang="hi">अभ्यास</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -2747,6 +2754,7 @@ const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','a
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'home';let page=h,arg=null;
   if(h==='mock')page='tests';
+  else if(h==='search')page='home';
   else if(h.startsWith('subject-')){page='subject';arg=h.slice(8);if(!S[arg])page='subjects'}
   else if(h.startsWith('t-')){page='topic';arg=h.slice(2);if(!TP[arg])page='pdfs'}
   else if(h.startsWith('practice-')){page='practice';arg=h.slice(9)}
@@ -2783,8 +2791,17 @@ function route(){
     try{history.replaceState(null,'','#tests')}catch(e){}
   }
   window.scrollTo({top:0,behavior:'instant'});
+  if(h==='search'){try{history.replaceState(null,'','#home')}catch(e){}focusSearch()}
 }
 window.addEventListener('hashchange',route);
+// header search icon (and drawer row): go to the home search box from any page
+function focusSearch(){$('search').scrollIntoView({block:'center'});hq.focus({preventScroll:true})}
+document.querySelectorAll('a[href="#search"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();closeDrawer();
+  const h=location.hash.slice(1);
+  if(h&&h!=='home'){try{history.pushState(null,'','#home')}catch(err){}route()}
+  focusSearch();
+}));
 
 if(window.MN){
   MN.init({S,TOPICS});
