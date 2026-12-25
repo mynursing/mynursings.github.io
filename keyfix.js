@@ -26,6 +26,10 @@
     ['at age 10 years.', 'Td', 'Td is given at 10 and 16 years.'],
     ['at age 16 years.', 'Td', 'Td is given at 10 and 16 years.'],
     ['A client using DMPA (Antara) complains', 'Irregular bleeding', 'Menstrual change is the commonest side effect of DMPA.'],
+    ['complains of numbness and tingling in his feet. Which drug', 'Isoniazid', 'Isoniazid depletes vitamin B6 and causes peripheral neuropathy. Pyridoxine prevents it.'],
+    ['complains of ringing in the ears (tinnitus) and dizziness. Which drug', 'Streptomycin', 'Streptomycin can damage the eighth cranial nerve, causing hearing loss and vertigo.'],
+    ['Under the Nikshay Poshan Yojana (NPY), what financial incentive', 'Rs. 1000 per month', 'The amount was raised from Rs 500 to Rs 1,000 per month from 1 November 2024.'],
+    ['recommended adult dose of IV atropine for symptomatic bradycardia', '1 mg every 3-5 minutes', 'ACLS (2020 onwards) recommends 1 mg IV every 3-5 minutes, up to a total of 3 mg.'],
     ['appropriate initial regimen?', '2HRZE / 4HRE', 'NTEP uses 2HRZE/4HRE daily for drug-sensitive TB.']
   ];
   var FREEZE = ['Hepatitis B', 'DPT', 'Td', 'Pentavalent', 'PCV', 'IPV', 'fIPV'];
@@ -45,11 +49,15 @@
       q = q.replace('WHO Category 4 (absolute) contraindication for the use of', 'WHO Category 3 condition (risks usually outweigh the benefits) for the use of');
     else if (q.indexOf('failure rate of the Condom (Male)') > 0) {
       var a = o.indexOf('7.0 to 9.0'), b = o.lastIndexOf('7.0 to 9.0'); if (a !== b) o[b] = '3.0 to 6.0';
+    } else if (q.indexOf('complains of ringing in the ears (tinnitus)') > 0 && q.indexOf('Which drug') > 0) rep('Ethambutol', 'Streptomycin');
+    else if (q.indexOf('recommended adult dose of IV atropine for symptomatic bradycardia') >= 0) {
+      if (o.indexOf('0.5 mg every 3-5 minutes, maximum 3 mg') >= 0) rep('1 mg once only', '0.2 mg once only');
+      rep('0.5 mg every 3-5 minutes, maximum 3 mg', '1 mg every 3-5 minutes, maximum 3 mg');
     } else rep('TB patients for nutritional support (Rs 500/month)', 'TB patients for nutritional support (Rs 1,000/month)');
     row = row.slice(); row[2] = q; row[3] = o; return row;
   }
   window.MNKEY = function (row) {   // row = [topic, case, question, options, answer, explanation, dep]
-    if (!/^chn-/.test(row[0]) || typeof row[2] !== 'string' || !Array.isArray(row[3])) return row;
+    if (!/^(chn-|phr-safety)/.test(row[0]) || typeof row[2] !== 'string' || !Array.isArray(row[3])) return row;
     row = edit(row);
     var q = row[2], o = row[3], want = -1, why = '';
     if (q.indexOf('ILR drops to -2') >= 0) {
@@ -60,7 +68,7 @@
       for (var j = 0; j < o.length; j++) if (typeof o[j] === 'string' && o[j].indexOf(RX[i][1]) === 0) {want = j; why = RX[i][2]; break}
     }
     if (want < 0) return row;
-    row = row.slice(); if (row[4] !== want || !row[5]) row[5] = why; row[4] = want;
+    row = row.slice(); if (row[4] !== want || !row[5] || /0\.5 mg IV atropine/.test(row[5])) row[5] = why; row[4] = want;
     return row;
   };
 })();
