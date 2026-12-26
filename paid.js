@@ -5,7 +5,7 @@
   const C = window.MN_CONFIG || {};
   const DEMO = !(C.FIREBASE && C.FIREBASE.apiKey);
   const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
-  const PR = Object.assign({subject: 99, mcq: 799, all: 4999, mall: 499, mnotes: 199, mmcq: 299, trial: 29}, C.PRICES || {});
+  const PR = Object.assign({subject: 99, mcq: 199, all: 1499, mall: 199, mnotes: 99, mmcq: 149, trial: 29}, C.PRICES || {});
   const DY = Object.assign({subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2}, C.DAYS || {});
   // plan code -> price key: all, m:all, m:notes, m:mcq, trial, sub:<k>, mcq:<k>
   const KEY = code => ({'all': 'all', 'm:all': 'mall', 'm:notes': 'mnotes', 'm:mcq': 'mmcq', 'trial': 'trial'})[code] || (code.startsWith('mcq:') ? 'mcq' : 'subject');

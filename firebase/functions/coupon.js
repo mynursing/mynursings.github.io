@@ -9,7 +9,7 @@
  *
  * plans (optional, comma-separated): all, subject, mcq = yearly; mall, mnotes, mmcq = monthly
  *   (default: every yearly plan). On a monthly plan the discount is for the first month only and
- *   the plan must be named, e.g.  flat NURSE200 200 50 mall . The trial takes no coupons.
+ *   the plan must be named, e.g.  flat FIRST50 50 50 mall . The trial takes no coupons.
  * Each student can use a coupon once. Uses already made are kept when a coupon is changed.
  * Signs in with `gcloud auth print-access-token` (or ACCESS_TOKEN). Node 18+, no npm packages.
  */
