@@ -794,6 +794,46 @@
   ],
   "intro": "Fundamentals of nursing as NORCET asks it now: priority and delegation rules, infection control and biomedical waste, medication safety and calculations, IV therapy and transfusion, oxygen and tubes, pressure injury, positions, documentation and consent, with 60 clinical-scenario MCQs."
  },
+ "fon6": {
+  "toc": [
+   [
+    "Nursing process and records",
+    1,
+    1
+   ],
+   [
+    "Communication and patient teaching",
+    5,
+    1
+   ],
+   [
+    "Patient safety",
+    7,
+    1
+   ],
+   [
+    "Infection control",
+    10,
+    1
+   ],
+   [
+    "Vital signs",
+    14,
+    1
+   ],
+   [
+    "Hygiene, position and movement",
+    19,
+    1
+   ],
+   [
+    "Comfort, pain, sleep and end of life",
+    23,
+    1
+   ]
+  ],
+  "intro": "100 case-based MCQs with answers and short reasons: nursing process and records, communication and patient teaching, patient safety, infection control, vital signs, hygiene, position and movement, and comfort, pain, sleep and end-of-life care."
+ },
  "mic2": {
   "toc": [
    [
