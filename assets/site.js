@@ -68,6 +68,7 @@
   /* account button: the main site remembers a signed-in student with mn-auth = 1 */
   var acct = d.getElementById('mnAcct');
   if (acct && store.get('mn-auth') === '1') {
-    acct.innerHTML = '<span class="en">My account</span><span class="hi" lang="hi">मेरा खाता</span>';
+    acct.innerHTML = '<span class="en">My profile</span><span class="hi" lang="hi">मेरी प्रोफ़ाइल</span>';
+    acct.setAttribute('href', '/#profile');
   }
 })();
