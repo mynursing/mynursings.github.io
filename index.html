@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#0c4f58">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 10,015 MCQs with answers and timed mock tests, in English and Hindi.">
+<meta name="description" content="Free nursing exam preparation for NORCET, ESIC, RRB, DSSSB and staff nurse exams: topic-wise notes to read online, 10,115 MCQs with answers and timed mock tests, in English and Hindi.">
 <link rel="canonical" href="https://mynursings.in/">
 <script>if(location.hostname==="www.mynursings.in")location.replace("https://mynursings.in"+location.pathname+location.search+location.hash)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyNursings">
 <meta property="og:title" content="MyNursings – NORCET Nursing Notes, MCQs &amp; Mock Tests">
-<meta property="og:description" content="Topic-wise nursing notes, 10,015 MCQs with answers and mock tests in English and Hindi.">
+<meta property="og:description" content="Topic-wise nursing notes, 10,115 MCQs with answers and mock tests in English and Hindi.">
 <meta property="og:url" content="https://mynursings.in/">
 <meta property="og:image" content="https://mynursings.in/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -1589,7 +1589,7 @@ msn:{n:['Medical-Surgical Nursing','मेडिकल-सर्जिकल न
 onc:{n:['Oncology Nursing','ऑन्कोलॉजी (कैंसर) नर्सिंग'],sh:['Oncology','ऑन्कोलॉजी'],t:['Complete oncology nursing in 19 chapters — cancer biology, screening and staging, chemotherapy and safe handling, radiation, immunotherapy, emergencies, pain and palliative care, site-specific and childhood cancers','संपूर्ण ऑन्कोलॉजी नर्सिंग 19 अध्यायों में — कैंसर जीवविज्ञान, स्क्रीनिंग और स्टेजिंग, कीमोथेरेपी और सुरक्षित प्रबंधन, रेडिएशन, इम्यूनोथेरेपी, आपात स्थितियाँ, दर्द और प्रशामक देखभाल, अंग-विशेष और बच्चों के कैंसर'],ab:'ONC'},
 obg:{n:['Obstetrics & Gynaecology','प्रसूति एवं स्त्री रोग'],sh:['OBG','प्रसूति'],t:['Antenatal care, labour, emergencies, newborn, family planning','प्रसव-पूर्व देखभाल, प्रसव, आपात स्थितियाँ, नवजात, परिवार नियोजन'],ab:'OBG'},
 ped:{n:['Paediatric Nursing','बाल रोग नर्सिंग'],sh:['Paediatrics','बाल रोग'],t:['Child health concepts, growth, nutrition, immunisation, newborn care, IMNCI, respiratory, heart, blood, GI and kidney disorders, childhood cancers; emergencies — chapter-wise notes','बाल स्वास्थ्य अवधारणाएँ, वृद्धि, पोषण, टीकाकरण, नवजात देखभाल, IMNCI, श्वसन, हृदय, रक्त, पाचन व गुर्दा रोग, बचपन के कैंसर; आपात स्थितियाँ — अध्यायवार नोट्स'],ab:'PED'},
-chn:{n:['Community Health Nursing','सामुदायिक स्वास्थ्य नर्सिंग'],sh:['Community','सामुदायिक'],t:['Epidemiology, immunization, family planning, TB','महामारी विज्ञान, टीकाकरण, परिवार नियोजन, TB'],ab:'CHN'},
+chn:{n:['Community Health Nursing','सामुदायिक स्वास्थ्य नर्सिंग'],sh:['Community','सामुदायिक'],t:['Epidemiology, immunization, family planning, TB, nursing research','महामारी विज्ञान, टीकाकरण, परिवार नियोजन, TB, नर्सिंग अनुसंधान'],ab:'CHN'},
 mhn:{n:['Mental Health Nursing','मानसिक स्वास्थ्य नर्सिंग'],sh:['Mental health','मानसिक स्वास्थ्य'],t:['Schizophrenia, mood disorders, drugs, ECT, MHCA 2017','सिज़ोफ्रेनिया, मूड विकार, दवाएँ, ECT, MHCA 2017'],ab:'MHN'},
 phr:{n:['Pharmacology','फार्माकोलॉजी (औषध विज्ञान)'],sh:['Pharmacology','फार्माकोलॉजी'],t:['General pharmacology chapter-wise, plus antidotes, drug safety and calculations','अध्यायवार सामान्य औषध विज्ञान, साथ में एंटीडोट, दवा सुरक्षा और गणना'],ab:'PHR'},
 ccn:{n:['Critical Care & Emergency','क्रिटिकल केयर एवं इमरजेंसी'],sh:['Critical care','क्रिटिकल केयर'],t:['Chapter-wise critical care and emergency nursing: ICU care and monitoring, ventilation, ABG, cardiac, respiratory and trauma emergencies, burns, poisoning and more, plus case-based MCQ sets','अध्याय-वार क्रिटिकल केयर एवं इमरजेंसी नर्सिंग: ICU देखभाल और मॉनिटरिंग, वेंटिलेशन, ABG, हृदय, श्वसन और ट्रॉमा आपात स्थितियाँ, बर्न्स, विषाक्तता और अधिक, साथ में केस-आधारित MCQ सेट'],ab:'CCN'}
@@ -1849,7 +1849,7 @@ function renderSubject(k){
 <div class="shd">${sic(k)}<div><h1 class="t">${T(v.n)}</h1></div></div></div>
 <img class="sart" src="img/subjects/${k}.svg" width="800" height="450" alt="${v.n[0]} illustration">
 <div class="shb"><p class="t">${T(v.t)}</p>
-${NOQ(k)?`<div class="sbt u">${tps[0]?`<a class="btn b1" href="#read-${tps[0].id}">${T(['Start reading Chapter 1','अध्याय 1 पढ़ना शुरू करें'])}</a>`:''}</div><p class="u" style="margin-top:14px;font-weight:700">${T(['Free for everyone: every chapter opens in full, no login needed.','सभी के लिए मुफ़्त: हर अध्याय पूरा खुलता है, लॉग इन की ज़रूरत नहीं।'])}</p>`:`<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise free · ${DAYFREE} a day`,`मुफ़्त अभ्यास · रोज़ ${DAYFREE} प्रश्न`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a mock test','मॉक टेस्ट दें'])}</a></div>`}${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
+${NOQ(k)?`<div class="sbt u">${tps[0]?`<a class="btn b1" href="#read-${tps[0].id}">${T(['Start reading Chapter 1','अध्याय 1 पढ़ना शुरू करें'])}</a>`:''}</div><p class="u" style="margin-top:14px;font-weight:700">${T(['Free for everyone: every chapter opens in full, no login needed.','सभी के लिए मुफ़्त: हर अध्याय पूरा खुलता है, लॉग इन की ज़रूरत नहीं।'])}</p>${k==='nrs'?`<p class="u" style="margin-top:10px"><a href="#t-chn-research" style="font-weight:700">${T(['Practise Research MCQs (100 questions, under Community Health Nursing) →','रिसर्च MCQ का अभ्यास करें (100 प्रश्न, सामुदायिक स्वास्थ्य नर्सिंग में) →'])}</a></p>`:''}`:`<div class="sbt u"><a class="btn b1" href="#practice-${k}">${T(has(k)?[`Practise ${fmt(nq)} questions`,`${fmt(nq)} प्रश्नों का अभ्यास करें`]:[`Practise free · ${DAYFREE} a day`,`मुफ़्त अभ्यास · रोज़ ${DAYFREE} प्रश्न`])}</a><a class="btn b2" href="#test-sub-${k}">${T(['Take a mock test','मॉक टेस्ट दें'])}</a></div>`}${has(k)?'':`<p class="u" style="margin-top:14px"><a href="#plans-${k}" style="font-weight:700">${T([`🔒 Unlock all ${fmt(nqS(k))} questions, full notes and big tests →`,`🔒 सभी ${fmt(nqS(k))} प्रश्न, पूरे नोट्स और बड़े टेस्ट अनलॉक करें →`])}</a></p>`}</div></div>`;
   $('subT').innerHTML=(k==='ccn'?`<a class="tpc" href="#critical-care" style="margin-bottom:12px"><span class="tpi" aria-hidden="true">LIST</span><span class="tpx"><b class="t">${T(['Complete chapter-wise syllabus','पूरा अध्याय-वार पाठ्यक्रम'])}</b><span class="u mut">${T(['10 parts, from ICU care to scoring systems','10 भाग, ICU देखभाल से स्कोरिंग सिस्टम तक'])}</span></span><span class="arr" aria-hidden="true">›</span></a>`:'')+(tps.length?tps.map(topicRow).join(''):`<p class="mut t">${T(['Topic PDFs for this subject are coming soon.','इस विषय के टॉपिक PDF जल्द आएँगे।'])}</p>`);
   $('subNH').hidden=!notes.length;
   $('subN').innerHTML=notes.map(noteCard).join('');
@@ -2662,6 +2662,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'#t-chn-research',
+   t:['New: Nursing Research and Statistics — 100 MCQs with answers and reasons','नया: नर्सिंग अनुसंधान और सांख्यिकी — उत्तर और कारण सहित 100 MCQ']},
   {isNew:true,date:'Dec 2026',link:'#test-tab-crpf',
    t:['CRPF SI (Staff Nurse) practice sets 11 to 25','CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट 11 से 25'],
    d:['1,500 more questions in the CRPF Paramedical 2027 pattern on the Mock Tests page, with explanations. 25 sets in all.','मॉक टेस्ट पेज पर CRPF पैरामेडिकल 2027 पैटर्न में 1,500 नए प्रश्न, व्याख्या सहित। कुल 25 सेट।']},
