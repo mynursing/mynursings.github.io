@@ -1,9 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://mynursings.in/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
   <url><loc>https://mynursings.in/revision/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/calculators/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/osce/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mynursings.in/care-plans/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mynursings.in/care-plans/pneumonia/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/pneumonia-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/asthma/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/asthma-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/copd/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/copd-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/tuberculosis/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/tuberculosis-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/hypertension/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/hypertension-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/myocardial-infarction/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/myocardial-infarction-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/heart-failure/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/heart-failure-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/stroke/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/stroke-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/head-injury/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/head-injury-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/epilepsy/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/epilepsy-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/diabetes-mellitus/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/diabetes-mellitus-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/chronic-kidney-disease/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/chronic-kidney-disease-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/urinary-tract-infection/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/urinary-tract-infection-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/post-operative-care/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/post-operative-care-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/appendicitis/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/appendicitis-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/peptic-ulcer/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/peptic-ulcer-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/liver-cirrhosis/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/liver-cirrhosis-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/pancreatitis/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/pancreatitis-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/fracture-femur/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/fracture-femur-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/burns/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/burns-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/anemia/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/anemia-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/cancer-chemotherapy/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/cancer-chemotherapy-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/dengue/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/dengue-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/diarrhea-dehydration-child/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/diarrhea-dehydration-child-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/malnutrition-child/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/malnutrition-child-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/pre-eclampsia/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/pre-eclampsia-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/post-caesarean/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/post-caesarean-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/preterm-baby/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/preterm-baby-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/schizophrenia/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/schizophrenia-nursing-care-plan.jpg</image:loc></image:image></url>
+  <url><loc>https://mynursings.in/care-plans/depression/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority><image:image><image:loc>https://mynursings.in/img/ncp/depression-nursing-care-plan.jpg</image:loc></image:image></url>
   <url><loc>https://mynursings.in/calendar/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/notes/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>
   <url><loc>https://mynursings.in/notes/ana1/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
