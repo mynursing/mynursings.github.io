@@ -272,7 +272,6 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       };
       return;
     }
-    if (isMonthly(code)) {subscribe(code); return}
     if (coupon && !noCoupon && code !== 'trial') {
       msg(['Checking your coupon…', 'आपका कूपन जाँचा जा रहा है…']);
       let c;
@@ -299,11 +298,19 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
         };
         return;
       }
+      if (isMonthly(code)) {
+        const d = show(`<h2 class="t">${L(planName(code))}</h2><p class="mnok t">${L([`Coupon ${esc(c.code)} applied: first month ₹${R(c.amount)} instead of ₹${R(c.full)}.`, `कूपन ${esc(c.code)} लागू: पहला महीना ₹${R(c.full)} के बजाय ₹${R(c.amount)}।`])}</p>
+<p class="t">${L([`After 30 days it renews at ₹${R(c.full)} every month until you cancel. Cancel any time in My account.`, `30 दिन बाद यह हर महीने ₹${R(c.full)} पर रिन्यू होगा, जब तक आप रद्द न करें। मेरा खाता में कभी भी रद्द करें।`])}</p>
+<button class="btn b1 u" style="width:100%" id="mnPayC">${L([`Pay ₹${R(c.amount)} now`, `अभी ₹${R(c.amount)} भुगतान करें`])}</button>`);
+        d.querySelector('#mnPayC').onclick = () => subscribe(code, c.code);
+        return;
+      }
       const d = show(`<h2 class="t">${L(planName(code))}</h2><p class="mnok t">${L([`Coupon ${esc(c.code)} applied: ₹${R(c.amount)} instead of ₹${R(c.full)}.`, `कूपन ${esc(c.code)} लागू: ₹${R(c.full)} के बजाय ₹${R(c.amount)}।`])}</p>
 <button class="btn b1 u" style="width:100%" id="mnPayC">${L([`Pay ₹${R(c.amount)}`, `₹${R(c.amount)} भुगतान करें`])}</button>`);
       d.querySelector('#mnPayC').onclick = () => pay(code, coupon);
       return;
     }
+    if (isMonthly(code)) {subscribe(code); return}
     pay(code, noCoupon || code === 'trial' ? '' : coupon);
   }
   // Google Ads conversion: counted once per successful Razorpay payment, with the real amount paid.
@@ -352,12 +359,13 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
     }
   }
   // monthly plan: Razorpay Subscription that charges the same amount every month until cancelled
-  async function subscribe(code) {
+  // (with a coupon the first month is cheaper and the full price starts after 30 days)
+  async function subscribe(code, cp) {
     if (renewing(code)) {msg(['This monthly plan is already active and renews automatically. You can manage it in My account.', 'यह मासिक प्लान पहले से सक्रिय है और अपने-आप रिन्यू होता है। इसे मेरा खाता में बदलें।']); return}
     msg(['Starting secure payment…', 'सुरक्षित भुगतान शुरू हो रहा है…']);
     try {
       const f = await firebase();
-      const [{data: o}] = await Promise.all([f.Fn.httpsCallable(f.fn, 'createSubscription')({plan: code}), loadScript('https://checkout.razorpay.com/v1/checkout.js')]);
+      const [{data: o}] = await Promise.all([f.Fn.httpsCallable(f.fn, 'createSubscription')(cp ? {plan: code, coupon: cp} : {plan: code}), loadScript('https://checkout.razorpay.com/v1/checkout.js')]);
       close();
       const rz = new window.Razorpay({
         key: o.keyId, subscription_id: o.subscriptionId,
@@ -369,6 +377,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
           msg(['Payment received. Confirming…', 'भुगतान मिला। पुष्टि हो रही है…']);
           try {
             await f.Fn.httpsCallable(f.fn, 'verifySubscription')({subscriptionId: o.subscriptionId, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature});
+            if (cp) coupon = '';
             await loadPlans(); notify(); paid(code);
           } catch (e) {
             console.error(e);
@@ -500,9 +509,17 @@ ${trialBox}
       say(['Checking…', 'जाँच हो रही है…']);
       try {
         const f = await firebase();
-        const r = (await f.Fn.httpsCallable(f.fn, 'checkCoupon')({plan: 'all', coupon: c})).data;
+        const check = plan => f.Fn.httpsCallable(f.fn, 'checkCoupon')({plan, coupon: c}).then(x => x.data);
+        // yearly all-access first, then the monthly plans, which take only coupons made for them
+        let r, mp = null, err;
+        for (const p of ['all', 'm:all', 'm:notes', 'm:mcq']) {
+          try {r = await check(p); if (p !== 'all') mp = p; break}
+          catch (e) {if (!err) err = e; if (!/does not apply/.test(e.message || '')) break}
+        }
+        if (!r) throw err;
         coupon = r.code;
-        say(r.amount === 0 ? [`Coupon ${esc(r.code)} applied - your plan will be free. Choose a plan above.`, `कूपन ${esc(r.code)} लागू - आपका प्लान मुफ़्त होगा। ऊपर प्लान चुनें।`]
+        if (mp) say([`Coupon ${esc(r.code)} applied - ${planName(mp)[0]}: first month ₹${R(r.amount)} instead of ₹${R(r.full)}. Choose that plan above.`, `कूपन ${esc(r.code)} लागू - ${planName(mp)[1]}: पहला महीना ₹${R(r.full)} के बजाय ₹${R(r.amount)}। ऊपर वही प्लान चुनें।`], 'mnok');
+        else say(r.amount === 0 ? [`Coupon ${esc(r.code)} applied - your plan will be free. Choose a plan above.`, `कूपन ${esc(r.code)} लागू - आपका प्लान मुफ़्त होगा। ऊपर प्लान चुनें।`]
           : [`Coupon ${esc(r.code)} applied - for example All-access ₹${R(r.amount)} instead of ₹${R(r.full)}. Choose a plan above.`, `कूपन ${esc(r.code)} लागू - जैसे ऑल-एक्सेस ₹${R(r.full)} के बजाय ₹${R(r.amount)}। ऊपर प्लान चुनें।`], 'mnok');
       } catch (e) {
         const m = e.message || '';

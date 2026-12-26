@@ -7,7 +7,9 @@
  *   bash ~/mn/firebase/coupon.sh off  CODE                           switch a coupon off
  *   bash ~/mn/firebase/coupon.sh list                                 show all coupons
  *
- * plans (optional, comma-separated): all, subject, mcq   (default: every yearly plan; monthly plans and the trial take no coupons)
+ * plans (optional, comma-separated): all, subject, mcq = yearly; mall, mnotes, mmcq = monthly
+ *   (default: every yearly plan). On a monthly plan the discount is for the first month only and
+ *   the plan must be named, e.g.  flat NURSE200 200 50 mall . The trial takes no coupons.
  * Each student can use a coupon once. Uses already made are kept when a coupon is changed.
  * Signs in with `gcloud auth print-access-token` (or ACCESS_TOKEN). Node 18+, no npm packages.
  */
@@ -44,13 +46,13 @@ const num = (n) => ({integerValue: String(n)});
     if (cmd === 'add' && v > 100) die('Percent must be 1 to 100.');
     if (!(m > 0)) die('Give the maximum number of uses, e.g. add HARD100 100 5');
     const pl = (plans || '').split(',').map((x) => x.trim()).filter(Boolean);
-    if (pl.some((x) => !['all', 'subject', 'mcq'].includes(x))) die('plans can be: all, subject, mcq');
+    if (pl.some((x) => !['all', 'subject', 'mcq', 'mall', 'mnotes', 'mmcq'].includes(x))) die('plans can be: all, subject, mcq, mall, mnotes, mmcq');
     await save({
       pct: num(cmd === 'add' ? v : 0), off: num(cmd === 'flat' ? v : 0), max: num(m),
       active: {booleanValue: true}, once: {booleanValue: true},
       plans: {arrayValue: {values: pl.map((x) => ({stringValue: x}))}},
     });
-    console.log(`OK: ${code()} = ${cmd === 'add' ? v + '% off' : 'Rs ' + v + ' off'}, up to ${m} uses, ${pl.length ? 'plans: ' + pl.join(', ') : 'all plans'}.`);
+    console.log(`OK: ${code()} = ${cmd === 'add' ? v + '% off' : 'Rs ' + v + ' off'}, up to ${m} uses, ${pl.length ? 'plans: ' + pl.join(', ') : 'all yearly plans'}.`);
   } else if (cmd === 'off') {
     await save({active: {booleanValue: false}});
     console.log(`OK: ${code()} is switched off.`);
