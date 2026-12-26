@@ -36,7 +36,7 @@ const KEY_SECRET = defineSecret('RAZORPAY_KEY_SECRET');
 const WEBHOOK_SECRET = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 
 const SUBJECTS = ['ana', 'mic', 'nut', 'psy', 'soc', 'bio', 'fon', 'msn', 'onc', 'obg', 'ped', 'chn', 'mhn', 'phr', 'ccn'];
-const PRICES = {subject: 99, mcq: 799, all: 4999, mall: 499, mnotes: 199, mmcq: 299, trial: 29};   // rupees
+const PRICES = {subject: 99, mcq: 199, all: 1499, mall: 199, mnotes: 99, mmcq: 149, trial: 29};   // rupees
 // Subject notes pass = complete PDF notes of one subject (users/<uid>.notes).
 // Subject MCQ pass = all MCQs and tests of one subject (users/<uid>.mcq).
 // All-access = all notes + all MCQs and tests (users/<uid>.all).
