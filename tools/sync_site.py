@@ -64,7 +64,7 @@ save(p, s0, s)
 
 # ---------- other top-level pages: canonical + redirect ----------
 for p, url in [('privacy.html', '/privacy.html'), ('terms.html', '/terms.html'), ('refund.html', '/refund.html'),
-               ('contact.html', '/contact.html'), ('calculators/index.html', '/calculators/'),
+               ('contact.html', '/contact.html'), ('calculators/index.html', '/calculators/'), ('osce/index.html', '/osce/'),
                ('revision/index.html', '/revision/'), ('notes/index.html', '/notes/')]:
     if os.path.exists(p):
         s0 = s = open(p, encoding='utf-8').read()
