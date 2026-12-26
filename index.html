@@ -772,7 +772,7 @@ footer a:hover{color:#fff}
           <a href="/osce/" data-p="osce"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a>
           <a href="/care-plans/" data-p="care-plans"><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></a>
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
-          <a href="/calendar/" data-p="calendar"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a>
+          <a href="/calendar/" data-p="calendar"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a><a href="/vacancies/" data-p="vacancies"><span class="en">Nursing vacancies</span><span class="hi" lang="hi">नर्सिंग वैकेंसी</span></a>
           <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
           <a href="#progress" data-p="progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a>
           <a href="#about" data-p="about"><span class="en">About</span><span class="hi" lang="hi">परिचय</span></a>
@@ -809,7 +809,7 @@ footer a:hover{color:#fff}
       <a href="/osce/" data-p="osce"><span><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/care-plans/" data-p="care-plans"><span><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
-      <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a><a href="/vacancies/" data-p="vacancies"><span><span class="en">Nursing vacancies</span><span class="hi" lang="hi">नर्सिंग वैकेंसी</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#plans" data-p="plans"><span><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#study-plan" data-p="study-plan"><span><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#progress" data-p="progress"><span><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -1509,7 +1509,7 @@ footer a:hover{color:#fff}
           <li><a href="/osce/"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a></li>
           <li><a href="/care-plans/"><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></a></li>
           <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
-          <li><a href="/calendar/"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a></li>
+          <li><a href="/calendar/"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a></li><li><a href="/vacancies/"><span class="en">Nursing vacancies</span><span class="hi" lang="hi">नर्सिंग वैकेंसी</span></a></li>
           <li><a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a></li>
         </ul>
       </div>
@@ -2662,6 +2662,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'/vacancies/',
+   t:['New: Nursing vacancies — open staff nurse and nursing officer posts with eligibility, last dates and official links','नया: नर्सिंग वैकेंसी — खुली स्टाफ़ नर्स व नर्सिंग ऑफ़िसर भर्तियाँ, पात्रता, अंतिम तिथि और आधिकारिक लिंक के साथ']},
   {isNew:true,date:'Dec 2026',link:'#t-fon-education',
    t:['New: Nursing Education — 100 MCQs with answers and reasons','नया: नर्सिंग शिक्षा — उत्तर और कारण सहित 100 MCQ']},
   {isNew:true,date:'Dec 2026',link:'#t-fon-management',
@@ -2947,6 +2949,7 @@ const IDX=[
   {l:['OSCE procedure checklists','OSCE प्रक्रिया चेकलिस्ट'],h:'/osce/',c:['Tool','टूल'],s:['osce procedure checklist skill practical exam viva iv cannulation catheterization nasogastric tube injection dressing suction cpr ecg blood transfusion ppe hand washing प्रक्रिया चेकलिस्ट']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
   {l:['Nursing calendar','नर्सिंग कैलेंडर'],h:'/calendar/',c:['Tool','टूल'],s:['calendar exam date dates norcet aiims schedule health day nurses day कैलेंडर परीक्षा तिथि']},
+  {l:['Nursing vacancies','नर्सिंग वैकेंसी'],h:'/vacancies/',c:['Tool','टूल'],s:['vacancy vacancies job jobs recruitment bharti staff nurse nursing officer crpf aiims esic notification apply last date वैकेंसी भर्ती नौकरी']},
   {l:['Quick revision','क्विक रिवीज़न'],h:'/revision/',c:['Tool','टूल'],s:['revision flashcards abbreviations terms drugs antidotes रिवीज़न']},
   {l:['8-week study plan','8 सप्ताह की अध्ययन योजना'],h:'#study-plan',c:['Page','पेज'],s:['study plan schedule tips अध्ययन योजना']}
 ].map(x=>({...x,s:x.s.join(' ').toLowerCase()}));

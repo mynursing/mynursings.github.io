@@ -19,7 +19,7 @@ NAV = [('/#home', 'Home', 'होम'), ('/#subjects', 'Subjects', 'विषय
        ('/#practice', 'Practice', 'अभ्यास'), ('/#tests', 'Mock Tests', 'मॉक टेस्ट'), ('/#plans', 'Plans', 'प्लान')]
 MORE = [('/#syllabus', 'Nursing syllabus', 'नर्सिंग पाठ्यक्रम'), ('/#critical-care', 'Critical care syllabus', 'क्रिटिकल केयर पाठ्यक्रम'),
         ('/#notes', 'Quick notes', 'त्वरित नोट्स'), ('/notes/', 'All topics', 'सभी टॉपिक'),
-        ('/revision/', 'Revision', 'रिवीज़न'), ('/osce/', 'OSCE checklists', 'OSCE चेकलिस्ट'), ('/care-plans/', 'Nursing care plans', 'नर्सिंग केयर प्लान'), ('/calculators/', 'Calculators', 'कैलकुलेटर'), ('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर'),
+        ('/revision/', 'Revision', 'रिवीज़न'), ('/osce/', 'OSCE checklists', 'OSCE चेकलिस्ट'), ('/care-plans/', 'Nursing care plans', 'नर्सिंग केयर प्लान'), ('/calculators/', 'Calculators', 'कैलकुलेटर'), ('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर'), ('/vacancies/', 'Nursing vacancies', 'नर्सिंग वैकेंसी'),
         ('/#study-plan', 'Study plan', 'अध्ययन योजना'), ('/#progress', 'My progress', 'मेरी प्रगति'), ('/#about', 'About', 'परिचय')]
 LANG = ('<div class="lang" role="group" aria-label="Language">'
         '<button type="button" data-l="en" aria-pressed="false">EN</button>'
@@ -63,7 +63,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
           + LI('/notes/', 'All topics', 'सभी टॉपिक') + LI('/revision/', 'Revision', 'रिवीज़न') + '</ul></div>'
           '<div class="u"><h4>' + B('Practice', 'अभ्यास') + '</h4><ul>'
           + LI('/#practice', 'Practice MCQs', 'MCQ अभ्यास') + LI('/#tests', 'Mock Tests', 'मॉक टेस्ट') + LI('/#progress', 'My progress', 'मेरी प्रगति') + LI('/osce/', 'OSCE checklists', 'OSCE चेकलिस्ट') + LI('/care-plans/', 'Nursing care plans', 'नर्सिंग केयर प्लान') + LI('/calculators/', 'Calculators', 'कैलकुलेटर')
-          + LI('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर') + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
+          + LI('/calendar/', 'Nursing calendar', 'नर्सिंग कैलेंडर') + LI('/vacancies/', 'Nursing vacancies', 'नर्सिंग वैकेंसी') + LI('/#study-plan', 'Study plan', 'अध्ययन योजना') + '</ul></div>'
           '<div class="u"><h4>' + B('Help', 'सहायता') + '</h4><ul>'
           + LI('/#plans', 'Plans', 'प्लान') + LI('/#about', 'About', 'परिचय')
           + '<li><a href="/contact.html">Contact</a></li><li><a href="/terms.html">Terms</a></li>'
@@ -138,7 +138,7 @@ def patch(path, kind):
 
 def main():
     os.chdir(ROOT)
-    pages = [('calculators/index.html', 'app'), ('revision/index.html', 'app'), ('calendar/index.html', 'app'), ('osce/index.html', 'app')]
+    pages = [('calculators/index.html', 'app'), ('revision/index.html', 'app'), ('calendar/index.html', 'app'), ('vacancies/index.html', 'app'), ('osce/index.html', 'app')]
     pages += [(f, 'app') for f in ['care-plans/index.html'] + sorted(glob.glob('care-plans/*/index.html'))]
     pages += [(p, 'simple') for p in sorted(glob.glob('notes/*/index.html'))
               if 'http-equiv="refresh"' not in open(p, encoding='utf-8').read()]  # skip redirect stubs of retired notes
