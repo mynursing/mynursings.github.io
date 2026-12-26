@@ -769,6 +769,7 @@ footer a:hover{color:#fff}
           <a href="#critical-care" data-p="ccare"><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></a>
           <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
           <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
+          <a href="/osce/" data-p="osce"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a>
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
           <a href="/calendar/" data-p="calendar"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a>
           <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
@@ -804,6 +805,7 @@ footer a:hover{color:#fff}
       <a href="#syllabus" data-p="free"><span><span class="en">Nursing syllabus</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#critical-care" data-p="ccare"><span><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/osce/" data-p="osce"><span><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#plans" data-p="plans"><span><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -1174,6 +1176,7 @@ footer a:hover{color:#fff}
         <ul class="u">
           <li><a href="/calculators/#lab"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Normal Lab Values</span><span class="hi" lang="hi">सामान्य लैब मान</span></a></li>
           <li><a href="/revision/#drugs"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Drug Classes &amp; Antidotes</span><span class="hi" lang="hi">दवा वर्ग और एंटीडोट</span></a></li>
+          <li><a href="/osce/"><svg class="ico"><use href="#i-tick"/></svg><span class="en">OSCE Checklists (free)</span><span class="hi" lang="hi">OSCE चेकलिस्ट (मुफ़्त)</span></a></li>
           <li><a href="/revision/#abbr"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Abbreviations</span><span class="hi" lang="hi">संक्षिप्त रूप</span></a></li>
           <li><a href="#study-plan"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Exam Tips</span><span class="hi" lang="hi">परीक्षा टिप्स</span></a></li>
         </ul>
@@ -1500,6 +1503,7 @@ footer a:hover{color:#fff}
           <li><a href="#practice"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></a></li>
           <li><a href="#tests"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></a></li>
           <li><a href="#progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a></li>
+          <li><a href="/osce/"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a></li>
           <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
           <li><a href="/calendar/"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a></li>
           <li><a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a></li>
@@ -2654,6 +2658,8 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'/osce/',
+   t:['New and free: 25 OSCE procedure checklists with marks, critical steps and examiner questions','नया और मुफ़्त: 25 OSCE प्रक्रिया चेकलिस्ट — अंक, महत्वपूर्ण चरण और परीक्षक के प्रश्नों सहित']},
   {isNew:true,date:'Dec 2026',link:'#t-obg7',
    t:['New: Midwifery & OBG Nursing Volume 7 — 100 case-based MCQs with answers and reasons','नया: मिडवाइफरी एवं प्रसूति नर्सिंग खंड 7 — उत्तर और कारण सहित 100 केस-आधारित MCQ']},
   {isNew:true,date:'Dec 2026',link:'#t-mhn5',
@@ -2891,6 +2897,7 @@ const IDX=[
   {l:['Practice MCQs','MCQ अभ्यास'],h:'#practice',c:['Page','पेज'],s:['practice mcq questions quiz अभ्यास प्रश्न']},
   {l:['Mock Tests','मॉक टेस्ट'],h:'#tests',c:['Page','पेज'],s:['test mock exam norcet timed टेस्ट मॉक']},
   {l:['Plans','प्लान'],h:'#plans',c:['Page','पेज'],s:['plan price buy unlock premium प्लान']},
+  {l:['OSCE procedure checklists','OSCE प्रक्रिया चेकलिस्ट'],h:'/osce/',c:['Tool','टूल'],s:['osce procedure checklist skill practical exam viva iv cannulation catheterization nasogastric tube injection dressing suction cpr ecg blood transfusion ppe hand washing प्रक्रिया चेकलिस्ट']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
   {l:['Nursing calendar','नर्सिंग कैलेंडर'],h:'/calendar/',c:['Tool','टूल'],s:['calendar exam date dates norcet aiims schedule health day nurses day कैलेंडर परीक्षा तिथि']},
   {l:['Quick revision','क्विक रिवीज़न'],h:'/revision/',c:['Tool','टूल'],s:['revision flashcards abbreviations terms drugs antidotes रिवीज़न']},
