@@ -15,6 +15,7 @@ SKIP = {'offline.html', 'google366f5fd0814fcb77.html'}
 FIXED = {
     'index.html': 'MyNursings – NORCET Nursing Notes, MCQs & Mock Tests',
     'calculators/index.html': 'Nursing Calculators – IV Drip Rate, Drug Dose, GCS | MyNursings',
+    'care-plans/index.html': 'Nursing Care Plans (NCP) – 30 Free Examples | MyNursings',
     'osce/index.html': 'Nursing OSCE Checklists – 25 Procedures with Marks | MyNursings',
     'revision/index.html': 'Quick Nursing Revision – Flashcards, Drugs, Terms | MyNursings',
     'calendar/index.html': 'Nursing Calendar 2027 – NORCET & Nursing Exam Dates | MyNursings',

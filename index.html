@@ -770,6 +770,7 @@ footer a:hover{color:#fff}
           <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
           <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
           <a href="/osce/" data-p="osce"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a>
+          <a href="/care-plans/" data-p="care-plans"><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></a>
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
           <a href="/calendar/" data-p="calendar"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a>
           <a href="#study-plan" data-p="study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a>
@@ -806,6 +807,7 @@ footer a:hover{color:#fff}
       <a href="#critical-care" data-p="ccare"><span><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/osce/" data-p="osce"><span><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/care-plans/" data-p="care-plans"><span><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calendar/" data-p="calendar"><span><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#plans" data-p="plans"><span><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -1177,6 +1179,7 @@ footer a:hover{color:#fff}
           <li><a href="/calculators/#lab"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Normal Lab Values</span><span class="hi" lang="hi">सामान्य लैब मान</span></a></li>
           <li><a href="/revision/#drugs"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Drug Classes &amp; Antidotes</span><span class="hi" lang="hi">दवा वर्ग और एंटीडोट</span></a></li>
           <li><a href="/osce/"><svg class="ico"><use href="#i-tick"/></svg><span class="en">OSCE Checklists (free)</span><span class="hi" lang="hi">OSCE चेकलिस्ट (मुफ़्त)</span></a></li>
+          <li><a href="/care-plans/"><svg class="ico"><use href="#i-book"/></svg><span class="en">Nursing Care Plans (free)</span><span class="hi" lang="hi">नर्सिंग केयर प्लान (मुफ़्त)</span></a></li>
           <li><a href="/revision/#abbr"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Abbreviations</span><span class="hi" lang="hi">संक्षिप्त रूप</span></a></li>
           <li><a href="#study-plan"><svg class="ico"><use href="#i-tick"/></svg><span class="en">Exam Tips</span><span class="hi" lang="hi">परीक्षा टिप्स</span></a></li>
         </ul>
@@ -1504,6 +1507,7 @@ footer a:hover{color:#fff}
           <li><a href="#tests"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></a></li>
           <li><a href="#progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a></li>
           <li><a href="/osce/"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a></li>
+          <li><a href="/care-plans/"><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></a></li>
           <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
           <li><a href="/calendar/"><span class="en">Nursing calendar</span><span class="hi" lang="hi">नर्सिंग कैलेंडर</span></a></li>
           <li><a href="#study-plan"><span class="en">Study plan</span><span class="hi" lang="hi">अध्ययन योजना</span></a></li>
@@ -2658,6 +2662,9 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'/care-plans/',
+   t:['30 free nursing care plans (NCP)','30 मुफ़्त नर्सिंग केयर प्लान (NCP)'],
+   d:['Pneumonia, diabetes, stroke, burns and more. Each has a picture, 3 nursing diagnoses, interventions with rationale, and a PDF.','निमोनिया, डायबिटीज़, स्ट्रोक, बर्न्स और अन्य। हर एक में चित्र, 3 नर्सिंग डायग्नोसिस, कारण सहित देखभाल और PDF।']},
   {isNew:true,date:'Dec 2026',link:'/osce/',
    t:['New and free: 25 OSCE procedure checklists with marks, critical steps and examiner questions','नया और मुफ़्त: 25 OSCE प्रक्रिया चेकलिस्ट — अंक, महत्वपूर्ण चरण और परीक्षक के प्रश्नों सहित']},
   {isNew:true,date:'Dec 2026',link:'#t-obg7',
@@ -2897,6 +2904,37 @@ const IDX=[
   {l:['Practice MCQs','MCQ अभ्यास'],h:'#practice',c:['Page','पेज'],s:['practice mcq questions quiz अभ्यास प्रश्न']},
   {l:['Mock Tests','मॉक टेस्ट'],h:'#tests',c:['Page','पेज'],s:['test mock exam norcet timed टेस्ट मॉक']},
   {l:['Plans','प्लान'],h:'#plans',c:['Page','पेज'],s:['plan price buy unlock premium प्लान']},
+  {l:['Nursing care plans (NCP)','नर्सिंग केयर प्लान (NCP)'],h:'/care-plans/',c:['Tool','टूल'],s:['ncp nursing care plan careplan diagnosis interventions rationale','नर्सिंग केयर प्लान']},
+  {l:['Care plan: Pneumonia','केयर प्लान: निमोनिया'],h:'/care-plans/pneumonia/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan pneumonia pneumonia','निमोनिया']},
+  {l:['Care plan: Bronchial asthma (acute attack)','केयर प्लान: दमा (अस्थमा)'],h:'/care-plans/asthma/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan bronchial asthma (acute attack) asthma','दमा (अस्थमा)']},
+  {l:['Care plan: Chronic obstructive pulmonary disease','केयर प्लान: सीओपीडी (COPD)'],h:'/care-plans/copd/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan chronic obstructive pulmonary disease copd','सीओपीडी (COPD)']},
+  {l:['Care plan: Pulmonary tuberculosis','केयर प्लान: क्षय रोग (टीबी)'],h:'/care-plans/tuberculosis/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan pulmonary tuberculosis tuberculosis','क्षय रोग (टीबी)']},
+  {l:['Care plan: Hypertension','केयर प्लान: उच्च रक्तचाप'],h:'/care-plans/hypertension/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan hypertension hypertension','उच्च रक्तचाप']},
+  {l:['Care plan: Myocardial infarction','केयर प्लान: हृदयाघात (हार्ट अटैक)'],h:'/care-plans/myocardial-infarction/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan myocardial infarction myocardial infarction','हृदयाघात (हार्ट अटैक)']},
+  {l:['Care plan: Heart failure','केयर प्लान: हृदय विफलता'],h:'/care-plans/heart-failure/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan heart failure heart failure','हृदय विफलता']},
+  {l:['Care plan: Stroke (left brain, right-sided weakness)','केयर प्लान: स्ट्रोक (लकवा)'],h:'/care-plans/stroke/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan stroke (left brain, right-sided weakness) stroke','स्ट्रोक (लकवा)']},
+  {l:['Care plan: Head injury','केयर प्लान: सिर की चोट'],h:'/care-plans/head-injury/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan head injury head injury','सिर की चोट']},
+  {l:['Care plan: Epilepsy','केयर प्लान: मिर्गी'],h:'/care-plans/epilepsy/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan epilepsy epilepsy','मिर्गी']},
+  {l:['Care plan: Diabetes mellitus type 2','केयर प्लान: मधुमेह (डायबिटीज़)'],h:'/care-plans/diabetes-mellitus/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan diabetes mellitus type 2 diabetes mellitus','मधुमेह (डायबिटीज़)']},
+  {l:['Care plan: Chronic kidney disease','केयर प्लान: दीर्घकालिक गुर्दा रोग (CKD)'],h:'/care-plans/chronic-kidney-disease/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan chronic kidney disease chronic kidney disease','दीर्घकालिक गुर्दा रोग (CKD)']},
+  {l:['Care plan: Urinary tract infection','केयर प्लान: मूत्र मार्ग संक्रमण (UTI)'],h:'/care-plans/urinary-tract-infection/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan urinary tract infection urinary tract infection','मूत्र मार्ग संक्रमण (UTI)']},
+  {l:['Care plan: Post-operative care (abdominal surgery)','केयर प्लान: ऑपरेशन के बाद की देखभाल'],h:'/care-plans/post-operative-care/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan post-operative care (abdominal surgery) post operative care','ऑपरेशन के बाद की देखभाल']},
+  {l:['Care plan: Acute appendicitis (before surgery)','केयर प्लान: अपेंडिसाइटिस'],h:'/care-plans/appendicitis/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan acute appendicitis (before surgery) appendicitis','अपेंडिसाइटिस']},
+  {l:['Care plan: Peptic ulcer disease','केयर प्लान: पेप्टिक अल्सर'],h:'/care-plans/peptic-ulcer/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan peptic ulcer disease peptic ulcer','पेप्टिक अल्सर']},
+  {l:['Care plan: Cirrhosis of the liver','केयर प्लान: लिवर सिरोसिस'],h:'/care-plans/liver-cirrhosis/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan cirrhosis of the liver liver cirrhosis','लिवर सिरोसिस']},
+  {l:['Care plan: Acute pancreatitis','केयर प्लान: अग्नाशयशोथ (पैंक्रियाटाइटिस)'],h:'/care-plans/pancreatitis/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan acute pancreatitis pancreatitis','अग्नाशयशोथ (पैंक्रियाटाइटिस)']},
+  {l:['Care plan: Fracture of the femur (traction)','केयर प्लान: जाँघ की हड्डी का फ्रैक्चर'],h:'/care-plans/fracture-femur/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan fracture of the femur (traction) fracture femur','जाँघ की हड्डी का फ्रैक्चर']},
+  {l:['Care plan: Burns (25% of body surface)','केयर प्लान: जलना (बर्न्स)'],h:'/care-plans/burns/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan burns (25% of body surface) burns','जलना (बर्न्स)']},
+  {l:['Care plan: Iron deficiency anemia','केयर प्लान: खून की कमी (एनीमिया)'],h:'/care-plans/anemia/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan iron deficiency anemia anemia','खून की कमी (एनीमिया)']},
+  {l:['Care plan: Cancer on chemotherapy','केयर प्लान: कीमोथेरेपी पर कैंसर रोगी'],h:'/care-plans/cancer-chemotherapy/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan cancer on chemotherapy cancer chemotherapy','कीमोथेरेपी पर कैंसर रोगी']},
+  {l:['Care plan: Dengue fever','केयर प्लान: डेंगू बुखार'],h:'/care-plans/dengue/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan dengue fever dengue','डेंगू बुखार']},
+  {l:['Care plan: Acute diarrhea with dehydration (child)','केयर प्लान: बच्चे में दस्त और निर्जलीकरण'],h:'/care-plans/diarrhea-dehydration-child/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan acute diarrhea with dehydration (child) diarrhea dehydration child','बच्चे में दस्त और निर्जलीकरण']},
+  {l:['Care plan: Severe acute malnutrition (child)','केयर प्लान: बच्चे में गंभीर कुपोषण'],h:'/care-plans/malnutrition-child/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan severe acute malnutrition (child) malnutrition child','बच्चे में गंभीर कुपोषण']},
+  {l:['Care plan: Pre-eclampsia','केयर प्लान: प्री-एक्लेम्पसिया'],h:'/care-plans/pre-eclampsia/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan pre-eclampsia pre eclampsia','प्री-एक्लेम्पसिया']},
+  {l:['Care plan: Post-caesarean care','केयर प्लान: सिजेरियन के बाद की देखभाल'],h:'/care-plans/post-caesarean/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan post-caesarean care post caesarean','सिजेरियन के बाद की देखभाल']},
+  {l:['Care plan: Preterm, low birth weight newborn','केयर प्लान: समय से पहले जन्मा, कम वज़न का शिशु'],h:'/care-plans/preterm-baby/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan preterm, low birth weight newborn preterm baby','समय से पहले जन्मा, कम वज़न का शिशु']},
+  {l:['Care plan: Schizophrenia','केयर प्लान: सिज़ोफ्रेनिया'],h:'/care-plans/schizophrenia/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan schizophrenia schizophrenia','सिज़ोफ्रेनिया']},
+  {l:['Care plan: Depression','केयर प्लान: अवसाद (डिप्रेशन)'],h:'/care-plans/depression/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan depression depression','अवसाद (डिप्रेशन)']},
   {l:['OSCE procedure checklists','OSCE प्रक्रिया चेकलिस्ट'],h:'/osce/',c:['Tool','टूल'],s:['osce procedure checklist skill practical exam viva iv cannulation catheterization nasogastric tube injection dressing suction cpr ecg blood transfusion ppe hand washing प्रक्रिया चेकलिस्ट']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
   {l:['Nursing calendar','नर्सिंग कैलेंडर'],h:'/calendar/',c:['Tool','टूल'],s:['calendar exam date dates norcet aiims schedule health day nurses day कैलेंडर परीक्षा तिथि']},
