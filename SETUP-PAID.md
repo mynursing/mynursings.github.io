@@ -160,3 +160,16 @@ bash ~/mn/firebase/coupon.sh off HARD100
 ```
 
 Each student can use a coupon once. A 100% coupon unlocks the plan straight away without Razorpay.
+
+## Student profiles
+
+Logged-in students have a **My profile** page (`/#profile`): name, age, gender, state and city, course and year,
+college, up to 3 exam goals and an exam date, plus their plan and progress. Details are saved in Firestore
+`profiles/<uid>`, and each device keeps a copy of its scores in `progress/<uid>/devices/<id>`. Only the student
+can read or change their own (see `firebase/firestore.rules`). After changing the rules, run in Cloud Shell:
+
+```
+rm -rf ~/mn && git clone --depth 1 https://github.com/mynursing/mynursings.github.io ~/mn && bash ~/mn/firebase/update-rules.sh
+```
+
+Until the rules are deployed, the profile is kept only in the student's browser and the page says so.

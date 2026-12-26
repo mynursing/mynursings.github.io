@@ -29,6 +29,32 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // a student's own profile (age, gender, location, course, goal): only they can read or change it
+    match /profiles/{uid} {
+      function okStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+      function okProfile(d) {
+        return d.keys().hasOnly(['name', 'age', 'gender', 'state', 'city', 'course', 'year', 'college', 'goals', 'examDate', 'updated'])
+          && okStr(d, 'name', 60) && okStr(d, 'state', 40) && okStr(d, 'city', 40) && okStr(d, 'course', 10)
+          && okStr(d, 'year', 20) && okStr(d, 'college', 80)
+          && (!('gender' in d) || d.gender in ['f', 'm', 'o', 'n'])
+          && (!('age' in d) || (d.age is int && d.age >= 10 && d.age <= 99))
+          && (!('goals' in d) || (d.goals is list && d.goals.size() <= 5))
+          && (!('examDate' in d) || (d.examDate is string && d.examDate.matches('^20[2-3][0-9]-[01][0-9]-[0-3][0-9]$')))
+          && d.updated == request.time;
+      }
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && okProfile(request.resource.data);
+    }
+
+    // a copy of each device's practice scores and reading positions, so the profile shows every device
+    match /progress/{uid}/devices/{dev} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && dev.size() <= 40
+                            && request.resource.data.keys().hasOnly(['p', 'updated'])
+                            && request.resource.data.p is string && request.resource.data.p.size() <= 300000
+                            && request.resource.data.updated == request.time;
+    }
+
     match /payments/{id} {
       allow read, write: if false;
     }

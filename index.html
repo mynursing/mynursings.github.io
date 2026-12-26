@@ -678,6 +678,15 @@ footer a:hover{color:#fff}
 .pgcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}.pgc{background:var(--ce);border-radius:14px;padding:14px 12px;text-align:center}.pgc b{display:block;font-size:26px;color:var(--navy)}.pgc span{font-size:13.5px}
 @media(max-width:640px){.pgcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pgbars .row{grid-template-columns:8.5em minmax(0,1fr) 3em}.pgbars .track .sk{background:var(--orange)}.pgbars .track .no{background:var(--co)}
+.pfhd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}.pfhd h2{margin:0;font-size:26px}.pfhd p{margin:2px 0 0}.pfedit{margin-left:auto}
+.pfav{width:64px;height:64px;border-radius:50%;flex:none;background:linear-gradient(135deg,#14b59a,#0a6156);color:#fff;font:800 24px/64px 'Baloo 2',sans-serif;text-align:center}
+.pfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}@media(max-width:640px){.pfg{grid-template-columns:1fr}.pfedit{margin-left:0}}
+.pfs{margin-top:26px}.pfcards .pfs{margin-top:18px}.pfh3{font-size:20px;margin:0 0 6px;color:var(--navy)}.pfs .mnrow b{text-align:right}.pfs .mnrow small{font-weight:600}
+.pfchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pfgoalv .pfchips .chip{display:inline-flex;align-items:center;background:var(--ce);border-color:transparent}
+.pfdays{font-size:18px;margin:10px 0}.pfdays b{font-size:24px;color:var(--navy)}.pfstat{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 12px}.pfnote{font-size:14px;margin-top:14px}
+.pfread .row{display:grid;grid-template-columns:minmax(0,1fr) 30% 5.5em;gap:10px;align-items:center;color:inherit;text-decoration:none;padding:6px 0}.pfread .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pff label{display:block}.pff label>span{display:block;font-weight:700;font-size:15px;margin:0 0 4px}.pff input,.pff select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:#fff;color:var(--ink)}
+.pff fieldset{border:0;padding:0;margin:18px 0 0}.pff legend{font-weight:700;font-size:15px;padding:0}.pfdate{max-width:320px;margin-top:10px}.pff .mnav{margin-top:14px}
 .bmb{margin:10px 0 4px}.bmb[aria-pressed="true"]{border-color:var(--orange);color:#9a5b00}.pgempty .mnav{margin-top:14px}
 </style>
 </head>
@@ -1404,6 +1413,13 @@ footer a:hover{color:#fff}
 <div data-page="account" hidden>
 <section class="ph band"><div class="wrap"><h1 class="t"><span class="en">My account</span><span class="hi" lang="hi">मेरा खाता</span></h1></div></section>
 <section class="band"><div class="wrap" id="acctBox" style="max-width:640px"></div></section>
+</div>
+
+<!-- ============ MY PROFILE (drawn by renderProfile, saved by paid.js) ============ -->
+<div data-page="profile" hidden>
+<section class="ph band"><div class="wrap"><h1 class="t"><span class="en">My profile</span><span class="hi" lang="hi">मेरी प्रोफ़ाइल</span></h1>
+<p class="t"><span class="en">Your details, what you are studying, your goal and your progress in one place.</span><span class="hi" lang="hi">आपकी जानकारी, पढ़ाई, लक्ष्य और प्रगति एक जगह।</span></p></div></section>
+<section class="band"><div class="wrap tbox" id="pfBox"></div></section>
 </div>
 
 <div data-page="reader" hidden>
@@ -2203,6 +2219,7 @@ function saveAttempt(R){
   const n=R.qs.length,sc=Math.round((R.neg?c-w/3:c)*100)/100;
   const ti=Array.isArray(R.title)?R.title:[String(R.title||'Mock test'),String(R.title||'मॉक टेस्ट')];
   o.tests.unshift({d:Date.now(),ti,n,c,w,sc});o.tests=o.tests.slice(0,60);pgSave(o);
+  setTimeout(pgSync,0);
 }
 const bmLoad=()=>{try{const a=JSON.parse(localStorage.getItem(BMK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
 const bmId=q=>JSON.stringify(Array.isArray(q.q)?q.q[0]:q.q).slice(0,300);
@@ -2243,12 +2260,145 @@ function renderProgress(){
     h+=`<div class="mnav">${bm.length>=5?`<button class="btn b1 u" id="pgBmT">${T([`Mock test from saved questions (${Math.min(bm.length,100)})`,`सेव किए प्रश्नों से मॉक टेस्ट (${Math.min(bm.length,100)})`])}</button>`:''}<button class="btn b3 u" id="pgBmS">${T(PGBM?['Hide saved questions','सेव किए प्रश्न छिपाएँ']:['Show saved questions with answers','सेव किए प्रश्न उत्तर सहित देखें'])}</button></div>`;
     if(PGBM)h+=`<div class="rev">${bm.map((q,i)=>`<div class="ri"><p class="u mut">${qtag(q)}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}<button type="button" class="chip u" data-bmx="${i}">${T(['Remove','हटाएँ'])}</button></div>`).join('')}</div>`;
   }
-  if(tot[1]||bm.length)h+=`<p class="mut u" style="margin-top:28px;font-size:14px">${T(['Your progress is kept in this browser on this device. Clearing browser data removes it.','आपकी प्रगति इसी डिवाइस के इस ब्राउज़र में रहती है। ब्राउज़र डेटा मिटाने पर यह हट जाती है।'])} <button type="button" class="lnk u" id="pgRst">${T(PGRST?['Tap again to clear scores (saved questions stay)','स्कोर मिटाने के लिए फिर टैप करें (सेव किए प्रश्न रहेंगे)']:['Clear my scores','मेरे स्कोर मिटाएँ'])}</button></p>`;
-  box.innerHTML=h;
+  if(tot[1]||bm.length)h+=`<p class="mut u" style="margin-top:28px;font-size:14px">${T(window.MN&&MN.user&&!MN.DEMO?['This page shows progress from this device. A copy is saved with your account, and My profile adds up all your devices.','यह पेज इस डिवाइस की प्रगति दिखाता है। एक कॉपी आपके खाते में सेव रहती है, और मेरी प्रोफ़ाइल में आपके सभी डिवाइस की प्रगति जुड़कर दिखती है।']:['Your progress is kept in this browser on this device. Clearing browser data removes it. Log in to keep a copy with your account.','आपकी प्रगति इसी डिवाइस के इस ब्राउज़र में रहती है। ब्राउज़र डेटा मिटाने पर यह हट जाती है। खाते में कॉपी रखने के लिए लॉग इन करें।'])} <button type="button" class="lnk u" id="pgRst">${T(PGRST?['Tap again to clear scores (saved questions stay)','स्कोर मिटाने के लिए फिर टैप करें (सेव किए प्रश्न रहेंगे)']:['Clear my scores','मेरे स्कोर मिटाएँ'])}</button></p>`;
+  box.innerHTML=h;pgSync();
   const bt=$('pgBmT');if(bt)bt.onclick=()=>{const qs=shuffle(bmLoad()).slice(0,100);location.hash='#tests';tests.start(qs,mins(qs.length),false,['Mock test · saved questions','मॉक टेस्ट · सेव किए प्रश्न']);};
   const bs=$('pgBmS');if(bs)bs.onclick=()=>{PGBM=!PGBM;renderProgress()};
   box.querySelectorAll('[data-bmx]').forEach(b=>b.onclick=()=>{const q=bmLoad()[+b.dataset.bmx];if(q){bmToggle(q);renderProgress()}});
-  const rs=$('pgRst');if(rs)rs.onclick=()=>{if(!PGRST){PGRST=true;renderProgress();return}PGRST=false;try{localStorage.removeItem(PGK)}catch(e){}renderProgress()};
+  const rs=$('pgRst');if(rs)rs.onclick=()=>{if(!PGRST){PGRST=true;renderProgress();return}PGRST=false;try{localStorage.removeItem(PGK)}catch(e){}renderProgress();pgSync()};
+}
+
+// ---- My profile: details the student adds (age, gender, location, course, goal), their plan, and progress from every device ----
+// Details are saved with the account by paid.js (MN.getProfile / MN.saveProfile); progress copies by MN.syncProgress.
+const PF_COURSES=[['bsc',['B.Sc Nursing','बी.एससी नर्सिंग']],['pbbsc',['Post Basic B.Sc Nursing','पोस्ट बेसिक बी.एससी नर्सिंग']],['gnm',['GNM','जीएनएम']],['anm',['ANM','एएनएम']],['msc',['M.Sc Nursing','एम.एससी नर्सिंग']],['done',['Course completed, preparing for jobs','कोर्स पूरा, नौकरी की तैयारी']],['work',['Working nurse','कार्यरत नर्स']],['other',['Other','अन्य']]];
+const PF_YEARS={bsc:[...[1,2,3,4,5,6,7,8].map(n=>['s'+n,[`Semester ${n}`,`सेमेस्टर ${n}`]]),['int',['Internship','इंटर्नशिप']]],pbbsc:[['y1',['1st year','प्रथम वर्ष']],['y2',['2nd year','द्वितीय वर्ष']]],gnm:[['y1',['1st year','प्रथम वर्ष']],['y2',['2nd year','द्वितीय वर्ष']],['y3',['3rd year','तृतीय वर्ष']],['int',['Internship','इंटर्नशिप']]],anm:[['y1',['1st year','प्रथम वर्ष']],['y2',['2nd year','द्वितीय वर्ष']]],msc:[['y1',['1st year','प्रथम वर्ष']],['y2',['2nd year','द्वितीय वर्ष']]]};
+const PF_GENDERS=[['f',['Female','महिला']],['m',['Male','पुरुष']],['o',['Other','अन्य']],['n',['Prefer not to say','नहीं बताना चाहते']]];
+const PF_GOALS=[['norcet',['AIIMS NORCET','AIIMS NORCET'],[['#test-tab-pre',['NORCET Prelims sets','NORCET प्रीलिम्स सेट']],['#test-tab-mains',['NORCET Mains sets','NORCET मेन्स सेट']]]],
+  ['esic',['ESIC nursing officer','ESIC नर्सिंग ऑफिसर']],['rrb',['RRB staff nurse','RRB स्टाफ़ नर्स']],['state',['State staff nurse exams','राज्य स्टाफ़ नर्स परीक्षाएँ']],
+  ['crpf',['CRPF and armed forces','CRPF और सशस्त्र बल'],[['#test-tab-crpf',['CRPF mock tests','CRPF मॉक टेस्ट']]]],['dsssb',['DSSSB','DSSSB']],['inst',['PGIMER, JIPMER and other institutes','PGIMER, JIPMER व अन्य संस्थान']],
+  ['sem',['Semester and university exams','सेमेस्टर और विश्वविद्यालय परीक्षाएँ'],[['#syllabus',['Nursing syllabus notes','नर्सिंग पाठ्यक्रम नोट्स']]]],['msc',['M.Sc Nursing entrance','एम.एससी नर्सिंग प्रवेश']],
+  ['abroad',['Nursing jobs abroad','विदेश में नर्सिंग नौकरी']],['other',['Other','अन्य']]];
+const PF_STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Outside India'];
+const pfName=(list,k)=>{const x=list.find(y=>y[0]===k);return x?x[1]:null};
+let PF={data:null,cloud:true,edit:false,msg:'',busy:false,prog:null,uid:''};
+// this device's progress, as copied to the account
+function pgSnap(){
+  const read={};
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('np-read-')){const id=k.slice(8),n=+localStorage.getItem(k);if(TP[id]&&n>0)read[id]=n}}}catch(e){}
+  return {v:1,at:Date.now(),prog:pgLoad(),read,bm:bmLoad().length};
+}
+function pgSync(){try{if(window.MN&&MN.syncProgress&&MN.user)MN.syncProgress(pgSnap())}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pgSync()});
+// add up the copies from every device
+function pgMerge(list){
+  const o={tests:[],top:{},sub:{},read:{},bm:0,dev:list.length};
+  const add=(dst,src)=>Object.entries(src||{}).forEach(([k,x])=>{if(!Array.isArray(x))return;const y=dst[k]||(dst[k]=[0,0]);y[0]+=+x[0]||0;y[1]+=+x[1]||0});
+  list.forEach(s=>{if(!s)return;const p=s.prog||{};add(o.top,p.top);add(o.sub,p.sub);(p.tests||[]).forEach(t=>o.tests.push(t));
+    Object.entries(s.read||{}).forEach(([k,n])=>{o.read[k]=Math.max(o.read[k]||0,+n||0)});o.bm=Math.max(o.bm,+s.bm||0)});
+  o.tests.sort((a,b)=>b.d-a.d);return o;
+}
+function pfAge(d){return d&&d.age?d.age:null}
+function pfProgressHtml(o){
+  const pct=x=>x[1]?Math.round(x[0]/x[1]*100):0;
+  const tot=Object.values(o.sub).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);
+  const avg=o.tests.length?Math.round(o.tests.reduce((a,t)=>a+Math.max(0,t.sc)/t.n,0)/o.tests.length*100):0;
+  const card=(v,l)=>`<div class="pgc"><b>${v}</b><span class="u mut">${T(l)}</span></div>`;
+  const rd=Object.entries(o.read).filter(([k])=>TP[k]);
+  const done=rd.filter(([k,n])=>TP[k].pg&&n>=TP[k].pg-1);
+  const going=rd.filter(([k,n])=>!(TP[k].pg&&n>=TP[k].pg-1)).sort((a,b)=>b[1]/(TP[b[0]].pg||99)-a[1]/(TP[a[0]].pg||99)).slice(0,5);
+  const subs=Object.keys(o.sub).filter(k=>S[k]&&o.sub[k][1]>=5).sort((a,b)=>pct(o.sub[b])-pct(o.sub[a]));
+  let h=`<div class="pgcs">${card(fmt(o.tests.length),['Mock tests taken','दिए गए मॉक टेस्ट'])}${card(fmt(tot[1]),['Questions answered','उत्तर दिए गए प्रश्न'])}${card(tot[1]?pct(tot)+'%':'–',['Overall accuracy','कुल सटीकता'])}${card(o.tests.length?avg+'%':'–',['Average mock test score','औसत मॉक टेस्ट स्कोर'])}</div>`;
+  h+=`<div class="pfstat u"><span>${T([`Chapters opened: <b>${rd.length}</b>`,`खोले गए अध्याय: <b>${rd.length}</b>`])}</span><span>${T([`Chapters read to the end: <b>${done.length}</b>`,`पूरे पढ़े गए अध्याय: <b>${done.length}</b>`])}</span><span>${T([`Saved questions: <b>${o.bm}</b>`,`सेव किए प्रश्न: <b>${o.bm}</b>`])}</span></div>`;
+  if(subs.length>1)h+=`<p class="t">${T([`Strongest subject: <b>${S[subs[0]].sh[0]}</b> (${pct(o.sub[subs[0]])}%). Needs most work: <b>${S[subs[subs.length-1]].sh[0]}</b> (${pct(o.sub[subs[subs.length-1]])}%).`,`सबसे मज़बूत विषय: <b>${S[subs[0]].sh[1]}</b> (${pct(o.sub[subs[0]])}%)। सबसे ज़्यादा मेहनत चाहिए: <b>${S[subs[subs.length-1]].sh[1]}</b> (${pct(o.sub[subs[subs.length-1]])}%)।`])}</p>`;
+  if(going.length)h+=`<h3 class="t pfh3">${T(['Continue reading','पढ़ना जारी रखें'])}</h3><div class="pgbars pfread">${going.map(([k,n])=>{const t=TP[k],p=t.pg?Math.min(100,Math.round(n/t.pg*100)):0;return `<a class="row" href="#read-${k}"><span class="t">${T(t.t)}</span><div class="track"><i class="ok" style="width:${p}%"></i></div><b class="u">${t.pg?T([`p. ${n}/${t.pg}`,`पृ. ${n}/${t.pg}`]):'p. '+n}</b></a>`}).join('')}</div>`;
+  if(!tot[1]&&!rd.length)h+=`<p class="mut t">${T(['Your scores and chapters will show here once you start practising, take a mock test or open a chapter.','अभ्यास, मॉक टेस्ट या कोई अध्याय खोलने के बाद आपके स्कोर और अध्याय यहाँ दिखेंगे।'])}</p>`;
+  h+=`<div class="mnav"><a class="btn b1 u" href="#progress">${T(['See full progress','पूरी प्रगति देखें'])}</a><a class="btn b3 u" href="#tests">${T(['Take a mock test','मॉक टेस्ट दें'])}</a></div>`;
+  h+=`<p class="mut u pfnote">${T(o.dev>1?[`Includes your progress from ${o.dev} devices.`,`आपके ${o.dev} डिवाइस की प्रगति शामिल है।`]:PF.cloud?['Saved with your account, so it shows on any device you log in on.','आपके खाते के साथ सेव है, इसलिए जिस भी डिवाइस पर लॉग इन करें वहाँ दिखेगी।']:['Progress from this device.','इस डिवाइस की प्रगति।'])}</p>`;
+  return h;
+}
+function pfFormHtml(d){
+  d=d||{};const opt=(list,v)=>list.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n[0])}${n[1]!==n[0]?' / '+esc(n[1]):''}</option>`).join('');
+  const yrs=PF_YEARS[d.course]||[];
+  return `<form class="pff" id="pfForm" novalidate>
+<h2 class="t">${T(PF.data?['Edit your profile','अपनी प्रोफ़ाइल बदलें']:['Set up your profile','अपनी प्रोफ़ाइल बनाएँ'])}</h2>
+<p class="mut t">${T(['Every field is optional. Only you can see these details when you are logged in.','हर जानकारी वैकल्पिक है। लॉग इन होने पर ये जानकारी सिर्फ़ आप देख सकते हैं।'])}</p>
+<div class="pfg">
+<label><span class="t">${T(['Name','नाम'])}</span><input name="name" maxlength="60" autocomplete="name" value="${esc(d.name||'')}"></label>
+<label><span class="t">${T(['Age','उम्र'])}</span><input name="age" type="number" inputmode="numeric" min="10" max="99" value="${esc(d.age||'')}"></label>
+<label><span class="t">${T(['Gender','लिंग'])}</span><select name="gender"><option value="">–</option>${opt(PF_GENDERS,d.gender)}</select></label>
+<label><span class="t">${T(['State','राज्य'])}</span><select name="state"><option value="">–</option>${PF_STATES.map(s=>`<option${s===d.state?' selected':''}>${s}</option>`).join('')}</select></label>
+<label><span class="t">${T(['City or district','शहर या ज़िला'])}</span><input name="city" maxlength="40" autocomplete="address-level2" value="${esc(d.city||'')}"></label>
+<label><span class="t">${T(['Currently enrolled in','अभी किस कोर्स में'])}</span><select name="course" id="pfCourse"><option value="">–</option>${opt(PF_COURSES,d.course)}</select></label>
+<label id="pfYearL"${yrs.length?'':' hidden'}><span class="t">${T(['Year or semester','वर्ष या सेमेस्टर'])}</span><select name="year" id="pfYear"><option value="">–</option>${opt(yrs,d.year)}</select></label>
+<label><span class="t">${T(['College or hospital','कॉलेज या अस्पताल'])}</span><input name="college" maxlength="80" value="${esc(d.college||'')}"></label>
+</div>
+<fieldset class="pfgoal"><legend class="t">${T(['My goal (choose up to 3)','मेरा लक्ष्य (3 तक चुनें)'])}</legend><div class="pfchips u">${PF_GOALS.map(([k,n])=>`<button type="button" class="chip" data-goal="${k}" aria-pressed="${(d.goals||[]).includes(k)}">${T(n)}</button>`).join('')}</div></fieldset>
+<label class="pfdate"><span class="t">${T(['Exam date, if you know it','परीक्षा की तारीख, अगर पता हो'])}</span><input name="examDate" type="date" min="2025-01-01" max="2039-12-31" value="${esc(d.examDate||'')}"></label>
+<p id="pfErr" class="mnerr t" role="alert"></p>
+<div class="mnav"><button class="btn b1 u" type="submit" id="pfSave">${T(['Save profile','प्रोफ़ाइल सेव करें'])}</button>${PF.data?`<button class="btn b3 u" type="button" id="pfCancel">${T(['Cancel','रद्द करें'])}</button>`:''}</div>
+${PF.data?`<p><button type="button" class="lnk u" id="pfDel">${T(PF.del?['Tap again to delete your profile details (your plan and progress stay)','प्रोफ़ाइल जानकारी हटाने के लिए फिर टैप करें (प्लान और प्रगति रहेंगे)']:['Delete my profile details','मेरी प्रोफ़ाइल जानकारी हटाएँ'])}</button></p>`:''}
+</form>`;
+}
+function pfViewHtml(d){
+  const u=MN.user,row=(l,v)=>v?`<div class="mnrow"><span class="mut t">${T(l)}</span><b class="t">${v}</b></div>`:'';
+  const g=d.gender&&pfName(PF_GENDERS,d.gender),c=d.course&&pfName(PF_COURSES,d.course),y=d.year&&pfName(PF_YEARS[d.course]||[],d.year);
+  const loc=[d.city?esc(d.city):'',d.state?esc(d.state):''].filter(Boolean).join(', ');
+  const plans=(MN.planRows?MN.planRows():[]).filter(r=>r[1]>Date.now());
+  const goals=(d.goals||[]).map(k=>PF_GOALS.find(x=>x[0]===k)).filter(Boolean);
+  const links=[];goals.forEach(x=>(x[2]||[]).forEach(l=>{if(!links.some(y=>y[0]===l[0]))links.push(l)}));
+  if(!links.length)links.push(['#tests',['Mock tests','मॉक टेस्ट']],['#study-plan',['8-week study plan','8 सप्ताह की अध्ययन योजना']]);
+  let days=null;if(d.examDate){const t=new Date(d.examDate+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);days=Math.round((t-n)/864e5)}
+  const ini=(d.name||u.label||'S').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  return `<div class="pfhd"><div class="pfav" aria-hidden="true">${esc(ini)}</div><div><h2>${esc(d.name||T(['Student','छात्र']))}</h2><p class="mut u">${esc(u.label)}</p></div><button class="btn b3 u pfedit" id="pfEdit">${T(['Edit profile','प्रोफ़ाइल बदलें'])}</button></div>
+<div class="pfg pfcards">
+<section class="pfs"><h3 class="t pfh3">${T(['About me','मेरे बारे में'])}</h3>${row(['Age','उम्र'],d.age?esc(d.age):'')}${row(['Gender','लिंग'],g?T(g):'')}${row(['Location','स्थान'],loc)}${!d.age&&!g&&!loc?`<p class="mut t">${T(['Not added yet.','अभी नहीं जोड़ा।'])}</p>`:''}</section>
+<section class="pfs"><h3 class="t pfh3">${T(['Currently enrolled','अभी नामांकित'])}</h3>${row(['Course','कोर्स'],c?T(c):'')}${row(['Year','वर्ष'],y?T(y):'')}${row(['College','कॉलेज'],d.college?esc(d.college):'')}
+${plans.length?plans.map(r=>row(['MyNursings plan','MyNursings प्लान'],`${T(r[0])} <small class="mnok">${T([`until ${new Date(r[1]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`,`${new Date(r[1]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} तक`])}</small>`)).join(''):row(['MyNursings plan','MyNursings प्लान'],`${T(['Free account','फ़्री खाता'])} · <a href="#plans">${T(['See plans','प्लान देखें'])}</a>`)}</section>
+</div>
+<section class="pfs pfgoalv"><h3 class="t pfh3">${T(['My goal','मेरा लक्ष्य'])}</h3>
+${goals.length?`<div class="pfchips u">${goals.map(x=>`<span class="chip">${T(x[1])}</span>`).join('')}</div>`:`<p class="mut t">${T(['Add your goal so we can point you to the right mock tests.','अपना लक्ष्य जोड़ें ताकि हम सही मॉक टेस्ट सुझा सकें।'])}</p>`}
+${days!==null?`<p class="pfdays t">${days>0?T([`<b>${fmt(days)}</b> days to your exam`,`आपकी परीक्षा में <b>${fmt(days)}</b> दिन बाकी`]):days===0?T(['Your exam is today. All the best!','आपकी परीक्षा आज है। शुभकामनाएँ!']):T(['Your exam date has passed. Add your next one.','परीक्षा की तारीख बीत गई। अगली तारीख जोड़ें।'])}</p>`:''}
+<div class="mnav">${links.map(([h,l])=>`<a class="btn b3 u" href="${h}">${T(l)}</a>`).join('')}</div></section>
+<section class="pfs"><h3 class="t pfh3">${T(['My progress','मेरी प्रगति'])}</h3><div id="pfProg">${pfProgressHtml(PF.prog||pgMerge([pgSnap()]))}</div></section>
+<p class="mnav u" style="margin-top:22px"><a class="btn b3" href="#account">${T(['Plans and payments','प्लान और भुगतान'])}</a><button class="btn b3" id="pfOut">${T(['Log out','लॉग आउट'])}</button></p>`;
+}
+async function renderProfile(){
+  const box=$('pfBox');if(!box)return;
+  if(!window.MN){box.innerHTML=`<p class="t">${T(['Profiles need the internet. Please reload the page.','प्रोफ़ाइल के लिए इंटरनेट चाहिए। पेज फिर से खोलें।'])}</p>`;return}
+  await MN.ready;
+  if(!MN.user){PF.uid='';box.innerHTML=`<div class="pgempty"><p class="t">${T(['Log in to see your profile: your details, what you are studying, your goal and your progress on every device.','अपनी प्रोफ़ाइल देखने के लिए लॉग इन करें: आपकी जानकारी, पढ़ाई, लक्ष्य और हर डिवाइस पर आपकी प्रगति।'])}</p><div class="mnav"><button class="btn b1 u" id="pfIn">${T(['Log in','लॉग इन'])}</button></div></div>`;$('pfIn').onclick=()=>MN.login(()=>{location.hash='#profile';route()});return}
+  if(PF.uid!==MN.user.uid){
+    PF={data:null,cloud:true,edit:false,msg:'',busy:false,prog:null,uid:MN.user.uid,del:false};
+    box.innerHTML=`<p class="mut t">${T(['Loading your profile…','आपकी प्रोफ़ाइल खुल रही है…'])}</p>`;
+    const r=await MN.getProfile();if(PF.uid!==(MN.user&&MN.user.uid))return;
+    PF.data=r.data&&Object.keys(r.data).length?r.data:null;PF.cloud=r.cloud;PF.edit=!PF.data;
+    MN.allProgress(pgSnap()).then(x=>{PF.prog=pgMerge(x.list);if(!x.cloud)PF.cloud=false;const el=$('pfProg');if(el&&location.hash==='#profile')el.innerHTML=pfProgressHtml(PF.prog)});
+  }
+  pfDraw();
+}
+function pfDraw(){
+  const box=$('pfBox');if(!box||!MN.user)return;
+  box.innerHTML=(PF.msg?`<p class="mnact t" role="status">${T(PF.msg)}</p>`:'')+(PF.edit?`<div class="mc">${pfFormHtml(PF.data)}</div>`:`<div class="mc">${pfViewHtml(PF.data||{})}</div>`);
+  const ed=$('pfEdit');if(ed)ed.onclick=()=>{PF.edit=true;PF.msg='';pfDraw();$('pfForm').scrollIntoView({block:'start'})};
+  const out=$('pfOut');if(out)out.onclick=()=>MN.logout();
+  const f=$('pfForm');if(!f)return;
+  const cs=$('pfCourse');cs.onchange=()=>{const yrs=PF_YEARS[cs.value]||[];$('pfYearL').hidden=!yrs.length;$('pfYear').innerHTML=`<option value="">–</option>`+yrs.map(([k,n])=>`<option value="${k}">${esc(n[0])}${n[1]!==n[0]?' / '+esc(n[1]):''}</option>`).join('')};
+  f.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';if(!on&&f.querySelectorAll('[data-goal][aria-pressed=true]').length>=3){$('pfErr').innerHTML=T(['You can choose up to 3 goals.','आप 3 लक्ष्य तक चुन सकते हैं।']);return}$('pfErr').textContent='';b.setAttribute('aria-pressed',String(!on))});
+  const cn=$('pfCancel');if(cn)cn.onclick=()=>{PF.edit=false;PF.del=false;PF.msg='';pfDraw()};
+  const dl=$('pfDel');if(dl)dl.onclick=async()=>{if(!PF.del){PF.del=true;pfDraw();return}PF.del=false;const r=await MN.deleteProfile();PF.data=null;PF.edit=true;PF.msg=r.cloud?['Your profile details are deleted.','आपकी प्रोफ़ाइल जानकारी हटा दी गई।']:['Deleted on this device. We could not reach your account just now, please try again later.','इस डिवाइस से हटा दी गई। अभी आपके खाते तक नहीं पहुँच पाए, बाद में फिर कोशिश करें।'];pfDraw()};
+  f.onsubmit=async e=>{
+    e.preventDefault();if(PF.busy)return;
+    const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+    const age=v('age');if(age&&!(+age>=10&&+age<=99)){$('pfErr').innerHTML=T(['Please enter an age between 10 and 99.','कृपया 10 से 99 के बीच उम्र लिखें।']);return}
+    const d={name:v('name'),age:age?+age:'',gender:v('gender'),state:v('state'),city:v('city'),course:v('course'),year:$('pfYearL').hidden?'':v('year'),college:v('college'),examDate:v('examDate'),
+      goals:[...f.querySelectorAll('[data-goal][aria-pressed=true]')].map(b=>b.dataset.goal)};
+    PF.busy=true;const sb=$('pfSave');sb.disabled=true;sb.innerHTML=T(['Saving…','सेव हो रहा है…']);
+    let r;try{r=await MN.saveProfile(d)}catch(err){r={cloud:false}}
+    PF.busy=false;let saved=null;try{saved=JSON.parse(localStorage.getItem('mn-profile-'+MN.user.uid)||'null')}catch(x){}
+    PF.data=saved&&Object.keys(saved).length?saved:null;PF.edit=!PF.data;PF.del=false;PF.cloud=PF.cloud&&r.cloud;
+    PF.msg=r.cloud?['Profile saved.','प्रोफ़ाइल सेव हो गई।']:['Saved on this device. We could not reach your account just now, so it will be saved there when you save again later.','इस डिवाइस पर सेव हो गई। अभी आपके खाते तक नहीं पहुँच पाए, बाद में फिर सेव करने पर वहाँ भी सेव होगी।'];
+    pfDraw();window.scrollTo({top:0,behavior:'instant'});
+  };
 }
 
 // Tests page
@@ -2506,6 +2656,8 @@ const EXAM={
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
   {isNew:true,date:'Dec 2026',link:'#subject-chn',
    t:['New: 131 more Community Health questions — immunization, family planning and national health programmes, with reasons','नया: 131 और सामुदायिक स्वास्थ्य प्रश्न — टीकाकरण, परिवार नियोजन और राष्ट्रीय स्वास्थ्य कार्यक्रम, कारण सहित']},
+  {isNew:true,date:'Dec 2026',link:'#profile',
+   t:['New: My profile — add your course, goal and exam date, and see your plan and progress from every device in one place','नया: मेरी प्रोफ़ाइल — अपना कोर्स, लक्ष्य और परीक्षा की तारीख जोड़ें, और अपना प्लान व हर डिवाइस की प्रगति एक जगह देखें']},
   {isNew:true,date:'Dec 2026',link:'#t-fon7',
    t:['New: Fundamentals of Nursing Volume 7 — 100 case-based MCQs with answers and reasons','नया: नर्सिंग के मूल सिद्धांत खंड 7 — उत्तर और कारण सहित 100 केस-आधारित MCQ']},
   {isNew:true,date:'Dec 2026',link:'#t-fon6',
@@ -2767,7 +2919,7 @@ document.addEventListener('click',e=>{
 });
 
 // Router
-const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account','progress','free','ccare'];
+const PAGES=['home','subjects','notes','pdfs','practice','tests','study-plan','about','plans','account','profile','progress','free','ccare'];
 function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'home';let page=h,arg=null;
   if(h==='mock')page='tests';
@@ -2788,6 +2940,7 @@ function route(){
   $('dd').classList.toggle('cur',!!$('dd').querySelector('[aria-current]'));closeDrawer();hideSugg();
   if(page==='plans'&&window.MN)MN.renderPlans($('plansBox'),arg);
   if(page==='account'&&window.MN)MN.renderAccount($('acctBox'));
+  if(page==='profile')renderProfile();
   if(page==='progress'){PGRST=false;renderProgress()}
   if(page==='free')renderFree(arg);
   if(page==='ccare')renderCC(arg);
@@ -2826,7 +2979,7 @@ if(window.MN){
     renderPdfs();renderMockGrid();if(tests.R.st==='idle')tests.render();
     if(RD.id&&TP[RD.id]&&RD.full!==hasN(TP[RD.id].s)){const id=RD.id;closeReader();openReader(id)}
     const h=location.hash.slice(1);
-    if(/^(subject-|t-|plans|account)/.test(h))route();
+    if(/^(subject-|t-|plans|account|profile)/.test(h))route();
     else if(h.startsWith('practice')||(!h&&P.i===0))startP(PWANT);
   });
 }

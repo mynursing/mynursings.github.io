@@ -515,12 +515,8 @@ ${trialBox}
     el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
     el.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelSub(b.dataset.cancel));
   }
-  function renderAccount(el) {
-    if (!user) {
-      el.innerHTML = `<p class="t">${L(['You are not logged in.', 'आप लॉग इन नहीं हैं।'])}</p><button class="btn b1 u" id="mnLi">${L(['Log in', 'लॉग इन'])}</button>`;
-      document.getElementById('mnLi').onclick = () => openLogin();
-      return;
-    }
+  // every plan the student has (or had): [[en, hi], until-ms]
+  function planRows() {
     const rows = [];
     if (plans.all) rows.push([['All-access pass', 'ऑल-एक्सेस पास'], plans.all]);
     if (plans.allNotes) rows.push([['Monthly all subjects notes', 'मासिक सभी विषय नोट्स'], plans.allNotes]);
@@ -528,6 +524,15 @@ ${trialBox}
     Object.entries(plans.subjects).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} pass (notes + MCQs)`, `${S[k].n[1]} पास (नोट्स + MCQ)`], v])});
     Object.entries(plans.notes || {}).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} notes pass`, `${S[k].n[1]} नोट्स पास`], v])});
     Object.entries(plans.mcq || {}).forEach(([k, v]) => {if (S[k]) rows.push([[`${S[k].n[0]} MCQ pass`, `${S[k].n[1]} MCQ पास`], v])});
+    return rows;
+  }
+  function renderAccount(el) {
+    if (!user) {
+      el.innerHTML = `<p class="t">${L(['You are not logged in.', 'आप लॉग इन नहीं हैं।'])}</p><button class="btn b1 u" id="mnLi">${L(['Log in', 'लॉग इन'])}</button>`;
+      document.getElementById('mnLi').onclick = () => openLogin();
+      return;
+    }
+    const rows = planRows();
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE</p>' : ''}<p class="t">${L(['Logged in as', 'लॉग इन खाता'])}</p><p style="margin-top:0"><b>${esc(user.label)}</b></p>
 <h3 class="t" style="margin-top:18px">${L(['Your plans', 'आपके प्लान'])}</h3>
 ${rows.length ? rows.map(([n, ms]) => `<div class="mnrow"><span class="t">${L(n)}</span><b class="${ms > Date.now() ? 'mnok' : 'mnerr'}">${ms > Date.now() ? L(['Active until ' + day(ms), day(ms) + ' तक सक्रिय']) : L(['Expired ' + day(ms), day(ms) + ' को समाप्त'])}</b></div>`).join('') : `<p class="mut t">${L(['No plan yet.', 'अभी कोई प्लान नहीं।'])}</p>`}
@@ -538,7 +543,7 @@ ${(() => {
     ? `<span class="u" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="mnok">${L(['Renews monthly', 'हर महीने रिन्यू'])}</b><button class="btn b3" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button></span>`
     : `<b class="mnerr t">${L(subOf(c).status === 'halted' ? ['Renewal payment failed', 'रिन्यू भुगतान विफल'] : ['Auto-renew off', 'ऑटो-रिन्यू बंद'])}</b>`}</div>`).join('');
 })()}
-<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a><button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b3" href="#profile">${L(['My profile', 'मेरी प्रोफ़ाइल'])}</a><a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a><button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>
 ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुगतान संबंधी प्रश्न:'])} <a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a></p>` : ''}`;
     document.getElementById('mnLo').onclick = () => logout();
     el.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelSub(b.dataset.cancel));
@@ -546,7 +551,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   function renderHeader() {
     const el = document.getElementById('acct');
     if (!el) return;
-    el.innerHTML = user ? `<a class="btn b2 u" href="#account">${L(['My account', 'मेरा खाता'])}</a>` : `<button class="btn b2 u" id="mnHdr">${L(['Log in', 'लॉग इन'])}</button>`;
+    el.innerHTML = user ? `<a class="btn b2 u" href="#profile">${L(['My profile', 'मेरी प्रोफ़ाइल'])}</a>` : `<button class="btn b2 u" id="mnHdr">${L(['Log in', 'लॉग इन'])}</button>`;
     if (DEMO) el.insertAdjacentHTML('beforeend', '<span class="mndemo">DEMO</span>');
     const b = document.getElementById('mnHdr'); if (b) b.onclick = () => openLogin();
   }
@@ -608,9 +613,92 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
     return new Uint8Array(await f.St.getBytes(f.St.ref(f.st, 'full/' + t.s + '/' + t.f)));
   }
 
+  /* ---------------- student profile and progress backup ---------------- */
+  // profiles/<uid>: details the student types in. progress/<uid>/devices/<id>: a copy of each device's
+  // scores and reading positions, so the profile shows them on every device. Only the student can read
+  // or change their own (firebase/firestore.rules). A copy of the profile is also kept in this browser,
+  // so it still shows if the account can't be reached.
+  const PF_KEYS = ['name', 'age', 'gender', 'state', 'city', 'course', 'year', 'college', 'goals', 'examDate'];
+  const pfLocal = () => 'mn-profile-' + (user ? user.uid : '');
+  function cleanProfile(d) {
+    const o = {}, str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+    const t = {name: 60, gender: 1, state: 40, city: 40, course: 10, year: 20, college: 80};
+    Object.keys(t).forEach(k => {const v = str(d[k], t[k]); if (v) o[k] = v});
+    const age = parseInt(d.age, 10); if (age >= 10 && age <= 99) o.age = age;
+    if (Array.isArray(d.goals) && d.goals.length) o.goals = d.goals.map(g => str(g, 12)).filter(Boolean).slice(0, 5);
+    if (/^20[2-3]\d-[01]\d-[0-3]\d$/.test(d.examDate || '')) o.examDate = d.examDate;
+    return o;
+  }
+  // -> {data, cloud}; cloud = false when the account could not be reached (the local copy is used)
+  async function getProfile() {
+    await ready;
+    if (!user) return {data: null, cloud: false};
+    let local = null; try {local = JSON.parse(ls.get(pfLocal()) || 'null')} catch (e) {}
+    if (DEMO) return {data: local, cloud: true};
+    try {
+      const f = await firebase();
+      const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'profiles', user.uid));
+      if (!snap.exists()) return {data: local, cloud: true};
+      const d = snap.data(), data = {};
+      PF_KEYS.forEach(k => {if (d[k] != null) data[k] = d[k]});
+      ls.set(pfLocal(), JSON.stringify(data));
+      return {data, cloud: true};
+    } catch (e) {console.warn('Profile not available', e); return {data: local, cloud: false}}
+  }
+  // -> {cloud}; always kept in this browser too
+  async function saveProfile(d) {
+    if (!user) throw new Error('Not logged in');
+    const data = cleanProfile(d || {});
+    ls.set(pfLocal(), JSON.stringify(data));
+    if (DEMO) return {cloud: true};
+    try {
+      const f = await firebase();
+      await f.Fs.setDoc(f.Fs.doc(f.db, 'profiles', user.uid), Object.assign({}, data, {updated: f.Fs.serverTimestamp()}));
+      return {cloud: true};
+    } catch (e) {console.warn('Profile not saved to the account', e); return {cloud: false}}
+  }
+  async function deleteProfile() {
+    if (!user) return {cloud: false};
+    ls.del(pfLocal());
+    if (DEMO) return {cloud: true};
+    try {const f = await firebase(); await f.Fs.deleteDoc(f.Fs.doc(f.db, 'profiles', user.uid)); return {cloud: true}}
+    catch (e) {console.warn(e); return {cloud: false}}
+  }
+  function devId() {
+    let id = ls.get('mn-device');
+    if (!id || !/^d[a-z0-9]{8,30}$/.test(id)) {id = 'd' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); ls.set('mn-device', id)}
+    return id;
+  }
+  let lastPush = '';
+  // snap = this device's progress (index.html pgSnap). Skipped when nothing changed since the last copy.
+  async function syncProgress(snap) {
+    if (!user || DEMO || !snap) return false;
+    const p = JSON.stringify(snap), key = user.uid + '|' + p;
+    if (p.length > 300000 || key === lastPush) return false;
+    try {
+      const f = await firebase();
+      await f.Fs.setDoc(f.Fs.doc(f.db, 'progress', user.uid, 'devices', devId()), {p, updated: f.Fs.serverTimestamp()});
+      lastPush = key; return true;
+    } catch (e) {console.warn('Progress not backed up', e); return false}
+  }
+  // -> {list: [this device's snap, then the copies from the student's other devices], cloud}
+  async function allProgress(snap) {
+    await ready;
+    if (!user || DEMO) return {list: [snap], cloud: false};
+    try {
+      const f = await firebase(), me = devId();
+      const qs = await f.Fs.getDocs(f.Fs.collection(f.db, 'progress', user.uid, 'devices'));
+      const list = [snap];
+      qs.forEach(d => {if (d.id === me) return; try {list.push(JSON.parse(d.data().p))} catch (e) {}});
+      syncProgress(snap);
+      return {list, cloud: true};
+    } catch (e) {console.warn('Progress copies not available', e); return {list: [snap], cloud: false}}
+  }
+
   window.MN = {
     DEMO, ready, has, hasNotes, hasAll, hasMcqAll, hasNotesAll, ensure, paper, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
-    login: openLogin, get user() {return user},
+    login: openLogin, get user() {return user}, planRows,
+    getProfile, saveProfile, deleteProfile, syncProgress, allProgress,
     onChange(fn) {listeners.push(fn)},
     init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}
   };
