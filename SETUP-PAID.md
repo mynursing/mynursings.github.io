@@ -15,7 +15,7 @@ This adds login, plans and locked content. It went live on `main` on 15 December
 
 Plans: **Subject notes pass ₹99/year** (complete PDF notes of one subject), **Subject MCQ pass ₹799/year** (all MCQs and tests of one subject) or **All-access ₹4,999/year** (all notes, every MCQ and all tests). One-time payment, no auto-renewal. Subject passes bought before December 2026 also include that subject's MCQs until they expire.
 
-Monthly plans renew automatically through Razorpay Subscriptions until the student cancels in My account: **All-access ₹499/month**, **All subjects notes ₹199/month**, **All MCQs ₹299/month** (every MCQ, mock test and NORCET paper). The payment functions create the Razorpay plans themselves on first use (Firestore `rzpPlans`). Renewals unlock through the webhook, so the Razorpay webhook must send `subscription.charged`, `subscription.cancelled`, `subscription.halted` and `subscription.completed` as well as `order.paid`. Coupons work on yearly plans only. **2-day trial ₹29** is a one-time payment that unlocks everything for 2 days, once per account (users/<uid>.trial). Prices are in `paid-config.js` and `firebase/functions/index.js`; after changing them run `bash ~/mn/firebase/update-plans.sh` in Cloud Shell.
+Monthly plans renew automatically through Razorpay Subscriptions until the student cancels in My account: **All-access ₹499/month**, **All subjects notes ₹199/month**, **All MCQs ₹299/month** (every MCQ, mock test and NORCET paper). The payment functions create the Razorpay plans themselves on first use (Firestore `rzpPlans`). Renewals unlock through the webhook, so the Razorpay webhook must send `subscription.charged`, `subscription.cancelled`, `subscription.halted` and `subscription.completed` as well as `order.paid`. Coupons work on yearly plans, and on a monthly plan only when the coupon names it (first month's discount, then full price). **2-day trial ₹29** is a one-time payment that unlocks everything for 2 days, once per account (users/<uid>.trial). Prices are in `paid-config.js` and `firebase/functions/index.js`; after changing them run `bash ~/mn/firebase/update-plans.sh` in Cloud Shell.
 Change prices in **two** places: `paid-config.js` (shown on the site) and
 `firebase/functions/index.js` (amount actually charged).
 
@@ -154,6 +154,7 @@ Manage them from Google Cloud Shell:
 rm -rf ~/mn && git clone --depth 1 https://github.com/mynursing/mynursings.github.io ~/mn
 bash ~/mn/firebase/coupon.sh add HARD100 100 5      # 100% off, 5 uses in total, any plan
 bash ~/mn/firebase/coupon.sh flat SAVE200 200 50     # Rs 200 off, 50 uses
+bash ~/mn/firebase/coupon.sh flat NURSE200 200 50 mall   # Rs 200 off the first month of monthly all-access only
 bash ~/mn/firebase/coupon.sh add NOTES50 50 20 subject   # only for subject notes passes
 bash ~/mn/firebase/coupon.sh list
 bash ~/mn/firebase/coupon.sh off HARD100
