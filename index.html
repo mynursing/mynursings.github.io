@@ -360,6 +360,10 @@ html[lang=hi] .exam h2{letter-spacing:0;line-height:1.25}
 .tpc .mut{font-size:13px}
 .tpi{width:44px;height:54px;border-radius:8px;background:linear-gradient(160deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:end center;padding-bottom:7px;font-size:11px;font-weight:700;box-shadow:4px 4px 0 #dbe8fb}
 .arr{font-size:28px;color:var(--blue);line-height:1}
+.ups{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;padding:16px 18px;border-radius:18px;background:var(--mint,#e6f6f3);border:2px dashed var(--teal,#0f8f7e)}
+.ups h4{margin:0 0 4px;font-size:17px;color:var(--navy)}.ups p{margin:0;font-size:15px}
+.freeset{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#fff4e0;border:1px solid #f3cf8a;color:#6b4a00;font-weight:600}
+a.eyebrow{text-decoration:none}
 .freeb{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:20px;background:linear-gradient(135deg,#e0f5f2,#e3f3f7);border:1.5px solid #b9e3dc}
 .freeb h2{font-size:22px;margin:0 0 6px;color:var(--navy)}.freeb p{margin:0;color:var(--muted,#4b5a70)}
 .fbadge{display:inline-block;background:#ef6c1a;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:middle}
@@ -851,7 +855,7 @@ footer a:hover{color:#fff}
 <section class="hero">
   <div class="wrap hwrap">
     <div>
-      <span class="eyebrow u"><i><span class="en">FREE</span><span class="hi" lang="hi">मुफ़्त</span></i><span><span class="en">10 free MCQs every day and PDF previews</span><span class="hi" lang="hi">रोज़ 10 मुफ़्त MCQ और PDF प्रीव्यू</span></span></span>
+      <a class="eyebrow u" href="#syllabus"><i><span class="en">FREE</span><span class="hi" lang="hi">मुफ़्त</span></i><span id="eyeT"><span class="en">Complete B.Sc. Nursing notes · 10 MCQs a day</span><span class="hi" lang="hi">पूरे बी.एससी. नर्सिंग नोट्स · रोज़ 10 MCQ</span></span></a>
       <h1><span class="t"><span class="en">Learn Nursing.</span><span class="hi" lang="hi">नर्सिंग सीखें।</span></span><span class="t teal"><span class="en">Build Confidence.</span><span class="hi" lang="hi">आत्मविश्वास बढ़ाएँ।</span></span></h1>
       <p class="lead t"><span class="en">High-yield notes and MCQ practice for nursing students preparing for NORCET and other nursing officer and staff nurse exams.</span><span class="hi" lang="hi">NORCET और अन्य नर्सिंग ऑफ़िसर व स्टाफ़ नर्स परीक्षाओं की तैयारी कर रहे नर्सिंग छात्रों के लिए महत्वपूर्ण नोट्स और MCQ अभ्यास।</span></p>
 
@@ -961,6 +965,13 @@ footer a:hover{color:#fff}
   </div>
 </div>
 
+<section class="sec" id="freeHome" hidden>
+  <div class="wrap"><div class="freeb">
+    <div><h2 class="t"><span class="fbadge u">FREE</span><span class="en">Nursing syllabus: free B.Sc. Nursing notes</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम: मुफ़्त बी.एससी. नर्सिंग नोट्स</span></h2><p class="t" id="freeHomeT"></p></div>
+    <a class="btn b1 u" href="#syllabus"><span class="en">Open nursing syllabus</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम खोलें</span></a>
+  </div></div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     <div class="exam">
@@ -1024,12 +1035,6 @@ footer a:hover{color:#fff}
   </a></div>
 </section>
 
-<section class="sec" id="freeHome" hidden>
-  <div class="wrap"><div class="freeb">
-    <div><h2 class="t"><span class="fbadge u">FREE</span><span class="en">Nursing syllabus: free B.Sc. Nursing notes</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम: मुफ़्त बी.एससी. नर्सिंग नोट्स</span></h2><p class="t" id="freeHomeT"></p></div>
-    <a class="btn b1 u" href="#syllabus"><span class="en">Open nursing syllabus</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम खोलें</span></a>
-  </div></div>
-</section>
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
@@ -1822,6 +1827,7 @@ const hasN=k=>FREES.has(k)||!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k))
 const nqT=id=>Math.max(TP[id].nq||0,tq(id).length);
 const totS=k=>st(k).reduce((a,t)=>a+(t.nq||tq(t.id).length),0),TOTQ=TOPICS.reduce((a,t)=>a+(t.nq||0),0);
 const nqS=k=>st(k).reduce((a,t)=>a+nqT(t.id),0)+Q.filter(q=>q.s===k&&!q.t).length;
+const freeSet=id=>!!(window.MN&&MN.freeSet&&MN.freeSet(id));   // free sample practice set (FREE_SETS in paid-config.js)
 const lockB=(k,l,w)=>`<button class="btn b1 u" data-unlock="${k}"${w?` data-what="${w}"`:''}>🔒 ${T(l||['Unlock','अनलॉक करें'])}</button>`;
 const PL={};
 async function loadPaid(keys){
@@ -1929,7 +1935,7 @@ function renderFree(arg){
   }
   $('freeBox').innerHTML=h;
 }
-if(FK.length){$('freeHome').hidden=false;const fn=FK.reduce((a,k)=>a+st(k).length,0),sems=[...new Set(FK.map(semOf))].filter(Boolean).sort();const sr=(w,t)=>sems.length>2?`${sems[0]} ${t} ${sems[sems.length-1]}`:sems.join(w);$('freeHomeT').innerHTML=T([`B.Sc. Nursing ${sems.length>1?'Semesters':'Semester'} ${sr(' and ','to')} · ${FK.length} subjects, ${fn} complete chapters · no login`,`बी.एससी. नर्सिंग सेमेस्टर ${sr(' और ','से')} · ${FK.length} विषय, ${fn} पूरे अध्याय · लॉग इन नहीं`])}
+if(FK.length){$('freeHome').hidden=false;const fn=FK.reduce((a,k)=>a+st(k).length,0),sems=[...new Set(FK.map(semOf))].filter(Boolean).sort();$('eyeT').innerHTML=T([`${fn} complete B.Sc. Nursing chapters free · 10 MCQs a day`,`${fn} पूरे बी.एससी. नर्सिंग अध्याय मुफ़्त · रोज़ 10 MCQ`]);const sr=(w,t)=>sems.length>2?`${sems[0]} ${t} ${sems[sems.length-1]}`:sems.join(w);$('freeHomeT').innerHTML=T([`B.Sc. Nursing ${sems.length>1?'Semesters':'Semester'} ${sr(' and ','to')} · ${FK.length} subjects, ${fn} complete chapters · no login`,`बी.एससी. नर्सिंग सेमेस्टर ${sr(' और ','से')} · ${FK.length} विषय, ${fn} पूरे अध्याय · लॉग इन नहीं`])}
 
 // ---- Critical Care & Emergency Nursing syllabus page (#critical-care, data-page="ccare"): chapter-wise outline in 10 parts; a row links to the site's notes (topic id) or a calculator where one covers it ----
 const CCS=[
@@ -2167,6 +2173,13 @@ function renderP(){
 
 // Timed test engine
 const mmss=s=>`${s>=3600?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+// After a test: offer the 2-day trial (or the plans) to students without a plan.
+const TRP=()=>(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||29;
+function upsell(){
+  if(!window.MN||hasAll())return '';
+  const tr=MN.canTrial&&MN.canTrial();
+  return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['75 full practice sets for NORCET Prelims, Stage II and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II और CRPF के 75 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try everything for 2 days · ₹${TRP()}`,`2 दिन सब कुछ आज़माएँ · ₹${TRP()}`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
+}
 function makeRunner(box,idle,againLabel){
   // NORCET-style runner. Picking an option only selects it; the student moves on with Save & Next,
   // Mark for Review & Next, Previous or the palette. Optional timed sections (secs): each section has its own
@@ -2218,6 +2231,7 @@ ${R.conf?`<p class="u subsum">${T([`Answered ${done} · Marked for review ${nm} 
     box.innerHTML=`${head}<h3 class="t">${T(['Your result','आपका परिणाम'])}</h3><span class="big">${sc}<small> / ${n}</small></span>
 <div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
 ${secT}<p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
+${upsell()}
 <div class="rfil u" role="group" aria-label="Review">${[['all',['Review all','सभी देखें'],n],['wrong',['Incorrect only','केवल गलत'],w],['skip',['Skipped','छोड़े गए'],sk],['mark',['Marked for review','रिव्यू वाले'],R.mk.filter(Boolean).length]].map(([k,l,v])=>`<button class="chip" data-rf="${k}" aria-pressed="${R.rf===k}"${v?'':' disabled'}>${T(l)} (${v})</button>`).join('')}</div>
 ${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&!(a!==null&&a!==q.a))return '';if(R.rf==='skip'&&a!==null)return '';if(R.rf==='mark'&&!R.mk[i])return '';const s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${R.mk[i]?` · ${T(['marked','चिह्नित'])}`:''}${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}${bmBtn(q,`data-bm="${i}"`)}</div>`}).join('')}</div>`:''}
 <button class="btn b1 u" data-act="again">${T(againLabel)}</button>`;
@@ -2241,6 +2255,7 @@ ${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&
     if(b.dataset.bm!=null){bmFlip(b,R.qs[+b.dataset.bm]);return}
     if(b.dataset.rf){R.rf=R.rf===b.dataset.rf?null:b.dataset.rf;render();const r=box.querySelector('.rfil');if(r)r.scrollIntoView({block:'start',behavior:'smooth'});return}
     if(b.dataset.act==='again'){R.st='idle';render()}
+    if(b.dataset.trial!=null&&window.MN){MN.buy('trial');return}
   });
   return {render,start,R};
 }
@@ -2453,7 +2468,8 @@ const tests=makeRunner($('tc'),box=>{
   box.innerHTML=`<div class="chips" id="tT" style="margin-bottom:18px">${TTABS.map(([k,l])=>`<button class="chip u" data-tt="${k}" aria-pressed="${k===TTAB}">${T(l)}</button>`).join('')}</div>
 ${TTAB==='pre'?`<h2 class="t">${T(['NORCET 12 Prelims practice sets','NORCET 12 प्रीलिम्स प्रैक्टिस सेट'])}</h2>
 <p class="mut t" style="margin-top:6px">${T(['25 full sets in the NORCET Stage-I (prelims) pattern: 100 questions (80 nursing + 20 general knowledge and aptitude) in 90 minutes, split into 5 sections of 20 questions with 18 minutes each. Each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-I (प्रीलिम्स) पैटर्न के 25 पूरे सेट: 90 मिनट में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 20-20 प्रश्नों के 5 सेक्शन, हर सेक्शन 18 मिनट का। हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
-<div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Prelims Practice Set ${i}`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes · 5 sections × 18 min','100 प्रश्न · 90 मिनट · 5 सेक्शन × 18 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
+${hasAll()?'':`<p class="freeset t">${T(['Set 1 is free. Log in with your mobile number and take the full set, with answers and explanations.','सेट 1 मुफ़्त है। अपने मोबाइल नंबर से लॉग इन करें और पूरा सेट दें, उत्तर और व्याख्या सहित।'])}</p>`}
+<div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Prelims Practice Set ${i}`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes · 5 sections × 18 min','100 प्रश्न · 90 मिनट · 5 सेक्शन × 18 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:freeSet(id)?`<a class="btn b1 u" href="#test-${id}">${T(window.MN&&MN.user?['Start free','मुफ़्त शुरू करें']:['Log in & start free','लॉग इन करें, मुफ़्त शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
 ${N12MSG&&!N12MSG.s2&&!N12MSG.cr&&!N12MSG.ins?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 `:''}${TTAB==='mains'?`<h2 class="t">${T(['NORCET 12 Stage II practice sets','NORCET 12 चरण-II प्रैक्टिस सेट'])}</h2>
 <p class="mut t" style="margin-top:6px">${T(['25 full sets in the NORCET Stage-II pattern: 160 clinical, case-based nursing questions in 180 minutes, from medical-surgical, critical care, oncology, fundamentals, OBG, paediatrics, community health, mental health and pharmacology. Sets 4 to 25 follow the current exam with 4 timed sections of 40 questions and 45 minutes each; each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-II पैटर्न के 25 पूरे सेट: 180 मिनट में 160 क्लिनिकल, केस-आधारित नर्सिंग प्रश्न, मेडिकल-सर्जिकल, क्रिटिकल केयर, ऑन्कोलॉजी, मूल सिद्धांत, प्रसूति, बाल रोग, सामुदायिक स्वास्थ्य, मानसिक स्वास्थ्य और फार्माकोलॉजी से। सेट 4 से 25 वर्तमान परीक्षा की तरह 40-40 प्रश्नों के 4 समयबद्ध सेक्शन में हैं, हर सेक्शन 45 मिनट का; हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
@@ -2506,7 +2522,9 @@ async function startN12(id){
   N12MSG=null;TTAB=ins?'ins':cr?'crpf':s2?'mains':'pre';
   if(window.MN&&MN.ready)await MN.ready;
   if(tests.R.st==='run')return;
-  if(!hasAll()){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
+  const fr=!hasAll()&&freeSet(id);
+  if(!hasAll()&&!fr){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
+  if(fr&&!MN.user){tests.R.st='idle';tests.render();MN.login(()=>startN12(id));return}
   tests.R.st='idle';$('tc').innerHTML=`<p class="u mut">${T(['Loading the set…','सेट लोड हो रहा है…'])}</p>`;
   const rows=window.MN&&MN.paper?await MN.paper(id):null;
   if(tests.R.st==='run')return;

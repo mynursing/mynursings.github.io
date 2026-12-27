@@ -35,6 +35,7 @@
   const hasAll = () => plans.all > Date.now();
   const hasMcqAll = () => hasAll() || (plans.allMcq || 0) > Date.now();     // every MCQ, mock test and paper
   const hasNotesAll = () => hasAll() || (plans.allNotes || 0) > Date.now(); // notes of every subject
+  const FREE_SETS = new Set(C.FREE_SETS || []);   // free sample practice sets: open to any logged-in student
   const FREE = new Set(C.FREE_SUBJECTS || []);   // free subjects: everything open, nothing to buy
   const has = k => FREE.has(k) || hasMcqAll() || live('subjects', k) || live('mcq', k);          // MCQs and tests
   const hasNotes = k => FREE.has(k) || hasNotesAll() || live('subjects', k) || live('notes', k);   // complete PDF notes
@@ -439,10 +440,10 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
       ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} notes · ₹${R(PR.subject)}/year`, `${sub.n[1]} नोट्स · ₹${R(PR.subject)}/वर्ष`])}</button>`
       : `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="mcq:${k}">${L([`${sub.n[0]} MCQs · ₹${R(PR.mcq)}/year`, `${sub.n[1]} MCQ · ₹${R(PR.mcq)}/वर्ष`])}</button>`;
     show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and mock tests', 'सभी MCQ और मॉक टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
+${plans.trial ? '' : `<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="trial">${L([`Try everything for 2 days · ₹${R(PR.trial)}`, `2 दिन सब कुछ आज़माएँ · ₹${R(PR.trial)}`])}</button><p class="mnsmall t" style="text-align:center;margin:6px 0 4px">${L(['All 75 practice sets, every MCQ and all notes. One trial per account.', 'सभी 75 प्रैक्टिस सेट, हर MCQ और सभी नोट्स। हर खाते के लिए एक बार।'])}</p>`}
 ${subBtn}
 <button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="${notes ? 'm:notes' : 'm:mcq'}">${L(notes ? [`All subjects notes · ₹${R(PR.mnotes)}/month`, `सभी विषय नोट्स · ₹${R(PR.mnotes)}/माह`] : [`All MCQs and tests · ₹${R(PR.mmcq)}/month`, `सभी MCQ और टेस्ट · ₹${R(PR.mmcq)}/माह`])}</button>
-<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
-${plans.trial ? '' : `<button class="mnlink u" style="display:block;margin:10px auto 0" data-buy="trial">${L([`Try everything for 2 days · ₹${R(PR.trial)}`, `2 दिन सब कुछ आज़माएँ · ₹${R(PR.trial)}`])}</button>`}
+<button class="btn ${plans.trial ? 'b1' : 'b3'} u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
 <p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans · use a coupon', 'प्लान की तुलना · कूपन लगाएँ'])}</a></p>`)
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
@@ -601,7 +602,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   const papers = {};
   async function paper(id) {
     await ready;
-    if (!hasMcqAll()) return null;
+    if (!hasMcqAll() && !(FREE_SETS.has(id) && user)) return null;
     if (papers[id]) return papers[id];
     try {
       let rows;
@@ -715,6 +716,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   window.MN = {
     DEMO, ready, has, hasNotes, hasAll, hasMcqAll, hasNotesAll, ensure, paper, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
     login: openLogin, get user() {return user}, planRows,
+    freeSet: id => FREE_SETS.has(id), canTrial: () => !plans.trial && !hasAll(),
     getProfile, saveProfile, deleteProfile, syncProgress, allProgress,
     onChange(fn) {listeners.push(fn)},
     init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}

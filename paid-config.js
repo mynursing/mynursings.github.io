@@ -22,5 +22,6 @@ window.MN_CONFIG = {
   FREE_TEST_SIZE: 20,        // quick topic test size for students with a plan
   FREE_PER_DAY: 10,          // students without a plan: free questions per day in total (practice + quick tests)
   FREE_SUBJECTS: ['eng', 'aan', 'aph', 'aso', 'aps', 'nfo', 'abi', 'anu', 'nfb', 'hni', 'amc', 'pha', 'pat', 'ahn', 'phb', 'pgn', 'ahb', 'pve', 'chi', 'mha', 'cha', 'edu', 'frn', 'chj', 'mhb', 'nml', 'oba', 'chb', 'nrs', 'obb'],   // subjects that are free for everyone: complete PDF notes in preview/, no login, not sold
+  FREE_SETS: ['n12-1'],      // practice sets any logged-in student can take free (a sample of the paid sets; also listed in firebase/firestore.rules)
   CONTACT_EMAIL: 'support@mynursings.in'          // shown on plan and account pages for payment help
 };
