@@ -184,6 +184,9 @@ html[lang=hi] .hero h1{letter-spacing:0;line-height:1.2}
 .qcard h3{font-size:16px;font-weight:600;color:var(--navy);line-height:1.3}
 .qcard p{font-size:12.5px;color:var(--muted);margin-top:4px}
 .sec{padding-top:64px}
+.a3d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 28px;align-items:center;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(70% 110% at 22% 45%,#2a4c8c,#12306b 55%,#0a2050)}
+.a3d img{width:100%;height:330px;object-fit:cover;object-position:50% 12%;display:block}.a3d>div{padding:28px 28px 28px 0}.a3d h2{color:#fff}.a3d p{margin:10px 0 20px;max-width:34em;opacity:.93}
+@media(max-width:640px){.a3d{grid-template-columns:minmax(0,1fr)}.a3d img{height:270px}.a3d>div{padding:20px 22px 24px}}
 .qtop{padding-top:22px;background:#fff}
 .qtop+.hero .hwrap{padding-top:30px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -775,6 +778,7 @@ footer a:hover{color:#fff}
           <a href="#critical-care" data-p="ccare"><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></a>
           <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
           <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
+          <a href="/anatomy-3d/" data-p="anatomy-3d"><span class="en">3D anatomy</span><span class="hi" lang="hi">3D एनाटॉमी</span></a>
           <a href="/osce/" data-p="osce"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a>
           <a href="/care-plans/" data-p="care-plans"><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></a>
           <a href="/calculators/" data-p="calculators"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a>
@@ -812,6 +816,7 @@ footer a:hover{color:#fff}
       <a href="#syllabus" data-p="free"><span><span class="en">Nursing syllabus</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#critical-care" data-p="ccare"><span><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/anatomy-3d/" data-p="anatomy-3d"><span><span class="en">3D anatomy</span><span class="hi" lang="hi">3D एनाटॉमी</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/osce/" data-p="osce"><span><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/care-plans/" data-p="care-plans"><span><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/calculators/" data-p="calculators"><span><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -1008,6 +1013,15 @@ footer a:hover{color:#fff}
       </div>
     </div>
   </div>
+</section>
+
+<section class="sec">
+  <div class="wrap"><a class="a3d" href="/anatomy-3d/">
+    <img src="/anatomy-3d/body.webp" width="900" height="1000" alt="3D human body, half muscles and half skeleton" loading="lazy">
+    <div><h2 class="t"><span class="en">3D human anatomy</span><span class="hi" lang="hi">3D मानव शरीर</span></h2>
+    <p class="t"><span class="en">Turn, zoom and tap the muscles and bones. Learn origin, insertion, nerve, action and IM injection sites. Free.</span><span class="hi" lang="hi">पेशियों और हड्डियों को घुमाएँ, ज़ूम करें और टैप करके सीखें। मुफ़्त।</span></p>
+    <span class="btn b1 u"><span class="en">Open 3D body</span><span class="hi" lang="hi">3D शरीर खोलें</span></span></div>
+  </a></div>
 </section>
 
 <section class="sec" id="freeHome" hidden>
@@ -1520,6 +1534,7 @@ footer a:hover{color:#fff}
           <li><a href="#practice"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></a></li>
           <li><a href="#tests"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></a></li>
           <li><a href="#progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a></li>
+          <li><a href="/anatomy-3d/"><span class="en">3D anatomy</span><span class="hi" lang="hi">3D एनाटॉमी</span></a></li>
           <li><a href="/osce/"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a></li>
           <li><a href="/care-plans/"><span class="en">Nursing care plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></a></li>
           <li><a href="/calculators/"><span class="en">Calculators</span><span class="hi" lang="hi">कैलकुलेटर</span></a></li>
@@ -2678,6 +2693,9 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'Dec 2026',link:'/anatomy-3d/',
+   t:['New and free: 3D human body — turn, zoom and tap the muscles and bones','नया और मुफ़्त: 3D मानव शरीर — घुमाएँ, ज़ूम करें और पेशियों व हड्डियों पर टैप करें'],
+   d:['Origin, insertion, nerve supply, action, IM injection sites and nursing points, with a muscle quiz and a bone quiz.','उद्गम, निवेश, तंत्रिका, कार्य, IM इंजेक्शन की जगहें और नर्सिंग पॉइंट, साथ में पेशी और हड्डी क्विज़।']},
   {isNew:true,date:'Dec 2026',link:'/vacancies/',
    t:['New: Nursing vacancies — open staff nurse and nursing officer posts with eligibility, last dates and official links','नया: नर्सिंग वैकेंसी — खुली स्टाफ़ नर्स व नर्सिंग ऑफ़िसर भर्तियाँ, पात्रता, अंतिम तिथि और आधिकारिक लिंक के साथ']},
   {isNew:true,date:'Dec 2026',link:'#t-fon-education',
@@ -2974,6 +2992,7 @@ const IDX=[
   {l:['Care plan: Preterm, low birth weight newborn','केयर प्लान: समय से पहले जन्मा, कम वज़न का शिशु'],h:'/care-plans/preterm-baby/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan preterm, low birth weight newborn preterm baby','समय से पहले जन्मा, कम वज़न का शिशु']},
   {l:['Care plan: Schizophrenia','केयर प्लान: सिज़ोफ्रेनिया'],h:'/care-plans/schizophrenia/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan schizophrenia schizophrenia','सिज़ोफ्रेनिया']},
   {l:['Care plan: Depression','केयर प्लान: अवसाद (डिप्रेशन)'],h:'/care-plans/depression/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan depression depression','अवसाद (डिप्रेशन)']},
+  {l:['3D human anatomy: muscles and skeleton','3D मानव शरीर: पेशियाँ और कंकाल'],h:'/anatomy-3d/',c:['Tool','टूल'],s:['3d human body anatomy muscle muscular system skeleton skeletal bone origin insertion nerve supply im injection site deltoid gluteus femur पेशी हड्डी कंकाल शरीर एनाटॉमी']},
   {l:['OSCE procedure checklists','OSCE प्रक्रिया चेकलिस्ट'],h:'/osce/',c:['Tool','टूल'],s:['osce procedure checklist skill practical exam viva iv cannulation catheterization nasogastric tube injection dressing suction cpr ecg blood transfusion ppe hand washing प्रक्रिया चेकलिस्ट']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
   {l:['Nursing calendar','नर्सिंग कैलेंडर'],h:'/calendar/',c:['Tool','टूल'],s:['calendar exam date dates norcet aiims schedule health day nurses day कैलेंडर परीक्षा तिथि']},
