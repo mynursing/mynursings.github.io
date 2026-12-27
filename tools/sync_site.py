@@ -285,3 +285,6 @@ for c in changed:
 # titles, brand name and share tags
 import runpy
 runpy.run_path('tools/site_meta.py')
+
+# "Practise this chapter" boxes on free /notes/ pages (practice-map.js)
+runpy.run_path('tools/apply_practice.py')

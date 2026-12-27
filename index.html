@@ -434,6 +434,7 @@ a.eyebrow{text-decoration:none}
 .tcard p{margin-top:3px;font-size:13.5px}
 .ttl{font-size:17px;font-weight:700;color:var(--navy);margin:0 0 10px}
 .tc2{grid-template-columns:minmax(0,1fr)!important}
+.prac{margin:4px 0 22px;padding:16px;border:2px solid var(--line);border-radius:20px;background:#f6fbfa}.prac h2{margin:0 0 4px}.prac>p.mut{margin:0 0 10px}
 .tbt{display:flex;gap:8px;flex-wrap:wrap}
 .tbt .btn{flex:1;min-width:120px;padding:0 14px;min-height:40px;font-size:14px}
 .tfold{border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:10px}
@@ -1577,6 +1578,7 @@ footer a:hover{color:#fff}
 
 <script src="questions.js"></script>
 <script src="chapters.js"></script>
+<script src="practice-map.js"></script>
 <script src="qimg.js"></script>
 <script src="keyfix.js"></script>
 <script src="paid-config.js"></script>
@@ -1827,6 +1829,16 @@ const hasN=k=>FREES.has(k)||!!(window.MN&&(MN.hasNotes?MN.hasNotes(k):MN.has(k))
 const nqT=id=>Math.max(TP[id].nq||0,tq(id).length);
 const totS=k=>st(k).reduce((a,t)=>a+(t.nq||tq(t.id).length),0),TOTQ=TOPICS.reduce((a,t)=>a+(t.nq||0),0);
 const nqS=k=>st(k).reduce((a,t)=>a+nqT(t.id),0)+Q.filter(q=>q.s===k&&!q.t).length;
+// "Practise this chapter": free syllabus chapter -> closest paid MCQ topics (practice-map.js; "s:<key>" = whole subject)
+const PRAC=window.PRACTICE||{};
+const pracList=id=>(PRAC[id]||[]).map(x=>x.startsWith('s:')?{k:x.slice(2),id:''}:{k:TP[x]&&TP[x].s,id:x}).filter(x=>x.id?TP[x.id]&&S[x.k]:S[x.k]);
+const pracHref=x=>'#practice-'+(x.id||x.k);
+function pracBox(id){
+  const L=pracList(id);if(!L.length)return '';
+  const locked=L.some(x=>!has(x.k)),tr=locked&&window.MN&&MN.canTrial&&MN.canTrial(),pr=(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||29;
+  const rows=L.map(x=>{const n=x.id?nqT(x.id):nqS(x.k);return `<div class="tcard tc2"><div><h3 class="t">${T(x.id?TP[x.id].t:[`All ${S[x.k].sh[0]} topics`,`सभी ${S[x.k].sh[1]} टॉपिक`])}</h3><p class="u mut">${T(S[x.k].sh)} · ${T([`${fmt(n)} MCQs`,`${fmt(n)} MCQ`])}</p></div><a class="btn b1 u" href="${pracHref(x)}">${T(has(x.k)?['Practise','अभ्यास करें']:['Practise free','मुफ़्त अभ्यास'])}</a></div>`}).join('');
+  return `<div class="prac"><h2 class="t">${T(['Practise this chapter','इस अध्याय का अभ्यास करें'])}</h2><p class="t mut">${T(locked?[`Test yourself with MCQs on the same topic. ${DAYFREE} questions a day are free.`,`इसी टॉपिक के MCQ से खुद को परखें। रोज़ ${DAYFREE} प्रश्न मुफ़्त हैं।`]:['Test yourself with MCQs on the same topic.','इसी टॉपिक के MCQ से खुद को परखें।'])}</p><div class="tl">${rows}</div>${tr?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T([`Want every question? Try everything for 2 days · ₹${pr} →`,`सभी प्रश्न चाहिए? 2 दिन सब कुछ आज़माएँ · ₹${pr} →`])}</a></p>`:locked?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T(['🔒 Unlock every question and test →','🔒 सभी प्रश्न और टेस्ट अनलॉक करें →'])}</a></p>`:''}</div>`;
+}
 const freeSet=id=>!!(window.MN&&MN.freeSet&&MN.freeSet(id));   // free sample practice set (FREE_SETS in paid-config.js)
 const lockB=(k,l,w)=>`<button class="btn b1 u" data-unlock="${k}"${w?` data-what="${w}"`:''}>🔒 ${T(l||['Unlock','अनलॉक करें'])}</button>`;
 const PL={};
@@ -1901,7 +1913,7 @@ function renderTopic(id){
 <p class="u">${T(NOQ(t.s)?[`PDF notes · ${t.pg} pages · free for everyone`,`PDF नोट्स · ${t.pg} पेज · सभी के लिए मुफ़्त`]:[`PDF notes · ${t.pg} pages · ${nqT(id)} questions`,`PDF नोट्स · ${t.pg} पेज · ${nqT(id)} प्रश्न`])}${has(t.s)?'':` · ${T(hasN(t.s)?[`free: ${DAYFREE} questions a day`,`मुफ़्त: रोज़ ${DAYFREE} प्रश्न`]:[`free: first ${t.pp||5} pages + ${DAYFREE} questions a day`,`मुफ़्त: पहले ${t.pp||5} पेज + रोज़ ${DAYFREE} प्रश्न`])}`}</p>
 <div class="sbt u"><a class="btn b1" href="#read-${id}">${T(hasN(t.s)?['Read PDF','PDF पढ़ें']:['Read free preview','मुफ़्त प्रीव्यू पढ़ें'])}</a>${NOQ(t.s)?'':`<a class="btn b2" href="#practice-${id}">${T(['Practise with answers','उत्तर के साथ अभ्यास'])}</a>`}</div>`;
   const q20=Math.min(has(t.s)?FREE:DAYFREE,n),nAll=nqT(id),fullOk=has(t.s)||nAll<=q20;
-  $('topB').innerHTML=NOQ(t.s)?`<div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`:`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick mock test','क्विक मॉक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic mock test','पूरा टॉपिक मॉक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
+  $('topB').innerHTML=NOQ(t.s)?pracBox(id)+`<div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`:`<h2 class="t">${T(['Test yourself','खुद को परखें'])}</h2><div class="tl" style="margin-top:16px">${[[`test-${id}-20`,['Quick mock test','क्विक मॉक टेस्ट'],q20,['Random questions from this topic','इस टॉपिक से रैंडम प्रश्न']],[`test-${id}-all`,['Full topic mock test','पूरा टॉपिक मॉक टेस्ट'],nAll,['Every question, in the PDF order','सभी प्रश्न, PDF के क्रम में'],!fullOk]].map(([h,l,c,s,lk])=>`<div class="tcard"><span class="ab">${c}</span><div><h3 class="t">${T(l)}</h3><p class="u mut">${T([`${c} questions · ${mins(c)} minutes`,`${c} प्रश्न · ${mins(c)} मिनट`])}${lk?'':h.endsWith('-20')&&!has(t.s)?` · ${T(['Free','मुफ़्त'])}`:''}</p><p class="t mut">${T(s)}</p></div>${lk?lockB(t.s):`<a class="btn b1 u" href="#${h}">${T(['Start','शुरू करें'])}</a>`}</div>`).join('')}</div>
 <div class="snav u">${prev?`<a href="#t-${prev.id}">← ${T(prev.t)}</a>`:'<span></span>'}${next?`<a href="#t-${next.id}">${T(next.t)} →</a>`:''}</div>`;
 }
 
@@ -2634,7 +2646,7 @@ function rdChOpen(on){
 function rdChSetup(id,t){
   const ch=(window.CHAPTERS||{})[id]||null;RD.ch=ch;$('rdCh').hidden=!ch;rdChOpen(false);
   $('rdChH').innerHTML=T(['Chapters','अध्याय']);
-  $('rdPr').href='#practice-'+id;$('rdTs').href='#test-'+id+'-20';$('rdPr').style.display=$('rdTs').style.display=NOQ(t.s)?'none':'';
+  const pl=NOQ(t.s)?pracList(id):[];$('rdPr').href=pl.length?pracHref(pl[0]):'#practice-'+id;$('rdTs').href='#test-'+id+'-20';$('rdPr').style.display=NOQ(t.s)&&!pl.length?'none':'';$('rdTs').style.display=NOQ(t.s)?'none':'';
   $('rdPr').innerHTML=T(['Practise MCQs','MCQ अभ्यास']);$('rdTs').innerHTML=T(['Take a mock test','मॉक टेस्ट दें']);
   $('rdChL').innerHTML=ch?ch.map(([title,p,l])=>`<li class="l${l}"><button type="button" data-p="${p}"><span>${title.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><em>p ${p}</em></button></li>`).join(''):'';
 }
