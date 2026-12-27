@@ -22,10 +22,12 @@ service cloud.firestore {
     }
 
     // full question banks: all-access, monthly all-MCQs, a subject MCQ pass, or an older subject pass
+    // free sample practice sets (FREE_SETS in paid-config.js): any logged-in student
     match /banks/{topic} {
       allow read: if request.auth != null
-                  && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-                  && hasSubject(resource.data.s);
+                  && (topic in ['n12-1']
+                      || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+                          && hasSubject(resource.data.s)));
       allow write: if false;
     }
 
