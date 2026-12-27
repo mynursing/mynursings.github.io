@@ -1,0 +1,23 @@
+3D anatomy model on mynursings.in - credits and licence
+
+Files: bones.bin, muscles.bin, attach.bin, and the structure names in data.json
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+You may copy, share and change these model files, also commercially, if you give the credit below and use the same licence.
+
+Sources
+- Z-Anatomy, The libre 3D atlas of anatomy (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0
+  https://github.com/Z-Anatomy/Models-of-human-anatomy
+- Based on BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International
+  (CC BY-SA 2.1 Japan when Z-Anatomy adapted it)
+- Web conversion of Z-Anatomy: Svitylo 3D Anatomy Atlas, data release 1.2.0, CC BY-SA 4.0
+  https://github.com/authorOd/3d-anatomy-atlas
+
+Changes made for mynursings.in
+- Only muscles, bones, some joints and the muscle attachment areas were kept.
+- Meshes were joined, simplified and compressed; some structure names were changed to common textbook names.
+
+The study text (origin, insertion, nerve supply, action, nursing points, Hindi) was written for mynursings.in and is not part of the model.
+
+meshopt_decoder.js: meshoptimizer, (c) Arseny Kapoulkine, MIT License
+https://github.com/zeux/meshoptimizer
