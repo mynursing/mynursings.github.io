@@ -184,6 +184,8 @@ html[lang=hi] .hero h1{letter-spacing:0;line-height:1.2}
 .qcard h3{font-size:16px;font-weight:600;color:var(--navy);line-height:1.3}
 .qcard p{font-size:12.5px;color:var(--muted);margin-top:4px}
 .sec{padding-top:64px}
+.qtop{padding-top:22px;background:#fff}
+.qtop+.hero .hwrap{padding-top:30px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
 .sec-head p{color:var(--muted);font-size:14.5px;margin-top:4px}
 .more{color:var(--blue);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
@@ -618,6 +620,8 @@ footer a:hover{color:#fff}
   .qcard h3{font-size:14.5px}
   .ic{width:48px;height:48px;border-radius:14px}.ic .ico{width:24px;height:24px}
   .sec{padding-top:48px}
+  .qtop{padding-top:14px}
+  .qtop+.hero .hwrap{padding-top:16px}
   .sec-head{margin-bottom:16px}
   .exam{grid-template-columns:minmax(0,1fr);padding:28px 22px 112px;border-radius:22px}
   .exam-art{display:none}
@@ -823,6 +827,22 @@ footer a:hover{color:#fff}
 <main>
 <!-- ============ HOME ============ -->
 <div data-page="home">
+<!-- Question of the Day: first thing on the home page -->
+<section class="sec qtop">
+  <div class="wrap">
+    <div class="mcq">
+      <div class="bulb" aria-hidden="true"><svg class="ico"><use href="#i-bulb"/></svg></div>
+      <div class="mcq-top">
+        <h3 class="u"><svg class="ico"><use href="#i-star"/></svg><span class="en">Question of the Day</span><span class="hi" lang="hi">आज का प्रश्न</span></h3>
+        <span class="badge u" id="qdDate"></span>
+        <span class="tag u" id="qdTag"></span>
+      </div>
+      <div id="qdQ"></div>
+      <div class="mcq-opts" id="qdO"></div>
+      <div id="qdFb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 <section class="hero">
   <div class="wrap hwrap">
     <div>
@@ -1004,22 +1024,6 @@ footer a:hover{color:#fff}
     </div>
     <div class="subj-grid" id="sgHome"></div>
     <a class="btn b3 u allsub" href="#subjects"><span class="en">View all subjects</span><span class="hi" lang="hi">सभी विषय देखें</span></a>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="mcq">
-      <div class="bulb" aria-hidden="true"><svg class="ico"><use href="#i-bulb"/></svg></div>
-      <div class="mcq-top">
-        <h3 class="u"><svg class="ico"><use href="#i-star"/></svg><span class="en">Question of the Day</span><span class="hi" lang="hi">आज का प्रश्न</span></h3>
-        <span class="badge u" id="qdDate"></span>
-        <span class="tag u" id="qdTag"></span>
-      </div>
-      <div id="qdQ"></div>
-      <div class="mcq-opts" id="qdO"></div>
-      <div id="qdFb" aria-live="polite"></div>
-    </div>
   </div>
 </section>
 
