@@ -82,7 +82,7 @@ for f, s0 in src.items():
         if 'og:title' not in s:
             ti = re.search(r'<title>(.*?)</title>', s, re.S).group(1)
             tag = f'<meta property="og:title" content="{ti}">\n'
-        tag += (f'<meta property="og:image" content="{SITE}/img/share.jpg">\n<meta property="og:image:width" content="1200">\n'
+        tag += (f'<meta property="og:image" content="{SITE}/img/share.jpg?v=2">\n<meta property="og:image:width" content="1200">\n'
                 '<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
         at = re.search(r'<meta property="og:url"[^>]*>', s) or re.search(r'</title>', s)
         s = s[:at.end()] + '\n' + tag + s[at.end():]
