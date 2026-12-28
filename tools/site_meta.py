@@ -17,6 +17,7 @@ FIXED = {
     'calculators/index.html': 'Nursing Calculators – IV Drip Rate, Drug Dose, GCS | MyNursings',
     'care-plans/index.html': 'Nursing Care Plans (NCP) – 30 Free Examples | MyNursings',
     'osce/index.html': 'Nursing OSCE Checklists – 25 Procedures with Marks | MyNursings',
+    'skills/index.html': 'Nursing Skills & Procedures – 124 with Pictures | MyNursings',
     'revision/index.html': 'Quick Nursing Revision – Flashcards, Drugs, Terms | MyNursings',
     'calendar/index.html': 'Nursing Calendar 2027 – NORCET & Nursing Exam Dates | MyNursings',
     'notes/index.html': 'Nursing Notes & MCQs for NORCET, Topic by Topic | MyNursings',
