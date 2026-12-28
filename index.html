@@ -556,6 +556,63 @@ dialog{margin:auto}
 html[data-lang=both] .mnplan li>.hi{display:block;font-size:.88em;opacity:.8}
 html[data-lang=both] .mnprice .hi,html[data-lang=both] .rdt .hi{display:none}
 
+/* ---------- plans page layout (drawn by paid.js renderPlans) ---------- */
+.pvhd{background:var(--navy);color:#fff;padding:34px 0 120px}
+.pvhd .wrap{max-width:1000px}
+.pvbrand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;letter-spacing:-.3px}
+.pvbrand svg{width:46px;height:46px;border-radius:12px;flex:none}
+.pvhd h1{font-size:clamp(32px,6vw,64px);font-weight:800;letter-spacing:-1.4px;line-height:1.08;margin-top:20px}
+html[data-lang=both] .pvhd h1>.hi{display:block;font-size:.5em;letter-spacing:0;margin-top:6px;opacity:.85}
+.pvwrap{background:var(--sky);padding:0 0 44px;display:flow-root}
+.pvwrap>.wrap{margin-top:-90px;position:relative;max-width:1000px;display:flex;flex-direction:column;gap:18px}
+.pvp{font-weight:800;font-size:clamp(36px,6vw,48px);line-height:1;color:var(--navy);letter-spacing:-1px;white-space:nowrap}
+.pvp small{font-size:.42em;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:2px}
+html[data-lang=both] .pvp .hi{display:none}
+.pvbest{background:#fff;border:3px solid var(--orange);border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'l t' 'b t';gap:14px 34px;align-items:center;box-shadow:var(--shadow)}
+.pvl{grid-area:l}.pvtick{grid-area:t}.pvbb{grid-area:b;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pvbest .mnbadge{font-size:14px;padding:5px 16px}
+.pvl{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pvl h3{font-size:clamp(22px,3vw,28px);color:var(--ink);font-weight:700}
+.pvbig{font-size:clamp(52px,9vw,82px);letter-spacing:-2px}
+.pvtick{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:clamp(16px,2vw,19px);color:var(--ink)}
+.pvtick li{position:relative;padding-left:36px}
+.pvtick li::before{content:"";position:absolute;left:4px;top:.28em;width:9px;height:16px;border:solid var(--teal);border-width:0 3px 3px 0;transform:rotate(45deg)}
+html[data-lang=both] .pvtick li>.hi{display:block;font-size:.85em;opacity:.8}
+.pvmon{background:#0f7f6e;color:#fff;border-radius:22px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pvmon h3{font-size:clamp(19px,2.4vw,24px);font-weight:700}
+.pvmon p{color:#dff5ef;margin-top:2px}
+.pvr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.pvmon .pvp{color:#fff}.pvmon .pvp small{color:#fff}
+.pvmon .mnact{background:rgba(255,255,255,.15);color:#fff}
+.pvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pvc{background:#fff;border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:8px}
+.pvc h3{font-size:clamp(17px,2.2vw,21px);color:var(--ink);font-weight:700}
+.pvc .pvp{font-size:clamp(34px,5vw,46px)}
+.pvd{color:var(--muted);font-size:15px}
+.pvc .btn{margin-top:auto;width:100%}
+.pvc .pvd+.btn,.pvc .mnact+.btn{margin-top:8px}
+.pvsel{display:flex;align-items:center;gap:10px;margin:4px 0 4px;font-size:14px;font-weight:600;color:var(--navy)}
+.pvsel select{flex:1;min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:500 14px var(--font);color:var(--navy);background:#fff}
+.pvtrial{border:2.5px dashed var(--co);border-radius:22px;padding:22px 28px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pvtrial h3{font-size:clamp(18px,2.4vw,22px);color:var(--ink);font-weight:700}
+.pvtrial p{color:var(--muted);margin-top:2px}
+.pvtr{display:flex;align-items:center;gap:16px}
+.pvft{background:var(--navy);color:#fff;border-radius:22px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.pvft b{font-size:clamp(22px,3.4vw,32px);font-weight:700;letter-spacing:-.5px}
+.pvft span{text-align:right;color:#dbe6ff;font-size:14.5px}
+.pvwrap .mncoupon,.pvwrap .mnfree{margin-top:0}
+html[data-lang=both] .mnfree li>.hi{display:block;font-size:.88em;opacity:.8}
+@media(max-width:700px){
+ .pvhd{padding:24px 0 96px}.pvwrap>.wrap{margin-top:-74px;gap:14px}
+ .pvbest{grid-template-columns:minmax(0,1fr);grid-template-areas:'l' 't' 'b';padding:22px 20px}
+ .pvbb,.pvbb .btn{width:100%}.pvbb{align-items:stretch}
+ .pvmon,.pvtrial,.pvft{padding:20px}
+ .pvr{width:100%;justify-content:space-between}
+ .pvgrid{gap:14px}.pvc{padding:18px 16px}
+ .pvft span{text-align:left}
+}
+@media(max-width:520px){.pvgrid{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- footer ---------- */
 .f-social{margin-top:8px}.f-follow{margin-top:22px!important}.mn-ftr .f-social a,.f-social a{display:flex;align-items:center;gap:10px}.sb{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.sb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sb-ig{background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)}.sb-fb{background:#1877f2}.sb-tg{background:#229ed9}.sb-wa{background:#1fae54}
 .follow{margin-top:26px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:22px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.follow h3{font-size:19px;line-height:1.25}.follow p{color:var(--muted);font-size:14px}.fbtns{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}.fbtn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:14px;color:var(--ink);background:var(--card)}.fbtn:hover{border-color:#b9c8dd}@media (max-width:700px){.fbtns{margin-left:0}}
@@ -1436,11 +1493,11 @@ footer a:hover{color:#fff}
 
 <!-- ============ PLANS ============ -->
 <div data-page="plans" hidden>
-<section class="ph band"><div class="wrap">
-  <h1 class="t"><span class="en">Plans</span><span class="hi" lang="hi">प्लान</span></h1>
-  <p class="t"><span class="en">10 practice questions a day and the first pages of every PDF stay free. A plan unlocks the complete notes, every question and all timed tests.</span><span class="hi" lang="hi">रोज़ 10 अभ्यास प्रश्न और हर PDF के शुरुआती पेज मुफ़्त रहेंगे। प्लान से पूरे नोट्स, सभी प्रश्न और सभी टाइम्ड टेस्ट खुलते हैं।</span></p>
+<section class="pvhd"><div class="wrap">
+  <div class="pvbrand"><svg aria-hidden="true"><use href="#logo"/></svg><b>MyNursings</b></div>
+  <h1 class="t"><span class="en">Choose your study plan</span><span class="hi" lang="hi">अपना स्टडी प्लान चुनें</span></h1>
 </div></section>
-<section class="band"><div class="wrap" id="plansBox"></div></section>
+<section class="pvwrap"><div class="wrap" id="plansBox"></div></section>
 </div>
 
 <!-- ============ ACCOUNT ============ -->
