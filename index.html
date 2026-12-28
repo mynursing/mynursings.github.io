@@ -175,7 +175,7 @@ html[lang=hi] .hero h1{letter-spacing:0;line-height:1.2}
 
 /* ---------- home sections ---------- */
 .quick{margin-top:-70px;position:relative;z-index:2}
-.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.quick2{margin-top:16px}
 .qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 14px 18px;text-align:center;box-shadow:var(--shadow);transition:transform .2s;display:block}
 .qcard:hover{transform:translateY(-4px)}
 .qcard.warm{background:linear-gradient(180deg,#fff5e1,#fff 70%)}
@@ -1014,7 +1014,49 @@ footer a:hover{color:#fff}
       <h3 class="t"><span class="en">Critical Care</span><span class="hi" lang="hi">क्रिटिकल केयर</span></h3>
       <p class="u"><span class="en">ABG • CPR • Ventilator</span><span class="hi" lang="hi">ABG • CPR • वेंटिलेटर</span></p>
     </a>
-  </div>
+    </div>
+    <div class="wrap quick-grid quick2">
+      <a class="qcard" href="#notes">
+        <div class="ic c-purple"><svg class="ico"><use href="#i-book"/></svg></div>
+        <h3 class="t"><span class="en">Notes</span><span class="hi" lang="hi">नोट्स</span></h3>
+        <p class="u"><span class="en">Chapter-wise PDFs</span><span class="hi" lang="hi">अध्यायवार PDF</span></p>
+      </a>
+      <a class="qcard warm" href="#study-plan">
+        <div class="ic c-amber"><svg class="ico"><use href="#i-cal"/></svg></div>
+        <h3 class="t"><span class="en">Exam Preparation Sets</span><span class="hi" lang="hi">परीक्षा तैयारी सेट</span></h3>
+        <p class="u"><span class="en">Study plan • Mock sets</span><span class="hi" lang="hi">अध्ययन योजना • मॉक सेट</span></p>
+      </a>
+      <a class="qcard" href="#subjects">
+        <div class="ic c-green"><svg class="ico"><use href="#i-layers"/></svg></div>
+        <h3 class="t"><span class="en">Nursing Subjects</span><span class="hi" lang="hi">नर्सिंग विषय</span></h3>
+        <p class="u"><span class="en">All subjects</span><span class="hi" lang="hi">सभी विषय</span></p>
+      </a>
+      <a class="qcard" href="#syllabus">
+        <div class="ic c-indigo"><svg class="ico"><use href="#i-list"/></svg></div>
+        <h3 class="t"><span class="en">Nursing Syllabus</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम</span></h3>
+        <p class="u"><span class="en">B.Sc. Nursing</span><span class="hi" lang="hi">बी.एससी. नर्सिंग</span></p>
+      </a>
+      <a class="qcard" href="#critical-care">
+        <div class="ic c-red"><svg class="ico"><use href="#i-ecg"/></svg></div>
+        <h3 class="t"><span class="en">Critical Care Syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></h3>
+        <p class="u"><span class="en">Chapter-wise outline</span><span class="hi" lang="hi">अध्यायवार रूपरेखा</span></p>
+      </a>
+      <a class="qcard" href="/osce/">
+        <div class="ic c-teal"><svg class="ico"><use href="#i-check"/></svg></div>
+        <h3 class="t"><span class="en">OSCE Checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></h3>
+        <p class="u"><span class="en">Procedure steps</span><span class="hi" lang="hi">प्रक्रिया के चरण</span></p>
+      </a>
+      <a class="qcard" href="#practice-images">
+        <div class="ic c-pink"><svg class="ico"><use href="#i-body"/></svg></div>
+        <h3 class="t"><span class="en">Image-Based Questions</span><span class="hi" lang="hi">चित्र आधारित प्रश्न</span></h3>
+        <p class="u"><span class="en">Look • Answer</span><span class="hi" lang="hi">देखें • उत्तर दें</span></p>
+      </a>
+      <a class="qcard" href="/care-plans/">
+        <div class="ic c-sky"><svg class="ico"><use href="#i-heart"/></svg></div>
+        <h3 class="t"><span class="en">Nursing Care Plans</span><span class="hi" lang="hi">नर्सिंग केयर प्लान</span></h3>
+        <p class="u"><span class="en">NANDA • Interventions</span><span class="hi" lang="hi">NANDA • हस्तक्षेप</span></p>
+      </a>
+    </div>
 </div>
 
 <section class="sec" id="freeHome" hidden>
@@ -1846,6 +1888,7 @@ const uniqQ=a=>{const m=new Map();return a.filter(q=>{const k=stem(q),v=m.get(k)
   const n=y=>String(Array.isArray(y.o[y.a])?y.o[y.a][0]:y.o[y.a]).toLowerCase().replace(/[^a-z0-9]+/g,'');const same=v.some(y=>{const p=n(y),r=n(q);return p===r||p.includes(r)||r.includes(p)||[...p].sort().join('')===[...r].sort().join('')});if(!same){v.push(q);return true}return false})};
 const shq=q=>{const ix=shuffle(q.o.map((_,i)=>i));return {...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}};
 const qimg=q=>{const L=window.QIMG||[],s=(q.pre||'')+' '+(Array.isArray(q.q)?q.q[0]:q.q);for(const m of L)if(s.includes(m.k))return m;return null};
+const hasImg=q=>!!(qimg(q)||(typeof q.pre==='string'&&QMK.test(q.pre)));
 const qcut=(x,m)=>m&&m.cut&&typeof x==='string'?x.replace(new RegExp(m.cut,'s'),'').trim():x;
 const QMK=/^\{img:([^|}]+)\|([^|}]*)\|(\d+)\|(\d+)\}\s*/;   // picture stored with the question: {img:src|alt|w|h}
 const qh=q=>{const pk=typeof q.pre==='string'&&q.pre.match(QMK);const m=pk?{src:pk[1],alt:pk[2],w:pk[3],h:pk[4]}:qimg(q);
@@ -2192,11 +2235,11 @@ function updScore(){const t=P.c+P.w;$('psC').textContent=P.c;$('psW').textConten
 let PWANT='all';   // the latest choice; a slower load for an earlier choice must not replace it
 function startP(s){
   PWANT=s;
-  const ks=s==='all'?KEYS:TP[s]?[TP[s].s]:S[s]?[s]:KEYS;
+  const ks=s==='all'||s==='images'?KEYS:TP[s]?[TP[s].s]:S[s]?[s]:KEYS;
   if(needPaid(ks,()=>{if(PWANT===s)startP(s)})){$('qc').innerHTML=`<p class="u mut">${T(['Loading all questions…','सभी प्रश्न लोड हो रहे हैं…'])}</p>`;return}
-  const pool=(s==='all'?Q:TP[s]?tq(s):sq(s)).filter(q=>!q.dep);
+  const pool=(s==='images'?Q.filter(hasImg):s==='all'?Q:TP[s]?tq(s):sq(s)).filter(q=>!q.dep);
   P={s,deck:uniqQ(shuffle(pool)).map(shq),i:0,c:0,w:0,ans:null,seen:{}};
-  chips('pch',TP[s]?'':s,startP,TP[s]?`<button class="chip u" data-k="${s}" aria-pressed="true">${T(TP[s].t)}</button>`:'');
+  chips('pch',TP[s]||s==='images'?'':s,startP,`<button class="chip u" data-k="images" aria-pressed="${s==='images'}">${T(['Image-based','चित्र आधारित'])}</button>`+(TP[s]?`<button class="chip u" data-k="${s}" aria-pressed="true">${T(TP[s].t)}</button>`:''));
   renderP();
 }
 function renderP(){
@@ -2204,14 +2247,14 @@ function renderP(){
   if(P.i>=n){
     const pct=n?Math.round(P.c/n*100):0;
     const msg=pct>=80?['Excellent! You are well prepared on this set.','शानदार! इस सेट पर आपकी तैयारी अच्छी है।']:pct>=50?['Good effort. Revise the notes and try again.','अच्छा प्रयास। नोट्स दोहराएँ और फिर से प्रयास करें।']:['Keep going. Read the notes for this subject first.','जारी रखें। पहले इस विषय के नोट्स पढ़ें।'];
-    box.innerHTML=`<div class="end"><p class="u mut">${T(['Set complete','सेट पूरा हुआ'])}</p><span class="big">${P.c}<small> / ${n}</small></span><p class="t">${T(msg)}</p><button class="btn b1 u nx" id="pAgain">${T(['Practise again','फिर से अभ्यास करें'])}</button>${(()=>{const s=P.s,k=TP[s]?TP[s].s:s;const ok=s==='all'?hasAll():has(k);return ok?'':`<p class="t" style="margin-top:18px">${T(['These were the free questions. Unlock every question with a plan.','ये मुफ़्त प्रश्न थे। प्लान से सभी प्रश्न अनलॉक करें।'])}</p>${lockB(s==='all'?'all':k,['Unlock all questions','सभी प्रश्न अनलॉक करें'])}`})()}</div>`;
+    box.innerHTML=`<div class="end"><p class="u mut">${T(['Set complete','सेट पूरा हुआ'])}</p><span class="big">${P.c}<small> / ${n}</small></span><p class="t">${T(msg)}</p><button class="btn b1 u nx" id="pAgain">${T(['Practise again','फिर से अभ्यास करें'])}</button>${(()=>{const s=P.s,k=TP[s]?TP[s].s:s;const ok=s==='all'||s==='images'?hasAll():has(k);return ok?'':`<p class="t" style="margin-top:18px">${T(['These were the free questions. Unlock every question with a plan.','ये मुफ़्त प्रश्न थे। प्लान से सभी प्रश्न अनलॉक करें।'])}</p>${lockB(s==='all'||s==='images'?'all':k,['Unlock all questions','सभी प्रश्न अनलॉक करें'])}`})()}</div>`;
     $('pAgain').onclick=()=>startP(P.s);return;
   }
   const lk=q=>!has(q.s);
   if(lk(P.deck[P.i])&&!P.seen[P.i]&&!freeLeft()){
     const j=P.deck.findIndex((q,x)=>x>P.i&&!lk(q));
     if(j>0){const tmp=P.deck[P.i];P.deck[P.i]=P.deck[j];P.deck[j]=tmp}
-    else{const s=P.s,k=TP[s]?TP[s].s:s;
+    else{const s=P.s,k=TP[s]?TP[s].s:s==='images'?'all':s;
       box.innerHTML=`<div class="end"><p class="u mut">${T(['Daily free limit reached','आज की मुफ़्त सीमा पूरी'])}</p><span class="big">${DAYFREE}<small> / ${DAYFREE}</small></span><p class="t">${T([`You have used today's ${DAYFREE} free questions. Come back tomorrow for ${DAYFREE} more, or unlock every MCQ and test with a plan.`,`आपने आज के ${DAYFREE} मुफ़्त प्रश्न पूरे कर लिए। कल ${DAYFREE} और प्रश्न मिलेंगे, या प्लान से सभी MCQ और टेस्ट अनलॉक करें।`])}</p>${lockB(s==='all'?'all':k,['Unlock all MCQs','सभी MCQ अनलॉक करें'],'day')}</div>`;
       return}
   }
@@ -3161,7 +3204,7 @@ function route(){
   if(page==='topic')renderTopic(arg);
   if(page==='topic'||page==='pdfs')warmReader();
   if(page==='reader'){openReader(arg);return}
-  if(page==='practice'&&arg&&(S[arg]||TP[arg]))startP(arg);
+  if(page==='practice'&&arg&&(S[arg]||TP[arg]||arg==='images'))startP(arg);
   if(page==='tests'&&arg){
     if(tests.R.st!=='run'){
       if(arg.startsWith('sub-')){const k=arg.slice(4);if(S[k]){TSUB=k;TTAB='more';tests.R.st='idle';tests.render()}}
