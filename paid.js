@@ -448,58 +448,50 @@ ${subBtn}
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
   let pickSub = null;
-  let moreOpen = false;
   function renderPlans(el, k) {
     if (k && S[k]) pickSub = k;
     if (!pickSub || FREE.has(pickSub)) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S).find(x => !FREE.has(x));
     const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
-    const monthly = [
-      ['m:all', ['All-access', 'ऑल-एक्सेस'], PR.mall, [['Everything: all notes, every MCQ and all tests', 'सब कुछ: सभी नोट्स, सभी MCQ और सभी टेस्ट'], ['NORCET practice sets and timed mock tests', 'NORCET प्रैक्टिस सेट और टाइम्ड मॉक टेस्ट']], plans.all, hasAll()],
-      ['m:notes', ['All subjects notes', 'सभी विषय नोट्स'], PR.mnotes, [['Complete PDF notes of every subject', 'हर विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']], plans.allNotes, (plans.allNotes || 0) > Date.now()],
-      ['m:mcq', ['All MCQs', 'सभी MCQ'], PR.mmcq, [['Every MCQ of every subject, with answers', 'हर विषय के सभी MCQ, उत्तर सहित'], ['All mock tests and NORCET practice sets', 'सभी मॉक टेस्ट और NORCET प्रैक्टिस सेट']], plans.allMcq, (plans.allMcq || 0) > Date.now()]];
-    const trialBox = plans.trial || hasAll() ? '' : `<div class="mntrial"><div><h3 class="t">${L(['Try everything for 2 days', '2 दिन सब कुछ आज़माएँ'])}</h3>
-  <p class="t">${L([`All notes, every MCQ and all tests for 2 days at ₹${R(PR.trial)}. One trial per account.`, `सभी नोट्स, सभी MCQ और सभी टेस्ट 2 दिन के लिए ₹${R(PR.trial)} में। हर खाते के लिए एक बार।`])}</p></div>
-  <button class="btn b1 u" data-buy="trial">${L([`Start trial · ₹${R(PR.trial)}`, `ट्रायल शुरू करें · ₹${R(PR.trial)}`])}</button></div>`;
-    const mCard = ([c, nm, price, items, until, ok]) => `<div class="mnplan"><h3 class="t">${L(nm)}</h3>
-  <div class="mnprice">₹${R(price)}<small> / ${L(['month', 'माह'])}</small></div>
-  <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
-  ${renewing(c) ? `<p class="mnact t">${L(['Active · renews automatically', 'सक्रिय · अपने-आप रिन्यू'])}</p><button class="btn b3 u" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button>`
-    : c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>`
-    : `${ok && subOf(c) ? `<p class="mnact t">${L([`Active until ${day(until)} · won't renew`, `${day(until)} तक सक्रिय · रिन्यू नहीं होगा`])}</p>` : active(until)}<button class="btn ${c === 'm:all' ? 'b1' : 'b3'} u" data-buy="${c}">${L([`Subscribe · ₹${R(price)}/month`, `सब्सक्राइब करें · ₹${R(price)}/माह`])}</button>`}</div>`;
-    // the smaller plans are folded; open them when the student came for one subject or already has one
-    if (k || (plans.allNotes || 0) > Date.now() || (plans.allMcq || 0) > Date.now()) moreOpen = true;
+    const trialBox = plans.trial || hasAll() ? '' : `<div class="pvtrial"><div><h3 class="t">${L(['2-day trial', '2 दिन का ट्रायल'])}</h3>
+  <p class="t">${L(['Try everything. One trial per account.', 'सब कुछ आज़माएँ। हर खाते के लिए एक बार।'])}</p></div>
+  <div class="pvtr"><div class="pvp">₹${R(PR.trial)}</div><button class="btn btn-orange u" data-buy="trial">${L(['Start trial', 'ट्रायल शुरू करें'])}</button></div></div>`;
+    // state line + button for a monthly plan (renewing, included, active or buy)
+    const mState = (c, price, until, ok, cls) => renewing(c) ? `<p class="mnact t">${L(['Active · renews automatically', 'सक्रिय · अपने-आप रिन्यू'])}</p><button class="btn b3 u" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button>`
+      : c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>`
+      : `${ok && subOf(c) ? `<p class="mnact t">${L([`Active until ${day(until)} · won't renew`, `${day(until)} तक सक्रिय · रिन्यू नहीं होगा`])}</p>` : active(until)}<button class="btn ${cls} u" data-buy="${c}">${L(['Subscribe', 'सब्सक्राइब करें'])}</button>`;
+    const per = (a) => `<small> / ${L(a)}</small>`;
+    const card = (nm, price, unit, desc, body) => `<div class="pvc"><h3 class="t">${L(nm)}</h3><div class="pvp">₹${R(price)}${per(unit)}</div><p class="t pvd">${L(desc)}</p>${body}</div>`;
+    const subPick = `<label class="pvsel u"><span class="t">${L(['Subject', 'विषय'])}</span><select data-subsel aria-label="Choose a subject">${Object.keys(S).filter(x => !FREE.has(x)).map(x => `<option value="${x}"${x === pickSub ? ' selected' : ''}>${esc(S[x].sh[0])}</option>`).join('')}</select></label>`;
+    const subBuy = (c) => {
+      const ok = c === 'mcq' ? has(pickSub) : hasNotes(pickSub), until = c === 'mcq' ? mcqUntil(pickSub) : notesUntil(pickSub), nm = c === 'mcq' ? ['MCQ pass', 'MCQ पास'] : ['notes pass', 'नोट्स पास'];
+      return (c === 'mcq' ? hasMcqAll() : hasNotesAll()) ? `${subPick}<p class="mnact t">${L(['Included in your plan', 'आपके प्लान में शामिल'])}</p>`
+        : `${subPick}${active(until)}<button class="btn b3 u" data-buy="${c}:${pickSub}">${L(ok ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : [`Buy ${nm[0]}`, `${nm[1]} खरीदें`])}</button>`;
+    };
     el.innerHTML = `${DEMO ? '<p class="mnerr">DEMO MODE - payments are pretend. Fill in paid-config.js before launch.</p>' : ''}
+<div class="pvbest">
+ <div class="pvl"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
+  <div class="pvp pvbig">₹${R(PR.all)}${per(['year', 'वर्ष'])}</div>
+  </div>
+ <div class="pvbb">${active(plans.all)}<button class="btn btn-orange u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
+ <ul class="pvtick t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes', 'पूरे PDF नोट्स'], ['Every MCQ with answers', 'उत्तर सहित हर MCQ'], ['Timed mock tests: 20, 50, 100 and 200 questions', 'टाइम्ड मॉक टेस्ट: 20, 50, 100 और 200 प्रश्न']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
+</div>
+<div class="pvmon"><div><h3 class="t">${L(['All-access monthly', 'ऑल-एक्सेस मासिक'])}</h3><p class="t">${L(['All notes, every MCQ and all tests', 'सभी नोट्स, हर MCQ और सभी टेस्ट'])}</p></div>
+ <div class="pvr"><div class="pvp">₹${R(PR.mall)}${per(['month', 'माह'])}</div>${mState('m:all', PR.mall, plans.all, hasAll(), 'btn-white')}</div></div>
+<div class="pvgrid">
+ ${card(['All subjects notes', 'सभी विषय नोट्स'], PR.mnotes, ['month', 'माह'], ['PDF notes of every subject', 'हर विषय के PDF नोट्स'], mState('m:notes', PR.mnotes, plans.allNotes, (plans.allNotes || 0) > Date.now(), 'b3'))}
+ ${card(['All MCQs', 'सभी MCQ'], PR.mmcq, ['month', 'माह'], ['Every subject, plus all mock tests', 'हर विषय, साथ में सभी मॉक टेस्ट'], mState('m:mcq', PR.mmcq, plans.allMcq, (plans.allMcq || 0) > Date.now(), 'b3'))}
+ ${card(['One subject notes', 'एक विषय के नोट्स'], PR.subject, ['year', 'वर्ष'], ['PDF notes of the subject you pick', 'आपके चुने विषय के PDF नोट्स'], subBuy('sub'))}
+ ${card(['One subject MCQs', 'एक विषय के MCQ'], PR.mcq, ['year', 'वर्ष'], ['MCQs and tests of that subject', 'उस विषय के MCQ और टेस्ट'], subBuy('mcq'))}
+</div>
 ${trialBox}
-<h2 class="mnhd t">${L(['Everything in one plan', 'एक प्लान में सब कुछ'])}</h2>
-<div class="mnplans">
- <div class="mnplan best"><span class="mnbadge u">${L(['Best value', 'सबसे फ़ायदेमंद'])}</span><h3 class="t">${L(['All-access pass', 'ऑल-एक्सेस पास'])}</h3>
-  <div class="mnprice">₹${R(PR.all)}<small> / ${L(['year', 'वर्ष'])}</small></div>
-  <ul class="t">${[['All subjects', 'सभी विषय'], ['Complete PDF notes - every volume', 'पूरे PDF नोट्स - हर खंड'], ['Every MCQ with answers, chapter-wise', 'उत्तर सहित सभी MCQ, अध्यायवार'], ['20, 50, 100 and 200-question timed mock tests', '20, 50, 100 और 200 प्रश्न के टाइम्ड मॉक टेस्ट'], ['Full topic tests', 'पूरे टॉपिक टेस्ट']].map(x => `<li>${L(x)}</li>`).join('')}</ul>
-  ${active(plans.all)}<button class="btn b1 u" data-buy="all">${L(hasAll() ? ['Extend by 1 year', '1 वर्ष बढ़ाएँ'] : ['Buy all-access', 'ऑल-एक्सेस खरीदें'])}</button></div>
- ${mCard(monthly[0])}
-</div>
-<p class="mnsmall t">${L(['The monthly plans renew automatically every month (UPI Autopay or card) until you cancel. Cancel any time in My account and keep access to the end of the month you paid for.', 'हर महीने अपने-आप रिन्यू होता है (UPI ऑटोपे या कार्ड), जब तक आप रद्द न करें। मेरा खाता में कभी भी रद्द करें, भुगतान किए गए महीने के अंत तक एक्सेस रहेगा।'])}</p>
-<details class="tfold mnmore"${moreOpen ? ' open' : ''}><summary><span class="t">${L(['Only need notes, MCQs or one subject?', 'सिर्फ़ नोट्स, MCQ या एक विषय चाहिए?'])}</span><small class="u mut">${L([`from ₹${R(PR.subject)}`, `₹${R(PR.subject)} से`])}</small></summary>
-<div class="mnplans">${monthly.slice(1).map(mCard).join('')}
- <div class="mnplan"><h3 class="t">${L(['Single subject', 'एक विषय'])}</h3>
-  <p class="mnsmall t">${L(['Choose a subject:', 'विषय चुनें:'])}</p>
-  <div class="mnchips u">${Object.keys(S).filter(x => !FREE.has(x)).map(x => `<button data-sub="${x}" aria-pressed="${x === pickSub}">${L(S[x].sh)}</button>`).join('')}</div>
-  ${[['sub', ['Notes pass', 'नोट्स पास'], PR.subject, [['Complete PDF notes of this subject', 'इस विषय के पूरे PDF नोट्स'], ['Every chapter in the app reader', 'ऐप रीडर में हर अध्याय']], notesUntil(pickSub), hasNotes(pickSub)],
-     ['mcq', ['MCQ pass', 'MCQ पास'], PR.mcq, [['Every MCQ of this subject, chapter-wise', 'इस विषय के सभी MCQ, अध्यायवार'], ['Topic mock tests and 20/50/100/200-question mock tests of this subject', 'इस विषय के टॉपिक मॉक टेस्ट और 20/50/100/200 प्रश्न के मॉक टेस्ट']], mcqUntil(pickSub), has(pickSub)]]
-    .map(([c, nm, price, items, until, ok]) => `<div class="mnopt"><h4 class="t">${L(nm)}</h4>
-  <div class="mnprice">₹${R(price)}<small> / ${L(['subject / year', 'विषय / वर्ष'])}</small></div>
-  <ul class="t">${items.map(x => `<li>${L(x)}</li>`).join('')}</ul>
-  ${(c === 'mcq' ? hasMcqAll() : hasNotesAll()) ? `<p class="mnact t">${L(['Included in your plan', 'आपके प्लान में शामिल'])}</p>` : `${active(until)}<button class="btn ${c === 'mcq' ? 'b1' : 'b3'} u" data-buy="${c}:${pickSub}">${L(ok ? [`Extend ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'} by 1 year`, `${S[pickSub].sh[1]} ${nm[1]} 1 वर्ष बढ़ाएँ`] : [`Buy ${S[pickSub].sh[0]} ${c === 'mcq' ? 'MCQ pass' : 'notes pass'}`, `${S[pickSub].sh[1]} ${nm[1]} खरीदें`])}</button>`}</div>`).join('')}</div>
-</div>
-</details>
+<div class="pvft"><b>mynursings.in</b><span class="t">${L(['Monthly plans renew automatically. Cancel any time.<br>Yearly plans and trial are one-time payments.', 'मासिक प्लान अपने-आप रिन्यू होते हैं। कभी भी रद्द करें।<br>वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं।'])}</span></div>
 <div class="mncoupon"><h3 class="t">${L(['Have a coupon code?', 'कूपन कोड है?'])}</h3>
 <div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
 <p class="mnsmall t" id="mnCpM">${coupon ? L([`Coupon ${esc(coupon)} will be applied when you choose a plan.`, `प्लान चुनने पर कूपन ${esc(coupon)} लागू होगा।`]) : ''}</p></div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
 <p class="mnsmall t">${L(['Payments through Razorpay. Yearly plans and the trial are one-time payments and do not renew. Monthly plans renew automatically until you cancel. Prices include applicable taxes.', 'Razorpay से भुगतान। वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं और रिन्यू नहीं होते। मासिक प्लान रद्द करने तक अपने-आप रिन्यू होते हैं। कीमतों में लागू कर शामिल हैं।'])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
-    const more = el.querySelector('.mnmore'); if (more) more.ontoggle = () => {moreOpen = more.open};
-    el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => {pickSub = b.dataset.sub; renderPlans(el)});
+    el.querySelectorAll('[data-subsel]').forEach(b => b.onchange = () => {pickSub = b.value; renderPlans(el)});
     const cpIn = el.querySelector('#mnCp'), cpM = el.querySelector('#mnCpM');
     const say = (h, cls) => {cpM.className = 'mnsmall t ' + (cls || ''); cpM.innerHTML = L(h)};
     const apply = async () => {
