@@ -448,6 +448,41 @@ ${subBtn}
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
   let pickSub = null;
+  // ---- plans page: questions and answers, and student reviews ----
+  // Reviews come from REVIEWS in paid-config.js. Only add real reviews, with the student's permission.
+  function plansFaq() {
+    const mail = C.CONTACT_EMAIL ? `<a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a>` : '<a href="/contact.html">Contact</a>';
+    const nf = (C.FREE_SUBJECTS || []).length, fd = C.FREE_PER_DAY || 10;
+    const qa = [
+      [['Which plan should I choose?', 'मुझे कौन सा प्लान लेना चाहिए?'],
+       [`For full exam preparation, the all-access pass (₹${R(PR.all)} a year) opens everything. To pay less at first, take all-access monthly (₹${R(PR.mall)}). If you need only one subject, take its notes (₹${R(PR.subject)}) or its MCQs (₹${R(PR.mcq)}) for a year.`,
+        `पूरी परीक्षा तैयारी के लिए ऑल-एक्सेस पास (₹${R(PR.all)} प्रति वर्ष) में सब कुछ खुलता है। शुरुआत में कम भुगतान करना हो तो ऑल-एक्सेस मासिक (₹${R(PR.mall)}) लें। सिर्फ़ एक विषय चाहिए तो उसके नोट्स (₹${R(PR.subject)}) या MCQ (₹${R(PR.mcq)}) एक वर्ष के लिए लें।`]],
+      [['Can I try before I buy?', 'क्या खरीदने से पहले आज़मा सकते हैं?'],
+       [`Yes. You get ${fd} practice questions every day, the first pages of every PDF and complete notes of ${nf} subjects free. The 2-day trial (₹${R(PR.trial)}, once per account) opens everything.`,
+        `हाँ। रोज़ ${fd} अभ्यास प्रश्न, हर PDF के शुरुआती पेज और ${nf} विषयों के पूरे नोट्स मुफ़्त हैं। 2 दिन के ट्रायल (₹${R(PR.trial)}, हर खाते के लिए एक बार) में सब कुछ खुलता है।`]],
+      [['How do I pay, and when does my plan start?', 'भुगतान कैसे करें और प्लान कब शुरू होगा?'],
+       ['Log in, choose a plan and pay through Razorpay. Your plan opens in your account as soon as the payment is confirmed.',
+        'लॉग इन करें, प्लान चुनें और Razorpay से भुगतान करें। भुगतान की पुष्टि होते ही प्लान आपके खाते में खुल जाता है।']],
+      [['Will money be taken again automatically?', 'क्या पैसे अपने-आप दोबारा कटेंगे?'],
+       ['Only for monthly plans, which renew every month until you cancel. Yearly plans and the 2-day trial are one-time payments. To stop a monthly plan, open My account and choose “Cancel auto-renew”. You keep access until the end of the month you paid for.',
+        'सिर्फ़ मासिक प्लान में, जो रद्द करने तक हर महीने रिन्यू होते हैं। वार्षिक प्लान और 2 दिन का ट्रायल एक बार का भुगतान हैं। मासिक प्लान रोकने के लिए मेरा खाता खोलें और “ऑटो-रिन्यू रद्द करें” चुनें। जिस महीने का भुगतान किया है, उसके अंत तक एक्सेस रहता है।']],
+      [['Can I get a refund?', 'क्या रिफ़ंड मिलेगा?'],
+       ['Plans are not refundable once bought, so please see the free content or take the trial first. If you are charged twice, the extra payment is refunded. If you paid but the plan is not active within 24 hours, we will unlock it or refund you in full. <a href="/refund.html">Refund policy</a>',
+        'खरीदने के बाद प्लान का रिफ़ंड नहीं होता, इसलिए पहले मुफ़्त सामग्री देखें या ट्रायल लें। दो बार पैसे कटने पर अतिरिक्त भुगतान लौटाया जाता है। भुगतान के 24 घंटे के भीतर प्लान चालू न हो तो हम उसे चालू करेंगे या पूरा पैसा लौटाएँगे। <a href="/refund.html">रिफ़ंड नीति</a>']],
+      [['Can I use it on my phone? Can I download the PDFs?', 'क्या फ़ोन पर चलेगा? क्या PDF डाउनलोड होंगे?'],
+       ['It works in the browser on your phone, tablet or computer. Log in with the same account to open your plan. PDFs are read on the website and have no download button.',
+        'यह फ़ोन, टैबलेट या कंप्यूटर के ब्राउज़र में चलता है। अपना प्लान खोलने के लिए उसी खाते से लॉग इन करें। PDF वेबसाइट पर ही पढ़े जाते हैं, डाउनलोड बटन नहीं है।']],
+      [['Payment done but plan not open?', 'भुगतान हो गया पर प्लान नहीं खुला?'],
+       [`Log out and log in again with the account you used to pay. If it is still closed, email your Razorpay payment ID to ${mail}.`,
+        `लॉग आउट करके उसी खाते से दोबारा लॉग इन करें जिससे भुगतान किया था। फिर भी न खुले तो Razorpay पेमेंट ID ${mail} पर ईमेल करें।`]]
+    ];
+    return `<section class="pvfaq" aria-labelledby="pvfaqh"><h2 class="t" id="pvfaqh">${L(['Common questions', 'आम सवाल'])}</h2>${qa.map(([q, a]) => `<details><summary class="t"><span>${L(q)}</span></summary><p class="t">${L(a)}</p></details>`).join('')}</section>`;
+  }
+  function plansReviews() {
+    const rv = (C.REVIEWS || []).filter(r => r && r.text && r.name);
+    if (!rv.length) return '';
+    return `<section class="pvrev" aria-labelledby="pvrevh"><h2 class="t" id="pvrevh">${L(['What students say', 'छात्र क्या कहते हैं'])}</h2><div class="pvrevs">${rv.map(r => `<figure><blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b>${r.about ? `<span>${esc(r.about)}</span>` : ''}</figcaption></figure>`).join('')}</div></section>`;
+  }
   function renderPlans(el, k) {
     if (k && S[k]) pickSub = k;
     if (!pickSub || FREE.has(pickSub)) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S).find(x => !FREE.has(x));
@@ -484,11 +519,13 @@ ${subBtn}
  ${card(['One subject MCQs', 'एक विषय के MCQ'], PR.mcq, ['year', 'वर्ष'], ['MCQs and tests of that subject', 'उस विषय के MCQ और टेस्ट'], subBuy('mcq'))}
 </div>
 ${trialBox}
+${plansReviews()}
 <div class="pvft"><b>mynursings.in</b><span class="t">${L(['Monthly plans renew automatically. Cancel any time.<br>Yearly plans and trial are one-time payments.', 'मासिक प्लान अपने-आप रिन्यू होते हैं। कभी भी रद्द करें।<br>वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं।'])}</span></div>
 <div class="mncoupon"><h3 class="t">${L(['Have a coupon code?', 'कूपन कोड है?'])}</h3>
 <div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
 <p class="mnsmall t" id="mnCpM">${coupon ? L([`Coupon ${esc(coupon)} will be applied when you choose a plan.`, `प्लान चुनने पर कूपन ${esc(coupon)} लागू होगा।`]) : ''}</p></div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
+${plansFaq()}
 <p class="mnsmall t">${L(['Payments through Razorpay. Yearly plans and the trial are one-time payments and do not renew. Monthly plans renew automatically until you cancel. Prices include applicable taxes.', 'Razorpay से भुगतान। वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं और रिन्यू नहीं होते। मासिक प्लान रद्द करने तक अपने-आप रिन्यू होते हैं। कीमतों में लागू कर शामिल हैं।'])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
     el.querySelectorAll('[data-subsel]').forEach(b => b.onchange = () => {pickSub = b.value; renderPlans(el)});
