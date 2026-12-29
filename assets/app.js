@@ -1,6 +1,6 @@
 /* MyNursings app layout.
  * Runs on every page but does nothing in a normal browser tab. It switches on only when the site is opened
- * as an app (the Android app, or "Install app" / Add to Home Screen) on a phone or small tablet.
+ * as an app (the Android app, or "Install app" / Add to Home Screen) on a phone or tablet.
  * To look at it in a browser: open https://mynursings.in/?app=1 (and ?app=0 to go back to the website).
  */
 (function () {
@@ -17,7 +17,9 @@
   var inApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true ||
     document.referrer.indexOf('android-app://in.mynursings') === 0;
   if (inApp && ss.get('mn-app') !== '0') ss.set('mn-app', '1');
-  if (ss.get('mn-app') !== '1' || Math.min(innerWidth, innerHeight) > 900) return;
+  // phones and tablets of any size; a computer with a mouse keeps the website layout
+  var touch = navigator.maxTouchPoints > 0 && !(window.matchMedia && matchMedia('(pointer: fine)').matches && !matchMedia('(any-pointer: coarse)').matches);
+  if (ss.get('mn-app') !== '1' || !(touch || Math.min(innerWidth, innerHeight) <= 900 || (q && q[1] === '1'))) return;
   root.classList.add('mnapp');
 
   var css = document.createElement('style');
@@ -70,6 +72,15 @@
     '.aps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 12px;padding:0 16px 6px;scrollbar-width:none}.aps::-webkit-scrollbar{display:none}',
     '.aps a{flex:0 0 74%;max-width:300px;scroll-snap-align:center;border-radius:20px;padding:18px;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}',
     '.aps strong{font-size:17px;font-weight:600;line-height:1.3}.aps span.go{font-size:13.5px;font-weight:500;opacity:.95}',
+    // tablets: same app, larger touch areas and full use of the width
+    '@media(min-width:700px){html.mnapp{--tab:74px}.apb{height:68px;padding:0 18px}.apb b{font-size:21px}.apm{inset:68px 0 0;padding:24px max(24px,calc(50% - 380px)) calc(var(--tab) + var(--sab) + 32px)}' +
+      'nav.apt{justify-content:center}nav.apt a,nav.apt button{max-width:150px;font-size:13.5px!important}.apt i{width:68px;height:34px}.apt .api{width:27px;height:27px}' +
+      '.aph{padding:8px max(28px,calc(50% - 560px)) 0}.aph .aphi{font-size:30px;margin-bottom:18px}html.mnapp .aph #search{margin-bottom:26px}' +
+      '.apw{margin:0 calc(-1 * max(28px,50vw - 560px));padding:30px max(28px,50vw - 560px) 8px;border-radius:32px 32px 0 0}.apw h2{font-size:21px;margin-bottom:16px}' +
+      '.apc{padding:18px 22px;margin-bottom:28px}.apc strong{font-size:17px}.apc small{font-size:14px}' +
+      '.apg{gap:26px 14px;margin-bottom:34px}.apg a{font-size:15.5px;gap:10px}.apg i{width:84px;height:84px;border-radius:26px}.apg .api{width:40px;height:40px}' +
+      '.aps{margin:0 0 20px;padding:0 0 6px;gap:18px}.aps a{flex:1 1 0;max-width:none;min-height:150px;padding:24px}.aps strong{font-size:20px}.aps span.go{font-size:15px}.apl a{min-height:60px;font-size:16.5px}}',
+    '@media(min-width:1100px){.apg{grid-template-columns:repeat(8,minmax(0,1fr))}.apg i{width:76px;height:76px}.apg a{font-size:14.5px}}',
     '@media(prefers-reduced-motion:no-preference){html.mnapp main>[data-page]:not([hidden]):not([data-page=reader]),.apm:not([hidden]){animation:apin .18s ease-out}@keyframes apin{from{opacity:.35}to{opacity:1}}}'
   ].join('\n');
   document.head.appendChild(css);
