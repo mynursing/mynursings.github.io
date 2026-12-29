@@ -73,6 +73,12 @@
     '@media(prefers-reduced-motion:no-preference){html.mnapp main>[data-page]:not([hidden]):not([data-page=reader]),.apm:not([hidden]){animation:apin .18s ease-out}@keyframes apin{from{opacity:.35}to{opacity:1}}}'
   ].join('\n');
   document.head.appendChild(css);
+  // status bar in the same navy as the top bar
+  var setTheme = function () {
+    var m = document.querySelectorAll('meta[name=theme-color]');
+    if (!m.length) {var n = document.createElement('meta'); n.name = 'theme-color'; document.head.appendChild(n); m = [n]}
+    [].forEach.call(m, function (x) {x.content = '#0c2a66'});
+  };
 
   var P = {
     home: '<path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.500A1.500 1.500 0 0 1 4 19.500z"/>',
@@ -162,6 +168,7 @@
     var s = document.getElementById('search'); if (s) document.getElementById('apS').appendChild(s);
   }
   function build() {
+    setTheme();
     isMain = !!document.querySelector('main>[data-page=home]');
     bar = document.createElement('div'); bar.className = 'apb u';
     bar.innerHTML = '<button type="button" class="apback" aria-label="Back">' + ic('back') + '</button><span class="aplogo"><svg aria-hidden="true"><use href="#logo"/></svg></span><b></b><button type="button" class="apsr" aria-label="Search">' + ic('search') + '</button><a href="' + href('#profile') + '" aria-label="My profile">' + ic('user') + '</a>';
