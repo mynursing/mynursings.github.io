@@ -28,6 +28,8 @@
     'html.mnapp body{padding-bottom:calc(var(--tab) + var(--sab) + 10px);-webkit-tap-highlight-color:transparent}',
     'html.mnapp body.ap-full{padding-bottom:0}',
     'html.mnapp #hdr,html.mnapp body>footer{display:none!important}',
+    // nothing is sold inside the app (see APP in paid.js and APPM in index.html)
+    'html.mnapp a[href*="#plans"],html.mnapp a[href*="refund.html"]{display:none!important}',
     'html.mnapp [data-page=home]>*:not(.aph):not(.qtop){display:none!important}',
     'html.mnapp .ph h1{display:none}html.mnapp .ph{padding-top:14px;padding-bottom:12px}',
     // the title is in the top bar, so the tab pages start straight with their content
@@ -124,8 +126,8 @@
     [['Learn', 'पढ़ें'], [['#syllabus', 'list', ['Nursing syllabus', 'नर्सिंग पाठ्यक्रम']], ['#critical-care', 'ecg', ['Critical care syllabus', 'क्रिटिकल केयर पाठ्यक्रम']], ['#notes', 'file', ['Quick notes', 'त्वरित नोट्स']], ['/revision/', 'bolt', ['Revision', 'रिवीज़न']], ['/anatomy-3d/', 'body', ['3D anatomy', '3D एनाटॉमी']]]],
     [['Clinical skills', 'क्लिनिकल कौशल'], [['/skills/', 'hand', ['Nursing skills', 'नर्सिंग कौशल']], ['/osce/', 'pen', ['OSCE checklists', 'OSCE चेकलिस्ट']], ['/care-plans/', 'heart', ['Nursing care plans', 'नर्सिंग केयर प्लान']], ['/calculators/', 'calc', ['Calculators', 'कैलकुलेटर']]]],
     [['Exams and jobs', 'परीक्षा और नौकरी'], [['/calendar/', 'cal', ['Nursing calendar', 'नर्सिंग कैलेंडर']], ['/vacancies/', 'work', ['Nursing vacancies', 'नर्सिंग वैकेंसी']], ['#study-plan', 'clock', ['Study plan', 'अध्ययन योजना']]]],
-    [['You', 'आप'], [['#profile', 'user', ['My profile', 'मेरी प्रोफ़ाइल']], ['#progress', 'chart', ['My progress', 'मेरी प्रगति']], ['#plans', 'card', ['Plans', 'प्लान']]]],
-    [['Help', 'सहायता'], [['/contact.html', 'info', ['Contact us', 'संपर्क करें']], ['#about', 'info', ['About', 'परिचय']], ['/privacy.html', 'file', ['Privacy policy', 'गोपनीयता नीति']], ['/terms.html', 'file', ['Terms', 'नियम']], ['/refund.html', 'file', ['Refund policy', 'रिफ़ंड नीति']]]]
+    [['You', 'आप'], [['#profile', 'user', ['My profile', 'मेरी प्रोफ़ाइल']], ['#progress', 'chart', ['My progress', 'मेरी प्रगति']], ['#account', 'card', ['My account', 'मेरा खाता']]]],
+    [['Help', 'सहायता'], [['/contact.html', 'info', ['Contact us', 'संपर्क करें']], ['#about', 'info', ['About', 'परिचय']], ['/privacy.html', 'file', ['Privacy policy', 'गोपनीयता नीति']], ['/terms.html', 'file', ['Terms', 'नियम']]]]
   ];
   var href = function (h) {return h.charAt(0) === '#' && !isMain ? '/' + h : h};
 

@@ -24,6 +24,9 @@
   const untilOf = code => code === 'm:all' || code === 'all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : plans.allMcq;
   let S = {}, TOPICS = [], user = null, plans = EMPTY(), fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
+  // Inside the app (assets/app.js) nothing is sold: no prices, Buy buttons or links to plans.
+  // Plans that a student already has open as usual after login.
+  const APP = document.documentElement.classList.contains('mnapp');
   let coupon = '';   // coupon code entered on the plans page (checked again by the server)
   let readyDone;
   const ready = new Promise(r => readyDone = r);
@@ -153,7 +156,7 @@
     if (then) after = then;
     tab = tab || 'phone';
     const d = show(`<h2 class="t">${L(['Log in', 'लॉग इन'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2>
-<p class="mnsmall t">${L(['Log in to buy a plan and open your full tests and notes on any device.', 'प्लान खरीदने और किसी भी डिवाइस पर पूरे टेस्ट व नोट्स खोलने के लिए लॉग इन करें।'])}</p>
+<p class="mnsmall t">${L(APP ? ['Log in to open your tests, notes and progress on any device.', 'किसी भी डिवाइस पर अपने टेस्ट, नोट्स और प्रगति खोलने के लिए लॉग इन करें।'] : ['Log in to buy a plan and open your full tests and notes on any device.', 'प्लान खरीदने और किसी भी डिवाइस पर पूरे टेस्ट व नोट्स खोलने के लिए लॉग इन करें।'])}</p>
 <div class="mntabs u"><button data-tab="phone" aria-pressed="${tab === 'phone'}">${L(['Mobile OTP', 'मोबाइल OTP'])}</button><button data-tab="email" aria-pressed="${tab === 'email'}">${L(['Email', 'ईमेल'])}</button></div>
 <div class="mnf" id="mnForm"></div>`);
     d.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => openLogin(null, b.dataset.tab));
@@ -253,7 +256,17 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
   function loadScript(src) {
     return new Promise((res, rej) => {const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s)});
   }
+  // app: what a student sees on locked content
+  function appLocked(what) {
+    const d = show(`<h2 class="t">${L(what === 'day' ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['This content is locked', 'यह सामग्री लॉक है'])}</h2>
+<p class="t">${L(what === 'day' ? ['Come back tomorrow for more free questions.', 'कल और मुफ़्त प्रश्न मिलेंगे।'] : ['It is not included in your account.', 'यह आपके खाते में शामिल नहीं है।'])}</p>
+${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'पहले से एक्सेस है? खोलने के लिए लॉग इन करें।'])}</p><button class="btn b1 u" style="width:100%;margin-top:10px" data-li>${L(['Log in', 'लॉग इन'])}</button>`}
+<button class="btn b3 u" style="width:100%;margin-top:10px" data-x>${L(['Close', 'बंद करें'])}</button>`);
+    const li = d.querySelector('[data-li]'); if (li) li.onclick = () => openLogin();
+    d.querySelector('[data-x]').onclick = () => d.close();
+  }
   async function buy(code, noCoupon) {
+    if (APP) {appLocked(); return}
     if (!user) {openLogin(() => buy(code, noCoupon)); return}
     const price = PR[KEY(code)];
     if (code === 'trial' && plans.trial) {msg(['You have already used your 2-day trial. Please choose a plan.', 'आप अपना 2 दिन का ट्रायल ले चुके हैं। कृपया कोई प्लान चुनें।'], 'mnerr'); return}
@@ -426,6 +439,7 @@ ${mode === 'reset' ? '' : `<label class="t" for="mnPw">${L(['Password', 'पा�
 
   /* ---------------- paywall, plans page, account ---------------- */
   function paywall(k, what) {
+    if (APP) {appLocked(what); return}
     const sub = S[k];
     const notes = what === 'notes', dayUp = what === 'day';
     const why = notes
@@ -484,6 +498,7 @@ ${subBtn}
     return `<section class="pvrev" aria-labelledby="pvrevh"><h2 class="t" id="pvrevh">${L(['What students say', 'छात्र क्या कहते हैं'])}</h2><div class="pvrevs">${rv.map(r => `<figure><blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b>${r.about ? `<span>${esc(r.about)}</span>` : ''}</figcaption></figure>`).join('')}</div></section>`;
   }
   function renderPlans(el, k) {
+    if (APP) {renderAccount(el); return}
     if (k && S[k]) pickSub = k;
     if (!pickSub || FREE.has(pickSub)) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S).find(x => !FREE.has(x));
     const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
@@ -590,7 +605,7 @@ ${(() => {
     ? `<span class="u" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="mnok">${L(['Renews monthly', 'हर महीने रिन्यू'])}</b><button class="btn b3" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button></span>`
     : `<b class="mnerr t">${L(subOf(c).status === 'halted' ? ['Renewal payment failed', 'रिन्यू भुगतान विफल'] : ['Auto-renew off', 'ऑटो-रिन्यू बंद'])}</b>`}</div>`).join('');
 })()}
-<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b3" href="#profile">${L(['My profile', 'मेरी प्रोफ़ाइल'])}</a><a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a><button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b3" href="#profile">${L(['My profile', 'मेरी प्रोफ़ाइल'])}</a>${APP ? '' : `<a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a>`}<button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>
 ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुगतान संबंधी प्रश्न:'])} <a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a></p>` : ''}`;
     document.getElementById('mnLo').onclick = () => logout();
     el.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelSub(b.dataset.cancel));
