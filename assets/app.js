@@ -45,7 +45,7 @@
     // bottom tabs
     '.apt{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;background:#fff;border-top:1px solid #e2eaf4;padding-bottom:var(--sab);box-shadow:0 -6px 22px -16px rgba(16,42,92,.45)}',
     '.apt a,.apt button{flex:1;min-width:0;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;font:500 11.5px/1.2 inherit;font-family:inherit;color:#5a6a85;padding:0;-webkit-user-select:none;user-select:none}',
-    'nav.apt a,nav.apt button{font-size:11.5px!important;font-weight:500!important;line-height:1.2!important;margin:0;border-radius:0;min-height:0;box-shadow:none}nav.apt [aria-current]{font-weight:600!important}',
+    'nav.apt{margin:0!important;gap:0!important;width:100%!important;max-width:none!important;padding:0 0 var(--sab)!important;overflow:visible!important}nav.apt a,nav.apt button{font-size:11.5px!important;font-weight:500!important;line-height:1.2!important;margin:0;border-radius:0;min-height:0;box-shadow:none}nav.apt [aria-current]{font-weight:600!important}',
     '.apt i{display:grid;place-items:center;width:56px;height:30px;border-radius:999px;transition:background .18s}',
     '.apt [aria-current]{color:#0a5f55;font-weight:600}.apt [aria-current] i{background:#d5f1ea}',
     'body.ap-full .apt,body.ap-full .apb{display:none}',
