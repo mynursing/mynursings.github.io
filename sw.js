@@ -9,12 +9,14 @@
  *
  * If you change this file, raise CACHE_VERSION (v1 -> v2).
  */
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const CACHE_NAME = `mynursing-${CACHE_VERSION}`;
 
 const PRECACHE = [
   '/',
   '/offline.html',
+  '/assets/app.js',
+  '/assets/site.css',
   '/calculators/',
   '/revision/',
   '/revision/data-flash.js',
