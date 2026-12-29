@@ -131,7 +131,7 @@
     if (sheet) ttl = t(['More', 'और']);
     else if (p === 'home') ttl = 'MyNursings';
     else {
-      var h1 = document.querySelector(isMain ? '[data-page="' + p + '"] h1' : 'main h1');
+      var h1 = document.querySelector(isMain ? '[data-page="' + p + '"] h1' : 'h1');
       ttl = (p === 'subject' || p === 'topic' || !isMain) && h1 && h1.textContent.trim() ? (h1.querySelector('.en') ? h1.innerHTML : esc(h1.textContent)) : t(TITLES[p] || ['MyNursings', 'MyNursings']);
     }
     bar.querySelector('b').innerHTML = ttl;
