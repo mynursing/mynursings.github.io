@@ -1950,10 +1950,12 @@ function pracBox(id){
   const L=pracList(id);if(!L.length)return '';
   const locked=L.some(x=>!has(x.k)),tr=locked&&window.MN&&MN.canTrial&&MN.canTrial(),pr=(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||29;
   const rows=L.map(x=>{const n=x.id?nqT(x.id):nqS(x.k);return `<div class="tcard tc2"><div><h3 class="t">${T(x.id?TP[x.id].t:[`All ${S[x.k].sh[0]} topics`,`सभी ${S[x.k].sh[1]} टॉपिक`])}</h3><p class="u mut">${T(S[x.k].sh)} · ${T([`${fmt(n)} MCQs`,`${fmt(n)} MCQ`])}</p></div><a class="btn b1 u" href="${pracHref(x)}">${T(has(x.k)?['Practise','अभ्यास करें']:['Practise free','मुफ़्त अभ्यास'])}</a></div>`}).join('');
-  return `<div class="prac"><h2 class="t">${T(['Practise this chapter','इस अध्याय का अभ्यास करें'])}</h2><p class="t mut">${T(locked?[`Test yourself with MCQs on the same topic. ${DAYFREE} questions a day are free.`,`इसी टॉपिक के MCQ से खुद को परखें। रोज़ ${DAYFREE} प्रश्न मुफ़्त हैं।`]:['Test yourself with MCQs on the same topic.','इसी टॉपिक के MCQ से खुद को परखें।'])}</p><div class="tl">${rows}</div>${tr?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T([`Want every question? Try everything for 2 days · ₹${pr} →`,`सभी प्रश्न चाहिए? 2 दिन सब कुछ आज़माएँ · ₹${pr} →`])}</a></p>`:locked?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T(['🔒 Unlock every question and test →','🔒 सभी प्रश्न और टेस्ट अनलॉक करें →'])}</a></p>`:''}</div>`;
+  return `<div class="prac"><h2 class="t">${T(['Practise this chapter','इस अध्याय का अभ्यास करें'])}</h2><p class="t mut">${T(locked?[`Test yourself with MCQs on the same topic. ${DAYFREE} questions a day are free.`,`इसी टॉपिक के MCQ से खुद को परखें। रोज़ ${DAYFREE} प्रश्न मुफ़्त हैं।`]:['Test yourself with MCQs on the same topic.','इसी टॉपिक के MCQ से खुद को परखें।'])}</p><div class="tl">${rows}</div>${APPM?'':tr?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T([`Want every question? Try everything for 2 days · ₹${pr} →`,`सभी प्रश्न चाहिए? 2 दिन सब कुछ आज़माएँ · ₹${pr} →`])}</a></p>`:locked?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T(['🔒 Unlock every question and test →','🔒 सभी प्रश्न और टेस्ट अनलॉक करें →'])}</a></p>`:''}</div>`;
 }
 const freeSet=id=>!!(window.MN&&MN.freeSet&&MN.freeSet(id));   // free sample practice set (FREE_SETS in paid-config.js)
-const lockB=(k,l,w)=>`<button class="btn b1 u" data-unlock="${k}"${w?` data-what="${w}"`:''}>🔒 ${T(l||['Unlock','अनलॉक करें'])}</button>`;
+// Inside the app (assets/app.js) nothing is sold: no prices, Buy buttons or links to plans. Plans a student already has work as usual.
+const APPM=document.documentElement.classList.contains('mnapp');
+const lockB=(k,l,w)=>`<button class="btn b1 u" data-unlock="${k}"${w?` data-what="${w}"`:''}>🔒 ${T(APPM?['Locked','लॉक है']:l||['Unlock','अनलॉक करें'])}</button>`;
 const PL={};
 async function loadPaid(keys){
   if(!window.MN)return;
@@ -2266,7 +2268,7 @@ function renderP(){
   if(P.i>=n){
     const pct=n?Math.round(P.c/n*100):0;
     const msg=pct>=80?['Excellent! You are well prepared on this set.','शानदार! इस सेट पर आपकी तैयारी अच्छी है।']:pct>=50?['Good effort. Revise the notes and try again.','अच्छा प्रयास। नोट्स दोहराएँ और फिर से प्रयास करें।']:['Keep going. Read the notes for this subject first.','जारी रखें। पहले इस विषय के नोट्स पढ़ें।'];
-    box.innerHTML=`<div class="end"><p class="u mut">${T(['Set complete','सेट पूरा हुआ'])}</p><span class="big">${P.c}<small> / ${n}</small></span><p class="t">${T(msg)}</p><button class="btn b1 u nx" id="pAgain">${T(['Practise again','फिर से अभ्यास करें'])}</button>${(()=>{const s=P.s,k=TP[s]?TP[s].s:s;const ok=s==='all'||s==='images'?hasAll():has(k);return ok?'':`<p class="t" style="margin-top:18px">${T(['These were the free questions. Unlock every question with a plan.','ये मुफ़्त प्रश्न थे। प्लान से सभी प्रश्न अनलॉक करें।'])}</p>${lockB(s==='all'||s==='images'?'all':k,['Unlock all questions','सभी प्रश्न अनलॉक करें'])}`})()}</div>`;
+    box.innerHTML=`<div class="end"><p class="u mut">${T(['Set complete','सेट पूरा हुआ'])}</p><span class="big">${P.c}<small> / ${n}</small></span><p class="t">${T(msg)}</p><button class="btn b1 u nx" id="pAgain">${T(['Practise again','फिर से अभ्यास करें'])}</button>${(()=>{const s=P.s,k=TP[s]?TP[s].s:s;const ok=s==='all'||s==='images'?hasAll():has(k);return ok?'':`<p class="t" style="margin-top:18px">${T(APPM?['These were the free questions.','ये मुफ़्त प्रश्न थे।']:['These were the free questions. Unlock every question with a plan.','ये मुफ़्त प्रश्न थे। प्लान से सभी प्रश्न अनलॉक करें।'])}</p>${lockB(s==='all'||s==='images'?'all':k,['Unlock all questions','सभी प्रश्न अनलॉक करें'])}`})()}</div>`;
     $('pAgain').onclick=()=>startP(P.s);return;
   }
   const lk=q=>!has(q.s);
@@ -2274,7 +2276,7 @@ function renderP(){
     const j=P.deck.findIndex((q,x)=>x>P.i&&!lk(q));
     if(j>0){const tmp=P.deck[P.i];P.deck[P.i]=P.deck[j];P.deck[j]=tmp}
     else{const s=P.s,k=TP[s]?TP[s].s:s==='images'?'all':s;
-      box.innerHTML=`<div class="end"><p class="u mut">${T(['Daily free limit reached','आज की मुफ़्त सीमा पूरी'])}</p><span class="big">${DAYFREE}<small> / ${DAYFREE}</small></span><p class="t">${T([`You have used today's ${DAYFREE} free questions. Come back tomorrow for ${DAYFREE} more, or unlock every MCQ and test with a plan.`,`आपने आज के ${DAYFREE} मुफ़्त प्रश्न पूरे कर लिए। कल ${DAYFREE} और प्रश्न मिलेंगे, या प्लान से सभी MCQ और टेस्ट अनलॉक करें।`])}</p>${lockB(s==='all'?'all':k,['Unlock all MCQs','सभी MCQ अनलॉक करें'],'day')}</div>`;
+      box.innerHTML=`<div class="end"><p class="u mut">${T(['Daily free limit reached','आज की मुफ़्त सीमा पूरी'])}</p><span class="big">${DAYFREE}<small> / ${DAYFREE}</small></span><p class="t">${T(APPM?[`You have used today's ${DAYFREE} free questions. Come back tomorrow for ${DAYFREE} more.`,`आपने आज के ${DAYFREE} मुफ़्त प्रश्न पूरे कर लिए। कल ${DAYFREE} और प्रश्न मिलेंगे।`]:[`You have used today's ${DAYFREE} free questions. Come back tomorrow for ${DAYFREE} more, or unlock every MCQ and test with a plan.`,`आपने आज के ${DAYFREE} मुफ़्त प्रश्न पूरे कर लिए। कल ${DAYFREE} और प्रश्न मिलेंगे, या प्लान से सभी MCQ और टेस्ट अनलॉक करें।`])}</p>${lockB(s==='all'?'all':k,['Unlock all MCQs','सभी MCQ अनलॉक करें'],'day')}</div>`;
       return}
   }
   if(lk(P.deck[P.i])&&!P.seen[P.i]&&P.ans===null){
@@ -2301,7 +2303,7 @@ const mmss=s=>`${s>=3600?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60
 // After a test: offer the 2-day trial (or the plans) to students without a plan.
 const TRP=()=>(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||29;
 function upsell(){
-  if(!window.MN||hasAll())return '';
+  if(APPM||!window.MN||hasAll())return '';
   const tr=MN.canTrial&&MN.canTrial();
   return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['75 full practice sets for NORCET Prelims, Stage II and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II और CRPF के 75 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try everything for 2 days · ₹${TRP()}`,`2 दिन सब कुछ आज़माएँ · ₹${TRP()}`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
 }
@@ -2532,7 +2534,7 @@ function pfViewHtml(d){
 <div class="pfg pfcards">
 <section class="pfs"><h3 class="t pfh3">${T(['About me','मेरे बारे में'])}</h3>${row(['Age','उम्र'],d.age?esc(d.age):'')}${row(['Gender','लिंग'],g?T(g):'')}${row(['Location','स्थान'],loc)}${!d.age&&!g&&!loc?`<p class="mut t">${T(['Not added yet.','अभी नहीं जोड़ा।'])}</p>`:''}</section>
 <section class="pfs"><h3 class="t pfh3">${T(['Currently enrolled','अभी नामांकित'])}</h3>${row(['Course','कोर्स'],c?T(c):'')}${row(['Year','वर्ष'],y?T(y):'')}${row(['College','कॉलेज'],d.college?esc(d.college):'')}
-${plans.length?plans.map(r=>row(['MyNursings plan','MyNursings प्लान'],`${T(r[0])} <small class="mnok">${T([`until ${new Date(r[1]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`,`${new Date(r[1]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} तक`])}</small>`)).join(''):row(['MyNursings plan','MyNursings प्लान'],`${T(['Free account','फ़्री खाता'])} · <a href="#plans">${T(['See plans','प्लान देखें'])}</a>`)}</section>
+${plans.length?plans.map(r=>row(['MyNursings plan','MyNursings प्लान'],`${T(r[0])} <small class="mnok">${T([`until ${new Date(r[1]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`,`${new Date(r[1]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} तक`])}</small>`)).join(''):row(['MyNursings plan','MyNursings प्लान'],`${T(['Free account','फ़्री खाता'])}${APPM?'':` · <a href="#plans">${T(['See plans','प्लान देखें'])}</a>`}`)}</section>
 </div>
 <section class="pfs pfgoalv"><h3 class="t pfh3">${T(['My goal','मेरा लक्ष्य'])}</h3>
 ${goals.length?`<div class="pfchips u">${goals.map(x=>`<span class="chip">${T(x[1])}</span>`).join('')}</div>`:`<p class="mut t">${T(['Add your goal so we can point you to the right mock tests.','अपना लक्ष्य जोड़ें ताकि हम सही मॉक टेस्ट सुझा सकें।'])}</p>`}
@@ -2796,7 +2798,7 @@ async function openReader(id){
     RD.io=new IntersectionObserver(es=>es.forEach(e=>{const p=RD.pages[e.target.dataset.n-1];if(!p)return;if(e.isIntersecting){p.vis=true;rdQueue(p)}else{p.vis=false;RD.q.delete(p);rdFree(p)}}),{root:$('rdV'),rootMargin:'100% 0px'});
     RD.pages.forEach(p=>RD.io.observe(p.el));
     if(!full&&fb){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Preview: first ${doc.numPages} of ${t.pg} pages`,`प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['The complete notes for this chapter are being added to your plan. Please check again a little later.','इस अध्याय के पूरे नोट्स आपके प्लान में जोड़े जा रहे हैं। कृपया थोड़ी देर बाद फिर देखें।'])}</p>`;box.appendChild(end)}
-    else if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'],'notes')}`;box.appendChild(end)}
+    else if(!full){const end=document.createElement('div');end.className='rdend';end.innerHTML=`<p class="t" style="font-weight:700">${T([`Free preview: first ${doc.numPages} of ${t.pg} pages`,`मुफ़्त प्रीव्यू: ${t.pg} में से पहले ${doc.numPages} पेज`])}</p><p class="t">${T(APPM?['This is the end of the free pages.','मुफ़्त पेज यहाँ समाप्त होते हैं।']:['Unlock the complete notes, every question and the big tests with a plan.','प्लान से पूरे नोट्स, सभी प्रश्न और बड़े टेस्ट अनलॉक करें।'])}</p>${lockB(t.s,['Unlock full notes','पूरे नोट्स अनलॉक करें'],'notes')}`;box.appendChild(end)}
     let start=1;try{start=+localStorage.getItem('np-read-'+id)||1}catch(e){}
     start=Math.min(Math.max(1,start),doc.numPages);
     rdLayout(start);rdProgress();
@@ -3071,7 +3073,7 @@ function renderMockGrid(){
   const ok=hasAll();
   $('mockGrid').innerHTML=SIZES.filter(([n])=>n===20||n===50||n===200).map(([n,l])=>{
     const free=false;
-    const tag=free?`<span class="tag free u">${T(['Free','मुफ़्त'])}</span>`:ok?`<span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg>${T(['Unlocked','अनलॉक'])}</span>`:`<span class="tag pro u"><svg class="ico"><use href="#i-lock"/></svg>${T(['With plan','प्लान के साथ'])}</span>`;
+    const tag=free?`<span class="tag free u">${T(['Free','मुफ़्त'])}</span>`:ok?`<span class="tag free u"><svg class="ico"><use href="#i-tick"/></svg>${T(['Unlocked','अनलॉक'])}</span>`:`<span class="tag pro u"><svg class="ico"><use href="#i-lock"/></svg>${T(APPM?['Locked','लॉक']:['With plan','प्लान के साथ'])}</span>`;
     return `<div class="mock">${tag}<h3 class="t">${T(l)}</h3><p class="meta u"><span><svg class="ico"><use href="#i-list"/></svg>${T([`${n} Questions`,`${n} प्रश्न`])}</span><span><svg class="ico"><use href="#i-clock"/></svg>${T([`${mins(n)} Min`,`${mins(n)} मिनट`])}</span></p><a class="btn btn-blue btn-sm u" href="#test-mix-${n}">${T(['Start Mock Test','मॉक टेस्ट शुरू करें'])}<svg class="ico"><use href="#i-arrow"/></svg></a></div>`;
   }).join('');
 }
@@ -3166,7 +3168,7 @@ const IDX=[
   {l:['Nursing vacancies','नर्सिंग वैकेंसी'],h:'/vacancies/',c:['Tool','टूल'],s:['vacancy vacancies job jobs recruitment bharti staff nurse nursing officer crpf aiims esic notification apply last date वैकेंसी भर्ती नौकरी']},
   {l:['Quick revision','क्विक रिवीज़न'],h:'/revision/',c:['Tool','टूल'],s:['revision flashcards abbreviations terms drugs antidotes रिवीज़न']},
   {l:['8-week study plan','8 सप्ताह की अध्ययन योजना'],h:'#study-plan',c:['Page','पेज'],s:['study plan schedule tips अध्ययन योजना']}
-].map(x=>({...x,s:x.s.join(' ').toLowerCase()}));
+].filter(x=>!APPM||x.h!=='#plans').map(x=>({...x,s:x.s.join(' ').toLowerCase()}));
 const hq=$('hq'),sugg=$('sugg');let hl=-1;
 function hideSugg(){sugg.classList.remove('show')}
 const findIdx=v=>{const toks=v.toLowerCase().trim().split(/\s+/).filter(Boolean);return toks.length?IDX.filter(r=>toks.every(t=>r.s.includes(t))).slice(0,7):[]};
@@ -3208,6 +3210,7 @@ function route(){
   else if(h==='critical-care'||h.startsWith('critical-care-')){page='ccare';arg=h.slice(14)}
   else if(h.startsWith('read-')){page='reader';arg=h.slice(5);if(!TP[arg])page='pdfs'}
   else if(!PAGES.includes(page))page='home';
+  if(APPM&&page==='plans')page='account';
   if(page!=='reader'){closeReader();RD.prev=h}
   document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
   const navKey=page==='subject'||page==='topic'?'subjects':page;
