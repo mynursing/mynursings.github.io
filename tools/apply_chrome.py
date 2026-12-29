@@ -89,7 +89,7 @@ FOOTER = ('<!--mn:footer--><footer class="mn-ftr"><div class="mn-wrap"><div clas
 
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
-HEADLINK = '<!--mn:head-->' + FONT + '<link rel="stylesheet" href="/assets/site.css"><!--/mn:head-->'
+HEADLINK = '<!--mn:head-->' + FONT + '<link rel="stylesheet" href="/assets/site.css"><script src="/assets/app.js"></script><!--/mn:head-->'
 SCRIPT = '<!--mn:js--><script src="/assets/site.js" defer></script><!--/mn:js-->'
 
 # Google tag (Google Ads AW-677803768 + Google Analytics G-VMDVCGZ56K): Google asks for it right after <head> on every page.
