@@ -1948,9 +1948,9 @@ const pracList=id=>(PRAC[id]||[]).map(x=>x.startsWith('s:')?{k:x.slice(2),id:''}
 const pracHref=x=>'#practice-'+(x.id||x.k);
 function pracBox(id){
   const L=pracList(id);if(!L.length)return '';
-  const locked=L.some(x=>!has(x.k)),tr=locked&&window.MN&&MN.canTrial&&MN.canTrial(),pr=(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||29;
+  const locked=L.some(x=>!has(x.k)),tr=locked&&window.MN&&MN.canTrial&&MN.canTrial(),pr=(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||2;
   const rows=L.map(x=>{const n=x.id?nqT(x.id):nqS(x.k);return `<div class="tcard tc2"><div><h3 class="t">${T(x.id?TP[x.id].t:[`All ${S[x.k].sh[0]} topics`,`सभी ${S[x.k].sh[1]} टॉपिक`])}</h3><p class="u mut">${T(S[x.k].sh)} · ${T([`${fmt(n)} MCQs`,`${fmt(n)} MCQ`])}</p></div><a class="btn b1 u" href="${pracHref(x)}">${T(has(x.k)?['Practise','अभ्यास करें']:['Practise free','मुफ़्त अभ्यास'])}</a></div>`}).join('');
-  return `<div class="prac"><h2 class="t">${T(['Practise this chapter','इस अध्याय का अभ्यास करें'])}</h2><p class="t mut">${T(locked?[`Test yourself with MCQs on the same topic. ${DAYFREE} questions a day are free.`,`इसी टॉपिक के MCQ से खुद को परखें। रोज़ ${DAYFREE} प्रश्न मुफ़्त हैं।`]:['Test yourself with MCQs on the same topic.','इसी टॉपिक के MCQ से खुद को परखें।'])}</p><div class="tl">${rows}</div>${APPM?'':tr?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T([`Want every question? Try everything for 2 days · ₹${pr} →`,`सभी प्रश्न चाहिए? 2 दिन सब कुछ आज़माएँ · ₹${pr} →`])}</a></p>`:locked?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T(['🔒 Unlock every question and test →','🔒 सभी प्रश्न और टेस्ट अनलॉक करें →'])}</a></p>`:''}</div>`;
+  return `<div class="prac"><h2 class="t">${T(['Practise this chapter','इस अध्याय का अभ्यास करें'])}</h2><p class="t mut">${T(locked?[`Test yourself with MCQs on the same topic. ${DAYFREE} questions a day are free.`,`इसी टॉपिक के MCQ से खुद को परखें। रोज़ ${DAYFREE} प्रश्न मुफ़्त हैं।`]:['Test yourself with MCQs on the same topic.','इसी टॉपिक के MCQ से खुद को परखें।'])}</p><div class="tl">${rows}</div>${APPM?'':tr?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T([`Want every question? Try 2 days for ₹${pr}, then ₹${MNP()}/month →`,`सभी प्रश्न चाहिए? 2 दिन ₹${pr} में, फिर ₹${MNP()}/माह →`])}</a></p>`:locked?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T(['🔒 Unlock every question and test →','🔒 सभी प्रश्न और टेस्ट अनलॉक करें →'])}</a></p>`:''}</div>`;
 }
 const freeSet=id=>!!(window.MN&&MN.freeSet&&MN.freeSet(id));   // free sample practice set (FREE_SETS in paid-config.js)
 // Inside the app (assets/app.js) nothing is sold: no prices, Buy buttons or links to plans. Plans a student already has work as usual.
@@ -2301,11 +2301,12 @@ function renderP(){
 // Timed test engine
 const mmss=s=>`${s>=3600?Math.floor(s/3600)+':':''}${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 // After a test: offer the 2-day trial (or the plans) to students without a plan.
-const TRP=()=>(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||29;
+const TRP=()=>(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.trial)||2;
+const MNP=()=>(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.mall)||199;   // the trial continues at this monthly price
 function upsell(){
   if(APPM||!window.MN||hasAll())return '';
   const tr=MN.canTrial&&MN.canTrial();
-  return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['75 full practice sets for NORCET Prelims, Stage II and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II और CRPF के 75 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try everything for 2 days · ₹${TRP()}`,`2 दिन सब कुछ आज़माएँ · ₹${TRP()}`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
+  return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['75 full practice sets for NORCET Prelims, Stage II and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II और CRPF के 75 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try 2 days for ₹${TRP()}, then ₹${MNP()}/month`,`2 दिन ₹${TRP()} में, फिर ₹${MNP()}/माह`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
 }
 function makeRunner(box,idle,againLabel){
   // NORCET-style runner. Picking an option only selects it; the student moves on with Save & Next,

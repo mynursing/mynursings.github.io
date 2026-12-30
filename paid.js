@@ -5,7 +5,7 @@
   const C = window.MN_CONFIG || {};
   const DEMO = !(C.FIREBASE && C.FIREBASE.apiKey);
   const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
-  const PR = Object.assign({subject: 99, mcq: 199, all: 1499, mall: 199, mnotes: 99, mmcq: 149, trial: 29}, C.PRICES || {});
+  const PR = Object.assign({subject: 99, mcq: 199, all: 1499, mall: 199, mnotes: 99, mmcq: 149, trial: 2}, C.PRICES || {});
   const DY = Object.assign({subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2}, C.DAYS || {});
   // plan code -> price key: all, m:all, m:notes, m:mcq, trial, sub:<k>, mcq:<k>
   const KEY = code => ({'all': 'all', 'm:all': 'mall', 'm:notes': 'mnotes', 'm:mcq': 'mmcq', 'trial': 'trial'})[code] || (code.startsWith('mcq:') ? 'mcq' : 'subject');
@@ -21,6 +21,10 @@
   const isMonthly = code => code in MCODE;
   const subOf = code => (plans.subs || {})[MCODE[code]] || null;
   const renewing = code => {const x = subOf(code); return !!x && x.status === 'active'};
+  // the trial is a monthly all-access subscription: PR.trial now, then PR.mall every month from this date
+  const trialEnd = () => plans.trial ? plans.trial + DY.trial * 864e5 : 0;
+  const onTrial = code => code === 'm:all' && renewing(code) && trialEnd() > Date.now();
+  const thenPay = () => [`Then ₹${R(PR.mall)}/month automatically. Cancel any time.`, `फिर ₹${R(PR.mall)}/माह अपने-आप कटेंगे। कभी भी रद्द करें।`];
   const untilOf = code => code === 'm:all' || code === 'all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : plans.allMcq;
   let S = {}, TOPICS = [], user = null, plans = EMPTY(), fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
@@ -265,11 +269,21 @@ ${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'प
     const li = d.querySelector('[data-li]'); if (li) li.onclick = () => openLogin();
     d.querySelector('[data-x]').onclick = () => d.close();
   }
-  async function buy(code, noCoupon) {
+  async function buy(code, noCoupon, agreed) {
     if (APP) {appLocked(); return}
     if (!user) {openLogin(() => buy(code, noCoupon)); return}
     const price = PR[KEY(code)];
     if (code === 'trial' && plans.trial) {msg(['You have already used your 2-day trial. Please choose a plan.', 'आप अपना 2 दिन का ट्रायल ले चुके हैं। कृपया कोई प्लान चुनें।'], 'mnerr'); return}
+    if (code === 'trial' && !agreed) {   // say clearly what will be charged, and when, before any payment
+      const on = day(Date.now() + DY.trial * 864e5);
+      const d = show(`<h2 class="t">${L(planName(code))}</h2><p class="t">${L([`<b>Today: ₹${R(PR.trial)}</b> - everything is open for 2 days.`, `<b>आज: ₹${R(PR.trial)}</b> - 2 दिन सब कुछ खुला रहेगा।`])}</p>
+<p class="t">${L([`<b>From ${on}: ₹${R(PR.mall)} every month</b>, taken automatically until you cancel.`, `<b>${on} से: हर महीने ₹${R(PR.mall)}</b>, रद्द करने तक अपने-आप कटेंगे।`])}</p>
+<p class="t">${L([`Don't want to continue? Cancel in My account before ${on} and ₹${R(PR.mall)} will not be charged.`, `आगे नहीं चाहिए? ${on} से पहले मेरा खाता में रद्द करें, ₹${R(PR.mall)} नहीं कटेंगे।`])}</p>
+<button class="btn b1 u" style="width:100%" id="mnTr">${L([`Agree and pay ₹${R(PR.trial)}`, `सहमत हैं, ₹${R(PR.trial)} भुगतान करें`])}</button>
+<button class="btn b3 u" style="width:100%;margin-top:10px" onclick="this.closest('dialog').close()">${L(['Not now', 'अभी नहीं'])}</button>`);
+      d.querySelector('#mnTr').onclick = () => buy(code, noCoupon, true);
+      return;
+    }
     if (DEMO) {
       show(`<h2 class="t">${L(planName(code))}<span class="mndemo">DEMO</span></h2><p class="t">${L([`Demo payment of ₹${price}. No money is charged.`, `₹${price} का डेमो भुगतान। कोई पैसा नहीं कटेगा।`])}</p><button class="btn b1 u" id="mnPay" style="width:100%">${L(['Complete demo payment', 'डेमो भुगतान पूरा करें'])}</button>`);
       document.getElementById('mnPay').onclick = () => {
@@ -279,7 +293,7 @@ ${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'प
         else if (code === 'm:notes') p.allNotes = Math.max(now, p.allNotes || 0) + days;
         else if (code === 'm:mcq') p.allMcq = Math.max(now, p.allMcq || 0) + days;
         else p[m][k] = Math.max(now, p[m][k] || 0, p.subjects[k] || 0) + days;
-        if (code === 'trial') p.trial = now;
+        if (code === 'trial') {p.trial = now; p.subs = Object.assign(p.subs || {}, {mall: {id: 'sub_demo', status: 'active'}})}
         if (isMonthly(code)) p.subs = Object.assign(p.subs || {}, {[MCODE[code]]: {id: 'sub_demo', status: 'active'}});
         ls.set('mn-demo-plans', JSON.stringify(p));
         loadPlans().then(() => {notify(); paid(code)});
@@ -324,8 +338,8 @@ ${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'प
       d.querySelector('#mnPayC').onclick = () => pay(code, coupon);
       return;
     }
-    if (isMonthly(code)) {subscribe(code); return}
-    pay(code, noCoupon || code === 'trial' ? '' : coupon);
+    if (isMonthly(code) || code === 'trial') {subscribe(code); return}
+    pay(code, noCoupon ? '' : coupon);
   }
   // Google Ads conversion: counted once per successful Razorpay payment, with the real amount paid.
   function adsConversion(o, r) {
@@ -373,9 +387,10 @@ ${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'प
     }
   }
   // monthly plan: Razorpay Subscription that charges the same amount every month until cancelled
-  // (with a coupon the first month is cheaper and the full price starts after 30 days)
+  // (with a coupon the first month is cheaper and the full price starts after 30 days;
+  // the trial is monthly all-access with PR.trial now and the full price after 2 days)
   async function subscribe(code, cp) {
-    if (renewing(code)) {msg(['This monthly plan is already active and renews automatically. You can manage it in My account.', 'यह मासिक प्लान पहले से सक्रिय है और अपने-आप रिन्यू होता है। इसे मेरा खाता में बदलें।']); return}
+    if (renewing(code === 'trial' ? 'm:all' : code)) {msg(['This monthly plan is already active and renews automatically. You can manage it in My account.', 'यह मासिक प्लान पहले से सक्रिय है और अपने-आप रिन्यू होता है। इसे मेरा खाता में बदलें।']); return}
     msg(['Starting secure payment…', 'सुरक्षित भुगतान शुरू हो रहा है…']);
     try {
       const f = await firebase();
@@ -433,6 +448,12 @@ ${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'प
     const until = code === 'all' || code === 'm:all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : code === 'm:mcq' ? plans.allMcq
       : code.startsWith('mcq:') ? mcqUntil(code.slice(4)) : notesUntil(code.slice(4));
     const ren = isMonthly(code) && renewing(code);
+    if (code === 'trial') {
+      const on = day(trialEnd() || Date.now() + DY.trial * 864e5);
+      show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L([`Your 2-day trial has started. ₹${R(PR.mall)} a month starts on ${on}. To stop it, cancel in My account before then.`, `आपका 2 दिन का ट्रायल शुरू हो गया। ${on} से ₹${R(PR.mall)}/माह शुरू होगा। रोकने के लिए उससे पहले मेरा खाता में रद्द करें।`])}</p>
+<button class="btn b1 u" style="width:100%" onclick="this.closest('dialog').close()">${L(['Continue', 'आगे बढ़ें'])}</button>`);
+      return;
+    }
     show(`<h2 class="t">${L(['Unlocked!', 'अनलॉक हो गया!'])}</h2><p class="mnok t">${L(ren ? [`${planName(code)[0]} is active and renews automatically every month. You can cancel any time in My account.`, `${planName(code)[1]} सक्रिय है और हर महीने अपने-आप रिन्यू होगा। आप कभी भी मेरा खाता में रद्द कर सकते हैं।`] : [`${planName(code)[0]} is active until ${day(until)}.`, `${planName(code)[1]} ${day(until)} तक सक्रिय है।`])}</p>
 <button class="btn b1 u" style="width:100%" onclick="this.closest('dialog').close()">${L(['Continue', 'आगे बढ़ें'])}</button>`);
   }
@@ -454,7 +475,7 @@ ${user ? '' : `<p class="t">${L(['Already have access? Log in to open it.', 'प
       ? `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="sub:${k}">${L([`${sub.n[0]} notes · ₹${R(PR.subject)}/year`, `${sub.n[1]} नोट्स · ₹${R(PR.subject)}/वर्ष`])}</button>`
       : `<button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="mcq:${k}">${L([`${sub.n[0]} MCQs · ₹${R(PR.mcq)}/year`, `${sub.n[1]} MCQ · ₹${R(PR.mcq)}/वर्ष`])}</button>`;
     show(`<h2 class="t">${L(notes ? ['Unlock full notes', 'पूरे नोट्स अनलॉक करें'] : dayUp ? ["Today's free questions are used up", 'आज के मुफ़्त प्रश्न पूरे हो गए'] : ['Unlock all MCQs and mock tests', 'सभी MCQ और मॉक टेस्ट अनलॉक करें'])}${DEMO ? '<span class="mndemo">DEMO</span>' : ''}</h2><p class="t">${L(why)}</p>
-${plans.trial ? '' : `<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="trial">${L([`Try everything for 2 days · ₹${R(PR.trial)}`, `2 दिन सब कुछ आज़माएँ · ₹${R(PR.trial)}`])}</button><p class="mnsmall t" style="text-align:center;margin:6px 0 4px">${L(['All 75 practice sets, every MCQ and all notes. One trial per account.', 'सभी 75 प्रैक्टिस सेट, हर MCQ और सभी नोट्स। हर खाते के लिए एक बार।'])}</p>`}
+${plans.trial ? '' : `<button class="btn b1 u" style="width:100%;margin-top:10px" data-buy="trial">${L([`Try everything for 2 days · ₹${R(PR.trial)}`, `2 दिन सब कुछ आज़माएँ · ₹${R(PR.trial)}`])}</button><p class="mnsmall t" style="text-align:center;margin:6px 0 4px">${L(thenPay())}</p>`}
 ${subBtn}
 <button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="${notes ? 'm:notes' : 'm:mcq'}">${L(notes ? [`All subjects notes · ₹${R(PR.mnotes)}/month`, `सभी विषय नोट्स · ₹${R(PR.mnotes)}/माह`] : [`All MCQs and tests · ₹${R(PR.mmcq)}/month`, `सभी MCQ और टेस्ट · ₹${R(PR.mmcq)}/माह`])}</button>
 <button class="btn ${plans.trial ? 'b1' : 'b3'} u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
@@ -472,14 +493,14 @@ ${subBtn}
        [`For full exam preparation, the all-access pass (₹${R(PR.all)} a year) opens everything. To pay less at first, take all-access monthly (₹${R(PR.mall)}). If you need only one subject, take its notes (₹${R(PR.subject)}) or its MCQs (₹${R(PR.mcq)}) for a year.`,
         `पूरी परीक्षा तैयारी के लिए ऑल-एक्सेस पास (₹${R(PR.all)} प्रति वर्ष) में सब कुछ खुलता है। शुरुआत में कम भुगतान करना हो तो ऑल-एक्सेस मासिक (₹${R(PR.mall)}) लें। सिर्फ़ एक विषय चाहिए तो उसके नोट्स (₹${R(PR.subject)}) या MCQ (₹${R(PR.mcq)}) एक वर्ष के लिए लें।`]],
       [['Can I try before I buy?', 'क्या खरीदने से पहले आज़मा सकते हैं?'],
-       [`Yes. You get ${fd} practice questions every day, the first pages of every PDF and complete notes of ${nf} subjects free. The 2-day trial (₹${R(PR.trial)}, once per account) opens everything.`,
-        `हाँ। रोज़ ${fd} अभ्यास प्रश्न, हर PDF के शुरुआती पेज और ${nf} विषयों के पूरे नोट्स मुफ़्त हैं। 2 दिन के ट्रायल (₹${R(PR.trial)}, हर खाते के लिए एक बार) में सब कुछ खुलता है।`]],
+       [`Yes. You get ${fd} practice questions every day, the first pages of every PDF and complete notes of ${nf} subjects free. The 2-day trial (₹${R(PR.trial)}, once per account) opens everything. After 2 days it continues at ₹${R(PR.mall)} a month unless you cancel.`,
+        `हाँ। रोज़ ${fd} अभ्यास प्रश्न, हर PDF के शुरुआती पेज और ${nf} विषयों के पूरे नोट्स मुफ़्त हैं। 2 दिन के ट्रायल (₹${R(PR.trial)}, हर खाते के लिए एक बार) में सब कुछ खुलता है। रद्द न करने पर 2 दिन बाद यह ₹${R(PR.mall)}/माह पर जारी रहता है।`]],
       [['How do I pay, and when does my plan start?', 'भुगतान कैसे करें और प्लान कब शुरू होगा?'],
        ['Log in, choose a plan and pay through Razorpay. Your plan opens in your account as soon as the payment is confirmed.',
         'लॉग इन करें, प्लान चुनें और Razorpay से भुगतान करें। भुगतान की पुष्टि होते ही प्लान आपके खाते में खुल जाता है।']],
       [['Will money be taken again automatically?', 'क्या पैसे अपने-आप दोबारा कटेंगे?'],
-       ['Only for monthly plans, which renew every month until you cancel. Yearly plans and the 2-day trial are one-time payments. To stop a monthly plan, open My account and choose “Cancel auto-renew”. You keep access until the end of the month you paid for.',
-        'सिर्फ़ मासिक प्लान में, जो रद्द करने तक हर महीने रिन्यू होते हैं। वार्षिक प्लान और 2 दिन का ट्रायल एक बार का भुगतान हैं। मासिक प्लान रोकने के लिए मेरा खाता खोलें और “ऑटो-रिन्यू रद्द करें” चुनें। जिस महीने का भुगतान किया है, उसके अंत तक एक्सेस रहता है।']],
+       [`For monthly plans, which renew every month until you cancel, and for the 2-day trial, which continues at ₹${R(PR.mall)} a month after 2 days unless you cancel first. Yearly plans are one-time payments. To stop, open My account and choose “Cancel auto-renew”. You keep access until the end of the time you paid for.`,
+        `मासिक प्लान में, जो रद्द करने तक हर महीने रिन्यू होते हैं, और 2 दिन के ट्रायल में, जो रद्द न करने पर 2 दिन बाद ₹${R(PR.mall)}/माह पर जारी रहता है। वार्षिक प्लान एक बार का भुगतान हैं। रोकने के लिए मेरा खाता खोलें और “ऑटो-रिन्यू रद्द करें” चुनें। जितने समय का भुगतान किया है, उसके अंत तक एक्सेस रहता है।`]],
       [['Can I get a refund?', 'क्या रिफ़ंड मिलेगा?'],
        ['Plans are not refundable once bought, so please see the free content or take the trial first. If you are charged twice, the extra payment is refunded. If you paid but the plan is not active within 24 hours, we will unlock it or refund you in full. <a href="/refund.html">Refund policy</a>',
         'खरीदने के बाद प्लान का रिफ़ंड नहीं होता, इसलिए पहले मुफ़्त सामग्री देखें या ट्रायल लें। दो बार पैसे कटने पर अतिरिक्त भुगतान लौटाया जाता है। भुगतान के 24 घंटे के भीतर प्लान चालू न हो तो हम उसे चालू करेंगे या पूरा पैसा लौटाएँगे। <a href="/refund.html">रिफ़ंड नीति</a>']],
@@ -503,10 +524,10 @@ ${subBtn}
     if (!pickSub || FREE.has(pickSub)) pickSub = Object.keys(S).find(x => x === 'chn') || Object.keys(S).find(x => !FREE.has(x));
     const active = (ms) => ms > Date.now() ? `<p class="mnact t">${L([`Active until ${day(ms)}`, `${day(ms)} तक सक्रिय`])}</p>` : '';
     const trialBox = plans.trial || hasAll() ? '' : `<div class="pvtrial"><div><h3 class="t">${L(['2-day trial', '2 दिन का ट्रायल'])}</h3>
-  <p class="t">${L(['Try everything. One trial per account.', 'सब कुछ आज़माएँ। हर खाते के लिए एक बार।'])}</p></div>
+  <p class="t">${L([`Try everything for 2 days. ${thenPay()[0]} One trial per account.`, `2 दिन सब कुछ आज़माएँ। ${thenPay()[1]} हर खाते के लिए एक बार।`])}</p></div>
   <div class="pvtr"><div class="pvp">₹${R(PR.trial)}</div><button class="btn btn-orange u" data-buy="trial">${L(['Start trial', 'ट्रायल शुरू करें'])}</button></div></div>`;
     // state line + button for a monthly plan (renewing, included, active or buy)
-    const mState = (c, price, until, ok, cls) => renewing(c) ? `<p class="mnact t">${L(['Active · renews automatically', 'सक्रिय · अपने-आप रिन्यू'])}</p><button class="btn b3 u" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button>`
+    const mState = (c, price, until, ok, cls) => renewing(c) ? `<p class="mnact t">${L(onTrial(c) ? [`Trial · ₹${R(PR.mall)}/month from ${day(trialEnd())}`, `ट्रायल · ${day(trialEnd())} से ₹${R(PR.mall)}/माह`] : ['Active · renews automatically', 'सक्रिय · अपने-आप रिन्यू'])}</p><button class="btn b3 u" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button>`
       : c !== 'm:all' && hasAll() ? `<p class="mnact t">${L(['Included in your all-access pass', 'आपके ऑल-एक्सेस पास में शामिल'])}</p>`
       : `${ok && subOf(c) ? `<p class="mnact t">${L([`Active until ${day(until)} · won't renew`, `${day(until)} तक सक्रिय · रिन्यू नहीं होगा`])}</p>` : active(until)}<button class="btn ${cls} u" data-buy="${c}">${L(['Subscribe', 'सब्सक्राइब करें'])}</button>`;
     const per = (a) => `<small> / ${L(a)}</small>`;
@@ -535,13 +556,13 @@ ${subBtn}
 </div>
 ${trialBox}
 ${plansReviews()}
-<div class="pvft"><b>mynursings.in</b><span class="t">${L(['Monthly plans renew automatically. Cancel any time.<br>Yearly plans and trial are one-time payments.', 'मासिक प्लान अपने-आप रिन्यू होते हैं। कभी भी रद्द करें।<br>वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं।'])}</span></div>
+<div class="pvft"><b>mynursings.in</b><span class="t">${L(['Monthly plans and the trial renew automatically. Cancel any time.<br>Yearly plans are one-time payments.', 'मासिक प्लान और ट्रायल अपने-आप रिन्यू होते हैं। कभी भी रद्द करें।<br>वार्षिक प्लान एक बार का भुगतान हैं।'])}</span></div>
 <div class="mncoupon"><h3 class="t">${L(['Have a coupon code?', 'कूपन कोड है?'])}</h3>
 <div class="mncrow u"><input id="mnCp" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="COUPON CODE" value="${esc(coupon)}" aria-label="Coupon code"><button class="btn b3" id="mnCpB">${L(['Apply', 'लागू करें'])}</button></div>
 <p class="mnsmall t" id="mnCpM">${coupon ? L([`Coupon ${esc(coupon)} will be applied when you choose a plan.`, `प्लान चुनने पर कूपन ${esc(coupon)} लागू होगा।`]) : ''}</p></div>
 <div class="mnfree"><h3 class="t">${L(['Always free', 'हमेशा मुफ़्त'])}</h3><ul class="t">${[[`${C.FREE_PER_DAY || 10} practice questions every day`, `रोज़ ${C.FREE_PER_DAY || 10} अभ्यास प्रश्न`], ['First pages of every PDF notes', 'हर PDF नोट्स के शुरुआती पेज'], ['Web notes and study plan', 'वेब नोट्स और अध्ययन योजना']].map(x => `<li>${L(x)}</li>`).join('')}</ul></div>
 ${plansFaq()}
-<p class="mnsmall t">${L(['Payments through Razorpay. Yearly plans and the trial are one-time payments and do not renew. Monthly plans renew automatically until you cancel. Prices include applicable taxes.', 'Razorpay से भुगतान। वार्षिक प्लान और ट्रायल एक बार का भुगतान हैं और रिन्यू नहीं होते। मासिक प्लान रद्द करने तक अपने-आप रिन्यू होते हैं। कीमतों में लागू कर शामिल हैं।'])}
+<p class="mnsmall t">${L([`Payments through Razorpay. Yearly plans are one-time payments and do not renew. Monthly plans renew automatically until you cancel. The 2-day trial continues at ₹${R(PR.mall)} a month unless you cancel within the 2 days. Prices include applicable taxes.`, `Razorpay से भुगतान। वार्षिक प्लान एक बार का भुगतान हैं और रिन्यू नहीं होते। मासिक प्लान रद्द करने तक अपने-आप रिन्यू होते हैं। 2 दिन का ट्रायल, 2 दिन में रद्द न करने पर, ₹${R(PR.mall)}/माह पर जारी रहता है। कीमतों में लागू कर शामिल हैं।`])}
  <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>`;
     el.querySelectorAll('[data-subsel]').forEach(b => b.onchange = () => {pickSub = b.value; renderPlans(el)});
     const cpIn = el.querySelector('#mnCp'), cpM = el.querySelector('#mnCpM');
@@ -602,7 +623,7 @@ ${(() => {
   const ms = Object.keys(MCODE).filter(c => subOf(c) && subOf(c).status !== 'created');
   if (!ms.length) return '';
   return `<h3 class="t" style="margin-top:18px">${L(['Monthly plans', 'मासिक प्लान'])}</h3>` + ms.map(c => `<div class="mnrow"><span class="t">${L(planName(c))}</span>${renewing(c)
-    ? `<span class="u" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="mnok">${L(['Renews monthly', 'हर महीने रिन्यू'])}</b><button class="btn b3" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button></span>`
+    ? `<span class="u" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="mnok">${L(onTrial(c) ? [`Trial · ₹${R(PR.mall)}/month from ${day(trialEnd())}`, `ट्रायल · ${day(trialEnd())} से ₹${R(PR.mall)}/माह`] : ['Renews monthly', 'हर महीने रिन्यू'])}</b><button class="btn b3" data-cancel="${c}">${L(['Cancel auto-renew', 'ऑटो-रिन्यू रद्द करें'])}</button></span>`
     : `<b class="mnerr t">${L(subOf(c).status === 'halted' ? ['Renewal payment failed', 'रिन्यू भुगतान विफल'] : ['Auto-renew off', 'ऑटो-रिन्यू बंद'])}</b>`}</div>`).join('');
 })()}
 <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap" class="u"><a class="btn b3" href="#profile">${L(['My profile', 'मेरी प्रोफ़ाइल'])}</a>${APP ? '' : `<a class="btn b1" href="#plans">${L(['See plans', 'प्लान देखें'])}</a>`}<button class="btn b3" id="mnLo">${L(['Log out', 'लॉग आउट'])}</button></p>

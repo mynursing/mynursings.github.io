@@ -16,8 +16,8 @@ window.MN_CONFIG = {
     appId: '1:35897305266:web:d25ddc8bbea78dafd981ab'
   },
   REGION: 'asia-south1',     // where the payment functions run (Mumbai)
-  PRICES: { subject: 99, mcq: 199, all: 1499, mall: 199, mnotes: 99, mmcq: 149, trial: 29 },  // rupees: subject = notes of one subject; mcq = MCQs and tests of one subject; all = everything;
-                                                 // mall / mnotes / mmcq = monthly everything / all notes / all MCQs (renew automatically); trial = everything for 2 days, once per account
+  PRICES: { subject: 99, mcq: 199, all: 1499, mall: 199, mnotes: 99, mmcq: 149, trial: 2 },  // rupees: subject = notes of one subject; mcq = MCQs and tests of one subject; all = everything;
+                                                 // mall / mnotes / mmcq = monthly everything / all notes / all MCQs (renew automatically); trial = everything for 2 days, once per account, then renews at the mall price every month
   DAYS: { subject: 365, mcq: 365, all: 365, mall: 30, mnotes: 30, mmcq: 30, trial: 2 },    // validity of each plan
   FREE_TEST_SIZE: 20,        // quick topic test size for students with a plan
   FREE_PER_DAY: 10,          // students without a plan: free questions per day in total (practice + quick tests)
