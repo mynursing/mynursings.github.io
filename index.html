@@ -1451,7 +1451,7 @@ footer a:hover{color:#fff}
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">25 NORCET 12 prelims practice sets, 25 Stage II sets, DSSSB Nursing Officer sets (Set 1 free), 25 CRPF SI (Staff Nurse) sets, four instrument identification sets with pictures, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">25 NORCET 12 प्रीलिम्स प्रैक्टिस सेट, 25 चरण-II सेट, DSSSB नर्सिंग ऑफ़िसर सेट (सेट 1 मुफ़्त), 25 CRPF SI (स्टाफ नर्स) सेट, चित्रों वाले चार उपकरण पहचान सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">25 NORCET 12 prelims practice sets, 25 Stage II sets, 25 DSSSB Nursing Officer sets (Set 1 free), 25 CRPF SI (Staff Nurse) sets, four instrument identification sets with pictures, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">25 NORCET 12 प्रीलिम्स प्रैक्टिस सेट, 25 चरण-II सेट, 25 DSSSB नर्सिंग ऑफ़िसर सेट (सेट 1 मुफ़्त), 25 CRPF SI (स्टाफ नर्स) सेट, चित्रों वाले चार उपकरण पहचान सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -2309,7 +2309,7 @@ const MNP=()=>(window.MN_CONFIG&&MN_CONFIG.PRICES&&MN_CONFIG.PRICES.mall)||199; 
 function upsell(){
   if(APPM||!window.MN||hasAll())return '';
   const tr=MN.canTrial&&MN.canTrial();
-  return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['75 full practice sets for NORCET Prelims, Stage II and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II और CRPF के 75 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try 2 days for ₹${TRP()}, then ₹${MNP()}/month`,`2 दिन ₹${TRP()} में, फिर ₹${MNP()}/माह`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
+  return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['100 full practice sets for NORCET Prelims, Stage II, DSSSB and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II, DSSSB और CRPF के 100 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try 2 days for ₹${TRP()}, then ₹${MNP()}/month`,`2 दिन ₹${TRP()} में, फिर ₹${MNP()}/माह`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
 }
 const negV=n=>n===true?1/3:+n||0,negL=n=>n===true?'⅓':String(n);   // marks lost per wrong answer, and how to write it
 function makeRunner(box,idle,againLabel){
@@ -2655,7 +2655,7 @@ const CRPF=Array.from({length:25},(_,i)=>[`crpf-${i+1}`,i+1]);
 // DSSSB Nursing Officer practice sets: 200 questions in 120 minutes on one clock, Section A (5 subjects x 20) then Section B (100 nursing); -0.25 per wrong answer.
 // Set 1 is open to everyone without login (OPEN_SETS in paid-config.js, file in /mocks/). The rest are all-access only.
 // DSB_LIVE = how many sets are already uploaded to the database (firebase/add-mocks.sh); later sets show "Coming soon".
-const DSB=Array.from({length:25},(_,i)=>[`dsssb-${i+1}`,i+1]),DSB_LIVE=1;
+const DSB=Array.from({length:25},(_,i)=>[`dsssb-${i+1}`,i+1]),DSB_LIVE=25;
 const DSBPT=[[20,['GK','सामान्य ज्ञान']],[20,['Reasoning','तर्कशक्ति']],[20,['Arithmetic','अंकगणित']],[20,['Hindi','हिंदी']],[20,['English','अंग्रेज़ी']],[100,['Section B · Nursing','सेक्शन B · नर्सिंग']]].map(([n,l])=>({n,l}));
 const DSBNOTE=['DSSSB needs these minimum marks in Section B and in the total of 200: General/EWS 40%, OBC (Delhi) 35%, SC/ST/PwBD 30%. Selection depends on merit, so aim much higher.','DSSSB में सेक्शन B और कुल 200, दोनों में न्यूनतम अंक चाहिए: सामान्य/EWS 40%, OBC (दिल्ली) 35%, SC/ST/PwBD 30%। चयन मेरिट से होता है, इसलिए लक्ष्य इससे काफ़ी ऊपर रखें।'];
 // Instrument identification sets: 30 picture questions in 30 minutes each, all-access only, no negative marking.
@@ -2859,8 +2859,8 @@ const EXAM={
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
   {isNew:true,date:'30 Dec 2026',link:'#test-tab-dsssb',
-   t:['New: free DSSSB Nursing Officer mock test, 200 questions','नया: मुफ़्त DSSSB नर्सिंग ऑफ़िसर मॉक टेस्ट, 200 प्रश्न'],
-   d:['Set 1 in the 2026 exam pattern is free for everyone, with a 2-hour timer, −0.25 marking, subject-wise score and explanations.','2026 परीक्षा पैटर्न का सेट 1 सबके लिए मुफ़्त है, 2 घंटे का टाइमर, −0.25 मार्किंग, विषयवार स्कोर और व्याख्या सहित।']},
+   t:['New: 25 DSSSB Nursing Officer mock tests, Set 1 free','नया: 25 DSSSB नर्सिंग ऑफ़िसर मॉक टेस्ट, सेट 1 मुफ़्त'],
+   d:['5,000 questions in the 2026 exam pattern. Set 1 is free for everyone, with a 2-hour timer, −0.25 marking, subject-wise score and explanations.','2026 परीक्षा पैटर्न में 5,000 प्रश्न। सेट 1 सबके लिए मुफ़्त है, 2 घंटे का टाइमर, −0.25 मार्किंग, विषयवार स्कोर और व्याख्या सहित।']},
   {isNew:true,date:'Dec 2026',link:'#test-tab-mains',
    t:['New: NORCET 12 Stage II practice sets 11 to 25 on the Mock Tests page — 2,400 more case-based questions with explanations, in 4 timed sections of 45 minutes, so there are now 25 Stage II sets','नया: मॉक टेस्ट पेज पर NORCET 12 चरण-II प्रैक्टिस सेट 11 से 25 — 2,400 नए केस-आधारित प्रश्न व्याख्या सहित, 45-45 मिनट के 4 समयबद्ध सेक्शन में; अब कुल 25 चरण-II सेट']},
   {isNew:true,date:'Dec 2026',link:'#tests',
