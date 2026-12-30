@@ -23,9 +23,20 @@
  * WATCH: big recruitments with no open form yet. Keep these short; they never expire.
  */
 window.JOBS = {
-  CHECKED: '2026-12-26',
+  CHECKED: '2026-12-30',
 
   OPEN: [
+    {id: 'dsssb-no-70-26',
+     org: ['Delhi Subordinate Services Selection Board (DSSSB)', 'दिल्ली अधीनस्थ सेवा चयन बोर्ड (DSSSB)'],
+     post: ['Nursing Officer, Department of Health & Family Welfare, Delhi — Advt. No. 07/2026, Post Code 70/26', 'नर्सिंग ऑफ़िसर, स्वास्थ्य एवं परिवार कल्याण विभाग, दिल्ली — विज्ञापन सं. 07/2026, पोस्ट कोड 70/26'],
+     posts: '1355', scope: 'Delhi',
+     elig: ['B.Sc Nursing or Post Basic B.Sc Nursing, or GNM with 1 year of experience in a hospital of at least 50 beds. Registration as RN or RN & RM with any Nursing Council (Delhi Nursing Council at the time of joining). Age up to 30 years on 5 February 2027 (relaxation as per rules). Pay Level 7 (₹44,900–1,42,400).',
+            'B.Sc नर्सिंग या पोस्ट बेसिक B.Sc नर्सिंग, या GNM के साथ कम से कम 50 बिस्तरों वाले अस्पताल में 1 वर्ष का अनुभव। किसी भी नर्सिंग काउंसिल में RN या RN & RM पंजीकरण (नियुक्ति के समय दिल्ली नर्सिंग काउंसिल)। 5 फ़रवरी 2027 को आयु अधिकतम 30 वर्ष (नियमानुसार छूट)। वेतन स्तर 7 (₹44,900–1,42,400)।'],
+     start: '2027-01-07', last: '2027-02-05',
+     url: 'https://dsssb.delhi.gov.in/dsssb/vacancy-noticeadvertisement-no-072026-0',
+     n: ['Notice dated 30 December 2026. UR 551, OBC 365, SC 203, ST 101, EWS 135. Apply online only at dsssbonline.nic.in (from 12 noon on 7 January to 11:59 PM on 5 February). Fee ₹100; women, SC, ST, PwBD and ex-servicemen do not pay.',
+         '30 दिसंबर 2026 की सूचना। UR 551, OBC 365, SC 203, ST 101, EWS 135। केवल dsssbonline.nic.in पर ऑनलाइन आवेदन (7 जनवरी दोपहर 12 बजे से 5 फ़रवरी रात 11:59 तक)। शुल्क ₹100; महिलाएँ, SC, ST, PwBD और पूर्व सैनिक शुल्क मुक्त।']},
+
     {id: 'crpf-si-sn-2027',
      org: ['Central Reserve Police Force (CRPF)', 'केंद्रीय रिज़र्व पुलिस बल (CRPF)'],
      post: ['Sub-Inspector (Staff Nurse), Group B — Paramedical Staff Recruitment 2027', 'सब-इंस्पेक्टर (स्टाफ़ नर्स), ग्रुप B — पैरामेडिकल स्टाफ़ भर्ती 2027'],
@@ -58,9 +69,6 @@ window.JOBS = {
     {t: ['ESIC Nursing Officer', 'ESIC नर्सिंग ऑफ़िसर'],
      n: ['Recent ESIC intakes came through NORCET. ESIC hospitals also post their own notices.', 'हाल की ESIC भर्ती NORCET से हुई। ESIC अस्पताल अपनी सूचनाएँ भी जारी करते हैं।'],
      url: 'https://www.esic.gov.in/recruitments'},
-    {t: ['DSSSB Nursing Officer (Delhi)', 'DSSSB नर्सिंग ऑफ़िसर (दिल्ली)'],
-     n: ['Delhi government hospital posts. Watch for a new advertisement.', 'दिल्ली सरकार के अस्पतालों के पद। नए विज्ञापन पर नज़र रखें।'],
-     url: 'https://dsssb.delhi.gov.in'},
     {t: ['RRB Nursing Superintendent (Railways)', 'RRB नर्सिंग सुपरिंटेंडेंट (रेलवे)'],
      n: ['Comes with the RRB Paramedical recruitment. Check your regional RRB website.', 'RRB पैरामेडिकल भर्ती के साथ आता है। अपने क्षेत्र की RRB वेबसाइट देखें।'],
      url: 'https://indianrailways.gov.in'},
