@@ -476,6 +476,8 @@ body .mnmore .mnplans{padding-bottom:14px}
 .rfil .chip:disabled{opacity:.45}
 .mnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .secs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.secs .sec{padding:6px 12px}.secs button.sec{font-family:inherit;cursor:pointer;min-height:36px}
+@media (max-width:480px){.sect.sect{font-size:13px}.sect.sect th,.sect.sect td{padding-left:3px;padding-right:3px}.sect.sect td:last-child{white-space:nowrap}}
 .sec{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);background:#fff}
 .sec.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 .sec.dn{background:var(--ce);color:var(--navy)}
@@ -1449,7 +1451,7 @@ footer a:hover{color:#fff}
 <section class="ph band">
   <div class="wrap">
     <h1 class="t"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></h1>
-    <p class="t"><span class="en">25 NORCET 12 prelims practice sets, 25 Stage II sets, 25 CRPF SI (Staff Nurse) sets, four instrument identification sets with pictures, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">25 NORCET 12 प्रीलिम्स प्रैक्टिस सेट, 25 चरण-II सेट, 25 CRPF SI (स्टाफ नर्स) सेट, चित्रों वाले चार उपकरण पहचान सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
+    <p class="t"><span class="en">25 NORCET 12 prelims practice sets, 25 Stage II sets, DSSSB Nursing Officer sets (Set 1 free), 25 CRPF SI (Staff Nurse) sets, four instrument identification sets with pictures, Mini 20, Quick 50, Large 100 or Full 200 questions from all subjects or one subject, and a test for every topic PDF. Answers and explanations appear after you submit.</span><span class="hi" lang="hi">25 NORCET 12 प्रीलिम्स प्रैक्टिस सेट, 25 चरण-II सेट, DSSSB नर्सिंग ऑफ़िसर सेट (सेट 1 मुफ़्त), 25 CRPF SI (स्टाफ नर्स) सेट, चित्रों वाले चार उपकरण पहचान सेट, सभी विषयों या एक विषय से मिनी 20, क्विक 50, लार्ज 100 या फुल 200 प्रश्न, और हर टॉपिक PDF का टेस्ट। जमा करने के बाद उत्तर और व्याख्या दिखती है।</span></p>
   </div>
 </section>
 <section class="band"><div class="wrap"><div class="mc tbox" id="tc"></div></div></section>
@@ -1952,6 +1954,7 @@ function pracBox(id){
   const rows=L.map(x=>{const n=x.id?nqT(x.id):nqS(x.k);return `<div class="tcard tc2"><div><h3 class="t">${T(x.id?TP[x.id].t:[`All ${S[x.k].sh[0]} topics`,`सभी ${S[x.k].sh[1]} टॉपिक`])}</h3><p class="u mut">${T(S[x.k].sh)} · ${T([`${fmt(n)} MCQs`,`${fmt(n)} MCQ`])}</p></div><a class="btn b1 u" href="${pracHref(x)}">${T(has(x.k)?['Practise','अभ्यास करें']:['Practise free','मुफ़्त अभ्यास'])}</a></div>`}).join('');
   return `<div class="prac"><h2 class="t">${T(['Practise this chapter','इस अध्याय का अभ्यास करें'])}</h2><p class="t mut">${T(locked?[`Test yourself with MCQs on the same topic. ${DAYFREE} questions a day are free.`,`इसी टॉपिक के MCQ से खुद को परखें। रोज़ ${DAYFREE} प्रश्न मुफ़्त हैं।`]:['Test yourself with MCQs on the same topic.','इसी टॉपिक के MCQ से खुद को परखें।'])}</p><div class="tl">${rows}</div>${APPM?'':tr?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T([`Want every question? Try 2 days for ₹${pr}, then ₹${MNP()}/month →`,`सभी प्रश्न चाहिए? 2 दिन ₹${pr} में, फिर ₹${MNP()}/माह →`])}</a></p>`:locked?`<p class="u" style="margin-top:12px"><a href="#plans" style="font-weight:700">${T(['🔒 Unlock every question and test →','🔒 सभी प्रश्न और टेस्ट अनलॉक करें →'])}</a></p>`:''}</div>`;
 }
+const openSet=id=>!!(window.MN&&MN.openSet&&MN.openSet(id));   // sample set open to everyone, no login (OPEN_SETS in paid-config.js)
 const freeSet=id=>!!(window.MN&&MN.freeSet&&MN.freeSet(id));   // free sample practice set (FREE_SETS in paid-config.js)
 // Inside the app (assets/app.js) nothing is sold: no prices, Buy buttons or links to plans. Plans a student already has work as usual.
 const APPM=document.documentElement.classList.contains('mnapp');
@@ -2308,11 +2311,13 @@ function upsell(){
   const tr=MN.canTrial&&MN.canTrial();
   return `<div class="ups"><div><h4 class="t">${T(['Want more tests like this?','ऐसे और टेस्ट चाहिए?'])}</h4><p class="t">${T(['75 full practice sets for NORCET Prelims, Stage II and CRPF, every MCQ with explanations, and all notes.','NORCET प्रीलिम्स, चरण-II और CRPF के 75 पूरे प्रैक्टिस सेट, व्याख्या सहित हर MCQ, और सभी नोट्स।'])}</p></div>${tr?`<button class="btn b1 u" data-trial>${T([`Try 2 days for ₹${TRP()}, then ₹${MNP()}/month`,`2 दिन ₹${TRP()} में, फिर ₹${MNP()}/माह`])}</button>`:`<a class="btn b1 u" href="#plans">${T(['See plans','प्लान देखें'])}</a>`}</div>`;
 }
+const negV=n=>n===true?1/3:+n||0,negL=n=>n===true?'⅓':String(n);   // marks lost per wrong answer, and how to write it
 function makeRunner(box,idle,againLabel){
   // NORCET-style runner. Picking an option only selects it; the student moves on with Save & Next,
   // Mark for Review & Next, Previous or the palette. Optional timed sections (secs): each section has its own
   // timer, shows only its own questions, and moves on when its time ends or the student submits it.
   const R={st:'idle'};let tick=null;
+  const partAt=i=>{let lo=0;for(let k=0;k<R.parts.length;k++){const n=R.parts[k].n;if(i<lo+n)return [k,lo,lo+n];lo+=n}return [0,0,R.parts[0].n]};
   const rng=()=>{if(!R.secs)return [0,R.qs.length];let lo=0;for(let i=0;i<R.si;i++)lo+=R.secs[i].n;return [lo,lo+R.secs[R.si].n]};
   const time=()=>{
     if(R.st!=='run')return;
@@ -2320,9 +2325,9 @@ function makeRunner(box,idle,againLabel){
     if(el){el.textContent=mmss(s);el.classList.toggle('low',s<=60)}
     if(left<=0){if(R.secs&&R.si<R.secs.length-1)nextSec(true);else finish()}
   };
-  function start(qs,m,neg,title,secs){
+  function start(qs,m,neg,title,secs,parts){   // neg: true = 1/3, a number = that many marks per wrong answer; parts = [{n,l}] subject blocks on one shared clock (free movement, score per part)
     const ok=secs&&secs.reduce((a,x)=>a+x.n,0)===qs.length;
-    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),mk:Array(qs.length).fill(false),vis:new Set([0]),cur:0,conf:false,qconf:false,rf:null,neg,title,secs:ok?secs:null,si:0,auto:false});
+    Object.assign(R,{st:'run',qs:qs.map(shq),ans:Array(qs.length).fill(null),mk:Array(qs.length).fill(false),vis:new Set([0]),cur:0,conf:false,qconf:false,rf:null,neg,title,secs:ok?secs:null,si:0,auto:false,parts:!ok&&parts&&parts.reduce((a,x)=>a+x.n,0)===qs.length?parts:null});
     R.end=Date.now()+(R.secs?R.secs[0].min:m)*60000;
     clearInterval(tick);tick=setInterval(time,1000);render();
   }
@@ -2337,28 +2342,28 @@ function makeRunner(box,idle,againLabel){
       const q=R.qs[R.cur],ids=[...Array(hi-lo).keys()].map(i=>lo+i),done=ids.filter(i=>R.ans[i]!==null).length,nm=ids.filter(i=>R.mk[i]).length,cnt={a:0,v:0,m:0,am:0,n:0};
       const pcls=i=>{const a=R.ans[i]!==null,m=R.mk[i];return m&&a?' am':m?' m':a?' a':R.vis.has(i)?' v':''};
       ids.forEach(i=>{cnt[pcls(i).trim()||'n']++});
-      const sec=R.secs?R.secs[R.si]:null;
-      const tabs=R.secs?`<div class="secs u" role="list">${R.secs.map((x,i)=>`<span role="listitem" class="sec${i===R.si?' on':i<R.si?' dn':''}">${T(x.l)}${i<R.si?' ✓':''}</span>`).join('')}</div>`:'';
+      const sec=R.secs?R.secs[R.si]:null,pt=R.parts?partAt(R.cur):null,pids=pt?ids.filter(i=>i>=pt[1]&&i<pt[2]):ids;
+      const tabs=R.secs?`<div class="secs u" role="list">${R.secs.map((x,i)=>`<span role="listitem" class="sec${i===R.si?' on':i<R.si?' dn':''}">${T(x.l)}${i<R.si?' ✓':''}</span>`).join('')}</div>`:pt?`<div class="secs u">${R.parts.map((x,k)=>{const lo2=R.parts.slice(0,k).reduce((a,y)=>a+y.n,0),dn=ids.slice(lo2,lo2+x.n).filter(i=>R.ans[i]!==null).length;return `<button type="button" class="sec${k===pt[0]?' on':''}" data-go="${lo2}">${T(x.l)} ${dn}/${x.n}</button>`}).join('')}</div>`:'';
       const subL=R.conf?(last?['Tap again to submit','जमा करने के लिए फिर टैप करें']:['Tap again to go to the next section','अगले सेक्शन में जाने के लिए फिर टैप करें']):(last?['Submit mock test','मॉक टेस्ट जमा करें']:['Submit section','सेक्शन जमा करें']);
       box.innerHTML=`${head}${tabs}${R.auto?`<p class="u subsum">${T(['Time for the last section ended, so this section has started.','पिछले सेक्शन का समय समाप्त हो गया, इसलिए यह सेक्शन शुरू हो गया है।'])}</p>`:''}<div class="mtop"><span class="tm" role="timer">--:--</span><span class="u mut">${sec?T([`Section ${R.si+1} of ${R.secs.length} · ${sec.min} minutes`,`सेक्शन ${R.si+1} / ${R.secs.length} · ${sec.min} मिनट`])+'<br>':''}${T([`Answered ${done} of ${ids.length}`,`उत्तर दिए: ${done} / ${ids.length}`])}</span></div>
-<p class="u mut" style="margin:10px 0 0">${T([`Question ${R.cur+1} of ${n}`,`प्रश्न ${R.cur+1} / ${n}`])} · ${qtag(q)}${R.neg?` · <span class="ngb">${T(['−⅓ for wrong','गलत पर −⅓'])}</span>`:''}</p>
+<p class="u mut" style="margin:10px 0 0">${T([`Question ${R.cur+1} of ${n}`,`प्रश्न ${R.cur+1} / ${n}`])} · ${qtag(q)}${R.neg?` · <span class="ngb">${T([`−${negL(R.neg)} for wrong`,`गलत पर −${negL(R.neg)}`])}</span>`:''}</p>
 ${qh(q)}<div>${opts(q,R.ans[R.cur])}</div>
 <div class="mnav"><button class="btn b1 u" data-act="save">${T(['Save & Next','सेव करें और आगे'])}</button><button class="btn b3 u mkb${R.mk[R.cur]?' on':''}" data-act="mark">${T(['Mark for Review & Next','रिव्यू के लिए चिह्नित करें और आगे'])}</button><button class="btn b3 u" data-act="clear"${R.ans[R.cur]===null?' disabled':''}>${T(['Clear Response','उत्तर हटाएँ'])}</button><button class="btn b3 u" data-act="prev"${R.cur===lo?' disabled':''}>${T(['Previous','पिछला'])}</button></div>
 ${R.conf?`<p class="u subsum">${T([`Answered ${done} · Marked for review ${nm} · Not answered ${ids.length-done}.${last?'':' You cannot come back to this section after you move on.'}`,`उत्तर दिए ${done} · रिव्यू के लिए चिह्नित ${nm} · बिना उत्तर ${ids.length-done}।${last?'':' आगे बढ़ने के बाद आप इस सेक्शन में वापस नहीं आ सकते।'}`])}</p>`:''}
 <div class="mnav" style="margin-top:12px"><button class="btn b1 u msub" data-act="sub">${T(subL)}</button></div>
-<p class="u mut" style="margin:18px 0 0;font-size:15px">${T(R.secs?['Question palette · this section','प्रश्न पैलेट · यह सेक्शन']:['Question palette','प्रश्न पैलेट'])}</p>
+<p class="u mut" style="margin:18px 0 0;font-size:15px">${pt?T(['Question palette','प्रश्न पैलेट'])+' · '+T(R.parts[pt[0]].l):T(R.secs?['Question palette · this section','प्रश्न पैलेट · यह सेक्शन']:['Question palette','प्रश्न पैलेट'])}</p>
 <div class="pleg u"><span><i class="pb a"></i>${T(['Answered','उत्तर दिया'])} ${cnt.a}</span><span><i class="pb v"></i>${T(['Not answered','उत्तर नहीं'])} ${cnt.v}</span><span><i class="pb m"></i>${T(['Marked for review','रिव्यू के लिए'])} ${cnt.m}</span><span><i class="pb am"></i>${T(['Answered & marked','उत्तर व चिह्नित'])} ${cnt.am}</span><span><i class="pb"></i>${T(['Not visited','नहीं देखा'])} ${cnt.n}</span></div>
-<div class="pal">${ids.map(i=>`<button class="pb${pcls(i)}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
+<div class="pal">${pids.map(i=>`<button class="pb${pcls(i)}${i===R.cur?' c':''}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
 <button class="lnk u" data-act="quit">${T(R.qconf?['Tap again to quit without a result','बिना परिणाम छोड़ने के लिए फिर टैप करें']:['Quit mock test','मॉक टेस्ट छोड़ें'])}</button>`;
       time();return;
     }
     let c=0,w=0;R.qs.forEach((q,i)=>{if(R.ans[i]!==null)R.ans[i]===q.a?c++:w++});
-    const sk=n-c-w,sc=Math.round((R.neg?c-w/3:c)*100)/100;
+    const sk=n-c-w,sc=Math.round((c-w*negV(R.neg))*100)/100;
     let secT='';
-    if(R.secs){let lo=0;secT=`<table class="sect u"><thead><tr><th>${T(['Section','सेक्शन'])}</th><th>${T(['Correct','सही'])}</th><th>${T(['Wrong','गलत'])}</th><th>${T(['Skipped','छोड़े'])}</th><th>${T(['Score','स्कोर'])}</th></tr></thead><tbody>${R.secs.map(x=>{let a=0,b=0;for(let i=lo;i<lo+x.n;i++){if(R.ans[i]!==null)R.ans[i]===R.qs[i].a?a++:b++}const r=`<tr><td>${T(x.l)}</td><td>${a}</td><td>${b}</td><td>${x.n-a-b}</td><td>${Math.round((R.neg?a-b/3:a)*100)/100} / ${x.n}</td></tr>`;lo+=x.n;return r}).join('')}</tbody></table>`}
+    const blk=R.secs||R.parts;if(blk){let lo=0;secT=`<table class="sect u"><thead><tr><th>${T(['Section','सेक्शन'])}</th><th>${T(['Correct','सही'])}</th><th>${T(['Wrong','गलत'])}</th><th>${T(['Skipped','छोड़े'])}</th><th>${T(['Score','स्कोर'])}</th></tr></thead><tbody>${blk.map(x=>{let a=0,b=0;for(let i=lo;i<lo+x.n;i++){if(R.ans[i]!==null)R.ans[i]===R.qs[i].a?a++:b++}const r=`<tr><td>${T(x.l)}</td><td>${a}</td><td>${b}</td><td>${x.n-a-b}</td><td>${Math.round((a-b*negV(R.neg))*100)/100} / ${x.n}</td></tr>`;lo+=x.n;return r}).join('')}</tbody></table>`;if(R.parts&&R.note)secT+=`<p class="t mut">${T(R.note)}</p>`}
     box.innerHTML=`${head}<h3 class="t">${T(['Your result','आपका परिणाम'])}</h3><span class="big">${sc}<small> / ${n}</small></span>
 <div>${[[['Correct','सही'],c,'ok'],[['Wrong','गलत'],w,'no'],[['Skipped','छोड़े गए'],sk,'sk']].map(([l,v,cl])=>`<div class="row"><span class="u">${T(l)}</span><div class="track"><i class="${cl}" style="width:${v/n*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
-${secT}<p class="u mut">${T(R.neg?['Score = correct − ⅓ × wrong','स्कोर = सही − ⅓ × गलत']:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
+${secT}<p class="u mut">${T(R.neg?[`Score = correct − ${negL(R.neg)} × wrong`,`स्कोर = सही − ${negL(R.neg)} × गलत`]:['No negative marking','कोई नेगेटिव मार्किंग नहीं'])}</p>
 ${upsell()}
 <div class="rfil u" role="group" aria-label="Review">${[['all',['Review all','सभी देखें'],n],['wrong',['Incorrect only','केवल गलत'],w],['skip',['Skipped','छोड़े गए'],sk],['mark',['Marked for review','रिव्यू वाले'],R.mk.filter(Boolean).length]].map(([k,l,v])=>`<button class="chip" data-rf="${k}" aria-pressed="${R.rf===k}"${v?'':' disabled'}>${T(l)} (${v})</button>`).join('')}</div>
 ${R.rf?`<div class="rev">${R.qs.map((q,i)=>{const a=R.ans[i];if(R.rf==='wrong'&&!(a!==null&&a!==q.a))return '';if(R.rf==='skip'&&a!==null)return '';if(R.rf==='mark'&&!R.mk[i])return '';const s2=a===null?[['Skipped','छोड़ा'],'skt']:a===q.a?[['Correct','सही'],'okt']:[['Wrong','गलत'],'not'];return `<div class="ri"><p class="u mut">${T([`Question ${i+1}`,`प्रश्न ${i+1}`])} · <b class="${s2[1]}">${T(s2[0])}</b>${R.mk[i]?` · ${T(['marked','चिह्नित'])}`:''}${a!==null&&a!==q.a?` · ${T(['Your answer','आपका उत्तर'])}: ${K[a]}`:''}</p>${qh(q)}<p class="t"><b>${K[q.a]}.</b> ${T(q.o[q.a])}</p>${q.r?`<p class="t mut">${T(q.r)}</p>`:''}${bmBtn(q,`data-bm="${i}"`)}</div>`}).join('')}</div>`:''}
@@ -2398,7 +2403,7 @@ function saveAttempt(R){
   if(!R||!R.qs||!R.qs.length)return;
   const o=pgLoad();let c=0,w=0;
   R.qs.forEach((q,i)=>{const a=R.ans[i];if(a===null)return;const ok=a===q.a;ok?c++:w++;pgTally(o,q,ok)});
-  const n=R.qs.length,sc=Math.round((R.neg?c-w/3:c)*100)/100;
+  const n=R.qs.length,sc=Math.round((c-w*negV(R.neg))*100)/100;
   const ti=Array.isArray(R.title)?R.title:[String(R.title||'Mock test'),String(R.title||'मॉक टेस्ट')];
   o.tests.unshift({d:Date.now(),ti,n,c,w,sc});o.tests=o.tests.slice(0,60);pgSave(o);
   setTimeout(pgSync,0);
@@ -2457,7 +2462,7 @@ const PF_YEARS={bsc:[...[1,2,3,4,5,6,7,8].map(n=>['s'+n,[`Semester ${n}`,`से
 const PF_GENDERS=[['f',['Female','महिला']],['m',['Male','पुरुष']],['o',['Other','अन्य']],['n',['Prefer not to say','नहीं बताना चाहते']]];
 const PF_GOALS=[['norcet',['AIIMS NORCET','AIIMS NORCET'],[['#test-tab-pre',['NORCET Prelims sets','NORCET प्रीलिम्स सेट']],['#test-tab-mains',['NORCET Mains sets','NORCET मेन्स सेट']]]],
   ['esic',['ESIC nursing officer','ESIC नर्सिंग ऑफिसर']],['rrb',['RRB staff nurse','RRB स्टाफ़ नर्स']],['state',['State staff nurse exams','राज्य स्टाफ़ नर्स परीक्षाएँ']],
-  ['crpf',['CRPF and armed forces','CRPF और सशस्त्र बल'],[['#test-tab-crpf',['CRPF mock tests','CRPF मॉक टेस्ट']]]],['dsssb',['DSSSB','DSSSB']],['inst',['PGIMER, JIPMER and other institutes','PGIMER, JIPMER व अन्य संस्थान']],
+  ['crpf',['CRPF and armed forces','CRPF और सशस्त्र बल'],[['#test-tab-crpf',['CRPF mock tests','CRPF मॉक टेस्ट']]]],['dsssb',['DSSSB','DSSSB'],[['#test-tab-dsssb',['DSSSB mock tests','DSSSB मॉक टेस्ट']]]],['inst',['PGIMER, JIPMER and other institutes','PGIMER, JIPMER व अन्य संस्थान']],
   ['sem',['Semester and university exams','सेमेस्टर और विश्वविद्यालय परीक्षाएँ'],[['#syllabus',['Nursing syllabus notes','नर्सिंग पाठ्यक्रम नोट्स']]]],['msc',['M.Sc Nursing entrance','एम.एससी नर्सिंग प्रवेश']],
   ['abroad',['Nursing jobs abroad','विदेश में नर्सिंग नौकरी']],['other',['Other','अन्य']]];
 const PF_STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Outside India'];
@@ -2585,8 +2590,8 @@ function pfDraw(){
 
 // Tests page
 let TSUB='all',TNEG=true;const TOPEN=new Set();
-// Mock Tests page tabs: NORCET prelims sets, NORCET mains (Stage II) sets, CRPF sets, instrument picture sets, and mixed + topic tests. #test-tab-<key> opens a tab.
-const TTABS=[['pre',['NORCET Prelims','NORCET प्रीलिम्स']],['mains',['NORCET Mains','NORCET मेन्स']],['crpf',['CRPF','CRPF']],['ins',['Instruments','उपकरण']],['more',['Mixed & topic tests','मिक्स्ड व टॉपिक टेस्ट']]];let TTAB='pre';   // TOPEN = subjects unfolded under Topic mock tests
+// Mock Tests page tabs: NORCET prelims sets, NORCET mains (Stage II) sets, CRPF sets, DSSSB sets, instrument picture sets, and mixed + topic tests. #test-tab-<key> opens a tab.
+const TTABS=[['pre',['NORCET Prelims','NORCET प्रीलिम्स']],['mains',['NORCET Mains','NORCET मेन्स']],['dsssb',['DSSSB','DSSSB']],['crpf',['CRPF','CRPF']],['ins',['Instruments','उपकरण']],['more',['Mixed & topic tests','मिक्स्ड व टॉपिक टेस्ट']]];let TTAB='pre';   // TOPEN = subjects unfolded under Topic mock tests
 const SIZES=[[20,['Mini mock test','मिनी मॉक टेस्ट']],[50,['Quick mock test','क्विक मॉक टेस्ट']],[100,['Large mock test','लार्ज मॉक टेस्ट']],[200,['Full mock test · NORCET pattern','फुल मॉक टेस्ट · NORCET पैटर्न']]];
 const pool=()=>Q.filter(q=>!q.dep&&(TSUB==='all'||q.s===TSUB));
 const tests=makeRunner($('tc'),box=>{
@@ -2598,11 +2603,16 @@ ${TTAB==='pre'?`<h2 class="t">${T(['NORCET 12 Prelims practice sets','NORCET 12 
 <p class="mut t" style="margin-top:6px">${T(['25 full sets in the NORCET Stage-I (prelims) pattern: 100 questions (80 nursing + 20 general knowledge and aptitude) in 90 minutes, split into 5 sections of 20 questions with 18 minutes each. Each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-I (प्रीलिम्स) पैटर्न के 25 पूरे सेट: 90 मिनट में 100 प्रश्न (80 नर्सिंग + 20 सामान्य ज्ञान व अभिरुचि), 20-20 प्रश्नों के 5 सेक्शन, हर सेक्शन 18 मिनट का। हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
 ${hasAll()?'':`<p class="freeset t">${T(['Set 1 is free. Log in with your mobile number and take the full set, with answers and explanations.','सेट 1 मुफ़्त है। अपने मोबाइल नंबर से लॉग इन करें और पूरा सेट दें, उत्तर और व्याख्या सहित।'])}</p>`}
 <div class="tl">${N12.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Prelims Practice Set ${i}`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 90 minutes · 5 sections × 18 min','100 प्रश्न · 90 मिनट · 5 सेक्शन × 18 मिनट'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:freeSet(id)?`<a class="btn b1 u" href="#test-${id}">${T(window.MN&&MN.user?['Start free','मुफ़्त शुरू करें']:['Log in & start free','लॉग इन करें, मुफ़्त शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
-${N12MSG&&!N12MSG.s2&&!N12MSG.cr&&!N12MSG.ins?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
+${N12MSG&&!N12MSG.s2&&!N12MSG.cr&&!N12MSG.ins&&!N12MSG.ds?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 `:''}${TTAB==='mains'?`<h2 class="t">${T(['NORCET 12 Stage II practice sets','NORCET 12 चरण-II प्रैक्टिस सेट'])}</h2>
 <p class="mut t" style="margin-top:6px">${T(['25 full sets in the NORCET Stage-II pattern: 160 clinical, case-based nursing questions in 180 minutes, from medical-surgical, critical care, oncology, fundamentals, OBG, paediatrics, community health, mental health and pharmacology. Sets 4 to 25 follow the current exam with 4 timed sections of 40 questions and 45 minutes each; each section opens after the one before it, and you cannot go back. −⅓ for each wrong answer. Answers and explanations appear after you submit.','NORCET चरण-II पैटर्न के 25 पूरे सेट: 180 मिनट में 160 क्लिनिकल, केस-आधारित नर्सिंग प्रश्न, मेडिकल-सर्जिकल, क्रिटिकल केयर, ऑन्कोलॉजी, मूल सिद्धांत, प्रसूति, बाल रोग, सामुदायिक स्वास्थ्य, मानसिक स्वास्थ्य और फार्माकोलॉजी से। सेट 4 से 25 वर्तमान परीक्षा की तरह 40-40 प्रश्नों के 4 समयबद्ध सेक्शन में हैं, हर सेक्शन 45 मिनट का; हर सेक्शन पिछले के बाद खुलता है और आप वापस नहीं जा सकते। हर गलत उत्तर पर −⅓। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
 <div class="tl">${S2.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`NORCET 12 Stage II Practice Set ${i}`,`NORCET 12 चरण-II प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(i>=S2SEC_FROM?['160 questions · 180 minutes · 4 sections × 45 min · case-based','160 प्रश्न · 180 मिनट · 4 सेक्शन × 45 मिनट · केस-आधारित']:['160 questions · 180 minutes · case-based','160 प्रश्न · 180 मिनट · केस-आधारित'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
 ${N12MSG&&N12MSG.s2?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
+`:''}${TTAB==='dsssb'?`<h2 class="t">${T(['DSSSB Nursing Officer practice sets','DSSSB नर्सिंग ऑफ़िसर प्रैक्टिस सेट'])}</h2>
+<p class="mut t" style="margin-top:6px">${T(['25 full sets in the pattern of the DSSSB Nursing Officer exam (Advt. 07/2026, post code 70/26): 200 questions of 1 mark in 2 hours. Section A has 100 questions: general awareness, reasoning, arithmetic, Hindi and English, 20 each. Section B has 100 nursing questions. −0.25 for each wrong answer. You can move between subjects freely, as in the exam. To qualify, General/EWS candidates need 40%, OBC (Delhi) 35% and SC/ST/PwBD 30%, in Section B and in the total. These are new practice questions on the topics of past papers, not DSSSB\'s own papers. Answers and explanations appear after you submit.','DSSSB नर्सिंग ऑफ़िसर परीक्षा (विज्ञापन 07/2026, पोस्ट कोड 70/26) के पैटर्न के 25 पूरे सेट: 2 घंटे में 1-1 अंक के 200 प्रश्न। सेक्शन A में 100 प्रश्न: सामान्य ज्ञान, तर्कशक्ति, अंकगणित, हिंदी और अंग्रेज़ी, हर एक से 20। सेक्शन B में 100 नर्सिंग प्रश्न। हर गलत उत्तर पर −0.25। परीक्षा की तरह आप किसी भी विषय पर कभी भी जा सकते हैं। पास होने के लिए सामान्य/EWS को 40%, OBC (दिल्ली) को 35% और SC/ST/PwBD को 30% चाहिए, सेक्शन B में और कुल अंकों में। ये पिछले प्रश्नपत्रों के टॉपिक पर बने नए प्रैक्टिस प्रश्न हैं, DSSSB के अपने प्रश्नपत्र नहीं। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
+${hasAll()?'':`<p class="freeset t">${T(['Set 1 is free for everyone. No login needed. Take all 200 questions, with answers and explanations.','सेट 1 सबके लिए मुफ़्त है। लॉग इन की ज़रूरत नहीं। पूरे 200 प्रश्न दें, उत्तर और व्याख्या सहित।'])}</p>`}
+<div class="tl">${DSB.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`DSSSB Nursing Officer Practice Set ${i}`,`DSSSB नर्सिंग ऑफ़िसर प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['200 questions · 120 minutes · Section A 100 + Section B 100','200 प्रश्न · 120 मिनट · सेक्शन A 100 + सेक्शन B 100'])}</p></div>${openSet(id)?`<a class="btn b1 u" href="#test-${id}">${T(hasAll()?['Start','शुरू करें']:['Start free','मुफ़्त शुरू करें'])}</a>`:i>DSB_LIVE?`<span class="u mut">${T(['Coming soon','जल्द आ रहा है'])}</span>`:hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
+${N12MSG&&N12MSG.ds?`<p class="u mut" style="margin-top:10px">${T(N12MSG)}</p>`:''}
 `:''}${TTAB==='crpf'?`<h2 class="t">${T(['CRPF SI (Staff Nurse) practice sets','CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट'])}</h2>
 <p class="mut t" style="margin-top:6px">${T(['25 full sets in the pattern of the CRPF Paramedical Staff 2027 computer-based test for Sub-Inspector (Staff Nurse): 100 questions of 1 mark in 2 hours. Part A has 50 questions: reasoning 10, general knowledge 10, numerical aptitude 15 and English 15. Part B has 50 nursing questions at GNM level. The notice mentions no negative marking, so these sets have none. To qualify, UR/EWS candidates need 45% in each part and 50% overall (SC/ST/OBC: 40% and 45%). These are practice sets written in the pattern of past papers, not CRPF\'s own papers. Answers and explanations appear after you submit.','CRPF पैरामेडिकल स्टाफ 2027 की सब-इंस्पेक्टर (स्टाफ नर्स) कंप्यूटर आधारित परीक्षा के पैटर्न के 25 पूरे सेट: 2 घंटे में 1-1 अंक के 100 प्रश्न। भाग A में 50 प्रश्न: तर्कशक्ति 10, सामान्य ज्ञान 10, संख्यात्मक अभिरुचि 15 और अंग्रेज़ी 15। भाग B में GNM स्तर के 50 नर्सिंग प्रश्न। सूचना में नेगेटिव मार्किंग का उल्लेख नहीं है, इसलिए इन सेटों में नहीं है। पास होने के लिए UR/EWS को हर भाग में 45% और कुल 50% चाहिए (SC/ST/OBC: 40% और 45%)। ये पिछले प्रश्नपत्रों के पैटर्न पर लिखे प्रैक्टिस सेट हैं, CRPF के अपने प्रश्नपत्र नहीं। जमा करने के बाद उत्तर और व्याख्या दिखती है।'])}</p>
 <div class="tl">${CRPF.map(([id,i])=>`<div class="tcard"><span class="ab">${i}</span><div><h3 class="t">${T([`CRPF SI (Staff Nurse) Practice Set ${i}`,`CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट ${i}`])}</h3><p class="u mut">${T(['100 questions · 120 minutes · Part A 50 + Part B 50','100 प्रश्न · 120 मिनट · भाग A 50 + भाग B 50'])}</p></div>${hasAll()?`<a class="btn b1 u" href="#test-${id}">${T(['Start','शुरू करें'])}</a>`:lockB('all')}</div>`).join('')}</div>
@@ -2639,26 +2649,35 @@ const N12=Array.from({length:25},(_,j)=>j+1).map(i=>[`n12-${i}`,i]);
 const S2=Array.from({length:25},(_,k)=>k+1).map(i=>[`s2-${i}`,i]);
 const S2SEC_FROM=4,S2SEC=[1,2,3,4].map(i=>({n:40,min:45,l:[`Section ${i}`,`सेक्शन ${i}`]}));
 const N12SEC=[1,2,3,4,5].map(i=>({n:20,min:18,l:i<5?[`Section ${i} · Nursing`,`सेक्शन ${i} · नर्सिंग`]:['Section 5 · GK & aptitude','सेक्शन 5 · सामान्य ज्ञान व अभिरुचि']}));
-const N12LB={ot:['Surgical instruments','सर्जिकल उपकरण'],ward:['Ward equipment','वार्ड उपकरण'],tube:['Tubes & catheters','ट्यूब व कैथेटर'],air:['Airway & oxygen','एयरवे व ऑक्सीजन'],gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति'],rea:['Reasoning','तर्कशक्ति'],num:['Numerical aptitude','संख्यात्मक अभिरुचि'],lng:['English','अंग्रेज़ी']};
+const N12LB={ot:['Surgical instruments','सर्जिकल उपकरण'],ward:['Ward equipment','वार्ड उपकरण'],tube:['Tubes & catheters','ट्यूब व कैथेटर'],air:['Airway & oxygen','एयरवे व ऑक्सीजन'],gk:['General knowledge','सामान्य ज्ञान'],apt:['Aptitude & reasoning','अभिरुचि एवं तर्कशक्ति'],rea:['Reasoning','तर्कशक्ति'],num:['Numerical aptitude','संख्यात्मक अभिरुचि'],lng:['English','अंग्रेज़ी'],hin:['Hindi','हिंदी']};
 // CRPF SI (Staff Nurse) practice sets: 100 questions in 120 minutes, Part A (reasoning, GK, numerical, English) then Part B (nursing); all-access only, no negative marking.
 const CRPF=Array.from({length:25},(_,i)=>[`crpf-${i+1}`,i+1]);
+// DSSSB Nursing Officer practice sets: 200 questions in 120 minutes on one clock, Section A (5 subjects x 20) then Section B (100 nursing); -0.25 per wrong answer.
+// Set 1 is open to everyone without login (OPEN_SETS in paid-config.js, file in /mocks/). The rest are all-access only.
+// DSB_LIVE = how many sets are already uploaded to the database (firebase/add-mocks.sh); later sets show "Coming soon".
+const DSB=Array.from({length:25},(_,i)=>[`dsssb-${i+1}`,i+1]),DSB_LIVE=1;
+const DSBPT=[[20,['GK','सामान्य ज्ञान']],[20,['Reasoning','तर्कशक्ति']],[20,['Arithmetic','अंकगणित']],[20,['Hindi','हिंदी']],[20,['English','अंग्रेज़ी']],[100,['Section B · Nursing','सेक्शन B · नर्सिंग']]].map(([n,l])=>({n,l}));
+const DSBNOTE=['DSSSB needs these minimum marks in Section B and in the total of 200: General/EWS 40%, OBC (Delhi) 35%, SC/ST/PwBD 30%. Selection depends on merit, so aim much higher.','DSSSB में सेक्शन B और कुल 200, दोनों में न्यूनतम अंक चाहिए: सामान्य/EWS 40%, OBC (दिल्ली) 35%, SC/ST/PwBD 30%। चयन मेरिट से होता है, इसलिए लक्ष्य इससे काफ़ी ऊपर रखें।'];
 // Instrument identification sets: 30 picture questions in 30 minutes each, all-access only, no negative marking.
 const INS=[1,2,3,4].map(i=>[`ins-${i}`,i]);
 let N12MSG=null;
 async function startN12(id){
-  const s2=id.startsWith('s2-'),cr=id.startsWith('crpf-'),ins=id.startsWith('ins-'),p=(ins?INS:cr?CRPF:s2?S2:N12).find(x=>x[0]===id);if(!p)return;
-  N12MSG=null;TTAB=ins?'ins':cr?'crpf':s2?'mains':'pre';
-  if(window.MN&&MN.ready)await MN.ready;
+  const s2=id.startsWith('s2-'),cr=id.startsWith('crpf-'),ins=id.startsWith('ins-'),ds=id.startsWith('dsssb-'),tab=ds?'dsssb':ins?'ins':cr?'crpf':s2?'mains':'pre',p=(ds?DSB:ins?INS:cr?CRPF:s2?S2:N12).find(x=>x[0]===id);if(!p)return;
+  N12MSG=null;TTAB=tab;
+  if(!openSet(id)&&window.MN&&MN.ready)await MN.ready;
   if(tests.R.st==='run')return;
-  const fr=!hasAll()&&freeSet(id);
-  if(!hasAll()&&!fr){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
+  const op=openSet(id),fr=!op&&!hasAll()&&freeSet(id);
+  if(ds&&!op&&p[1]>DSB_LIVE){tests.R.st='idle';tests.render();return}
+  if(!hasAll()&&!fr&&!op){tests.R.st='idle';tests.render();if(window.MN)MN.paywall('all');return}
   if(fr&&!MN.user){tests.R.st='idle';tests.render();MN.login(()=>startN12(id));return}
   tests.R.st='idle';$('tc').innerHTML=`<p class="u mut">${T(['Loading the set…','सेट लोड हो रहा है…'])}</p>`;
   const rows=window.MN&&MN.paper?await MN.paper(id):null;
   if(tests.R.st==='run')return;
-  if(!rows||!rows.length){N12MSG=['This set isn\'t available right now. Please try again in a little while.','यह सेट अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];N12MSG.s2=s2;N12MSG.cr=cr;N12MSG.ins=ins;TTAB=ins?'ins':cr?'crpf':s2?'mains':'pre';tests.render();return}
+  if(!rows||!rows.length){N12MSG=['This set isn\'t available right now. Please try again in a little while.','यह सेट अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें।'];N12MSG.s2=s2;N12MSG.cr=cr;N12MSG.ins=ins;N12MSG.ds=ds;TTAB=tab;tests.render();return}
   const qs=rows.map(([k,q,o,a,r,pre])=>({s:S[k]?k:'fon',lb:N12LB[k]||null,q,o,a,r,...(pre?{pre}:{})}));
-  if(ins)tests.start(qs,30,false,[`Instrument Identification Set ${p[1]} · ${qs.length} questions`,`उपकरण पहचान सेट ${p[1]} · ${qs.length} प्रश्न`]);
+  tests.R.note=ds?DSBNOTE:null;
+  if(ds)tests.start(qs,120,.25,[`DSSSB Nursing Officer Practice Set ${p[1]} · ${qs.length} questions`,`DSSSB नर्सिंग ऑफ़िसर प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`],null,DSBPT);
+  else if(ins)tests.start(qs,30,false,[`Instrument Identification Set ${p[1]} · ${qs.length} questions`,`उपकरण पहचान सेट ${p[1]} · ${qs.length} प्रश्न`]);
   else if(cr)tests.start(qs,120,false,[`CRPF SI (Staff Nurse) Practice Set ${p[1]} · ${qs.length} questions`,`CRPF SI (स्टाफ नर्स) प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`]);
   else if(s2)tests.start(qs,180,TNEG,[`NORCET 12 Stage II Practice Set ${p[1]} · ${qs.length} questions`,`NORCET 12 चरण-II प्रैक्टिस सेट ${p[1]} · ${qs.length} प्रश्न`],p[1]>=S2SEC_FROM&&qs.length===160?S2SEC:null);
   else tests.start(qs,90,TNEG,[`NORCET 12 Prelims Practice Set ${p[1]} · 100 questions`,`NORCET 12 प्रीलिम्स प्रैक्टिस सेट ${p[1]} · 100 प्रश्न`],qs.length===100?N12SEC:null);
@@ -2839,6 +2858,9 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'30 Dec 2026',link:'#test-tab-dsssb',
+   t:['New: free DSSSB Nursing Officer mock test, 200 questions','नया: मुफ़्त DSSSB नर्सिंग ऑफ़िसर मॉक टेस्ट, 200 प्रश्न'],
+   d:['Set 1 in the 2026 exam pattern is free for everyone, with a 2-hour timer, −0.25 marking, subject-wise score and explanations.','2026 परीक्षा पैटर्न का सेट 1 सबके लिए मुफ़्त है, 2 घंटे का टाइमर, −0.25 मार्किंग, विषयवार स्कोर और व्याख्या सहित।']},
   {isNew:true,date:'Dec 2026',link:'#test-tab-mains',
    t:['New: NORCET 12 Stage II practice sets 11 to 25 on the Mock Tests page — 2,400 more case-based questions with explanations, in 4 timed sections of 45 minutes, so there are now 25 Stage II sets','नया: मॉक टेस्ट पेज पर NORCET 12 चरण-II प्रैक्टिस सेट 11 से 25 — 2,400 नए केस-आधारित प्रश्न व्याख्या सहित, 45-45 मिनट के 4 समयबद्ध सेक्शन में; अब कुल 25 चरण-II सेट']},
   {isNew:true,date:'Dec 2026',link:'#tests',
@@ -3166,6 +3188,7 @@ const IDX=[
   {l:['OSCE procedure checklists','OSCE प्रक्रिया चेकलिस्ट'],h:'/osce/',c:['Tool','टूल'],s:['osce procedure checklist skill practical exam viva iv cannulation catheterization nasogastric tube injection dressing suction cpr ecg blood transfusion ppe hand washing प्रक्रिया चेकलिस्ट']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
   {l:['Nursing calendar','नर्सिंग कैलेंडर'],h:'/calendar/',c:['Tool','टूल'],s:['calendar exam date dates norcet aiims schedule health day nurses day कैलेंडर परीक्षा तिथि']},
+  {l:['DSSSB Nursing Officer mock tests','DSSSB नर्सिंग ऑफ़िसर मॉक टेस्ट'],h:'#test-tab-dsssb',c:['Mock test','मॉक टेस्ट'],s:['dsssb delhi nursing officer staff nurse mock test practice set previous year pyq 70/26 दिल्ली नर्सिंग ऑफ़िसर मॉक टेस्ट']},
   {l:['Nursing vacancies','नर्सिंग वैकेंसी'],h:'/vacancies/',c:['Tool','टूल'],s:['vacancy vacancies job jobs recruitment bharti staff nurse nursing officer crpf aiims esic notification apply last date वैकेंसी भर्ती नौकरी']},
   {l:['Quick revision','क्विक रिवीज़न'],h:'/revision/',c:['Tool','टूल'],s:['revision flashcards abbreviations terms drugs antidotes रिवीज़न']},
   {l:['8-week study plan','8 सप्ताह की अध्ययन योजना'],h:'#study-plan',c:['Page','पेज'],s:['study plan schedule tips अध्ययन योजना']}
@@ -3234,7 +3257,7 @@ function route(){
       else if(arg.startsWith('tab-')){const k=arg.slice(4);if(TTABS.some(t=>t[0]===k)){TTAB=k;tests.R.st='idle';tests.render()}}
       else if(arg==='free')startFreeMix();
       else if(arg.startsWith('mix-'))startMix(+arg.slice(4));
-      else if(arg.startsWith('n12-')||arg.startsWith('s2-')||arg.startsWith('crpf-')||arg.startsWith('ins-'))startN12(arg);
+      else if(arg.startsWith('n12-')||arg.startsWith('s2-')||arg.startsWith('crpf-')||arg.startsWith('dsssb-')||arg.startsWith('ins-'))startN12(arg);
       else{const m=arg.match(/^(.+)-(20|all)$/);if(m&&TP[m[1]])startTopicTest(m[1],m[2])}
     }
     try{history.replaceState(null,'','#tests')}catch(e){}

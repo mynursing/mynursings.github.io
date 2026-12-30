@@ -42,6 +42,7 @@
   const hasAll = () => plans.all > Date.now();
   const hasMcqAll = () => hasAll() || (plans.allMcq || 0) > Date.now();     // every MCQ, mock test and paper
   const hasNotesAll = () => hasAll() || (plans.allNotes || 0) > Date.now(); // notes of every subject
+  const OPEN_SETS = new Set(C.OPEN_SETS || []);   // sample sets open to everyone without login: plain files in /mocks/
   const FREE_SETS = new Set(C.FREE_SETS || []);   // free sample practice sets: open to any logged-in student
   const FREE = new Set(C.FREE_SUBJECTS || []);   // free subjects: everything open, nothing to buy
   const has = k => FREE.has(k) || hasMcqAll() || live('subjects', k) || live('mcq', k);          // MCQs and tests
@@ -666,12 +667,15 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   // a whole paper stored as one bank (e.g. the NORCET 12 expected papers); all-access only. Returns its rows or null
   const papers = {};
   async function paper(id) {
-    await ready;
-    if (!hasMcqAll() && !(FREE_SETS.has(id) && user)) return null;
+    if (!OPEN_SETS.has(id)) {
+      await ready;
+      if (!hasMcqAll() && !(FREE_SETS.has(id) && user)) return null;
+    }
     if (papers[id]) return papers[id];
     try {
       let rows;
-      if (DEMO) rows = (await (await fetch('_local_paid/banks/' + id + '.json')).json()).qs;
+      if (OPEN_SETS.has(id)) rows = (await (await fetch('/mocks/' + id + '.json')).json()).qs;
+      else if (DEMO) rows = (await (await fetch('_local_paid/banks/' + id + '.json')).json()).qs;
       else {
         const f = await firebase();
         const snap = await f.Fs.getDoc(f.Fs.doc(f.db, 'banks', id));
@@ -781,7 +785,7 @@ ${C.CONTACT_EMAIL ? `<p class="mnsmall t">${L(['Payment questions:', 'भुग�
   window.MN = {
     DEMO, ready, has, hasNotes, hasAll, hasMcqAll, hasNotesAll, ensure, paper, fullPdf, paywall, buy, logout, renderPlans, renderAccount,
     login: openLogin, get user() {return user}, planRows,
-    freeSet: id => FREE_SETS.has(id), canTrial: () => !plans.trial && !hasAll(),
+    freeSet: id => FREE_SETS.has(id), openSet: id => OPEN_SETS.has(id), canTrial: () => !plans.trial && !hasAll(),
     getProfile, saveProfile, deleteProfile, syncProgress, allProgress,
     onChange(fn) {listeners.push(fn)},
     init(o) {S = o.S || {}; TOPICS = o.TOPICS || []; start()}
