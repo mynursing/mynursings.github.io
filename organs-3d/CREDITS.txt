@@ -1,0 +1,31 @@
+3D organs on mynursings.in - credits and licence
+
+Model files: all .bin files and parts.json
+Licence of these changed model files: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+You may copy, share and change these model files, also commercially, if you give the credit below and use the same licence.
+
+Sources
+- Z-Anatomy, The libre 3D atlas of anatomy (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0
+  https://github.com/Z-Anatomy/Models-of-human-anatomy
+- Based on BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International
+  (CC BY-SA 2.1 Japan when Z-Anatomy adapted it)
+- Brain cortex and white matter: Brain for Blender, Anderson M. Winkler, brainder.org, CC BY-SA 3.0, as adapted in Z-Anatomy
+- Cranial nerves: may include material from "Cranial Nerves and Foramina", University of Dundee, CAHID, CC BY 4.0, as adapted in Z-Anatomy
+- Web conversion of Z-Anatomy: Svitylo 3D Anatomy Atlas, data release 1.2.0, CC BY-SA 4.0
+  https://github.com/authorOd/3d-anatomy-atlas
+- Kidneys and renal pelvis: Browne K., Schlehlein H., 3D Reference Organ for Kidney, Male, Left v1.3 (doi:10.48539/HBM759.JKKF.434)
+  and Right v1.3 (doi:10.48539/HBM364.QTSC.334), Human Reference Atlas, CC BY 4.0, as adapted in the Svitylo atlas
+- Inner ear, ossicles and eardrum: Sieber D. M., Andersen S. A. W., Sorensen M. S., Mikkelsen P. T., OpenEar color example from
+  Visible Ear Simulator anatomy Delta, doi:10.5281/zenodo.4362584, CC BY 4.0, as adapted in the Svitylo atlas
+- Uterus, ovaries, uterine tubes, female bladder, female pelvis bones, breast and placenta: 3D Reference Object Library,
+  Human Reference Atlas (HuBMAP), release v1.3, made from the Visible Human data of the U.S. National Library of Medicine, CC BY 4.0
+  https://humanatlas.io/3d-reference-library
+
+Changes made for mynursings.in
+- Only organs, main vessels, main nerves and a body outline were kept; parts were grouped and some names changed to common textbook names.
+- Surfaces were smoothed, simplified, closed where needed and compressed; thin vessels, nerves and lymph nodes were made slightly thicker.
+- Colours, surface fat on the heart and soft shading were added. The vagina is a simple teaching shape made for this site.
+
+Made for mynursings.in and not part of the models: the tissue textures (tex folder), the viewer and the study notes in English and Hindi.
+meshopt_decoder.js: meshoptimizer, (c) Arseny Kapoulkine, MIT licence.
