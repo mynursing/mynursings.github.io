@@ -185,7 +185,7 @@ html[lang=hi] .hero h1{letter-spacing:0;line-height:1.2}
 .qcard p{font-size:12.5px;color:var(--muted);margin-top:4px}
 .sec{padding-top:64px}
 .a3d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 28px;align-items:center;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(70% 110% at 22% 45%,#2a4c8c,#12306b 55%,#0a2050)}
-.a3d img{width:100%;height:330px;object-fit:cover;object-position:50% 12%;display:block}.a3d>div{padding:28px 28px 28px 0}.a3d h2{color:#fff}.a3d p{margin:10px 0 20px;max-width:34em;opacity:.93}
+.a3o{margin-bottom:18px}.a3o img{object-fit:contain!important;object-position:50% 50%!important;padding:14px 10px}.a3d img{width:100%;height:330px;object-fit:cover;object-position:50% 12%;display:block}.a3d>div{padding:28px 28px 28px 0}.a3d h2{color:#fff}.a3d p{margin:10px 0 20px;max-width:34em;opacity:.93}
 @media(max-width:640px){.a3d{grid-template-columns:minmax(0,1fr)}.a3d img{height:270px}.a3d>div{padding:20px 22px 24px}}
 .qtop{padding-top:22px;background:#fff}
 .qtop+.hero .hwrap{padding-top:30px}
@@ -851,6 +851,7 @@ footer a:hover{color:#fff}
           <a href="#critical-care" data-p="ccare"><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></a>
           <a href="#notes" data-p="notes"><span class="en">Quick notes</span><span class="hi" lang="hi">त्वरित नोट्स</span></a>
           <a href="/revision/" data-p="revision"><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></a>
+          <a href="/organs-3d/" data-p="organs-3d"><span class="en">3D organs</span><span class="hi" lang="hi">3D अंग</span></a>
           <a href="/anatomy-3d/" data-p="anatomy-3d"><span class="en">3D anatomy</span><span class="hi" lang="hi">3D एनाटॉमी</span></a>
           <a href="/skills/" data-p="skills"><span class="en">Nursing skills</span><span class="hi" lang="hi">नर्सिंग कौशल</span></a>
           <a href="/osce/" data-p="osce"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a>
@@ -890,6 +891,7 @@ footer a:hover{color:#fff}
       <a href="#syllabus" data-p="free"><span><span class="en">Nursing syllabus</span><span class="hi" lang="hi">नर्सिंग पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="#critical-care" data-p="ccare"><span><span class="en">Critical care syllabus</span><span class="hi" lang="hi">क्रिटिकल केयर पाठ्यक्रम</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/revision/" data-p="revision"><span><span class="en">Revision</span><span class="hi" lang="hi">रिवीज़न</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="/organs-3d/" data-p="organs-3d"><span><span class="en">3D organs</span><span class="hi" lang="hi">3D अंग</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/anatomy-3d/" data-p="anatomy-3d"><span><span class="en">3D anatomy</span><span class="hi" lang="hi">3D एनाटॉमी</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/skills/" data-p="skills"><span><span class="en">Nursing skills</span><span class="hi" lang="hi">नर्सिंग कौशल</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a href="/osce/" data-p="osce"><span><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -1140,7 +1142,13 @@ footer a:hover{color:#fff}
 </section>
 
 <section class="sec">
-  <div class="wrap"><a class="a3d" href="/anatomy-3d/">
+  <div class="wrap"><a class="a3d a3o" href="/organs-3d/">
+    <img src="/organs-3d/organs.webp" width="1040" height="720" alt="3D human organs: brain, opened heart, lungs, liver, intestines and opened kidney" loading="lazy">
+    <div><h2 class="t"><span class="en">3D organs of the body</span><span class="hi" lang="hi">शरीर के 3D अंग</span></h2>
+    <p class="t"><span class="en">Turn, zoom and cut open the heart, lungs, kidney, brain, uterus, eye and more. Function, key facts and nursing points. Free.</span><span class="hi" lang="hi">हृदय, फेफड़े, गुर्दे, मस्तिष्क, गर्भाशय, आँख और अन्य अंग घुमाएँ और काटकर देखें। मुफ़्त।</span></p>
+    <span class="btn b1 u"><span class="en">Open 3D organs</span><span class="hi" lang="hi">3D अंग खोलें</span></span></div>
+  </a>
+  <a class="a3d" href="/anatomy-3d/">
     <img src="/anatomy-3d/body.webp" width="900" height="1000" alt="3D human body, half muscles and half skeleton" loading="lazy">
     <div><h2 class="t"><span class="en">3D human anatomy</span><span class="hi" lang="hi">3D मानव शरीर</span></h2>
     <p class="t"><span class="en">Turn, zoom and tap the muscles and bones. Learn origin, insertion, nerve, action and IM injection sites. Free.</span><span class="hi" lang="hi">पेशियों और हड्डियों को घुमाएँ, ज़ूम करें और टैप करके सीखें। मुफ़्त।</span></p>
@@ -1653,6 +1661,7 @@ footer a:hover{color:#fff}
           <li><a href="#practice"><span class="en">Practice MCQs</span><span class="hi" lang="hi">MCQ अभ्यास</span></a></li>
           <li><a href="#tests"><span class="en">Mock Tests</span><span class="hi" lang="hi">मॉक टेस्ट</span></a></li>
           <li><a href="#progress"><span class="en">My progress</span><span class="hi" lang="hi">मेरी प्रगति</span></a></li>
+          <li><a href="/organs-3d/"><span class="en">3D organs</span><span class="hi" lang="hi">3D अंग</span></a></li>
           <li><a href="/anatomy-3d/"><span class="en">3D anatomy</span><span class="hi" lang="hi">3D एनाटॉमी</span></a></li>
           <li><a href="/skills/"><span class="en">Nursing skills</span><span class="hi" lang="hi">नर्सिंग कौशल</span></a></li>
           <li><a href="/osce/"><span class="en">OSCE checklists</span><span class="hi" lang="hi">OSCE चेकलिस्ट</span></a></li>
@@ -2858,6 +2867,9 @@ const EXAM={
   note:['Stage-I · 10 Apr 2027 (tentative, AIIMS calendar) · ','चरण-I · 10 अप्रैल 2027 (संभावित, AIIMS कैलेंडर) · ']
 };
 const UPDATES=[   // newest first; isNew shows the red NEW badge; link = '#page', '/path/' or a full URL
+  {isNew:true,date:'1 Jan 2027',link:'/organs-3d/',
+   t:['New and free: 3D organs — turn, zoom and cut open the heart, lungs, kidney, brain and more','नया और मुफ़्त: 3D अंग — हृदय, फेफड़े, गुर्दे, मस्तिष्क और अन्य अंग घुमाएँ, ज़ूम करें और काटकर देखें'],
+   d:['All organ systems with function, key facts and nursing points in English and Hindi, and a quiz to find the organ.','सभी अंग तंत्र, कार्य, मुख्य बातें और नर्सिंग पॉइंट हिंदी व English में, साथ में अंग खोजने की क्विज़।']},
   {isNew:true,date:'30 Dec 2026',link:'#test-tab-dsssb',
    t:['New: 25 DSSSB Nursing Officer mock tests, Set 1 free','नया: 25 DSSSB नर्सिंग ऑफ़िसर मॉक टेस्ट, सेट 1 मुफ़्त'],
    d:['5,000 questions in the 2026 exam pattern. Set 1 is free for everyone, with a 2-hour timer, −0.25 marking, subject-wise score and explanations.','2026 परीक्षा पैटर्न में 5,000 प्रश्न। सेट 1 सबके लिए मुफ़्त है, 2 घंटे का टाइमर, −0.25 मार्किंग, विषयवार स्कोर और व्याख्या सहित।']},
@@ -3184,6 +3196,7 @@ const IDX=[
   {l:['Care plan: Preterm, low birth weight newborn','केयर प्लान: समय से पहले जन्मा, कम वज़न का शिशु'],h:'/care-plans/preterm-baby/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan preterm, low birth weight newborn preterm baby','समय से पहले जन्मा, कम वज़न का शिशु']},
   {l:['Care plan: Schizophrenia','केयर प्लान: सिज़ोफ्रेनिया'],h:'/care-plans/schizophrenia/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan schizophrenia schizophrenia','सिज़ोफ्रेनिया']},
   {l:['Care plan: Depression','केयर प्लान: अवसाद (डिप्रेशन)'],h:'/care-plans/depression/',c:['Care plan','केयर प्लान'],s:['ncp nursing care plan depression depression','अवसाद (डिप्रेशन)']},
+  {l:['3D organs of the human body','मानव शरीर के 3D अंग'],h:'/organs-3d/',c:['Tool','टूल'],s:['3d organs organ system heart lungs kidney liver brain stomach intestine pancreas spleen uterus ovary breast placenta prostate eye ear thyroid endocrine lymph nerves blood vessels artery vein anatomy हृदय फेफड़े गुर्दा यकृत मस्तिष्क आमाशय गर्भाशय आँख कान अंग एनाटॉमी']},
   {l:['3D human anatomy: muscles and skeleton','3D मानव शरीर: पेशियाँ और कंकाल'],h:'/anatomy-3d/',c:['Tool','टूल'],s:['3d human body anatomy muscle muscular system skeleton skeletal bone origin insertion nerve supply im injection site deltoid gluteus femur पेशी हड्डी कंकाल शरीर एनाटॉमी']},
   {l:['OSCE procedure checklists','OSCE प्रक्रिया चेकलिस्ट'],h:'/osce/',c:['Tool','टूल'],s:['osce procedure checklist skill practical exam viva iv cannulation catheterization nasogastric tube injection dressing suction cpr ecg blood transfusion ppe hand washing प्रक्रिया चेकलिस्ट']},
   {l:['Calculators','कैलकुलेटर'],h:'/calculators/',c:['Tool','टूल'],s:['calculator drip rate dose bmi gcs edd lab values कैलकुलेटर']},
