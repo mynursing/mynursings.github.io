@@ -25,6 +25,9 @@
   const trialEnd = () => plans.trial ? plans.trial + DY.trial * 864e5 : 0;
   const onTrial = code => code === 'm:all' && renewing(code) && trialEnd() > Date.now();
   const thenPay = () => [`Then ₹${R(PR.mall)}/month automatically. Cancel any time.`, `फिर ₹${R(PR.mall)}/माह अपने-आप कटेंगे। कभी भी रद्द करें।`];
+  // trust line shown next to plan buttons (plans page and unlock popup). Keep it true: Razorpay takes the payment, monthly plans are cancelled in My account.
+  const LOCK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const safeLine = (cls) => `<p class="mnsafe ${cls || ''} t">${LOCK}<span>${L(['Secure payment by Razorpay · Cancel monthly plans any time in My account', 'Razorpay से सुरक्षित भुगतान · मासिक प्लान कभी भी “मेरा खाता” में रद्द करें'])}</span></p>`;
   const untilOf = code => code === 'm:all' || code === 'all' || code === 'trial' ? plans.all : code === 'm:notes' ? plans.allNotes : plans.allMcq;
   let S = {}, TOPICS = [], user = null, plans = EMPTY(), fb = null, watching = false, after = null;
   const listeners = [], loaded = {};
@@ -106,6 +109,7 @@
 .mnf label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 .mnf input{width:100%;min-height:48px;border:1.5px solid var(--ln,#cde2e1);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg,#fff);color:inherit}
 .mnf .btn{width:100%;margin-top:14px}.mnlink{background:none;border:0;color:var(--tx,#0c4f58);text-decoration:underline;min-height:44px;padding:0;font:inherit}
+.mnsafe{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.45;font-weight:600;color:var(--tl,#0c4f58)}.mnsafe svg{flex:none;margin-top:1px}.mnsafec{justify-content:center;text-align:center;margin:12px 0 0!important}.pvsafe{justify-content:center;text-align:center;background:#fff;border-radius:16px;padding:12px 16px;margin:0}html[data-lang=both] .mnsafe .hi{display:block;font-weight:500;opacity:.85}
 .mnerr{color:#cc3339;font-weight:700}.mnok{color:#1e7d46;font-weight:700}.mnsmall{font-size:14px;color:var(--mut,#4b6467)}
 .mndemo{display:inline-block;background:#ffcc00;color:#000;font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
 #acct .btn{min-height:42px;padding:0 16px;font-size:15px}
@@ -480,6 +484,7 @@ ${plans.trial ? '' : `<button class="btn b1 u" style="width:100%;margin-top:10px
 ${subBtn}
 <button class="btn b3 u" style="width:100%;margin-top:10px" data-buy="${notes ? 'm:notes' : 'm:mcq'}">${L(notes ? [`All subjects notes · ₹${R(PR.mnotes)}/month`, `सभी विषय नोट्स · ₹${R(PR.mnotes)}/माह`] : [`All MCQs and tests · ₹${R(PR.mmcq)}/month`, `सभी MCQ और टेस्ट · ₹${R(PR.mmcq)}/माह`])}</button>
 <button class="btn ${plans.trial ? 'b1' : 'b3'} u" style="width:100%;margin-top:10px" data-buy="all">${L([`All-access · ₹${R(PR.all)}/year`, `ऑल-एक्सेस · ₹${R(PR.all)}/वर्ष`])}</button>
+${safeLine('mnsafec')}
 <p class="u" style="text-align:center"><a href="#plans${sub ? '-' + k : ''}" onclick="this.closest('dialog').close()">${L(['Compare plans · use a coupon', 'प्लान की तुलना · कूपन लगाएँ'])}</a></p>`)
       .querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
   }
@@ -555,6 +560,7 @@ ${subBtn}
  ${card(['One subject notes', 'एक विषय के नोट्स'], PR.subject, ['year', 'वर्ष'], ['PDF notes of the subject you pick', 'आपके चुने विषय के PDF नोट्स'], subBuy('sub'))}
  ${card(['One subject MCQs', 'एक विषय के MCQ'], PR.mcq, ['year', 'वर्ष'], ['MCQs and tests of that subject', 'उस विषय के MCQ और टेस्ट'], subBuy('mcq'))}
 </div>
+${safeLine('pvsafe')}
 ${trialBox}
 ${plansReviews()}
 <div class="pvft"><b>mynursings.in</b><span class="t">${L(['Monthly plans and the trial renew automatically. Cancel any time.<br>Yearly plans are one-time payments.', 'मासिक प्लान और ट्रायल अपने-आप रिन्यू होते हैं। कभी भी रद्द करें।<br>वार्षिक प्लान एक बार का भुगतान हैं।'])}</span></div>
